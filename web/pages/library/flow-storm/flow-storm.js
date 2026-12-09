@@ -12,7 +12,7 @@
   "use strict";
 
   var SVGNS = "http://www.w3.org/2000/svg";
-  var VERSION = "1.0.0";
+  var VERSION = "1.1.0";
 
   /* ------------------------------------------------------------------ vocabulary */
 
@@ -48,9 +48,12 @@
 
   var GROUP_LAYOUTS = ["TB", "LR", "grid"];
 
+  var LH = { title: 18, sub: 15 };
+  var DOCK_WIDTH = 340;
+
   var METRICS = {
     groupPad: 22,
-    groupTitle: 42,
+    groupTitle: 46,
     rankGap: 40,
     labelRankGap: 56,
     orderGap: 30,
@@ -259,15 +262,15 @@
   function sizeNodes(model) {
     var f = model.fonts;
     model.groups.forEach(function (group) {
-      var maxText = group.cfg.nodeWidth || model.config.nodeWidth || 196;
+      var maxText = group.cfg.nodeWidth || model.config.nodeWidth || 216;
       group.nodes.forEach(function (n) {
-        var iconW = n.icon && root.FlowStormIcons && root.FlowStormIcons[n.icon] ? 24 : 0;
+        var iconW = n.icon && root.FlowStormIcons && root.FlowStormIcons[n.icon] ? 28 : 0;
         if (n.shape === "bar") { n.w = 60; n.h = 6; return; }
         if (n.shape === "diamond") {
-          n.titleLines = wrap(n.label, f.title, n.cfg.width ? n.cfg.width * 0.62 : 118);
+          n.titleLines = wrap(n.label, f.title, n.cfg.width ? n.cfg.width * 0.62 : 132);
           var tw = widest(n.titleLines, f.title);
-          n.w = n.cfg.width || Math.max(tw * 1.55 + 40, 96);
-          n.h = Math.max(n.titleLines.length * 15 + 34, n.w * 0.5);
+          n.w = n.cfg.width || Math.max(tw * 1.6 + 44, 110);
+          n.h = Math.max(n.titleLines.length * LH.title + 40, n.w * 0.52);
           n.subLines = [];
           return;
         }
@@ -276,17 +279,17 @@
           n.titleLines = wrap(n.label, f.title, nw - 24 - iconW);
           n.subLines = wrap(n.sub, f.sub, nw - 24 - iconW);
           n.w = nw;
-          n.h = 18 + n.titleLines.length * 15 + (n.subLines.length ? 4 + n.subLines.length * 13 : 0);
+          n.h = 20 + n.titleLines.length * LH.title + (n.subLines.length ? 4 + n.subLines.length * LH.sub : 0);
           return;
         }
-        var padX = n.shape === "pill" ? 18 : 12;
+        var padX = n.shape === "pill" ? 20 : 14;
         var limit = (n.cfg.width || maxText) - padX * 2 - iconW;
         n.titleLines = wrap(n.label, f.title, limit);
         n.subLines = wrap(n.sub, f.sub, limit);
         var content = Math.max(widest(n.titleLines, f.title), widest(n.subLines, f.sub));
-        n.w = n.cfg.width || Math.max(content + padX * 2 + iconW, n.shape === "pill" ? 120 : 132);
-        n.h = 16 + n.titleLines.length * 15 + (n.subLines.length ? 3 + n.subLines.length * 13 : 0);
-        if (n.shape === "pill") n.h = Math.max(n.h, 34);
+        n.w = n.cfg.width || Math.max(content + padX * 2 + iconW, n.shape === "pill" ? 136 : 150);
+        n.h = 22 + n.titleLines.length * LH.title + (n.subLines.length ? 3 + n.subLines.length * LH.sub : 0);
+        if (n.shape === "pill") n.h = Math.max(n.h, 40);
         if (n.shape === "doc") n.h += 6;
       });
       if (group.cfg.uniform !== false && group.layout !== "LR") {
@@ -682,6 +685,8 @@
     });
     model.visibleGroups.forEach(function (g) {
       if (g.frame && g.label) obstacles.push({ x1: g.x + 6, y1: g.y + 4, x2: g.x + 26 + measure(g.label, model.fonts.group) + 34, y2: g.y + METRICS.groupTitle - 10, title: true });
+      // A connector only enters the groups it starts or ends in; others it goes around.
+      if (model.groupObstacles && g.frame) obstacles.push({ x1: g.x - 8, y1: g.y - 8, x2: g.x + g.w + 8, y2: g.y + g.h + 8, group: g });
     });
     this.obstacles = obstacles;
     var xs = {}, ys = {};
@@ -689,8 +694,9 @@
     add(xs, 2); add(ys, 2); add(xs, model.width - 2); add(ys, model.height - 2);
     obstacles.forEach(function (o) { add(xs, o.x1); add(xs, o.x2); add(ys, o.y1); add(ys, o.y2); });
     model.visibleGroups.forEach(function (g) {
-      add(xs, g.x - METRICS.gridGap / 2); add(xs, g.x + g.w + METRICS.gridGap / 2);
-      add(ys, g.y - METRICS.gridGap / 2); add(ys, g.y + g.h + METRICS.gridGap / 2);
+      var half = (model.gutter || METRICS.gridGap) / 2;
+      add(xs, g.x - half); add(xs, g.x + g.w + half);
+      add(ys, g.y - half); add(ys, g.y + g.h + half);
     });
     model.nodes.forEach(function (n) {
       add(xs, n.x); add(ys, n.y);
@@ -726,12 +732,21 @@
     X.forEach(function (v, i) { xi[v] = i; });
     Y.forEach(function (v, i) { yi[v] = i; });
     var NX = X.length, NY = Y.length;
-    var obstacles = this.obstacles;
+    var obstacles = this.obstacles.filter(function (o) { return !o.group || (o.group !== from.group && o.group !== to.group); });
 
     function inside(x, y) {
       for (var i = 0; i < obstacles.length; i++) {
         var o = obstacles[i];
         if (x > o.x1 + 0.5 && x < o.x2 - 0.5 && y > o.y1 + 0.5 && y < o.y2 - 0.5) return true;
+      }
+      return false;
+    }
+    // A connector between groups leaves its own groups by the short way and travels in the gutters.
+    var own = this.model.groupObstacles && from.group !== to.group ? [from.group, to.group].filter(function (g) { return g.frame && g.w; }) : [];
+    function inOwn(x, y) {
+      for (var i = 0; i < own.length; i++) {
+        var g = own[i];
+        if (x > g.x && x < g.x + g.w && y > g.y && y < g.y + g.h) return true;
       }
       return false;
     }
@@ -784,6 +799,7 @@
         var sk = d % 2 === 0 ? "v" + X[ci] + ":" + Math.min(Y[cj], Y[nj]) : "h" + Y[cj] + ":" + Math.min(X[ci], X[ni]);
         var reuse = used[sk] && used[sk] !== edge.from.id + ">" && used[sk] !== ">" + edge.to.id ? METRICS.reuseCost * len : 0;
         var c2 = g0 + len + reuse + (d === dir ? 0 : METRICS.bendCost);
+        if (own.length && inOwn((X[ci] + X[ni]) / 2, (Y[cj] + Y[nj]) / 2)) c2 += len * 2.5;
         var ns = key(ni, nj) * 4 + d;
         if (c2 < best[ns]) { best[ns] = c2; prev[ns] = st; heap.push(ns, c2 + hcost(ni, nj)); }
       }
@@ -910,14 +926,348 @@
   function dist(a, b) { return Math.abs(a.x - b.x) + Math.abs(a.y - b.y); }
   function toward(p, q, r) { var d = dist(p, q) || 1; return { x: p.x + (q.x - p.x) * r / d, y: p.y + (q.y - p.y) * r / d }; }
 
+  /* ------------------------------------------------------------------ ELK layout
+   * When ELK (Eclipse Layout Kernel, elkjs) is loaded, the whole chart, groups
+   * included, is laid out in one layered pass with orthogonal routing across the
+   * group hierarchy. Without it the engine falls back to its own layout above. */
+
+  var elkInstance = null;
+  function elkAvailable() { return !!(root.ELK && root.FlowStormUseElk !== false); }
+  function getElk() { if (!elkInstance) elkInstance = new root.ELK(); return elkInstance; }
+
+  /* Node order with declared back edges excluded, so ELK's model-order cycle
+   * breaking reverses exactly the edges the config calls rework, wait or back. */
+  function flowOrder(model) {
+    var forward = model.edges.filter(function (e) { return !e.back && !e.soft && e.from !== e.to; });
+    var indeg = {}, out = [], seen = {};
+    model.nodes.forEach(function (n) { indeg[n.id] = 0; });
+    forward.forEach(function (e) { indeg[e.to.id]++; });
+    var ready = model.nodes.filter(function (n) { return !indeg[n.id]; });
+    while (out.length < model.nodes.length) {
+      if (!ready.length) {
+        var rest = model.nodes.filter(function (n) { return !seen[n.id]; });
+        ready.push(rest[0]);
+      }
+      ready.sort(function (a, b) { return a.index - b.index; });
+      var n = ready.shift();
+      if (seen[n.id]) continue;
+      seen[n.id] = true; out.push(n);
+      forward.forEach(function (e) {
+        if (e.from !== n || seen[e.to.id]) return;
+        if (--indeg[e.to.id] === 0) ready.push(e.to);
+      });
+    }
+    var rank = {};
+    out.forEach(function (n, i) { rank[n.id] = i; });
+    return rank;
+  }
+
+  /* ELK options shared by every group's layout. */
+  function elkOptions(model, LR) {
+    var cfg = model.config, spacing = cfg.spacing || {};
+    var o = {
+      "elk.algorithm": "layered",
+      "elk.direction": LR ? "RIGHT" : "DOWN",
+      "elk.edgeRouting": "ORTHOGONAL",
+      "elk.layered.cycleBreaking.strategy": "MODEL_ORDER",
+      "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+      "elk.layered.crossingMinimization.strategy": "LAYER_SWEEP",
+      "elk.layered.thoroughness": 40,
+      "elk.layered.nodePlacement.strategy": "BRANDES_KOEPF",
+      "elk.layered.nodePlacement.bk.fixedAlignment": "BALANCED",
+      "elk.layered.unnecessaryBendpoints": true,
+      "elk.layered.mergeEdges": false,
+      "elk.layered.feedbackEdges": true,
+      "elk.spacing.nodeNode": spacing.node || 30,
+      "elk.layered.spacing.nodeNodeBetweenLayers": spacing.layer || 38,
+      "elk.spacing.edgeNode": 14,
+      "elk.spacing.edgeEdge": 10,
+      "elk.layered.spacing.edgeNodeBetweenLayers": 14,
+      "elk.layered.spacing.edgeEdgeBetweenLayers": 10,
+      "elk.spacing.edgeLabel": 3,
+      "elk.spacing.componentComponent": 30,
+      "elk.spacing.portPort": 10,
+      "elk.padding": "[top=0,left=0,bottom=0,right=0]"
+    };
+    // Authors and pages can tune ELK: config.layoutOptions, then a page-wide override.
+    [cfg.layoutOptions, root.FlowStormElkOptions].forEach(function (x) { if (x) Object.keys(x).forEach(function (k) { o[k] = x[k]; }); });
+    return o;
+  }
+
+  /* Lay out one group's nodes and the hard connectors between them with ELK,
+   * in the group's own coordinates (n.lx, n.ly, group.cw, group.ch). */
+  function layoutGroupElk(group, model, order) {
+    var LR = group.layout === "LR";
+    var down = !LR;
+    var sides = down ? { into: "NORTH", out: "SOUTH", a: "EAST", b: "WEST" } : { into: "WEST", out: "EAST", a: "SOUTH", b: "NORTH" };
+    var edges = model.edges.filter(function (e) { return e.from.group === group && e.to.group === group && e.from !== e.to && !e.soft; });
+    group.LR = LR;
+    if (group.layout === "grid" || !edges.length) { layoutStack(group, LR); return Promise.resolve(); }
+    var inSet = {};
+    edges.forEach(function (e) { inSet[e.id] = true; });
+    var portOf = {};
+    function elkNode(n) {
+      var w = n.w, hh = n.h;
+      if (n.shape === "bar") {
+        var linked = n.kind === "fork" ? n.outs.map(function (e) { return e.to; }) : n.ins.map(function (e) { return e.from; });
+        var span = linked.reduce(function (t, m) { return t + (down ? m.w : m.h); }, 0) + 30 * Math.max(0, linked.length - 1);
+        if (down) { w = Math.max(60, span * 0.75); hh = 6; } else { w = 6; hh = Math.max(60, span * 0.75); }
+        n.w = w; n.h = hh;
+      }
+      var node = { id: n.id, width: w, height: hh, layoutOptions: {} };
+      if (n.shape === "diamond") {
+        // Fixed ports on the four points of the diamond, so branches leave from corners.
+        var pts = { NORTH: [w / 2, 0], SOUTH: [w / 2, hh], EAST: [w, hh / 2], WEST: [0, hh / 2] };
+        node.layoutOptions["elk.portConstraints"] = "FIXED_POS";
+        node.ports = Object.keys(pts).map(function (side) {
+          return { id: n.id + "::" + side, x: pts[side][0], y: pts[side][1], width: 0, height: 0, layoutOptions: { "elk.port.side": side } };
+        });
+        var outs = n.outs.filter(function (e) { return inSet[e.id]; });
+        var primary = outs.filter(function (e) { return !e.cfg.side && !e.back && (e.kind === "yes" || e.kind === "flow" || e.kind === "delivery" || e.kind === "parallel"); })[0] ||
+          outs.filter(function (e) { return !e.cfg.side && !e.back; })[0];
+        var alt = 0;
+        outs.forEach(function (e) {
+          var side;
+          if (e === primary) side = sides.out;
+          else if (e.cfg.side) side = ({ left: "WEST", right: "EAST", top: "NORTH", bottom: "SOUTH" })[e.cfg.side];
+          else side = (alt++ % 2 === 0) ? sides.a : sides.b;
+          portOf[e.id + ":from"] = n.id + "::" + side;
+        });
+        n.ins.forEach(function (e) {
+          if (!inSet[e.id]) return;
+          portOf[e.id + ":to"] = n.id + "::" + (e.back ? sides.a : sides.into);
+        });
+      }
+      return node;
+    }
+    var children = group.nodes.slice().sort(function (a, b) { return order[a.id] - order[b.id]; }).map(elkNode);
+    var elkEdges = edges.slice().sort(function (a, b) { return order[a.from.id] - order[b.from.id] || a.index - b.index; }).map(function (e) {
+      var opts = {};
+      if (!e.back) { opts["elk.layered.priority.straightness"] = e.kind === "flow" || e.kind === "yes" || e.kind === "delivery" ? 6 : 2; opts["elk.layered.priority.direction"] = 2; }
+      var edge = { id: e.id, sources: [portOf[e.id + ":from"] || e.from.id], targets: [portOf[e.id + ":to"] || e.to.id], layoutOptions: opts };
+      if (e.label) {
+        var lines = wrap(e.label, model.fonts.edge, 150);
+        e.labelLines = lines;
+        var place = e.from.shape === "diamond" || e.cfg.labelAt === "start" ? "TAIL" : e.cfg.labelAt === "end" ? "HEAD" : "CENTER";
+        edge.labels = [{ id: e.id + "::label", text: e.label, width: widest(lines, model.fonts.edge) + 12, height: lines.length * 13 + 6,
+          layoutOptions: { "elk.edgeLabels.placement": place } }];
+      }
+      return edge;
+    });
+    var graph = { id: "g::" + group.id, layoutOptions: elkOptions(model, LR), children: children, edges: elkEdges };
+    return getElk().layout(graph).then(function (out) {
+      var byId = {}, edgeById = {};
+      (out.children || []).forEach(function (c) { byId[c.id] = c; });
+      (out.edges || []).forEach(function (e) { edgeById[e.id] = e; });
+      var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      function grow(x1, y1, x2, y2) { minX = Math.min(minX, x1); minY = Math.min(minY, y1); maxX = Math.max(maxX, x2); maxY = Math.max(maxY, y2); }
+      group.nodes.forEach(function (n) {
+        var c = byId[n.id];
+        n.lx = c.x + c.width / 2; n.ly = c.y + c.height / 2;
+        n.rank = Math.round(down ? n.ly : n.lx);
+        grow(c.x, c.y, c.x + c.width, c.y + c.height);
+      });
+      edges.forEach(function (e) {
+        var r = edgeById[e.id];
+        e.local = null; e.localLabel = null;
+        if (!r || !r.sections || !r.sections.length) return;
+        var pts = [];
+        r.sections.forEach(function (sec) {
+          pts.push(sec.startPoint);
+          (sec.bendPoints || []).forEach(function (b) { pts.push(b); });
+          pts.push(sec.endPoint);
+        });
+        e.local = simplify(pts.map(function (p) { return { x: p.x, y: p.y }; }));
+        e.local.forEach(function (p) { grow(p.x, p.y, p.x, p.y); });
+        var lab = r.labels && r.labels[0];
+        if (lab && e.labelLines) { e.localLabel = { x1: lab.x, y1: lab.y, x2: lab.x + lab.width, y2: lab.y + lab.height }; grow(lab.x, lab.y, lab.x + lab.width, lab.y + lab.height); }
+      });
+      group.nodes.forEach(function (n) { n.lx -= minX; n.ly -= minY; });
+      edges.forEach(function (e) {
+        if (e.local) e.local.forEach(function (p) { p.x -= minX; p.y -= minY; });
+        if (e.localLabel) { e.localLabel.x1 -= minX; e.localLabel.x2 -= minX; e.localLabel.y1 -= minY; e.localLabel.y2 -= minY; }
+      });
+      group.cw = maxX - minX; group.ch = maxY - minY;
+      group.elkEdges = edges;
+    });
+  }
+
+  /* Place laid-out groups on the canvas. Groups keep their flow order: they fill
+   * stacks up to a height, and stacks fill rows up to a width. Every combination
+   * tried is scored on how large the chart can be drawn in the space it has and
+   * how little of the canvas is left empty; the best one wins. */
+  function arrangeGroups(model, groups) {
+    var cfg = model.config;
+    var gap = cfg.gridGap || 44;
+    groups.forEach(function (g) {
+      var pad = g.frame ? METRICS.groupPad : 4;
+      g.pad = pad;
+      g.top = g.frame && g.label ? METRICS.groupTitle : 0;
+      g.needW = g.cw + pad * 2;
+      g.needH = g.ch + pad * 2 + g.top;
+      if (g.frame && g.label) g.needW = Math.max(g.needW, measure(g.label, model.fonts.group) + (g.icon ? 84 : 56));
+    });
+    var viewW = Math.max(480, model.viewW || 1100);
+    var viewH = Math.max(500, model.viewH || 800);
+    var maxScale = cfg.maxScale || 1.1;
+    var area = groups.reduce(function (t, g) { return t + g.needW * g.needH; }, 0);
+    var edgePad = METRICS.canvasPad * 2;
+
+    function build(stackH, rowW) {
+      var stacks = [], cur = null;
+      groups.forEach(function (g) {
+        if (cur && cur.h + gap + g.needH <= stackH) { cur.groups.push(g); cur.h += gap + g.needH; cur.w = Math.max(cur.w, g.needW); }
+        else { cur = { groups: [g], h: g.needH, w: g.needW }; stacks.push(cur); }
+      });
+      var rows = [], row = null;
+      stacks.forEach(function (s) {
+        if (row && row.w + gap + s.w <= rowW) { row.stacks.push(s); row.w += gap + s.w; row.h = Math.max(row.h, s.h); }
+        else { row = { stacks: [s], w: s.w, h: s.h }; rows.push(row); }
+      });
+      var W = rows.reduce(function (m, r) { return Math.max(m, r.w); }, 0) + edgePad;
+      var H = rows.reduce(function (t, r, i) { return t + r.h + (i ? gap : 0); }, 0) + edgePad;
+      var s = Math.min(maxScale, viewW / W);
+      var readable = s >= 0.9 ? 1 : Math.pow(s / 0.9, 4);
+      var fill = area / (W * H);
+      var tall = (H * s) / viewH;
+      var shape = tall > 2.2 ? Math.pow(2.2 / tall, 0.6) : 1;
+      // Fewer, longer jumps between rows read worse than a tidy grid; prefer fewer rows at equal score.
+      // A chart that leaves most of its width empty wastes the page.
+      var use = Math.pow(Math.min(1, (W * s) / viewW), 0.5);
+      return { rows: rows, W: W, H: H, score: readable * fill * shape * use * (1 - 0.01 * rows.length) };
+    }
+    var tallest = groups.reduce(function (m, g) { return Math.max(m, g.needH); }, 0);
+    var widest = groups.reduce(function (m, g) { return Math.max(m, g.needW); }, 0);
+    var totalH = groups.reduce(function (t, g) { return t + g.needH + gap; }, 0);
+    var mode = cfg.arrange || "auto";
+    var heights = mode === "rows" ? [0] : [0, tallest, tallest * 1.25, tallest * 1.5];
+    if (mode !== "rows") for (var k = 1; k <= Math.min(groups.length, 6); k++) heights.push(Math.max(tallest, totalH / k));
+    var widths = mode === "columns" ? [Infinity] : [1.1, 1, 0.95, 0.9, 0.8, 0.7].map(function (s) { return Math.max(widest, viewW / s - edgePad); }).concat([widest]);
+    // Masonry: each group, in flow order, joins the column that is shortest so far.
+    function masonry(k) {
+      var cols = [];
+      for (var i = 0; i < k; i++) cols.push({ groups: [], h: 0, w: 0 });
+      groups.forEach(function (g) {
+        var c = cols.slice().sort(function (a, b) { return a.h - b.h || cols.indexOf(a) - cols.indexOf(b); })[0];
+        c.groups.push(g); c.h += (c.groups.length > 1 ? gap : 0) + g.needH; c.w = Math.max(c.w, g.needW);
+      });
+      cols = cols.filter(function (c) { return c.groups.length; });
+      var row = { stacks: cols, w: cols.reduce(function (t, c, i) { return t + c.w + (i ? gap : 0); }, 0), h: cols.reduce(function (m, c) { return Math.max(m, c.h); }, 0) };
+      var W = row.w + edgePad, H = row.h + edgePad;
+      var s = Math.min(maxScale, viewW / W);
+      var readable = s >= 0.9 ? 1 : Math.pow(s / 0.9, 4);
+      var tall = (H * s) / viewH;
+      var shape = tall > 2.2 ? Math.pow(2.2 / tall, 0.6) : 1;
+      var use = Math.pow(Math.min(1, (W * s) / viewW), 0.5);
+      return { rows: [row], W: W, H: H, score: readable * (area / (W * H)) * shape * use * 0.98 };
+    }
+    var best = null;
+    if (mode === "auto" || mode === "masonry") for (var m = 2; m <= Math.min(groups.length, 5); m++) {
+      var mc = masonry(m);
+      if (root.FlowStormDebugLayout) console.log("arrange masonry", m, mc.W | 0, mc.H | 0, mc.score.toFixed(4));
+      if (!best || mc.score > best.score) best = mc;
+    }
+    heights.forEach(function (sh) {
+      widths.forEach(function (rw) {
+        var c = build(sh, rw);
+        if (root.FlowStormDebugLayout) console.log("arrange", sh | 0, rw | 0, c.rows.map(function (r) { return r.stacks.map(function (st) { return st.groups.map(function (g) { return g.id; }).join("+"); }).join(" | "); }).join(" // "), c.W | 0, c.H | 0, c.score.toFixed(4));
+        if (!best || c.score > best.score + 1e-9) best = c;
+      });
+    });
+
+    var y = METRICS.canvasPad;
+    best.rows.forEach(function (row) {
+      var x = METRICS.canvasPad;
+      row.stacks.forEach(function (st) {
+        var yy = y;
+        st.groups.forEach(function (g, i) {
+          var last = i === st.groups.length - 1;
+          g.x = x; g.y = yy; g.w = st.w;
+          // The last group in a stack reaches the bottom of the row so frames line up,
+          // unless that would leave a mostly empty frame.
+          var reach = y + row.h - yy;
+          g.h = last && (reach - g.needH <= 160 || reach <= g.needH * 1.3) ? reach : g.needH;
+          yy += g.h + gap;
+        });
+        x += st.w + gap;
+      });
+      y += row.h + gap;
+    });
+    groups.forEach(function (g) {
+      g.ox = g.x + (g.w - g.cw) / 2;
+      g.oy = g.y + g.top + g.pad;
+    });
+    model.width = best.W; model.height = best.H;
+    model.gutter = gap;
+  }
+
+  function layoutElk(model) {
+    var order = flowOrder(model);
+    var groups = model.groups.filter(function (g) { return g.nodes.length; });
+    var jobs = groups.map(function (g) { return layoutGroupElk(g, model, order); });
+    return Promise.all(jobs).then(function () {
+      var mode = model.config.arrange;
+      var gridded = mode === "grid" || (!mode && groups.some(function (g) { return g.area; }));
+      if (gridded) {
+        layoutCanvas(model);
+        groups.forEach(function (g) { g.ox = g.nodes[0].x - g.nodes[0].lx; g.oy = g.nodes[0].y - g.nodes[0].ly; });
+      } else {
+        arrangeGroups(model, groups);
+        groups.forEach(function (g) { g.nodes.forEach(function (n) { n.x = g.ox + n.lx; n.y = g.oy + n.ly; }); });
+      }
+      model.visibleGroups = groups;
+      model.groupObstacles = true;
+      // Connectors inside a group keep ELK's routes, moved to the group's place.
+      groups.forEach(function (g) {
+        (g.elkEdges || []).forEach(function (e) {
+          if (!e.local) return;
+          e.points = e.local.map(function (p) { return { x: p.x + g.ox, y: p.y + g.oy }; });
+          if (e.localLabel) e.labelBox = { x1: e.localLabel.x1 + g.ox, y1: e.localLabel.y1 + g.oy, x2: e.localLabel.x2 + g.ox, y2: e.localLabel.y2 + g.oy };
+        });
+      });
+      fitBars(model, model.config.direction !== "LR");
+      // Connectors between groups, and evidence lines, run in the gutters around other groups.
+      model.edges.forEach(function (e) { e.internal = e.from.group === e.to.group; e.isBack = e.back; });
+      var router = new Router(model);
+      var rest = model.edges.filter(function (e) { return !e.points && e.from !== e.to; }).sort(function (a, b) {
+        var w = function (e) { return (e.soft ? 2 : 0) + (e.isBack ? 1 : 0); };
+        return w(a) - w(b) || dist(a.from, a.to) - dist(b.from, b.to);
+      });
+      rest.forEach(function (e) { e.points = router.route(e); });
+      nudge(rest);
+      placeLabels(model);
+      model.elk = true;
+      return model;
+    });
+  }
+
+  /* Stretch a parallel bar to cover the connectors that meet it. */
+  function fitBars(model, down) {
+    model.nodes.forEach(function (n) {
+      if (n.shape !== "bar") return;
+      var at = [];
+      model.edges.forEach(function (e) {
+        if (!e.points) return;
+        if (e.from === n) at.push(e.points[0]);
+        if (e.to === n) at.push(e.points[e.points.length - 1]);
+      });
+      if (!at.length) return;
+      var vals = at.map(function (p) { return n.group.LR ? p.y : p.x; });
+      var lo = Math.min.apply(null, vals) - 16, hi = Math.max.apply(null, vals) + 16;
+      if (!n.group.LR) { n.w = Math.max(48, hi - lo); n.x = (lo + hi) / 2; }
+      else { n.h = Math.max(48, hi - lo); n.y = (lo + hi) / 2; }
+    });
+  }
+
   /* ------------------------------------------------------------------ edge labels */
 
   function placeLabels(model) {
     var boxes = model.nodes.map(function (n) { return { x1: n.x - n.w / 2 - 2, y1: n.y - n.h / 2 - 2, x2: n.x + n.w / 2 + 2, y2: n.y + n.h / 2 + 2 }; });
+    model.edges.forEach(function (e) { if (e.labelBox) boxes.push(e.labelBox); });
     model.edges.forEach(function (e) {
-      if (!e.label || !e.points) return;
+      if (!e.label || !e.points || e.labelBox) return;
       var lines = wrap(e.label, model.fonts.edge, 150);
-      var w = widest(lines, model.fonts.edge) + 10, hh = lines.length * 12 + 5;
+      var w = widest(lines, model.fonts.edge) + 12, hh = lines.length * 13 + 6;
       var segs = [];
       for (var k = 1; k < e.points.length; k++) segs.push({ a: e.points[k - 1], b: e.points[k], k: k });
       var nearStart = e.from.shape === "diamond" || e.cfg.labelAt === "start";
@@ -990,10 +1340,10 @@
       var gg = el("g", { "class": "fs-group fs-tone-" + g.tone, "data-group": g.id }, layerGroups);
       el("rect", { x: g.x, y: g.y, width: g.w, height: g.h, rx: 10, "class": "fs-group-panel", fill: "url(#" + uid + "-panel)" }, gg);
       if (g.label) {
-        el("rect", { x: g.x, y: g.y + 12, width: 2, height: 18, "class": "fs-group-stripe" }, gg);
-        var tx = g.x + 16;
-        if (g.icon && iconInto(gg, g.icon, tx, g.y + 12, 18, "fs-icon fs-group-icon")) tx += 26;
-        var t = el("text", { x: tx, y: g.y + 27, "class": "fs-group-title" }, gg);
+        el("rect", { x: g.x, y: g.y + 13, width: 2, height: 20, "class": "fs-group-stripe" }, gg);
+        var tx = g.x + 18;
+        if (g.icon && iconInto(gg, g.icon, tx, g.y + 13, 20, "fs-icon fs-group-icon")) tx += 28;
+        var t = el("text", { x: tx, y: g.y + 30, "class": "fs-group-title" }, gg);
         t.textContent = g.label;
         el("line", { x1: g.x + 14, x2: g.x + g.w - 14, y1: g.y + METRICS.groupTitle - 4, y2: g.y + METRICS.groupTitle - 4, "class": "fs-group-rule" }, gg);
       }
@@ -1013,7 +1363,7 @@
         var b = e.labelBox;
         el("rect", { x: b.x1, y: b.y1, width: b.x2 - b.x1, height: b.y2 - b.y1, rx: 2 }, lg);
         e.labelLines.forEach(function (ln, i) {
-          var t2 = el("text", { x: (b.x1 + b.x2) / 2, y: b.y1 + 11 + i * 12, "text-anchor": "middle" }, lg);
+          var t2 = el("text", { x: (b.x1 + b.x2) / 2, y: b.y1 + 12 + i * 13, "text-anchor": "middle" }, lg);
           t2.textContent = ln;
         });
         e.labelEl = lg;
@@ -1042,25 +1392,25 @@
       if (n.shape === "bar") { n.el = g; return; }
       var hasIcon = n.icon && root.FlowStormIcons && root.FlowStormIcons[n.icon];
       if (n.shape === "note") {
-        var ty = y + 18;
+        var ty = y + 20;
         if (hasIcon) iconInto(g, n.icon, x + 10, y + 7, 15, "fs-icon fs-node-icon");
         var left = x + 12 + (hasIcon ? 22 : 0);
-        n.titleLines.forEach(function (l) { var t = el("text", { x: left, y: ty, "class": "fs-node-title" }, g); t.textContent = l; ty += 15; });
+        n.titleLines.forEach(function (l) { var t = el("text", { x: left, y: ty, "class": "fs-node-title" }, g); t.textContent = l; ty += LH.title; });
         ty += 2;
-        n.subLines.forEach(function (l) { var t = el("text", { x: left, y: ty, "class": "fs-node-sub" }, g); t.textContent = l; ty += 13; });
+        n.subLines.forEach(function (l) { var t = el("text", { x: left, y: ty, "class": "fs-node-sub" }, g); t.textContent = l; ty += LH.sub; });
         n.el = g; return;
       }
-      var block = n.titleLines.length * 15 + (n.subLines.length ? 3 + n.subLines.length * 13 : 0);
-      var top = n.y - block / 2 + 11;
+      var block = n.titleLines.length * LH.title + (n.subLines.length ? 3 + n.subLines.length * LH.sub : 0);
+      var top = n.y - block / 2 + 13;
       var center = n.x, anchor = "middle";
       if (hasIcon && n.shape !== "diamond") {
         var ix = x + (n.shape === "pill" ? 14 : 11);
-        iconInto(g, n.icon, ix, n.y - 9, 18, "fs-icon fs-node-icon");
-        center = (ix + 24 + x + n.w - 10) / 2;
+        iconInto(g, n.icon, ix, n.y - 10, 20, "fs-icon fs-node-icon");
+        center = (ix + 26 + x + n.w - 10) / 2;
       }
-      n.titleLines.forEach(function (l, i) { var t = el("text", { x: center, y: top + i * 15, "text-anchor": anchor, "class": "fs-node-title" }, g); t.textContent = l; });
-      var sy = top + n.titleLines.length * 15 + 2;
-      n.subLines.forEach(function (l, i) { var t = el("text", { x: center, y: sy + i * 13, "text-anchor": anchor, "class": "fs-node-sub" }, g); t.textContent = l; });
+      n.titleLines.forEach(function (l, i) { var t = el("text", { x: center, y: top + i * LH.title, "text-anchor": anchor, "class": "fs-node-title" }, g); t.textContent = l; });
+      var sy = top + n.titleLines.length * LH.title + 2;
+      n.subLines.forEach(function (l, i) { var t = el("text", { x: center, y: sy + i * LH.sub, "text-anchor": anchor, "class": "fs-node-sub" }, g); t.textContent = l; });
       n.el = g;
     });
   }
@@ -1143,6 +1493,24 @@
 
   var counter = 0;
 
+  /* How a chart sits in its host. standalone is the full page with its own
+     heading; expanded fills an article or panel without one; compact sits
+     beside prose with fewer controls. The details dock follows the chart. */
+  var PRESENTATIONS = {
+    standalone: {},
+    expanded: { header: false },
+    compact: { header: false, legend: false, outline: false, controls: { zoom: false, fit: false } }
+  };
+  var CONTROLS = { scenarios: true, playback: true, zoom: true, fit: true, fullscreen: true };
+
+  function resolveOptions(options) {
+    var name = PRESENTATIONS[options.presentation] ? options.presentation : "standalone";
+    var preset = PRESENTATIONS[name];
+    var out = Object.assign({}, preset, options, { presentation: name });
+    out.controls = options.controls === false ? false : Object.assign({}, CONTROLS, preset.controls, options.controls);
+    return out;
+  }
+
   function FlowChart(host, config, options) {
     this.host = host;
     this.options = options || {};
@@ -1154,12 +1522,16 @@
   FlowChart.prototype.render = function (config) {
     var self = this;
     this.stop();
-    this.host.innerHTML = "";
+    this.unbind();
+    this.destroyed = false;
+    this.opts = resolveOptions(this.options);
     this.host.classList.add("fs-root");
-    this.config = config;
+    this.host.setAttribute("data-fs-presentation", this.opts.presentation);
     var report = validate(config);
     this.report = report;
     if (report.errors.length) {
+      this.renderToken = (this.renderToken || 0) + 1;
+      this.host.innerHTML = "";
       var box = h("div", { className: "fs-error", role: "alert" }, this.host);
       h("strong", null, box, "This flow config has problems:");
       var ul = h("ul", null, box);
@@ -1172,11 +1544,37 @@
     var mono = cs.getPropertyValue("--cortex-font-mono").trim() || "ui-monospace, Menlo, Consolas, monospace";
     var display = cs.getPropertyValue("--cortex-font-display").trim() || "Almendra, Georgia, serif";
     var model = buildModel(config, {
-      title: "500 12.5px " + sans, sub: "10.5px " + mono, edge: "10px " + mono, group: "17px " + display
+      title: "500 14px " + sans, sub: "11.5px " + mono, edge: "11px " + mono, group: "19px " + display
     });
     model.uid = this.uid;
+    // The space the chart will have, so groups can be arranged to read at a good size.
+    var hostW = this.host.clientWidth || (root.innerWidth || 1200);
+    model.viewW = (hostW >= 960 ? hostW - DOCK_WIDTH : hostW) - 4;
+    model.viewH = Math.min(root.innerHeight || 900, 1100);
     this.model = model;
     sizeNodes(model);
+    var token = this.renderToken = (this.renderToken || 0) + 1;
+    if (elkAvailable()) {
+      if (!this.drawn) { this.host.innerHTML = ""; h("div", { className: "fs-loading", role: "status" }, this.host, "Laying out the chart\u2026"); }
+      layoutElk(model).then(function () {
+        if (token !== self.renderToken) return;
+        self.host.innerHTML = "";
+        self.draw(config, model, report);
+      }, function (err) {
+        if (token !== self.renderToken) return;
+        if (root.console) console.warn("Flow Storm: ELK layout failed, using the built-in layout.", err);
+        self.host.innerHTML = "";
+        self.legacyLayout(model);
+        self.draw(config, model, report);
+      });
+      return;
+    }
+    this.host.innerHTML = "";
+    this.legacyLayout(model);
+    this.draw(config, model, report);
+  };
+
+  FlowChart.prototype.legacyLayout = function (model) {
     model.groups.forEach(function (g) { if (g.nodes.length) layoutGroup(g, model); });
     layoutCanvas(model);
     var router = new Router(model);
@@ -1187,9 +1585,17 @@
     order.forEach(function (e) { e.points = router.route(e); });
     nudge(model.edges);
     placeLabels(model);
+  };
+
+  FlowChart.prototype.draw = function (config, model, report) {
+    var self = this;
+    this.drawn = true;
+    this.config = config;
+    this.model = model;
+    this.stepIndex = -1;
 
     // Page chrome around the chart.
-    if (config.title && this.options.header !== false) {
+    if (config.title && this.opts.header !== false) {
       var head = h("header", { className: "fs-header" }, this.host);
       if (config.eyebrow) h("div", { className: "fs-eyebrow" }, head, config.eyebrow);
       var h1 = h(this.options.headingLevel || "h2", { className: "fs-title" }, head);
@@ -1198,19 +1604,23 @@
     }
     var layout = h("div", { className: "fs-layout" }, this.host);
     var main = h("div", { className: "fs-main" }, layout);
+    this.main = main;
     this.toolbar = h("div", { className: "fs-toolbar", role: "toolbar", "aria-label": "Chart controls" }, main);
     this.caption = h("div", { className: "fs-caption", "aria-live": "polite", hidden: true }, main);
-    var figure = h("figure", { className: "fs-figure" }, main);
+    // The chart and its details dock share one frame.
+    var stage = h("div", { className: "fs-stage" }, main);
+    this.stage = stage;
+    var figure = h("figure", { className: "fs-figure" }, stage);
     this.viewport = h("div", { className: "fs-viewport" }, figure);
     var svg = el("svg", { "class": "fs-svg", role: "group", "aria-label": config.ariaLabel || config.title || "Flowchart", xmlns: SVGNS }, this.viewport);
     this.svg = svg;
     drawChart(model, svg);
     if (config.caption) { var fc = h("figcaption", { className: "fs-figcaption" }, figure); fc.innerHTML = inline(config.caption); }
-    var aside = h("aside", { className: "fs-details", "aria-live": "polite" }, layout);
-    this.details = aside;
+    var aside = h("aside", { className: "fs-dock", "aria-label": "Step details" }, stage);
+    this.details = h("div", { className: "fs-details", "aria-live": "polite" }, aside);
     var below = h("div", { className: "fs-below" }, main);
-    buildLegend(model, below);
-    if (this.options.outline !== false) buildOutline(model, below);
+    if (this.opts.legend !== false) buildLegend(model, below);
+    if (this.opts.outline !== false) buildOutline(model, below);
 
     this.view = { x: 0, y: 0, w: model.width, h: model.height };
     this.fit();
@@ -1224,7 +1634,8 @@
   };
 
   FlowChart.prototype.buildToolbar = function () {
-    var self = this, bar = this.toolbar, cfg = this.config;
+    var self = this, bar = this.toolbar, cfg = this.config, show = this.opts.controls || {};
+    if (!this.opts.controls) bar.hidden = true;
     function button(label, icon, onClick, variant, extra) {
       var b = h("button", Object.assign({ type: "button", className: "cortex-button fs-button", "data-variant": variant || "quiet", "data-size": "small", "data-compact": true }, extra || {}), bar);
       var face = h("span", { className: "cortex-button__face" }, b);
@@ -1234,14 +1645,16 @@
       return b;
     }
     var scenarios = cfg.scenarios || [];
-    if (scenarios.length) {
+    this.scenarioIndex = 0;
+    if (scenarios.length && show.scenarios) {
       var group = h("div", { className: "fs-segment", role: "radiogroup", "aria-label": "Scenario" }, bar);
       this.scenarioButtons = scenarios.map(function (s, i) {
         var b = h("button", { type: "button", role: "radio", "aria-checked": i === 0 ? "true" : "false", className: "fs-segment-option", title: s.description || "" }, group, s.label || "Scenario " + (i + 1));
         b.addEventListener("click", function () { self.useScenario(i); });
         return b;
       });
-      this.scenarioIndex = 0;
+    }
+    if (scenarios.length && show.playback) {
       this.playButton = button("Play", "play", function () { self.playing ? self.pause() : self.play(); }, "primary");
       button("", "step-back", function () { self.step(-1); }, "quiet", { "aria-label": "Previous step", title: "Previous step" });
       button("", "step-forward", function () { self.step(1); }, "quiet", { "aria-label": "Next step", title: "Next step" });
@@ -1249,10 +1662,16 @@
       this.counter = h("span", { className: "fs-counter", "aria-live": "off" }, bar, "");
     }
     h("span", { className: "fs-toolbar-spacer" }, bar);
-    button("", "zoom-in", function () { self.zoom(1 / 1.25); }, "quiet", { "aria-label": "Zoom in", title: "Zoom in" });
-    button("", "zoom-out", function () { self.zoom(1.25); }, "quiet", { "aria-label": "Zoom out", title: "Zoom out" });
-    button("Fit", "scan", function () { self.fit(); }, "quiet", { title: "Fit the whole chart" });
-    if (this.host.requestFullscreen) button("", "maximize", function () { self.fullscreen(); }, "quiet", { "aria-label": "Full screen", title: "Full screen" });
+    if (show.zoom) {
+      button("", "zoom-in", function () { self.zoom(1 / 1.25); }, "quiet", { "aria-label": "Zoom in", title: "Zoom in" });
+      button("", "zoom-out", function () { self.zoom(1.25); }, "quiet", { "aria-label": "Zoom out", title: "Zoom out" });
+    }
+    if (show.fit) button("Fit", "scan", function () { self.fit(); }, "quiet", { title: "Fit the whole chart" });
+    if (this.opts.expandHref) {
+      var link = h("a", { className: "cortex-button fs-button", href: this.opts.expandHref, "data-variant": "quiet", "data-size": "small", "data-compact": true, title: this.opts.expandLabel || "Open the full chart" }, bar);
+      h("span", { className: "cortex-button__face" }, link).innerHTML = iconHtml("external-link", "fs-icon") + "<span>" + escapeHtml(this.opts.expandLabel || "Full chart") + "</span>";
+    }
+    if (show.fullscreen && this.host.requestFullscreen) button("", "maximize", function () { self.fullscreen(); }, "quiet", { "aria-label": "Full screen", title: "Full screen" });
     if (this.options.toolbarExtra) this.options.toolbarExtra(bar, button);
   };
 
@@ -1263,12 +1682,20 @@
     this.viewport.classList.toggle("fs-zoomed", v.w < this.model.width - 1 || v.h < this.model.height - 1);
   };
   FlowChart.prototype.fit = function () {
+    if (this.destroyed || !this.viewport) return;
     var m = this.model;
     this.view = { x: 0, y: 0, w: m.width, h: m.height };
+    var full = this.host.matches(":fullscreen");
+    var maxScale = this.config.maxScale || 1.1;
+    // A chart narrower than the page keeps its frame tight around it, details dock alongside.
+    var hostW = this.host.clientWidth || m.width;
+    var docked = hostW >= 960;
+    var dockW = docked ? DOCK_WIDTH : 0;
+    if (!full && m.width * maxScale + dockW + 2 < hostW) this.main.style.maxWidth = Math.ceil(m.width * maxScale + dockW + 2) + "px";
+    else this.main.style.maxWidth = "";
     var box = this.viewport.getBoundingClientRect();
     var width = box.width || m.width;
-    var scale = Math.min(this.config.maxScale || 1.15, width / m.width);
-    var full = this.host.matches(":fullscreen");
+    var scale = Math.min(maxScale, width / m.width);
     if (full) scale = Math.min(scale, ((root.innerHeight || 900) - 120) / m.height);
     // A chart too wide to read at this width keeps a readable scale and pans sideways.
     var minScale = this.config.minScale == null ? 0.7 : this.config.minScale;
@@ -1353,18 +1780,46 @@
       var cy = self.view.y + (ev.clientY - box.top) / box.height * self.view.h;
       self.zoom(ev.deltaY > 0 ? 1.12 : 1 / 1.12, cx, cy);
     }, { passive: false });
-    root.addEventListener("resize", this._resize = function () {
+    // Refit when the host's width changes: a panel opening, an article column
+    // narrowing or the window resizing. The chart sizes to its container.
+    var refit = function () {
       clearTimeout(self._rt);
       self._rt = setTimeout(function () { if (self.wideFit || !self.viewport.classList.contains("fs-zoomed")) self.fit(); }, 120);
-    });
+    };
+    if (root.ResizeObserver) {
+      var lastWidth = this.host.clientWidth;
+      this._observer = new root.ResizeObserver(function (entries) {
+        var width = entries[entries.length - 1].contentRect.width;
+        if (Math.abs(width - lastWidth) < 1) return;
+        lastWidth = width;
+        refit();
+      });
+      this._observer.observe(this.host);
+    } else root.addEventListener("resize", this._resize = refit);
   };
 
-  FlowChart.prototype.destroy = function () {
-    this.stop();
+  FlowChart.prototype.unbind = function () {
+    clearTimeout(this._rt);
+    if (this._observer) this._observer.disconnect();
     if (this._move) root.removeEventListener("pointermove", this._move);
     if (this._up) root.removeEventListener("pointerup", this._up);
     if (this._resize) root.removeEventListener("resize", this._resize);
+    this._observer = this._move = this._up = this._resize = null;
+  };
+
+  /* Safe to call more than once, and while an ELK layout is still running. */
+  FlowChart.prototype.destroy = function () {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.stop();
+    this.renderToken = (this.renderToken || 0) + 1;
+    this.unbind();
+    var doc = this.host.ownerDocument;
+    if (doc && doc.fullscreenElement === this.host && doc.exitFullscreen) doc.exitFullscreen().catch(function () {});
     this.host.innerHTML = "";
+    this.host.classList.remove("fs-root");
+    this.host.removeAttribute("data-fs-presentation");
+    this.model = this.svg = this.viewport = this.details = null;
   };
 
   FlowChart.prototype.onKey = function (ev, n) {
@@ -1401,6 +1856,8 @@
     if (!n || n.shape === "bar") return;
     opts = opts || {};
     this.selected = n;
+    // Leaving a scenario to look at another step: pause, and say so where the step caption was.
+    if (!opts.scenario && !opts.quiet && this.stepIndex >= 0 && this.scenario()) this.showDetour(n);
     this.svg.classList.add("has-selection");
     model.nodes.forEach(function (m) {
       var on = m === n;
@@ -1421,7 +1878,30 @@
     });
     this.renderDetails(n);
     if (!opts.quiet) this.centerOn(n);
+    if (opts.scenario && this.playing) this.revealNode(n);
     if (this.options.onSelect) this.options.onSelect(n, this);
+  };
+
+  FlowChart.prototype.showDetour = function (n) {
+    var self = this, s = this.scenario(), index = this.stepIndex;
+    this.pause();
+    this.caption.hidden = false;
+    this.caption.classList.add("is-detour");
+    this.caption.innerHTML = '<span class="fs-caption-step">' + escapeHtml(s.label || "Scenario") + " · paused at step " + (index + 1) + " of " + s.steps.length + "</span>";
+    var p = h("p", null, this.caption);
+    p.appendChild(document.createTextNode("Showing " + n.label + ". "));
+    var back = h("button", { type: "button", className: "fs-caption-back" }, p, "Back to step " + (index + 1));
+    back.addEventListener("click", function () { self.goTo(index); self.setPlayLabel(); });
+  };
+
+  /* Keep the current scenario step on screen while it plays, if the chart is in view. */
+  FlowChart.prototype.revealNode = function (n) {
+    if (!n.el || !this.stage) return;
+    var r = this.stage.getBoundingClientRect(), vh = root.innerHeight || 800;
+    if (r.bottom < 0 || r.top > vh) return;
+    var b = n.el.getBoundingClientRect();
+    if (b.top >= 60 && b.bottom <= vh - 20) return;
+    n.el.scrollIntoView({ block: "center", inline: "nearest", behavior: prefersReducedMotion() ? "auto" : "smooth" });
   };
 
   FlowChart.prototype.selectEdge = function (e) {
@@ -1540,11 +2020,17 @@
     var node = model.nodeById[typeof cur === "string" ? cur : cur.node];
     node.el.classList.add("is-current");
     this.stepIndex = index;
-    this.select(node.id);
+    this.caption.classList.remove("is-detour");
+    this.select(node.id, { scenario: true });
     this.svg.classList.add("is-playing");
     var text = typeof cur === "string" ? "" : cur.caption || "";
     this.caption.hidden = !text;
     this.caption.innerHTML = '<span class="fs-caption-step">' + escapeHtml(s.label || "Scenario") + " · step " + (index + 1) + " of " + s.steps.length + "</span>" + markdown(text);
+    // The panel carries the same step, so it reads right when the caption has scrolled away.
+    var box = document.createElement("div");
+    box.className = "fs-details-step";
+    box.innerHTML = '<span class="fs-caption-step">Step ' + (index + 1) + " of " + s.steps.length + "</span>" + (text ? markdown(text) : "");
+    this.details.insertBefore(box, this.details.firstChild);
     this.updateCounter();
     return cur;
   };

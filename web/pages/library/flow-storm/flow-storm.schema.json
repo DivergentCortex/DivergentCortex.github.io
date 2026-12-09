@@ -53,7 +53,8 @@
       "type": "integer"
     },
     "gridGap": {
-      "type": "integer"
+      "type": "integer",
+      "description": "Space between groups, in chart pixels. Connectors between groups run in this gutter. Default 44 with ELK, 26 without."
     },
     "direction": {
       "enum": [
@@ -526,6 +527,22 @@
     "minScale": {
       "type": "number",
       "description": "Smallest scale the chart is shown at before it pans sideways instead of shrinking. Default 0.7."
+    },
+    "arrange": {
+      "enum": [
+        "auto",
+        "rows",
+        "columns",
+        "masonry",
+        "grid"
+      ],
+      "default": "auto",
+      "description": "How groups are placed. auto tries stacks and rows in flow order and keeps the one that draws largest in the space beside the details panel. grid uses each group's area."
+    },
+    "layoutOptions": {
+      "type": "object",
+      "description": "Extra ELK layered options applied to every group, for example {\"elk.spacing.nodeNode\": 40}.",
+      "additionalProperties": true
     }
   }
 }

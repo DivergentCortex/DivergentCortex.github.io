@@ -1,5 +1,6 @@
 {
   "$schema": "../flow-storm.schema.json",
+  "eyebrow": "Divergent Cortex / Engineering Library / Synapse",
   "title": "How a Synapse task gets to resolved",
   "lead": "A task moves from admission through build, independent review and close-out. Every stage writes to the revision ledger, and no builder can approve its own work. Select any step for the rule behind it, or play a scenario.",
   "ariaLabel": "Synapse task lifecycle and review flowchart",
@@ -44,45 +45,28 @@
       "label": "Admission",
       "icon": "list-todo",
       "tone": "frost",
-      "domain": "coordination",
-      "area": {
-        "col": 1,
-        "row": 1
-      }
+      "domain": "coordination"
     },
     {
       "id": "build",
       "label": "Build",
       "icon": "wrench",
       "tone": "nebula",
-      "domain": "coordination",
-      "area": {
-        "col": 1,
-        "row": 2
-      }
+      "domain": "coordination"
     },
     {
       "id": "review",
       "label": "Independent review",
       "icon": "scale",
       "tone": "threshold",
-      "domain": "review",
-      "area": {
-        "col": 2,
-        "row": 1,
-        "rowSpan": 2
-      }
+      "domain": "review"
     },
     {
       "id": "close",
       "label": "Close-out",
       "icon": "badge-check",
       "tone": "ok",
-      "domain": "coordination",
-      "area": {
-        "col": 3,
-        "row": 1
-      }
+      "domain": "coordination"
     },
     {
       "id": "ledger",
@@ -91,11 +75,7 @@
       "tone": "verdant",
       "domain": "evidence",
       "layout": "grid",
-      "columns": 1,
-      "area": {
-        "col": 3,
-        "row": 2
-      }
+      "columns": 1
     }
   ],
   "nodes": [
@@ -168,7 +148,7 @@
       "id": "claim",
       "group": "build",
       "label": "Builder claims",
-      "sub": "claimed → in_progress",
+      "sub": "claimed \u2192 in_progress",
       "icon": "user-check",
       "detail": {
         "meta": "states: claimed, in_progress",
@@ -222,7 +202,7 @@
       "id": "revise",
       "group": "build",
       "label": "Next revision",
-      "sub": "R1, R2 … carries the fix",
+      "sub": "R1, R2 \u2026 carries the fix",
       "icon": "history",
       "detail": {
         "meta": "rework",
@@ -548,7 +528,7 @@
       "from": "quorum",
       "to": "mimir",
       "kind": "yes",
-      "label": "PASS ×2"
+      "label": "PASS \u00d72"
     },
     {
       "from": "mimir",

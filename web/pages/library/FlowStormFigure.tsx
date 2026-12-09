@@ -1,0 +1,95 @@
+import { useEffect, useRef, useState } from 'react'
+import { ContentState } from '@/core/components/ContentState'
+import type { FlowStormApi, FlowStormChart, FlowStormControls, FlowStormPresentation } from './flow-storm/flow-storm.js'
+import './flow-storm/flow-storm.css'
+// ELK ships as a prebuilt UMD bundle; it is served as is and loaded with a script tag.
+import elkUrl from './flow-storm/vendor/elk.bundled.js?url'
+
+/** A config object, or a loader so a large config is fetched only with its article. */
+export type FlowStormSource = object | (() => Promise<{ default: object } | object>)
+
+export type FlowStormFigureProps = {
+  config: FlowStormSource
+  /** expanded fills the available width; compact sits beside prose. */
+  presentation?: Exclude<FlowStormPresentation, 'standalone'>
+  controls?: false | FlowStormControls
+  /** Link to the chart's own page for exploring a large diagram. */
+  expandHref?: string
+  expandLabel?: string
+}
+
+let engine: Promise<FlowStormApi> | undefined
+
+function loadScript(src: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script')
+    script.src = src
+    script.async = true
+    script.onload = () => resolve()
+    script.onerror = () => reject(new Error('The chart layout engine did not load.'))
+    document.head.append(script)
+  })
+}
+
+/** One engine for every chart on the site, loaded on first use. ELK comes
+ * first so the engine finds it and uses the layered layout. */
+function loadEngine(): Promise<FlowStormApi> {
+  engine ??= (window.ELK ? Promise.resolve() : loadScript(elkUrl))
+    .then(() => import('./flow-storm/flow-storm-icons.js'))
+    .then(() => import('./flow-storm/flow-storm.js'))
+    .then(() => {
+      if (!window.FlowStorm) throw new Error('The Flow Storm engine did not load.')
+      return window.FlowStorm
+    })
+  engine.catch(() => { engine = undefined })
+  return engine
+}
+
+async function loadSource(source: FlowStormSource): Promise<object> {
+  if (typeof source !== 'function') return source
+  const loaded = await source()
+  return 'default' in loaded ? loaded.default : loaded
+}
+
+/**
+ * Mounts a Flow Storm chart in React. The chart sizes itself to this element,
+ * keeps its details dock beside the drawing when there is room and under it
+ * when there is not, and is destroyed on unmount.
+ */
+export function FlowStormFigure({ config, presentation = 'expanded', controls, expandHref, expandLabel }: FlowStormFigureProps) {
+  const host = useRef<HTMLDivElement>(null)
+  const [state, setState] = useState<{ status: 'loading' | 'ready' | 'error'; detail?: string }>({ status: 'loading' })
+  const controlsKey = JSON.stringify(controls ?? null)
+
+  useEffect(() => {
+    const element = host.current
+    if (!element) return
+    let chart: FlowStormChart | undefined
+    let cancelled = false
+    setState({ status: 'loading' })
+    Promise.all([loadEngine(), loadSource(config)])
+      .then(async ([api, chartConfig]) => {
+        await api.ready()
+        if (cancelled) return
+        chart = api.render(element, chartConfig, {
+          presentation,
+          controls: JSON.parse(controlsKey) ?? undefined,
+          expandHref,
+          expandLabel,
+        })
+        setState({ status: 'ready' })
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) setState({ status: 'error', detail: error instanceof Error ? error.message : String(error) })
+      })
+    return () => {
+      cancelled = true
+      chart?.destroy()
+    }
+  }, [config, presentation, controlsKey, expandHref, expandLabel])
+
+  return <div className="cortex-flow-storm">
+    {state.status !== 'ready' && <ContentState status={state.status} detail={state.detail} />}
+    <div ref={host} />
+  </div>
+}
