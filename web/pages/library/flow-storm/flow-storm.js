@@ -1,0 +1,1676 @@
+/*!
+ * Flow Storm: config-driven engineering flowcharts.
+ * Created and engineered by Curtis Leggett. MIT License.
+ *
+ * A chart is a JSON config: groups (panels), nodes, edges, scenarios.
+ * The engine lays every group out on its own, places the groups on a grid,
+ * routes every connector around the nodes, and draws the legend, the
+ * details panel and the scenario player from the same config.
+ * No build step and no dependencies. Load flow-storm-icons.js first for icons.
+ */
+(function (root) {
+  "use strict";
+
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var VERSION = "1.0.0";
+
+  /* ------------------------------------------------------------------ vocabulary */
+
+  var KINDS = {
+    start: { shape: "pill", label: "Start" },
+    end: { shape: "pill", label: "End state" },
+    step: { shape: "rect", label: "Process step" },
+    gate: { shape: "diamond", label: "Decision" },
+    store: { shape: "store", label: "Record or store" },
+    document: { shape: "doc", label: "Evidence or document" },
+    fork: { shape: "bar", label: "Parallel split" },
+    join: { shape: "bar", label: "Parallel join" },
+    note: { shape: "note", label: "Note" }
+  };
+
+  var EDGE_KINDS = {
+    flow: { label: "Primary flow" },
+    yes: { label: "Condition met" },
+    no: { label: "Condition not met" },
+    parallel: { label: "Parallel branch" },
+    rework: { label: "Rework or return", back: true },
+    wait: { label: "Wait and re-check", back: true },
+    evidence: { label: "Evidence movement", soft: true },
+    telemetry: { label: "Telemetry or report", soft: true },
+    reference: { label: "Reads or refers to", soft: true },
+    handoff: { label: "Handoff of custody" },
+    delivery: { label: "Delivery or state update" }
+  };
+
+  var TONES = ["threshold", "frost", "verdant", "sodium", "nebula", "ok", "warning", "critical", "steel"];
+
+  var DEFAULT_TONE_FOR_KIND = { start: "frost", end: "ok", gate: "threshold", store: "verdant", document: "verdant", note: "steel" };
+
+  var GROUP_LAYOUTS = ["TB", "LR", "grid"];
+
+  var METRICS = {
+    groupPad: 22,
+    groupTitle: 42,
+    rankGap: 40,
+    labelRankGap: 56,
+    orderGap: 30,
+    sideGap: 40,
+    inflate: 12,
+    canvasPad: 18,
+    gridGap: 26,
+    bendCost: 28,
+    reuseCost: 2.5
+  };
+
+  /* ------------------------------------------------------------------ small helpers */
+
+  function el(tag, attrs, parent) {
+    var node = document.createElementNS(SVGNS, tag);
+    if (attrs) for (var key in attrs) if (attrs[key] !== undefined && attrs[key] !== null) node.setAttribute(key, attrs[key]);
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function h(tag, attrs, parent, text) {
+    var node = document.createElement(tag);
+    if (attrs) for (var key in attrs) {
+      if (attrs[key] === undefined || attrs[key] === null || attrs[key] === false) continue;
+      if (key === "className") node.className = attrs[key];
+      else node.setAttribute(key, attrs[key] === true ? "" : attrs[key]);
+    }
+    if (text !== undefined) node.textContent = text;
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* Inline text: `code`, **strong**. Everything else is escaped. */
+  function inline(text) {
+    return escapeHtml(text)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  }
+
+  /* Body text: paragraphs split on blank lines, "- " lines become a list. */
+  function markdown(text) {
+    if (Array.isArray(text)) text = text.join("\n");
+    if (!text) return "";
+    return String(text).split(/\n\s*\n/).map(function (block) {
+      var lines = block.split("\n");
+      if (lines.every(function (l) { return /^\s*- /.test(l); })) {
+        return "<ul>" + lines.map(function (l) { return "<li>" + inline(l.replace(/^\s*- /, "")) + "</li>"; }).join("") + "</ul>";
+      }
+      return "<p>" + inline(lines.join(" ")) + "</p>";
+    }).join("");
+  }
+
+  var measureCtx = null;
+  function measure(text, font) {
+    if (!measureCtx) measureCtx = document.createElement("canvas").getContext("2d");
+    measureCtx.font = font;
+    return measureCtx.measureText(text).width;
+  }
+
+  function wrap(text, font, maxWidth) {
+    if (!text) return [];
+    var out = [];
+    String(text).split("\n").forEach(function (raw) {
+      var words = raw.split(/\s+/).filter(Boolean);
+      var line = "";
+      words.forEach(function (word) {
+        var test = line ? line + " " + word : word;
+        if (line && measure(test, font) > maxWidth) { out.push(line); line = word; }
+        else line = test;
+      });
+      if (line) out.push(line);
+    });
+    return out;
+  }
+
+  function widest(lines, font) {
+    return lines.reduce(function (m, l) { return Math.max(m, measure(l, font)); }, 0);
+  }
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function prefersReducedMotion() {
+    return root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  /* ------------------------------------------------------------------ config validation */
+
+  function validate(config) {
+    var errors = [];
+    var warnings = [];
+    if (!config || typeof config !== "object" || Array.isArray(config)) {
+      return { errors: ["The config must be a JSON object."], warnings: warnings };
+    }
+    if (!Array.isArray(config.nodes) || !config.nodes.length) errors.push("`nodes` must be a list with at least one node.");
+    var groupIds = {};
+    (config.groups || []).forEach(function (g, i) {
+      if (!g || !g.id) { errors.push("Group " + (i + 1) + " has no `id`."); return; }
+      if (groupIds[g.id]) errors.push("Group id `" + g.id + "` is used twice.");
+      groupIds[g.id] = true;
+      if (g.layout && GROUP_LAYOUTS.indexOf(g.layout) < 0) errors.push("Group `" + g.id + "` has layout `" + g.layout + "`; use TB, LR or grid.");
+      if (g.tone && TONES.indexOf(g.tone) < 0 && !(config.domains && config.domains[g.tone])) warnings.push("Group `" + g.id + "` has unknown tone `" + g.tone + "`.");
+      if (g.domain && !(config.domains && config.domains[g.domain])) warnings.push("Group `" + g.id + "` names domain `" + g.domain + "`, which `domains` does not define.");
+    });
+    var nodeIds = {};
+    (config.nodes || []).forEach(function (n, i) {
+      if (!n || !n.id) { errors.push("Node " + (i + 1) + " has no `id`."); return; }
+      if (nodeIds[n.id]) errors.push("Node id `" + n.id + "` is used twice.");
+      nodeIds[n.id] = true;
+      if (!n.label && n.kind !== "fork" && n.kind !== "join") warnings.push("Node `" + n.id + "` has no `label`.");
+      if (n.kind && !KINDS[n.kind]) errors.push("Node `" + n.id + "` has kind `" + n.kind + "`; use one of " + Object.keys(KINDS).join(", ") + ".");
+      if (n.group && !groupIds[n.group]) errors.push("Node `" + n.id + "` is in group `" + n.group + "`, which `groups` does not define.");
+      if (n.tone && TONES.indexOf(n.tone) < 0) warnings.push("Node `" + n.id + "` has unknown tone `" + n.tone + "`.");
+      if (n.domain && !(config.domains && config.domains[n.domain])) warnings.push("Node `" + n.id + "` names domain `" + n.domain + "`, which `domains` does not define.");
+      if (n.icon && root.FlowStormIcons && !root.FlowStormIcons[n.icon]) warnings.push("Node `" + n.id + "` names icon `" + n.icon + "`, which is not in the icon set.");
+    });
+    (config.edges || []).forEach(function (e, i) {
+      var name = "Edge " + (i + 1) + (e && e.from ? " (" + e.from + " to " + e.to + ")" : "");
+      if (!e || !e.from || !e.to) { errors.push(name + " needs `from` and `to`."); return; }
+      if (!nodeIds[e.from]) errors.push(name + ": node `" + e.from + "` does not exist.");
+      if (!nodeIds[e.to]) errors.push(name + ": node `" + e.to + "` does not exist.");
+      if (e.kind && !EDGE_KINDS[e.kind]) errors.push(name + " has kind `" + e.kind + "`; use one of " + Object.keys(EDGE_KINDS).join(", ") + ".");
+      ["fromSide", "toSide"].forEach(function (k) {
+        if (e[k] && ["top", "bottom", "left", "right"].indexOf(e[k]) < 0) errors.push(name + ": `" + k + "` must be top, bottom, left or right.");
+      });
+    });
+    (config.scenarios || []).forEach(function (s, i) {
+      if (!s || !Array.isArray(s.steps)) { errors.push("Scenario " + (i + 1) + " needs a `steps` list."); return; }
+      s.steps.forEach(function (step, j) {
+        var id = typeof step === "string" ? step : step && step.node;
+        if (!nodeIds[id]) errors.push("Scenario `" + (s.label || i + 1) + "` step " + (j + 1) + " names node `" + id + "`, which does not exist.");
+      });
+    });
+    return { errors: errors, warnings: warnings };
+  }
+
+  /* ------------------------------------------------------------------ model */
+
+  function buildModel(config, fonts) {
+    var model = { config: config, groups: [], groupById: {}, nodes: [], nodeById: {}, edges: [] };
+    var groups = (config.groups || []).slice();
+    var needsRoot = config.nodes.some(function (n) { return !n.group; });
+    if (needsRoot) groups.push({ id: "__root", frame: false });
+    groups.forEach(function (g, index) {
+      var group = {
+        id: g.id, index: index, cfg: g, label: g.label || "", icon: g.icon,
+        layout: g.layout || (config.direction === "LR" ? "LR" : "TB"),
+        tone: resolveTone(config, g.tone, g.domain, "threshold"),
+        frame: g.frame !== false, nodes: [], area: normalizeArea(g.area)
+      };
+      model.groups.push(group);
+      model.groupById[group.id] = group;
+    });
+    config.nodes.forEach(function (n, index) {
+      var kind = KINDS[n.kind] ? n.kind : "step";
+      var group = model.groupById[n.group || "__root"];
+      var node = {
+        id: n.id, index: index, cfg: n, kind: kind, shape: KINDS[kind].shape,
+        label: n.label || "", sub: n.sub || "", icon: n.icon, group: group,
+        tone: resolveTone(config, n.tone, n.domain, n.domain ? null : (DEFAULT_TONE_FOR_KIND[kind] || null)) || group.tone || "frost",
+        ins: [], outs: []
+      };
+      model.nodes.push(node);
+      model.nodeById[node.id] = node;
+      group.nodes.push(node);
+    });
+    (config.edges || []).forEach(function (e, index) {
+      var kind = EDGE_KINDS[e.kind] ? e.kind : "flow";
+      var edge = {
+        id: e.id || ("e" + index), index: index, cfg: e, kind: kind,
+        from: model.nodeById[e.from], to: model.nodeById[e.to], label: e.label || "",
+        soft: !!EDGE_KINDS[kind].soft, back: e.back === true || !!EDGE_KINDS[kind].back,
+        tone: e.tone && TONES.indexOf(e.tone) >= 0 ? e.tone : null
+      };
+      if (e.back === false) edge.back = false;
+      edge.internal = edge.from.group === edge.to.group;
+      model.edges.push(edge);
+      edge.from.outs.push(edge);
+      edge.to.ins.push(edge);
+    });
+    model.fonts = fonts;
+    return model;
+  }
+
+  function resolveTone(config, tone, domain, fallback) {
+    if (tone && TONES.indexOf(tone) >= 0) return tone;
+    var d = domain && config.domains && config.domains[domain];
+    if (d && TONES.indexOf(d.tone) >= 0) return d.tone;
+    if (tone && config.domains && config.domains[tone] && TONES.indexOf(config.domains[tone].tone) >= 0) return config.domains[tone].tone;
+    return fallback;
+  }
+
+  function normalizeArea(area) {
+    if (!area) return null;
+    if (Array.isArray(area)) area = { col: area[0], row: area[1], colSpan: area[2], rowSpan: area[3] };
+    return { col: Math.max(1, area.col | 0 || 1), row: Math.max(1, area.row | 0 || 1), colSpan: Math.max(1, area.colSpan | 0 || 1), rowSpan: Math.max(1, area.rowSpan | 0 || 1) };
+  }
+
+  /* ------------------------------------------------------------------ node sizes */
+
+  function sizeNodes(model) {
+    var f = model.fonts;
+    model.groups.forEach(function (group) {
+      var maxText = group.cfg.nodeWidth || model.config.nodeWidth || 196;
+      group.nodes.forEach(function (n) {
+        var iconW = n.icon && root.FlowStormIcons && root.FlowStormIcons[n.icon] ? 24 : 0;
+        if (n.shape === "bar") { n.w = 60; n.h = 6; return; }
+        if (n.shape === "diamond") {
+          n.titleLines = wrap(n.label, f.title, n.cfg.width ? n.cfg.width * 0.62 : 118);
+          var tw = widest(n.titleLines, f.title);
+          n.w = n.cfg.width || Math.max(tw * 1.55 + 40, 96);
+          n.h = Math.max(n.titleLines.length * 15 + 34, n.w * 0.5);
+          n.subLines = [];
+          return;
+        }
+        if (n.shape === "note") {
+          var nw = n.cfg.width || 224;
+          n.titleLines = wrap(n.label, f.title, nw - 24 - iconW);
+          n.subLines = wrap(n.sub, f.sub, nw - 24 - iconW);
+          n.w = nw;
+          n.h = 18 + n.titleLines.length * 15 + (n.subLines.length ? 4 + n.subLines.length * 13 : 0);
+          return;
+        }
+        var padX = n.shape === "pill" ? 18 : 12;
+        var limit = (n.cfg.width || maxText) - padX * 2 - iconW;
+        n.titleLines = wrap(n.label, f.title, limit);
+        n.subLines = wrap(n.sub, f.sub, limit);
+        var content = Math.max(widest(n.titleLines, f.title), widest(n.subLines, f.sub));
+        n.w = n.cfg.width || Math.max(content + padX * 2 + iconW, n.shape === "pill" ? 120 : 132);
+        n.h = 16 + n.titleLines.length * 15 + (n.subLines.length ? 3 + n.subLines.length * 13 : 0);
+        if (n.shape === "pill") n.h = Math.max(n.h, 34);
+        if (n.shape === "doc") n.h += 6;
+      });
+      if (group.cfg.uniform !== false && group.layout !== "LR") {
+        var uniform = group.nodes.filter(function (n) { return (n.shape === "rect" || n.shape === "store" || n.shape === "pill") && !n.cfg.width; });
+        var w = uniform.reduce(function (m, n) { return Math.max(m, n.w); }, 0);
+        uniform.forEach(function (n) { n.w = n.shape === "pill" ? Math.max(n.w, Math.min(w, n.w + 40)) : w; });
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------ group layout */
+
+  function layoutGroup(group, model) {
+    var nodes = group.nodes;
+    var LR = group.layout === "LR";
+    var mainSize = function (n) { return LR ? n.w : n.h; };
+    var crossSize = function (n) { return LR ? n.h : n.w; };
+    var inGroup = {};
+    nodes.forEach(function (n) { inGroup[n.id] = true; n.rank = 0; n.side = null; });
+
+    var internal = model.edges.filter(function (e) { return e.internal && e.from.group === group && e.from !== e.to; });
+    var flowEdges = internal.filter(function (e) { return !e.soft; });
+
+    if (group.layout === "grid" || !flowEdges.length) return layoutStack(group, LR);
+
+    // Side nodes: attached to the flow only through soft edges.
+    nodes.forEach(function (n) {
+      var hard = flowEdges.some(function (e) { return e.from === n || e.to === n; });
+      if (hard) return;
+      var anchorId = n.cfg.near;
+      if (!anchorId) {
+        var soft = internal.filter(function (e) { return e.soft && (e.from === n || e.to === n); })[0];
+        if (soft) anchorId = soft.from === n ? soft.to.id : soft.from.id;
+      }
+      n.side = anchorId && inGroup[anchorId] ? model.nodeById[anchorId] : "free";
+    });
+
+    // Back edges: declared ones, then any cycle found by depth-first search.
+    flowEdges.forEach(function (e) { e.isBack = e.back; });
+    var state = {};
+    function dfs(n) {
+      state[n.id] = 1;
+      flowEdges.forEach(function (e) {
+        if (e.from !== n || e.isBack) return;
+        if (state[e.to.id] === 1) e.isBack = true;
+        else if (!state[e.to.id]) dfs(e.to);
+      });
+      state[n.id] = 2;
+    }
+    var flowNodes = nodes.filter(function (n) { return !n.side; });
+    flowNodes.filter(function (n) { return !flowEdges.some(function (e) { return e.to === n && !e.isBack; }); }).forEach(function (n) { if (!state[n.id]) dfs(n); });
+    flowNodes.forEach(function (n) { if (!state[n.id]) dfs(n); });
+    var forward = flowEdges.filter(function (e) { return !e.isBack; });
+
+    // Ranks: longest path from the roots.
+    var indeg = {};
+    flowNodes.forEach(function (n) { indeg[n.id] = 0; n.rank = n.cfg.rank | 0; });
+    forward.forEach(function (e) { indeg[e.to.id]++; });
+    var queue = flowNodes.filter(function (n) { return !indeg[n.id]; });
+    while (queue.length) {
+      var cur = queue.shift();
+      forward.forEach(function (e) {
+        if (e.from !== cur) return;
+        e.to.rank = Math.max(e.to.rank, cur.rank + 1, e.to.cfg.rank | 0);
+        if (--indeg[e.to.id] === 0) queue.push(e.to);
+      });
+    }
+    var maxRank = flowNodes.reduce(function (m, n) { return Math.max(m, n.rank); }, 0);
+    nodes.forEach(function (n) {
+      if (n.side === "free") n.rank = ++maxRank;
+      else if (n.side) n.rank = n.side.rank;
+    });
+
+    var ranks = [];
+    nodes.forEach(function (n) { (ranks[n.rank] = ranks[n.rank] || []).push(n); });
+    ranks = ranks.map(function (r) { return r || []; });
+
+    // Order inside ranks: barycenter sweeps over forward edges.
+    var pos = {};
+    function index() { ranks.forEach(function (r) { r.forEach(function (n, i) { pos[n.id] = i; }); }); }
+    index();
+    function sweep(down) {
+      var order = down ? ranks.map(function (_, i) { return i; }) : ranks.map(function (_, i) { return ranks.length - 1 - i; });
+      order.forEach(function (ri) {
+        var r = ranks[ri];
+        var bary = {};
+        r.forEach(function (n) {
+          var nb = forward.filter(function (e) { return down ? e.to === n : e.from === n; }).map(function (e) { return down ? e.from : e.to; });
+          bary[n.id] = nb.length ? nb.reduce(function (s, m) { return s + pos[m.id]; }, 0) / nb.length : pos[n.id];
+        });
+        r.sort(function (a, b) { return bary[a.id] - bary[b.id] || pos[a.id] - pos[b.id]; });
+        r.forEach(function (n, i) { pos[n.id] = i; });
+      });
+    }
+    for (var s = 0; s < 3; s++) { sweep(true); sweep(false); }
+
+    // Cross coordinates, rank by rank.
+    var gap = group.cfg.gap || METRICS.orderGap;
+    var pinned = {};
+    ranks.forEach(function (r, ri) {
+      var desired = {};
+      r.forEach(function (n) {
+        if (n.side) return;
+        var preds = forward.filter(function (e) { return e.to === n; });
+        if (!preds.length) { desired[n.id] = null; return; }
+        var sum = 0;
+        preds.forEach(function (e) { sum += childOffset(e, forward, crossSize, gap); });
+        desired[n.id] = sum / preds.length;
+        if (preds.length === 1 && Math.abs(desired[n.id] - preds[0].from.cross) < 0.5) pinned[n.id] = true;
+      });
+      // Roots without a parent spread in order around zero.
+      var roots = r.filter(function (n) { return !n.side && desired[n.id] === null; });
+      if (roots.length) {
+        var total = roots.reduce(function (t, n) { return t + crossSize(n); }, 0) + gap * (roots.length - 1);
+        var at = -total / 2;
+        roots.forEach(function (n) { desired[n.id] = at + crossSize(n) / 2; at += crossSize(n) + gap; });
+      }
+      r.forEach(function (n) {
+        if (!n.side || n.side === "free") return;
+        var a = n.side;
+        var dir = n.cfg.side === "left" || n.cfg.side === "top" ? -1 : 1;
+        var base = desired[a.id] !== undefined ? desired[a.id] : a.cross;
+        desired[n.id] = base + dir * (crossSize(a) / 2 + METRICS.sideGap + crossSize(n) / 2);
+      });
+      r.forEach(function (n) { if (n.side === "free") desired[n.id] = 0; });
+      if (r.length) resolveOverlap(r, desired, crossSize, gap, pinned);
+    });
+
+    // Parallel bars span what they split or join.
+    nodes.forEach(function (n) {
+      if (n.shape !== "bar") return;
+      var linked = (n.kind === "fork" ? forward.filter(function (e) { return e.from === n; }).map(function (e) { return e.to; })
+        : forward.filter(function (e) { return e.to === n; }).map(function (e) { return e.from; }));
+      if (!linked.length) return;
+      var lo = Math.min.apply(null, linked.map(function (m) { return m.cross; }));
+      var hi = Math.max.apply(null, linked.map(function (m) { return m.cross; }));
+      var len = Math.max(hi - lo + 36, 48);
+      if (LR) n.h = len; else n.w = len;
+      n.cross = (lo + hi) / 2;
+    });
+
+    // Main coordinates: stack the ranks.
+    var labelled = {};
+    flowEdges.forEach(function (e) { if (e.label && !e.isBack) labelled[e.from.rank] = true; });
+    var at2 = 0;
+    ranks.forEach(function (r, ri) {
+      var size = r.reduce(function (m, n) { return Math.max(m, mainSize(n)); }, 0);
+      r.forEach(function (n) { n.main = at2 + size / 2; });
+      at2 += size + (labelled[ri] ? METRICS.labelRankGap : (group.cfg.rankGap || METRICS.rankGap));
+    });
+
+    var spineNode = flowNodes.filter(function (n) { return n.rank === 0; })[0];
+    finishGroup(group, LR, group.cfg.align === "box" || !spineNode ? null : spineNode.cross);
+  }
+
+  /* Where a child wants to sit across the flow, relative to its parent. */
+  function childOffset(edge, forward, crossSize, gap) {
+    var p = edge.from;
+    var kids = forward.filter(function (e) { return e.from === p && !e.to.side; });
+    if (kids.length <= 1) return p.cross;
+    var spread = p.kind === "fork" || kids.every(function (e) { return e.kind === "parallel"; });
+    if (spread) {
+      var total = kids.reduce(function (t, e) { return t + crossSize(e.to); }, 0) + gap * (kids.length - 1);
+      var at = p.cross - total / 2;
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i] === edge) return at + crossSize(edge.to) / 2;
+        at += crossSize(kids[i].to) + gap;
+      }
+    }
+    var primary = kids.filter(function (e) { return !e.cfg.side && (e.kind === "yes" || e.kind === "flow" || e.kind === "delivery"); })[0] ||
+      kids.filter(function (e) { return !e.cfg.side; })[0] || kids[0];
+    if (edge === primary) return p.cross;
+    var others = kids.filter(function (e) { return e !== primary; });
+    var n = others.indexOf(edge);
+    var dir = edge.cfg.side === "left" || edge.cfg.side === "top" ? -1 : edge.cfg.side ? 1 : (n % 2 === 0 ? 1 : -1);
+    var step = Math.floor(n / 2) + 1;
+    return p.cross + dir * (crossSize(p) / 2 + gap + 16 + crossSize(edge.to) / 2) * step;
+  }
+
+  /* One-dimensional overlap removal that keeps the order and stays close to the wish. */
+  function resolveOverlap(rank, desired, crossSize, gap, pinned) {
+    var items = rank.slice().sort(function (a, b) { return desired[a.id] - desired[b.id]; });
+    var blocks = [];
+    items.forEach(function (n) {
+      var block = { items: [{ n: n, off: 0 }], width: crossSize(n) };
+      block.pos = desired[n.id];
+      blocks.push(block);
+      while (blocks.length > 1) {
+        var b = blocks[blocks.length - 1], a = blocks[blocks.length - 2];
+        var aEnd = a.pos - crossSize(a.items[0].n) / 2 + a.width;
+        var bStart = b.pos - crossSize(b.items[0].n) / 2;
+        if (aEnd + gap <= bStart) break;
+        var shift = a.width + gap - crossSize(a.items[0].n) / 2 + crossSize(b.items[0].n) / 2;
+        b.items.forEach(function (it) { a.items.push({ n: it.n, off: it.off + shift }); });
+        a.width = a.width + gap + b.width;
+        var sum = 0;
+        a.items.forEach(function (it) { sum += desired[it.n.id] - it.off; });
+        a.pos = sum / a.items.length;
+        blocks.pop();
+      }
+    });
+    blocks.forEach(function (b) { b.items.forEach(function (it) { it.n.cross = b.pos + it.off; }); });
+    // Keep the main line straight: a pinned node sits exactly under its parent, the others give way.
+    pinned = pinned || {};
+    items.forEach(function (n) { if (pinned[n.id]) n.cross = desired[n.id]; });
+    var sorted = items.slice().sort(function (a, b) { return a.cross - b.cross; });
+    var pinIndex = sorted.map(function (n) { return !!pinned[n.id]; });
+    for (var i = 1; i < sorted.length; i++) {
+      var need = sorted[i - 1].cross + crossSize(sorted[i - 1]) / 2 + gap + crossSize(sorted[i]) / 2;
+      if (sorted[i].cross < need && !pinIndex[i]) sorted[i].cross = need;
+    }
+    for (var j = sorted.length - 2; j >= 0; j--) {
+      var limit = sorted[j + 1].cross - crossSize(sorted[j + 1]) / 2 - gap - crossSize(sorted[j]) / 2;
+      if (sorted[j].cross > limit && !pinIndex[j]) sorted[j].cross = limit;
+    }
+  }
+
+  function layoutStack(group, LR) {
+    var nodes = group.nodes;
+    var columns = group.cfg.columns || (group.layout === "grid" ? Math.ceil(Math.sqrt(nodes.length)) : (LR ? nodes.length : 1));
+    var gapX = group.cfg.gap || 24, gapY = group.cfg.rankGap || 22;
+    var cellW = nodes.reduce(function (m, n) { return Math.max(m, n.w); }, 0);
+    var rows = [];
+    nodes.forEach(function (n, i) { (rows[Math.floor(i / columns)] = rows[Math.floor(i / columns)] || []).push(n); });
+    var y = 0;
+    rows.forEach(function (row) {
+      var rh = row.reduce(function (m, n) { return Math.max(m, n.h); }, 0);
+      row.forEach(function (n, i) {
+        var x = i * (cellW + gapX) + cellW / 2;
+        if (LR) { n.main = x; n.cross = y + rh / 2; } else { n.cross = x; n.main = y + rh / 2; }
+        n.rank = 0;
+      });
+      y += rh + gapY;
+    });
+    finishGroup(group, LR);
+  }
+
+  function finishGroup(group, LR, spine) {
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    group.nodes.forEach(function (n) {
+      n.lx = LR ? n.main : n.cross;
+      n.ly = LR ? n.cross : n.main;
+      minX = Math.min(minX, n.lx - n.w / 2); maxX = Math.max(maxX, n.lx + n.w / 2);
+      minY = Math.min(minY, n.ly - n.h / 2); maxY = Math.max(maxY, n.ly + n.h / 2);
+    });
+    // Centre the group on its main line, so stacked groups line up with each other.
+    if (spine !== null && spine !== undefined) {
+      if (LR) { var hy = Math.max(spine - minY, maxY - spine); minY = spine - hy; maxY = spine + hy; }
+      else { var hx = Math.max(spine - minX, maxX - spine); minX = spine - hx; maxX = spine + hx; }
+    }
+    group.nodes.forEach(function (n) { n.lx -= minX; n.ly -= minY; });
+    group.cw = maxX - minX;
+    group.ch = maxY - minY;
+    group.LR = LR;
+  }
+
+  /* ------------------------------------------------------------------ canvas grid */
+
+  function layoutCanvas(model) {
+    var groups = model.groups.filter(function (g) { return g.nodes.length; });
+    var hasGrid = groups.some(function (g) { return g.area; });
+    var cols = 1;
+    if (hasGrid) {
+      var row = 0;
+      groups.forEach(function (g) {
+        if (!g.area) g.area = { col: 1, row: ++row + 100, colSpan: 99, rowSpan: 1 };
+        else row = Math.max(row, g.area.row + g.area.rowSpan - 1);
+      });
+      cols = groups.reduce(function (m, g) { return Math.max(m, g.area.colSpan < 99 ? g.area.col + g.area.colSpan - 1 : 1); }, 1);
+      groups.forEach(function (g) { if (g.area.colSpan === 99) g.area.colSpan = cols; });
+      var rowsUsed = {};
+      groups.forEach(function (g) { for (var r = g.area.row; r < g.area.row + g.area.rowSpan; r++) rowsUsed[r] = true; });
+      var rowMap = {}, ri = 1;
+      Object.keys(rowsUsed).map(Number).sort(function (a, b) { return a - b; }).forEach(function (r) { rowMap[r] = ri++; });
+      groups.forEach(function (g) {
+        var end = g.area.row + g.area.rowSpan - 1;
+        g.area.row = rowMap[g.area.row];
+        g.area.rowSpan = rowMap[end] - g.area.row + 1;
+      });
+    } else {
+      groups.forEach(function (g, i) { g.area = { col: 1, row: i + 1, colSpan: 1, rowSpan: 1 }; });
+    }
+    var rows = groups.reduce(function (m, g) { return Math.max(m, g.area.row + g.area.rowSpan - 1); }, 1);
+    groups.forEach(function (g) {
+      var pad = g.frame ? METRICS.groupPad : 4;
+      g.needW = g.cw + pad * 2;
+      g.needH = g.ch + pad * 2 + (g.frame && g.label ? METRICS.groupTitle : 0);
+      if (g.frame && g.label) g.needW = Math.max(g.needW, measure(g.label, model.fonts.group) + 80);
+    });
+    var gap = model.config.gridGap || METRICS.gridGap;
+    var colW = tracks(groups, cols, "col", "colSpan", "needW", gap);
+    var rowH = tracks(groups, rows, "row", "rowSpan", "needH", gap);
+    var minWidth = model.config.width || 0;
+    var totalW = colW.reduce(function (a, b) { return a + b; }, 0) + gap * (cols - 1);
+    if (minWidth > totalW) colW = colW.map(function (w) { return w + (minWidth - totalW) / cols; });
+    var pad = METRICS.canvasPad;
+    var colX = [pad], rowY = [pad];
+    colW.forEach(function (w, i) { colX[i + 1] = colX[i] + w + gap; });
+    rowH.forEach(function (hh, i) { rowY[i + 1] = rowY[i] + hh + gap; });
+    groups.forEach(function (g) {
+      var a = g.area;
+      g.x = colX[a.col - 1];
+      g.y = rowY[a.row - 1];
+      g.w = colX[a.col - 1 + a.colSpan] - gap - g.x;
+      g.h = rowY[a.row - 1 + a.rowSpan] - gap - g.y;
+      var top = g.frame && g.label ? METRICS.groupTitle : 0;
+      var ox = g.x + (g.w - g.cw) / 2;
+      var va = g.cfg.valign || model.config.valign || "top";
+      var slack = g.h - top - g.ch;
+      var padY = g.frame ? METRICS.groupPad : 4;
+      var oy = g.y + top + (va === "center" ? slack / 2 : va === "bottom" ? slack - padY : Math.min(padY, slack / 2));
+      g.nodes.forEach(function (n) { n.x = ox + n.lx; n.y = oy + n.ly; });
+    });
+    model.width = colX[cols] - gap + pad;
+    model.height = rowY[rows] - gap + pad;
+    model.visibleGroups = groups;
+  }
+
+  function tracks(groups, count, start, span, need, gap) {
+    var size = [];
+    for (var i = 0; i < count; i++) size[i] = 0;
+    groups.filter(function (g) { return g.area[span] === 1; }).forEach(function (g) {
+      size[g.area[start] - 1] = Math.max(size[g.area[start] - 1], g[need]);
+    });
+    groups.filter(function (g) { return g.area[span] > 1; }).sort(function (a, b) { return a.area[span] - b.area[span]; }).forEach(function (g) {
+      var s = g.area[start] - 1, have = gap * (g.area[span] - 1);
+      for (var k = s; k < s + g.area[span]; k++) have += size[k];
+      if (have < g[need]) {
+        var extra = (g[need] - have) / g.area[span];
+        for (var k2 = s; k2 < s + g.area[span]; k2++) size[k2] += extra;
+      }
+    });
+    return size.map(function (v) { return v || 40; });
+  }
+
+  /* ------------------------------------------------------------------ connector routing */
+
+  var DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]]; // up, right, down, left
+  var SIDE_DIR = { top: 0, right: 1, bottom: 2, left: 3 };
+
+  function portPoint(n, side, toward) {
+    if (n.shape === "bar") {
+      var horizontal = n.w >= n.h;
+      if (horizontal && (side === "top" || side === "bottom")) {
+        var x = toward ? clamp(toward.x, n.x - n.w / 2 + 6, n.x + n.w / 2 - 6) : n.x;
+        return { x: x, y: side === "top" ? n.y - n.h / 2 : n.y + n.h / 2 };
+      }
+      if (!horizontal && (side === "left" || side === "right")) {
+        var y = toward ? clamp(toward.y, n.y - n.h / 2 + 6, n.y + n.h / 2 - 6) : n.y;
+        return { x: side === "left" ? n.x - n.w / 2 : n.x + n.w / 2, y: y };
+      }
+    }
+    if (side === "top") return { x: n.x, y: n.y - n.h / 2 };
+    if (side === "bottom") return { x: n.x, y: n.y + n.h / 2 };
+    if (side === "left") return { x: n.x - n.w / 2, y: n.y };
+    return { x: n.x + n.w / 2, y: n.y };
+  }
+
+  /* Cost of leaving or entering a node by each side, from the flow direction. */
+  function sideCosts(edge, isSource) {
+    var n = isSource ? edge.from : edge.to;
+    var explicit = edge.cfg[isSource ? "fromSide" : "toSide"];
+    if (explicit) { var only = {}; only[explicit] = 0; return only; }
+    var LR = n.group.LR;
+    var fwd = LR ? (isSource ? "right" : "left") : (isSource ? "bottom" : "top");
+    var bwd = LR ? (isSource ? "left" : "right") : (isSource ? "top" : "bottom");
+    var lat = LR ? ["top", "bottom"] : ["left", "right"];
+    var c = {};
+    if (n.shape === "bar") {
+      var flow = n.kind === "fork" ? isSource : !isSource;
+      if (flow) { c[fwd] = 0; return c; }
+      c[bwd] = 0; return c;
+    }
+    if (!edge.internal) {
+      c[fwd] = 10; c[bwd] = 10; c[lat[0]] = 0; c[lat[1]] = 0;
+      return c;
+    }
+    if (edge.soft) { c[lat[0]] = 0; c[lat[1]] = 0; c[fwd] = 30; c[bwd] = 30; return c; }
+    if (edge.isBack) { c[lat[0]] = 0; c[lat[1]] = 0; c[bwd] = 60; c[fwd] = 60; return c; }
+    var src = edge.from;
+    var sidewaysExit = isSource && src.shape === "diamond" && Math.abs((LR ? edge.to.y - src.y : edge.to.x - src.x)) > 4;
+    if (sidewaysExit) { c[lat[0]] = 0; c[lat[1]] = 0; c[fwd] = 40; return c; }
+    c[fwd] = 0; c[lat[0]] = 45; c[lat[1]] = 45; c[bwd] = 120;
+    return c;
+  }
+
+  function Router(model) {
+    this.model = model;
+    var inflate = METRICS.inflate;
+    var obstacles = [];
+    model.nodes.forEach(function (n) {
+      obstacles.push({ x1: n.x - n.w / 2 - inflate, y1: n.y - n.h / 2 - inflate, x2: n.x + n.w / 2 + inflate, y2: n.y + n.h / 2 + inflate, node: n });
+    });
+    model.visibleGroups.forEach(function (g) {
+      if (g.frame && g.label) obstacles.push({ x1: g.x + 6, y1: g.y + 4, x2: g.x + 26 + measure(g.label, model.fonts.group) + 34, y2: g.y + METRICS.groupTitle - 10, title: true });
+    });
+    this.obstacles = obstacles;
+    var xs = {}, ys = {};
+    function add(set, v) { set[Math.round(v * 2) / 2] = true; }
+    add(xs, 2); add(ys, 2); add(xs, model.width - 2); add(ys, model.height - 2);
+    obstacles.forEach(function (o) { add(xs, o.x1); add(xs, o.x2); add(ys, o.y1); add(ys, o.y2); });
+    model.visibleGroups.forEach(function (g) {
+      add(xs, g.x - METRICS.gridGap / 2); add(xs, g.x + g.w + METRICS.gridGap / 2);
+      add(ys, g.y - METRICS.gridGap / 2); add(ys, g.y + g.h + METRICS.gridGap / 2);
+    });
+    model.nodes.forEach(function (n) {
+      add(xs, n.x); add(ys, n.y);
+    });
+    this.baseXs = xs; this.baseYs = ys;
+    this.used = {};
+  }
+
+  Router.prototype.route = function (edge) {
+    var self = this;
+    var from = edge.from, to = edge.to;
+    var srcSides = sideCosts(edge, true), dstSides = sideCosts(edge, false);
+    var inflate = METRICS.inflate;
+    var starts = [], goals = [];
+    Object.keys(srcSides).forEach(function (side) {
+      var p = portPoint(from, side, to);
+      var d = DIRS[SIDE_DIR[side]];
+      starts.push({ port: p, stub: { x: p.x + d[0] * inflate, y: p.y + d[1] * inflate }, dir: SIDE_DIR[side], cost: srcSides[side] });
+    });
+    Object.keys(dstSides).forEach(function (side) {
+      var p = portPoint(to, side, from);
+      var d = DIRS[SIDE_DIR[side]];
+      goals.push({ port: p, stub: { x: p.x + d[0] * inflate, y: p.y + d[1] * inflate }, dir: (SIDE_DIR[side] + 2) % 4, cost: dstSides[side] });
+    });
+    // Grid lines: shared ones plus this edge's own ports and midpoints between stubs.
+    var xs = Object.assign({}, this.baseXs), ys = Object.assign({}, this.baseYs);
+    function add(set, v) { set[Math.round(v * 2) / 2] = true; }
+    starts.concat(goals).forEach(function (s) { add(xs, s.stub.x); add(ys, s.stub.y); add(xs, s.port.x); add(ys, s.port.y); });
+    starts.forEach(function (s) { goals.forEach(function (g) { add(xs, (s.stub.x + g.stub.x) / 2); add(ys, (s.stub.y + g.stub.y) / 2); }); });
+    var X = Object.keys(xs).map(Number).sort(function (a, b) { return a - b; });
+    var Y = Object.keys(ys).map(Number).sort(function (a, b) { return a - b; });
+    var xi = {}, yi = {};
+    X.forEach(function (v, i) { xi[v] = i; });
+    Y.forEach(function (v, i) { yi[v] = i; });
+    var NX = X.length, NY = Y.length;
+    var obstacles = this.obstacles;
+
+    function inside(x, y) {
+      for (var i = 0; i < obstacles.length; i++) {
+        var o = obstacles[i];
+        if (x > o.x1 + 0.5 && x < o.x2 - 0.5 && y > o.y1 + 0.5 && y < o.y2 - 0.5) return true;
+      }
+      return false;
+    }
+    var blockedPoint = new Uint8Array(NX * NY);
+    for (var i = 0; i < NX; i++) for (var j = 0; j < NY; j++) if (inside(X[i], Y[j])) blockedPoint[j * NX + i] = 1;
+    function segBlocked(i, j, d) {
+      var ni = i + DIRS[d][0], nj = j + DIRS[d][1];
+      if (ni < 0 || nj < 0 || ni >= NX || nj >= NY) return true;
+      if (blockedPoint[nj * NX + ni]) return true;
+      return inside((X[i] + X[ni]) / 2, (Y[j] + Y[nj]) / 2);
+    }
+    function key(i, j) { return j * NX + i; }
+    var goalAt = {};
+    goals.forEach(function (g) { goalAt[key(xi[Math.round(g.stub.x * 2) / 2], yi[Math.round(g.stub.y * 2) / 2])] = g; });
+
+    var heap = new Heap();
+    var best = new Float64Array(NX * NY * 4).fill(Infinity);
+    var prev = new Int32Array(NX * NY * 4).fill(-1);
+    function hcost(i, j) {
+      var m = Infinity;
+      goals.forEach(function (g) { m = Math.min(m, Math.abs(X[i] - g.stub.x) + Math.abs(Y[j] - g.stub.y)); });
+      return m;
+    }
+    starts.forEach(function (s, si) {
+      var i = xi[Math.round(s.stub.x * 2) / 2], j = yi[Math.round(s.stub.y * 2) / 2];
+      var st = key(i, j) * 4 + s.dir;
+      var c = s.cost + inflate;
+      if (c < best[st]) { best[st] = c; prev[st] = -2 - si; heap.push(st, c + hcost(i, j)); }
+    });
+    var found = -1, foundGoal = null, bestTotal = Infinity;
+    var used = this.used;
+    while (heap.size()) {
+      var top = heap.pop();
+      var st = top.v;
+      var g0 = best[st];
+      if (top.p - hcost((st >> 2) % NX, Math.floor((st >> 2) / NX)) > g0 + 1e-6) continue;
+      if (g0 >= bestTotal) break;
+      var cell = st >> 2, dir = st & 3;
+      var ci = cell % NX, cj = Math.floor(cell / NX);
+      var goal = goalAt[cell];
+      if (goal) {
+        var total = g0 + goal.cost + inflate + (dir === goal.dir ? 0 : METRICS.bendCost * (dir === (goal.dir + 2) % 4 ? 2 : 1));
+        if (total < bestTotal) { bestTotal = total; found = st; foundGoal = goal; }
+      }
+      for (var d = 0; d < 4; d++) {
+        if (d === (dir + 2) % 4) continue;
+        if (segBlocked(ci, cj, d)) continue;
+        var ni = ci + DIRS[d][0], nj = cj + DIRS[d][1];
+        var len = Math.abs(X[ni] - X[ci]) + Math.abs(Y[nj] - Y[cj]);
+        var sk = d % 2 === 0 ? "v" + X[ci] + ":" + Math.min(Y[cj], Y[nj]) : "h" + Y[cj] + ":" + Math.min(X[ci], X[ni]);
+        var reuse = used[sk] && used[sk] !== edge.from.id + ">" && used[sk] !== ">" + edge.to.id ? METRICS.reuseCost * len : 0;
+        var c2 = g0 + len + reuse + (d === dir ? 0 : METRICS.bendCost);
+        var ns = key(ni, nj) * 4 + d;
+        if (c2 < best[ns]) { best[ns] = c2; prev[ns] = st; heap.push(ns, c2 + hcost(ni, nj)); }
+      }
+    }
+    if (found < 0) {
+      var a = starts[0], b = goals[0];
+      return [a.port, a.stub, { x: b.stub.x, y: a.stub.y }, b.stub, b.port];
+    }
+    var cells = [];
+    var cursor = found, startIndex = 0;
+    while (cursor >= 0) { cells.push(cursor); var p = prev[cursor]; if (p < -1) { startIndex = -2 - p; break; } cursor = p; }
+    cells.reverse();
+    var pts = [starts[startIndex].port];
+    cells.forEach(function (s2) { var c3 = s2 >> 2; pts.push({ x: X[c3 % NX], y: Y[Math.floor(c3 / NX)] }); });
+    pts.push(foundGoal.port);
+    pts = simplify(pts);
+    // Record what this connector occupies so later ones prefer free channels.
+    for (var k = 1; k < pts.length; k++) {
+      var a2 = pts[k - 1], b2 = pts[k];
+      markUsed(used, a2, b2, X, Y, edge);
+    }
+    edge.fromPort = starts[startIndex];
+    edge.toPort = foundGoal;
+    return pts;
+  };
+
+  function markUsed(used, a, b, X, Y, edge) {
+    var tag = edge.from.id + ">" + edge.to.id;
+    if (a.x === b.x) {
+      var lo = Math.min(a.y, b.y), hi = Math.max(a.y, b.y);
+      Y.forEach(function (y) { if (y >= lo && y < hi) used["v" + a.x + ":" + y] = tag; });
+    } else if (a.y === b.y) {
+      var lo2 = Math.min(a.x, b.x), hi2 = Math.max(a.x, b.x);
+      X.forEach(function (x) { if (x >= lo2 && x < hi2) used["h" + a.y + ":" + x] = tag; });
+    }
+  }
+
+  function simplify(pts) {
+    var out = [];
+    pts.forEach(function (p) {
+      var last = out[out.length - 1];
+      if (last && Math.abs(last.x - p.x) < 0.01 && Math.abs(last.y - p.y) < 0.01) return;
+      out.push({ x: p.x, y: p.y });
+      while (out.length >= 3) {
+        var a = out[out.length - 3], b = out[out.length - 2], c = out[out.length - 1];
+        var col = (Math.abs(a.x - b.x) < 0.01 && Math.abs(b.x - c.x) < 0.01) || (Math.abs(a.y - b.y) < 0.01 && Math.abs(b.y - c.y) < 0.01);
+        if (!col) break;
+        out.splice(out.length - 2, 1);
+      }
+    });
+    return out;
+  }
+
+  function Heap() { this.a = []; }
+  Heap.prototype.size = function () { return this.a.length; };
+  Heap.prototype.push = function (v, p) {
+    var a = this.a; a.push({ v: v, p: p });
+    var i = a.length - 1;
+    while (i > 0) { var j = (i - 1) >> 1; if (a[j].p <= a[i].p) break; var t = a[i]; a[i] = a[j]; a[j] = t; i = j; }
+  };
+  Heap.prototype.pop = function () {
+    var a = this.a, top = a[0], last = a.pop();
+    if (a.length) {
+      a[0] = last;
+      var i = 0;
+      for (;;) {
+        var l = 2 * i + 1, r = l + 1, m = i;
+        if (l < a.length && a[l].p < a[m].p) m = l;
+        if (r < a.length && a[r].p < a[m].p) m = r;
+        if (m === i) break;
+        var t = a[i]; a[i] = a[m]; a[m] = t; i = m;
+      }
+    }
+    return top;
+  };
+
+  /* Spread connectors that ended up on the same line so each stays readable. */
+  function nudge(edges) {
+    var segs = [];
+    edges.forEach(function (e) {
+      for (var k = 2; k < e.points.length - 1; k++) {
+        var a = e.points[k - 1], b = e.points[k];
+        var vertical = Math.abs(a.x - b.x) < 0.01;
+        segs.push({ e: e, k: k, vertical: vertical, at: vertical ? a.x : a.y, lo: vertical ? Math.min(a.y, b.y) : Math.min(a.x, b.x), hi: vertical ? Math.max(a.y, b.y) : Math.max(a.x, b.x) });
+      }
+    });
+    var groups = {};
+    segs.forEach(function (s) { var key = (s.vertical ? "v" : "h") + Math.round(s.at); (groups[key] = groups[key] || []).push(s); });
+    Object.keys(groups).forEach(function (key) {
+      var list = groups[key];
+      if (list.length < 2) return;
+      var clusters = [];
+      list.sort(function (a, b) { return a.lo - b.lo; }).forEach(function (s) {
+        var c = clusters.filter(function (cl) { return cl.hi > s.lo + 1 && cl.items.every(function (it) { return !shareEnd(it.e, s.e); }); })[0];
+        if (c) { c.items.push(s); c.hi = Math.max(c.hi, s.hi); } else clusters.push({ items: [s], hi: s.hi });
+      });
+      clusters.forEach(function (cl) {
+        var unique = [];
+        cl.items.forEach(function (s) { if (unique.indexOf(s.e) < 0) unique.push(s.e); });
+        if (unique.length < 2) return;
+        cl.items.forEach(function (s) {
+          var off = (unique.indexOf(s.e) - (unique.length - 1) / 2) * 6;
+          var a = s.e.points[s.k - 1], b = s.e.points[s.k];
+          if (s.vertical) { a.x += off; b.x += off; } else { a.y += off; b.y += off; }
+        });
+      });
+    });
+  }
+
+  function shareEnd(a, b) { return a.from === b.from || a.to === b.to; }
+
+  function roundedPath(pts, radius) {
+    if (!pts.length) return "";
+    var d = "M" + pts[0].x.toFixed(1) + "," + pts[0].y.toFixed(1);
+    for (var i = 1; i < pts.length - 1; i++) {
+      var p = pts[i], a = pts[i - 1], b = pts[i + 1];
+      var r = Math.min(radius, dist(a, p) / 2, dist(p, b) / 2);
+      var p1 = toward(p, a, r), p2 = toward(p, b, r);
+      d += " L" + p1.x.toFixed(1) + "," + p1.y.toFixed(1) + " Q" + p.x.toFixed(1) + "," + p.y.toFixed(1) + " " + p2.x.toFixed(1) + "," + p2.y.toFixed(1);
+    }
+    var last = pts[pts.length - 1];
+    return d + " L" + last.x.toFixed(1) + "," + last.y.toFixed(1);
+  }
+  function dist(a, b) { return Math.abs(a.x - b.x) + Math.abs(a.y - b.y); }
+  function toward(p, q, r) { var d = dist(p, q) || 1; return { x: p.x + (q.x - p.x) * r / d, y: p.y + (q.y - p.y) * r / d }; }
+
+  /* ------------------------------------------------------------------ edge labels */
+
+  function placeLabels(model) {
+    var boxes = model.nodes.map(function (n) { return { x1: n.x - n.w / 2 - 2, y1: n.y - n.h / 2 - 2, x2: n.x + n.w / 2 + 2, y2: n.y + n.h / 2 + 2 }; });
+    model.edges.forEach(function (e) {
+      if (!e.label || !e.points) return;
+      var lines = wrap(e.label, model.fonts.edge, 150);
+      var w = widest(lines, model.fonts.edge) + 10, hh = lines.length * 12 + 5;
+      var segs = [];
+      for (var k = 1; k < e.points.length; k++) segs.push({ a: e.points[k - 1], b: e.points[k], k: k });
+      var nearStart = e.from.shape === "diamond" || e.cfg.labelAt === "start";
+      var order = nearStart ? segs : segs.slice().sort(function (s, t) { return dist(t.a, t.b) - dist(s.a, s.b); });
+      var placed = null;
+      for (var i = 0; i < order.length && !placed; i++) {
+        var s = order[i], len = dist(s.a, s.b);
+        var vertical = Math.abs(s.a.x - s.b.x) < 0.01;
+        var candidates = [];
+        if (nearStart && i === 0 && len < 26) continue;
+        [0.5, 0.3, 0.7].forEach(function (t) {
+          if (nearStart) t = Math.min(0.5, (Math.min(len, 60) / 2 + 6) / Math.max(len, 1));
+          var cx = s.a.x + (s.b.x - s.a.x) * t, cy = s.a.y + (s.b.y - s.a.y) * t;
+          if (vertical) { candidates.push({ x: cx + 6, y: cy - hh / 2 }); candidates.push({ x: cx - 6 - w, y: cy - hh / 2 }); }
+          else { candidates.push({ x: cx - w / 2, y: cy - hh - 3 }); candidates.push({ x: cx - w / 2, y: cy + 3 }); }
+        });
+        for (var c = 0; c < candidates.length; c++) {
+          var box = { x1: candidates[c].x, y1: candidates[c].y, x2: candidates[c].x + w, y2: candidates[c].y + hh };
+          if (!boxes.some(function (b) { return box.x1 < b.x2 && box.x2 > b.x1 && box.y1 < b.y2 && box.y2 > b.y1; })) { placed = box; break; }
+        }
+      }
+      if (!placed) {
+        var mid = segs[Math.floor(segs.length / 2)];
+        var mx = (mid.a.x + mid.b.x) / 2, my = (mid.a.y + mid.b.y) / 2;
+        placed = { x1: mx - w / 2, y1: my - hh / 2, x2: mx + w / 2, y2: my + hh / 2 };
+      }
+      boxes.push(placed);
+      e.labelBox = placed;
+      e.labelLines = lines;
+    });
+  }
+
+  /* ------------------------------------------------------------------ drawing */
+
+  function iconInto(parent, name, x, y, size, cls) {
+    var paths = root.FlowStormIcons && root.FlowStormIcons[name];
+    if (!paths) return null;
+    var g = el("svg", { x: x, y: y, width: size, height: size, viewBox: "0 0 24 24", "class": cls || "fs-icon", "aria-hidden": "true" }, parent);
+    g.innerHTML = paths;
+    return g;
+  }
+
+  function iconHtml(name, cls) {
+    var paths = root.FlowStormIcons && root.FlowStormIcons[name];
+    if (!paths) return "";
+    return '<svg class="' + (cls || "fs-icon") + '" viewBox="0 0 24 24" aria-hidden="true">' + paths + "</svg>";
+  }
+
+  function drawChart(model, svg) {
+    var uid = model.uid;
+    var defs = el("defs", null, svg);
+    var marker = el("marker", { id: uid + "-arrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse", markerUnits: "userSpaceOnUse" }, defs);
+    el("path", { d: "M0,0.6 L10,5 L0,9.4 Z", fill: "context-stroke" }, marker);
+    var grad = el("linearGradient", { id: uid + "-panel", x1: 0, y1: 0, x2: 0.55, y2: 1 }, defs);
+    el("stop", { offset: "0", "class": "fs-panel-stop-a" }, grad);
+    el("stop", { offset: "1", "class": "fs-panel-stop-b" }, grad);
+    var glow = el("filter", { id: uid + "-glow", x: "-20%", y: "-40%", width: "140%", height: "180%" }, defs);
+    el("feGaussianBlur", { stdDeviation: 4, result: "b" }, glow);
+    var merge = el("feMerge", null, glow);
+    el("feMergeNode", { "in": "b" }, merge);
+    el("feMergeNode", { "in": "SourceGraphic" }, merge);
+
+    var layerGroups = el("g", { "class": "fs-groups" }, svg);
+    var layerEdges = el("g", { "class": "fs-edges" }, svg);
+    var layerLabels = el("g", { "class": "fs-edge-labels" }, svg);
+    var layerNodes = el("g", { "class": "fs-nodes" }, svg);
+
+    model.visibleGroups.forEach(function (g) {
+      if (!g.frame) return;
+      var gg = el("g", { "class": "fs-group fs-tone-" + g.tone, "data-group": g.id }, layerGroups);
+      el("rect", { x: g.x, y: g.y, width: g.w, height: g.h, rx: 10, "class": "fs-group-panel", fill: "url(#" + uid + "-panel)" }, gg);
+      if (g.label) {
+        el("rect", { x: g.x, y: g.y + 12, width: 2, height: 18, "class": "fs-group-stripe" }, gg);
+        var tx = g.x + 16;
+        if (g.icon && iconInto(gg, g.icon, tx, g.y + 12, 18, "fs-icon fs-group-icon")) tx += 26;
+        var t = el("text", { x: tx, y: g.y + 27, "class": "fs-group-title" }, gg);
+        t.textContent = g.label;
+        el("line", { x1: g.x + 14, x2: g.x + g.w - 14, y1: g.y + METRICS.groupTitle - 4, y2: g.y + METRICS.groupTitle - 4, "class": "fs-group-rule" }, gg);
+      }
+    });
+
+    model.edges.forEach(function (e) {
+      if (!e.points) return;
+      var cls = "fs-edge fs-edge-" + e.kind + (e.tone ? " fs-tone-" + e.tone + " fs-edge-toned" : "");
+      var gEdge = el("g", { "class": cls, "data-edge": e.id }, layerEdges);
+      var d = roundedPath(e.points, 7);
+      el("path", { d: d, "class": "fs-edge-hit" }, gEdge);
+      var line = el("path", { d: d, "class": "fs-edge-line", "marker-end": "url(#" + uid + "-arrow)" }, gEdge);
+      if (e.cfg.both) line.setAttribute("marker-start", "url(#" + uid + "-arrow)");
+      e.el = gEdge;
+      if (e.labelBox) {
+        var lg = el("g", { "class": "fs-edge-label fs-edge-label-" + e.kind + (e.tone ? " fs-tone-" + e.tone : ""), "data-edge": e.id }, layerLabels);
+        var b = e.labelBox;
+        el("rect", { x: b.x1, y: b.y1, width: b.x2 - b.x1, height: b.y2 - b.y1, rx: 2 }, lg);
+        e.labelLines.forEach(function (ln, i) {
+          var t2 = el("text", { x: (b.x1 + b.x2) / 2, y: b.y1 + 11 + i * 12, "text-anchor": "middle" }, lg);
+          t2.textContent = ln;
+        });
+        e.labelEl = lg;
+      }
+    });
+
+    model.nodes.forEach(function (n) {
+      var g = el("g", {
+        "class": "fs-node fs-shape-" + n.shape + " fs-kind-" + n.kind + " fs-tone-" + n.tone,
+        "data-node": n.id, tabindex: n.shape === "bar" ? -1 : 0, role: "button", "aria-pressed": "false",
+        "aria-label": (n.label || KINDS[n.kind].label) + (n.sub ? ". " + n.sub : "")
+      }, layerNodes);
+      var x = n.x - n.w / 2, y = n.y - n.h / 2;
+      if (n.shape === "diamond") {
+        el("path", { d: "M" + n.x + "," + y + " L" + (x + n.w) + "," + n.y + " L" + n.x + "," + (y + n.h) + " L" + x + "," + n.y + " Z", "class": "fs-node-body" }, g);
+      } else if (n.shape === "bar") {
+        el("rect", { x: x, y: y, width: n.w, height: n.h, rx: 2, "class": "fs-node-body" }, g);
+      } else if (n.shape === "doc") {
+        var fold = 10;
+        el("path", { d: "M" + x + "," + y + " H" + (x + n.w - fold) + " L" + (x + n.w) + "," + (y + fold) + " V" + (y + n.h) + " H" + x + " Z", "class": "fs-node-body" }, g);
+        el("path", { d: "M" + (x + n.w - fold) + "," + y + " V" + (y + fold) + " H" + (x + n.w), "class": "fs-node-fold" }, g);
+      } else {
+        el("rect", { x: x, y: y, width: n.w, height: n.h, rx: n.shape === "pill" ? n.h / 2 : (n.shape === "note" ? 4 : 5), "class": "fs-node-body" }, g);
+        if (n.shape === "store") el("path", { d: "M" + (x + 6) + "," + (y + 5) + " H" + (x + n.w - 6), "class": "fs-node-fold" }, g);
+      }
+      if (n.shape === "bar") { n.el = g; return; }
+      var hasIcon = n.icon && root.FlowStormIcons && root.FlowStormIcons[n.icon];
+      if (n.shape === "note") {
+        var ty = y + 18;
+        if (hasIcon) iconInto(g, n.icon, x + 10, y + 7, 15, "fs-icon fs-node-icon");
+        var left = x + 12 + (hasIcon ? 22 : 0);
+        n.titleLines.forEach(function (l) { var t = el("text", { x: left, y: ty, "class": "fs-node-title" }, g); t.textContent = l; ty += 15; });
+        ty += 2;
+        n.subLines.forEach(function (l) { var t = el("text", { x: left, y: ty, "class": "fs-node-sub" }, g); t.textContent = l; ty += 13; });
+        n.el = g; return;
+      }
+      var block = n.titleLines.length * 15 + (n.subLines.length ? 3 + n.subLines.length * 13 : 0);
+      var top = n.y - block / 2 + 11;
+      var center = n.x, anchor = "middle";
+      if (hasIcon && n.shape !== "diamond") {
+        var ix = x + (n.shape === "pill" ? 14 : 11);
+        iconInto(g, n.icon, ix, n.y - 9, 18, "fs-icon fs-node-icon");
+        center = (ix + 24 + x + n.w - 10) / 2;
+      }
+      n.titleLines.forEach(function (l, i) { var t = el("text", { x: center, y: top + i * 15, "text-anchor": anchor, "class": "fs-node-title" }, g); t.textContent = l; });
+      var sy = top + n.titleLines.length * 15 + 2;
+      n.subLines.forEach(function (l, i) { var t = el("text", { x: center, y: sy + i * 13, "text-anchor": anchor, "class": "fs-node-sub" }, g); t.textContent = l; });
+      n.el = g;
+    });
+  }
+
+  /* ------------------------------------------------------------------ legend and outline */
+
+  function buildLegend(model, container) {
+    var cfg = model.config.legend || {};
+    if (cfg === false) return;
+    var labels = cfg.labels || {};
+    var kindsUsed = [], edgesUsed = [], domainsUsed = [];
+    model.nodes.forEach(function (n) { if (kindsUsed.indexOf(n.kind) < 0) kindsUsed.push(n.kind); });
+    model.edges.forEach(function (e) { if (edgesUsed.indexOf(e.kind) < 0) edgesUsed.push(e.kind); });
+    var domains = model.config.domains || {};
+    Object.keys(domains).forEach(function (d) {
+      var used = model.nodes.some(function (n) { return n.cfg.domain === d; }) || model.groups.some(function (g) { return g.cfg.domain === d || g.cfg.tone === d; });
+      if (used) domainsUsed.push(d);
+    });
+    var wrapEl = h("div", { className: "fs-legend", role: "list", "aria-label": "Legend" }, container);
+    function section(title) {
+      var s = h("div", { className: "fs-legend-section", role: "listitem" }, wrapEl);
+      h("div", { className: "fs-legend-title" }, s, title);
+      return h("ul", { className: "fs-legend-items" }, s);
+    }
+    var shapes = section(cfg.shapesTitle || "Shapes");
+    Object.keys(KINDS).filter(function (k) { return kindsUsed.indexOf(k) >= 0; }).forEach(function (k) {
+      var li = h("li", null, shapes);
+      var sample = model.nodes.filter(function (n) { return n.kind === k; })[0];
+      li.innerHTML = glyphNode(KINDS[k].shape, sample ? sample.tone : (DEFAULT_TONE_FOR_KIND[k] || "frost")) + "<span>" + escapeHtml(labels[k] || KINDS[k].label) + "</span>";
+    });
+    var lines = section(cfg.edgesTitle || "Connectors");
+    Object.keys(EDGE_KINDS).filter(function (k) { return edgesUsed.indexOf(k) >= 0; }).forEach(function (k) {
+      var li = h("li", null, lines);
+      li.innerHTML = '<svg class="fs-legend-glyph" viewBox="0 0 34 12" aria-hidden="true"><g class="fs-edge fs-edge-' + k + '"><path class="fs-edge-line" d="M2,6 H26"/><path class="fs-legend-arrow" d="M25,2.5 L32,6 L25,9.5 Z"/></g></svg><span>' + escapeHtml(labels[k] || EDGE_KINDS[k].label) + "</span>";
+    });
+    if (domainsUsed.length) {
+      var dom = section(cfg.domainsTitle || "Domains");
+      domainsUsed.forEach(function (d) {
+        var li = h("li", null, dom);
+        li.innerHTML = glyphNode("rect", domains[d].tone || "frost") + "<span>" + escapeHtml(domains[d].label || d) + (domains[d].description ? ' <em>' + escapeHtml(domains[d].description) + "</em>" : "") + "</span>";
+      });
+    }
+  }
+
+  function glyphNode(shape, tone) {
+    var body;
+    if (shape === "diamond") body = '<path class="fs-node-body" d="M17,1 L31,7 L17,13 L3,7 Z"/>';
+    else if (shape === "bar") body = '<rect class="fs-node-body" x="3" y="5" width="28" height="4" rx="1"/>';
+    else if (shape === "pill") body = '<rect class="fs-node-body" x="2" y="2" width="30" height="10" rx="5"/>';
+    else if (shape === "doc") body = '<path class="fs-node-body" d="M3,2 H25 L31,6 V12 H3 Z"/>';
+    else if (shape === "note") body = '<rect class="fs-node-body" x="2" y="2" width="30" height="10" rx="2"/>';
+    else body = '<rect class="fs-node-body" x="2" y="2" width="30" height="10" rx="2"/>';
+    return '<svg class="fs-legend-glyph" viewBox="0 0 34 14" aria-hidden="true"><g class="fs-node fs-shape-' + shape + " fs-tone-" + tone + '">' + body + "</g></svg>";
+  }
+
+  function buildOutline(model, container) {
+    var details = h("details", { className: "fs-outline" }, container);
+    h("summary", null, details, "Read this flow as text");
+    model.groups.forEach(function (g) {
+      if (!g.nodes.length) return;
+      if (g.label) h("h4", null, details, g.label);
+      var ol = h("ol", null, details);
+      g.nodes.forEach(function (n) {
+        if (n.shape === "bar") return;
+        var li = h("li", null, ol);
+        li.innerHTML = "<strong>" + escapeHtml(n.label) + "</strong>" + (n.sub ? ", " + escapeHtml(n.sub) : "");
+        var outs = n.outs.filter(function (e) { return e.to.shape !== "bar"; }).concat(
+          n.outs.filter(function (e) { return e.to.shape === "bar"; }).reduce(function (acc, e) { return acc.concat(e.to.outs); }, []));
+        if (outs.length) {
+          var ul = h("ul", null, li);
+          outs.forEach(function (e) {
+            h("li", null, ul, (e.label ? e.label + ": " : "") + EDGE_KINDS[e.kind].label.toLowerCase() + " to " + (e.to.label || e.to.id));
+          });
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------ instance */
+
+  var counter = 0;
+
+  function FlowChart(host, config, options) {
+    this.host = host;
+    this.options = options || {};
+    this.uid = "fs" + (++counter);
+    this.selected = null;
+    this.render(config);
+  }
+
+  FlowChart.prototype.render = function (config) {
+    var self = this;
+    this.stop();
+    this.host.innerHTML = "";
+    this.host.classList.add("fs-root");
+    this.config = config;
+    var report = validate(config);
+    this.report = report;
+    if (report.errors.length) {
+      var box = h("div", { className: "fs-error", role: "alert" }, this.host);
+      h("strong", null, box, "This flow config has problems:");
+      var ul = h("ul", null, box);
+      report.errors.forEach(function (m) { h("li", null, ul).innerHTML = inline(m); });
+      if (this.options.onReport) this.options.onReport(report);
+      return;
+    }
+    var cs = getComputedStyle(this.host);
+    var sans = cs.getPropertyValue("--cortex-font-sans").trim() || "ui-sans-serif, system-ui, sans-serif";
+    var mono = cs.getPropertyValue("--cortex-font-mono").trim() || "ui-monospace, Menlo, Consolas, monospace";
+    var display = cs.getPropertyValue("--cortex-font-display").trim() || "Almendra, Georgia, serif";
+    var model = buildModel(config, {
+      title: "500 12.5px " + sans, sub: "10.5px " + mono, edge: "10px " + mono, group: "17px " + display
+    });
+    model.uid = this.uid;
+    this.model = model;
+    sizeNodes(model);
+    model.groups.forEach(function (g) { if (g.nodes.length) layoutGroup(g, model); });
+    layoutCanvas(model);
+    var router = new Router(model);
+    var order = model.edges.slice().sort(function (a, b) {
+      var w = function (e) { return (e.internal ? 0 : 2) + (e.soft ? 1 : 0) + (e.isBack ? 1 : 0); };
+      return w(a) - w(b) || dist(a.from, a.to) - dist(b.from, b.to);
+    });
+    order.forEach(function (e) { e.points = router.route(e); });
+    nudge(model.edges);
+    placeLabels(model);
+
+    // Page chrome around the chart.
+    if (config.title && this.options.header !== false) {
+      var head = h("header", { className: "fs-header" }, this.host);
+      if (config.eyebrow) h("div", { className: "fs-eyebrow" }, head, config.eyebrow);
+      var h1 = h(this.options.headingLevel || "h2", { className: "fs-title" }, head);
+      h1.innerHTML = inline(config.title);
+      if (config.lead) { var lead = h("div", { className: "fs-lead" }, head); lead.innerHTML = markdown(config.lead); }
+    }
+    var layout = h("div", { className: "fs-layout" }, this.host);
+    var main = h("div", { className: "fs-main" }, layout);
+    this.toolbar = h("div", { className: "fs-toolbar", role: "toolbar", "aria-label": "Chart controls" }, main);
+    this.caption = h("div", { className: "fs-caption", "aria-live": "polite", hidden: true }, main);
+    var figure = h("figure", { className: "fs-figure" }, main);
+    this.viewport = h("div", { className: "fs-viewport" }, figure);
+    var svg = el("svg", { "class": "fs-svg", role: "group", "aria-label": config.ariaLabel || config.title || "Flowchart", xmlns: SVGNS }, this.viewport);
+    this.svg = svg;
+    drawChart(model, svg);
+    if (config.caption) { var fc = h("figcaption", { className: "fs-figcaption" }, figure); fc.innerHTML = inline(config.caption); }
+    var aside = h("aside", { className: "fs-details", "aria-live": "polite" }, layout);
+    this.details = aside;
+    var below = h("div", { className: "fs-below" }, main);
+    buildLegend(model, below);
+    if (this.options.outline !== false) buildOutline(model, below);
+
+    this.view = { x: 0, y: 0, w: model.width, h: model.height };
+    this.fit();
+    this.buildToolbar();
+    this.bind();
+    var first = (config.select && model.nodeById[config.select]) || model.nodes.filter(function (n) { return n.kind === "start"; })[0] || model.nodes[0];
+    this.select(first.id, { quiet: true });
+    if (this.options.onReport) this.options.onReport(report);
+    if (this.options.onRender) this.options.onRender(this);
+    if (config.autoplay && config.scenarios && config.scenarios.length && !prefersReducedMotion()) this.play();
+  };
+
+  FlowChart.prototype.buildToolbar = function () {
+    var self = this, bar = this.toolbar, cfg = this.config;
+    function button(label, icon, onClick, variant, extra) {
+      var b = h("button", Object.assign({ type: "button", className: "cortex-button fs-button", "data-variant": variant || "quiet", "data-size": "small", "data-compact": true }, extra || {}), bar);
+      var face = h("span", { className: "cortex-button__face" }, b);
+      if (icon) face.innerHTML = iconHtml(icon, "fs-icon");
+      if (label) h("span", null, face, label);
+      b.addEventListener("click", onClick);
+      return b;
+    }
+    var scenarios = cfg.scenarios || [];
+    if (scenarios.length) {
+      var group = h("div", { className: "fs-segment", role: "radiogroup", "aria-label": "Scenario" }, bar);
+      this.scenarioButtons = scenarios.map(function (s, i) {
+        var b = h("button", { type: "button", role: "radio", "aria-checked": i === 0 ? "true" : "false", className: "fs-segment-option", title: s.description || "" }, group, s.label || "Scenario " + (i + 1));
+        b.addEventListener("click", function () { self.useScenario(i); });
+        return b;
+      });
+      this.scenarioIndex = 0;
+      this.playButton = button("Play", "play", function () { self.playing ? self.pause() : self.play(); }, "primary");
+      button("", "step-back", function () { self.step(-1); }, "quiet", { "aria-label": "Previous step", title: "Previous step" });
+      button("", "step-forward", function () { self.step(1); }, "quiet", { "aria-label": "Next step", title: "Next step" });
+      button("", "rotate-ccw", function () { self.restart(); }, "quiet", { "aria-label": "Restart scenario", title: "Restart scenario" });
+      this.counter = h("span", { className: "fs-counter", "aria-live": "off" }, bar, "");
+    }
+    h("span", { className: "fs-toolbar-spacer" }, bar);
+    button("", "zoom-in", function () { self.zoom(1 / 1.25); }, "quiet", { "aria-label": "Zoom in", title: "Zoom in" });
+    button("", "zoom-out", function () { self.zoom(1.25); }, "quiet", { "aria-label": "Zoom out", title: "Zoom out" });
+    button("Fit", "scan", function () { self.fit(); }, "quiet", { title: "Fit the whole chart" });
+    if (this.host.requestFullscreen) button("", "maximize", function () { self.fullscreen(); }, "quiet", { "aria-label": "Full screen", title: "Full screen" });
+    if (this.options.toolbarExtra) this.options.toolbarExtra(bar, button);
+  };
+
+  /* Viewport: fit, zoom, pan. */
+  FlowChart.prototype.applyView = function () {
+    var v = this.view;
+    this.svg.setAttribute("viewBox", v.x.toFixed(1) + " " + v.y.toFixed(1) + " " + v.w.toFixed(1) + " " + v.h.toFixed(1));
+    this.viewport.classList.toggle("fs-zoomed", v.w < this.model.width - 1 || v.h < this.model.height - 1);
+  };
+  FlowChart.prototype.fit = function () {
+    var m = this.model;
+    this.view = { x: 0, y: 0, w: m.width, h: m.height };
+    var box = this.viewport.getBoundingClientRect();
+    var scale = Math.min(this.config.maxScale || 1.15, (box.width || m.width) / m.width);
+    if (this.host.matches(":fullscreen")) scale = Math.min(scale, ((root.innerHeight || 900) - 120) / m.height);
+    this.viewport.style.height = Math.round(m.height * scale) + "px";
+    this.applyView();
+  };
+  FlowChart.prototype.zoom = function (factor, cx, cy) {
+    var v = this.view, m = this.model;
+    var nw = clamp(v.w * factor, m.width / 8, m.width * 1.05);
+    var nh = nw * (v.h / v.w);
+    if (cx === undefined) { cx = v.x + v.w / 2; cy = v.y + v.h / 2; }
+    v.x = cx - (cx - v.x) * (nw / v.w);
+    v.y = cy - (cy - v.y) * (nh / v.h);
+    v.w = nw; v.h = nh;
+    this.applyView();
+  };
+  FlowChart.prototype.centerOn = function (n) {
+    var v = this.view, m = this.model;
+    if (v.w >= m.width - 1 && v.h >= m.height - 1) return;
+    v.x = clamp(n.x - v.w / 2, -v.w * 0.25, m.width - v.w * 0.75);
+    v.y = clamp(n.y - v.h / 2, -v.h * 0.25, m.height - v.h * 0.75);
+    this.applyView();
+  };
+  FlowChart.prototype.fullscreen = function () {
+    var self = this;
+    if (document.fullscreenElement) document.exitFullscreen();
+    else this.host.requestFullscreen().then(function () { setTimeout(function () { self.fit(); }, 60); });
+  };
+
+  FlowChart.prototype.bind = function () {
+    var self = this, svg = this.svg, model = this.model;
+    model.nodes.forEach(function (n) {
+      if (!n.el || n.shape === "bar") return;
+      n.el.addEventListener("click", function (ev) { if (!self.dragged) { self.pause(); self.select(n.id); } ev.stopPropagation(); });
+      n.el.addEventListener("keydown", function (ev) { self.onKey(ev, n); });
+    });
+    model.edges.forEach(function (e) {
+      if (!e.el) return;
+      var show = function () { self.hoverEdge(e, true); }, hide = function () { self.hoverEdge(e, false); };
+      e.el.addEventListener("mouseenter", show); e.el.addEventListener("mouseleave", hide);
+      if (e.labelEl) { e.labelEl.addEventListener("mouseenter", show); e.labelEl.addEventListener("mouseleave", hide); }
+      e.el.addEventListener("click", function () { self.selectEdge(e); });
+    });
+    var drag = null;
+    this.viewport.addEventListener("pointerdown", function (ev) {
+      if (!self.viewport.classList.contains("fs-zoomed") || ev.button !== 0) return;
+      drag = { x: ev.clientX, y: ev.clientY, vx: self.view.x, vy: self.view.y, moved: false };
+      self.dragged = false;
+    });
+    root.addEventListener("pointermove", this._move = function (ev) {
+      if (!drag) return;
+      var box = self.viewport.getBoundingClientRect();
+      var k = self.view.w / box.width;
+      var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) { drag.moved = true; self.dragged = true; self.viewport.classList.add("fs-panning"); }
+      if (!drag.moved) return;
+      self.view.x = drag.vx - dx * k;
+      self.view.y = drag.vy - dy * k;
+      self.applyView();
+    });
+    root.addEventListener("pointerup", this._up = function () {
+      if (!drag) return;
+      drag = null;
+      self.viewport.classList.remove("fs-panning");
+      setTimeout(function () { self.dragged = false; }, 0);
+    });
+    this.viewport.addEventListener("wheel", function (ev) {
+      if (!ev.ctrlKey && !ev.metaKey) return;
+      ev.preventDefault();
+      var box = self.viewport.getBoundingClientRect();
+      var cx = self.view.x + (ev.clientX - box.left) / box.width * self.view.w;
+      var cy = self.view.y + (ev.clientY - box.top) / box.height * self.view.h;
+      self.zoom(ev.deltaY > 0 ? 1.12 : 1 / 1.12, cx, cy);
+    }, { passive: false });
+    root.addEventListener("resize", this._resize = function () {
+      clearTimeout(self._rt);
+      self._rt = setTimeout(function () { if (!self.viewport.classList.contains("fs-zoomed")) self.fit(); }, 120);
+    });
+  };
+
+  FlowChart.prototype.destroy = function () {
+    this.stop();
+    if (this._move) root.removeEventListener("pointermove", this._move);
+    if (this._up) root.removeEventListener("pointerup", this._up);
+    if (this._resize) root.removeEventListener("resize", this._resize);
+    this.host.innerHTML = "";
+  };
+
+  FlowChart.prototype.onKey = function (ev, n) {
+    var target = null;
+    var LR = n.group.LR;
+    var next = n.outs.filter(function (e) { return !e.soft; }).map(function (e) { return e.to; });
+    var prev = n.ins.filter(function (e) { return !e.soft; }).map(function (e) { return e.from; });
+    function skipBars(list, forward) {
+      var out = [];
+      list.forEach(function (m) {
+        if (m.shape !== "bar") { out.push(m); return; }
+        (forward ? m.outs.map(function (e) { return e.to; }) : m.ins.map(function (e) { return e.from; })).forEach(function (k) { out.push(k); });
+      });
+      return out;
+    }
+    if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); this.pause(); this.select(n.id); return; }
+    if (ev.key === (LR ? "ArrowRight" : "ArrowDown")) target = skipBars(next, true)[0];
+    if (ev.key === (LR ? "ArrowLeft" : "ArrowUp")) target = skipBars(prev, false)[0];
+    if (ev.key === (LR ? "ArrowDown" : "ArrowRight") || ev.key === (LR ? "ArrowUp" : "ArrowLeft")) {
+      var dir = ev.key === "ArrowRight" || ev.key === "ArrowDown" ? 1 : -1;
+      var peers = n.group.nodes.filter(function (m) { return m.rank === n.rank && m.shape !== "bar"; }).sort(function (a, b) { return LR ? a.y - b.y : a.x - b.x; });
+      target = peers[peers.indexOf(n) + dir];
+    }
+    if (target) { ev.preventDefault(); this.pause(); this.select(target.id); target.el.focus(); }
+  };
+
+  FlowChart.prototype.hoverEdge = function (e, on) {
+    if (e.el) e.el.classList.toggle("is-hover", on);
+    if (e.labelEl) e.labelEl.classList.toggle("is-hover", on);
+  };
+
+  FlowChart.prototype.select = function (id, opts) {
+    var self = this, model = this.model, n = model.nodeById[id];
+    if (!n || n.shape === "bar") return;
+    opts = opts || {};
+    this.selected = n;
+    this.svg.classList.add("has-selection");
+    model.nodes.forEach(function (m) {
+      var on = m === n;
+      m.el.classList.toggle("is-selected", on);
+      m.el.classList.remove("is-related");
+      if (m.shape !== "bar") m.el.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    model.edges.forEach(function (e) {
+      var rel = e.from === n || e.to === n;
+      if (e.el) e.el.classList.toggle("is-related", rel);
+      if (e.labelEl) e.labelEl.classList.toggle("is-related", rel);
+      if (rel) { (e.from === n ? e.to : e.from).el.classList.add("is-related"); }
+    });
+    // Treat a bar next to the selection as a pass-through so its far side lights too.
+    model.edges.forEach(function (e) {
+      if (e.from.shape === "bar" && e.from.el.classList.contains("is-related") && (e.from.ins.some(function (x) { return x.from === n; }))) { if (e.el) e.el.classList.add("is-related"); e.to.el.classList.add("is-related"); }
+      if (e.to.shape === "bar" && e.to.el.classList.contains("is-related") && (e.to.outs.some(function (x) { return x.to === n; }))) { if (e.el) e.el.classList.add("is-related"); e.from.el.classList.add("is-related"); }
+    });
+    this.renderDetails(n);
+    if (!opts.quiet) this.centerOn(n);
+    if (this.options.onSelect) this.options.onSelect(n, this);
+  };
+
+  FlowChart.prototype.selectEdge = function (e) {
+    var d = this.details;
+    d.innerHTML = "";
+    h("div", { className: "fs-details-eyebrow" }, d, EDGE_KINDS[e.kind].label);
+    h("h3", { className: "fs-details-title" }, d, e.label || (e.from.label + " to " + e.to.label));
+    var body = e.cfg.detail || {};
+    if (body.body) h("div", { className: "fs-details-body" }, d).innerHTML = markdown(body.body);
+    this.renderLinks(d, [{ dir: "From", node: e.from }, { dir: "To", node: e.to }]);
+  };
+
+  FlowChart.prototype.renderDetails = function (n) {
+    var self = this, d = this.details, detail = n.cfg.detail || {};
+    d.innerHTML = "";
+    var eyebrow = [n.group.label, detail.kind || KINDS[n.kind].label].filter(Boolean).join(" / ");
+    var eb = h("div", { className: "fs-details-eyebrow fs-tone-" + n.tone }, d);
+    eb.innerHTML = (n.icon ? iconHtml(n.icon, "fs-icon") : "") + "<span>" + escapeHtml(eyebrow) + "</span>";
+    h("h3", { className: "fs-details-title" }, d, detail.title || n.label);
+    if (detail.meta || n.sub) h("div", { className: "fs-details-meta" }, d, detail.meta || n.sub);
+    if (detail.body) h("div", { className: "fs-details-body" }, d).innerHTML = markdown(detail.body);
+    if (detail.fields && detail.fields.length) {
+      var dl = h("dl", { className: "fs-fields" }, d);
+      detail.fields.forEach(function (f) {
+        var pair = Array.isArray(f) ? { label: f[0], value: f[1] } : f;
+        var row = h("div", { className: "fs-field" + (pair.tone ? " fs-tone-" + pair.tone : "") }, dl);
+        h("dt", null, row, pair.label);
+        h("dd", null, row).innerHTML = inline(String(pair.value));
+      });
+    }
+    if (detail.code) h("pre", { className: "fs-code" }, d, Array.isArray(detail.code) ? detail.code.join("\n") : detail.code);
+    var links = [];
+    function hop(e, forward) {
+      var other = forward ? e.to : e.from;
+      if (other.shape === "bar") {
+        (forward ? other.outs : other.ins).forEach(function (x) { links.push({ dir: forward ? "Next" : "From", edge: x, node: forward ? x.to : x.from, via: other }); });
+      } else links.push({ dir: forward ? "Next" : "From", edge: e, node: other });
+    }
+    n.ins.forEach(function (e) { hop(e, false); });
+    n.outs.forEach(function (e) { hop(e, true); });
+    this.renderLinks(d, links);
+    if (detail.source) { var src = h("div", { className: "fs-details-source" }, d); src.innerHTML = "Source: " + inline(detail.source); }
+  };
+
+  FlowChart.prototype.renderLinks = function (d, links) {
+    var self = this;
+    if (!links.length) return;
+    var wrapEl = h("div", { className: "fs-links" }, d);
+    ["From", "Next", "To"].forEach(function (dir) {
+      var list = links.filter(function (l) { return l.dir === dir; });
+      if (!list.length) return;
+      h("div", { className: "fs-links-title" }, wrapEl, dir === "Next" ? "Leads to" : dir === "To" ? "To" : "Comes from");
+      var ul = h("ul", null, wrapEl);
+      list.forEach(function (l) {
+        var li = h("li", null, ul);
+        var b = h("button", { type: "button", className: "fs-link fs-tone-" + l.node.tone }, li);
+        var kind = l.edge ? l.edge : null;
+        b.innerHTML = (kind ? '<span class="fs-link-kind fs-edge-' + kind.kind + '">' + escapeHtml(kind.label || EDGE_KINDS[kind.kind].label) + "</span>" : "") + "<span>" + escapeHtml(l.node.label) + "</span>";
+        b.addEventListener("click", function () { self.pause(); self.select(l.node.id); if (l.node.el) l.node.el.focus({ preventScroll: true }); });
+      });
+    });
+  };
+
+  /* ------------------------------------------------------------------ scenarios */
+
+  FlowChart.prototype.useScenario = function (i) {
+    this.stop();
+    this.scenarioIndex = i;
+    (this.scenarioButtons || []).forEach(function (b, k) { b.setAttribute("aria-checked", k === i ? "true" : "false"); });
+    this.stepIndex = -1;
+    this.clearTrail();
+    this.updateCounter();
+    this.caption.hidden = true;
+  };
+
+  FlowChart.prototype.scenario = function () {
+    return (this.config.scenarios || [])[this.scenarioIndex || 0];
+  };
+
+  FlowChart.prototype.clearTrail = function () {
+    this.model.nodes.forEach(function (n) { if (n.el) n.el.classList.remove("is-visited", "is-current"); });
+    this.model.edges.forEach(function (e) { if (e.el) e.el.classList.remove("is-traversed", "is-current"); if (e.labelEl) e.labelEl.classList.remove("is-traversed"); });
+    this.svg.classList.remove("is-playing");
+  };
+
+  FlowChart.prototype.updateCounter = function () {
+    var s = this.scenario();
+    if (!this.counter || !s) return;
+    this.counter.textContent = (Math.max(0, this.stepIndex) + (this.stepIndex >= 0 ? 1 : 0)) + " / " + s.steps.length;
+  };
+
+  FlowChart.prototype.goTo = function (index) {
+    var s = this.scenario(), model = this.model;
+    if (!s) return;
+    index = clamp(index, 0, s.steps.length - 1);
+    this.clearTrail();
+    this.svg.classList.add("is-playing");
+    var prevNode = null;
+    for (var i = 0; i <= index; i++) {
+      var step = s.steps[i];
+      var id = typeof step === "string" ? step : step.node;
+      var n = model.nodeById[id];
+      n.el.classList.add("is-visited");
+      if (prevNode) {
+        var path = findPath(model, prevNode, n, step.edge);
+        path.forEach(function (e) {
+          e.el.classList.add("is-traversed");
+          if (e.labelEl) e.labelEl.classList.add("is-traversed");
+          if (i === index) e.el.classList.add("is-current");
+          e.from.el.classList.add("is-visited");
+        });
+      }
+      prevNode = n;
+    }
+    var cur = s.steps[index];
+    var node = model.nodeById[typeof cur === "string" ? cur : cur.node];
+    node.el.classList.add("is-current");
+    this.stepIndex = index;
+    this.select(node.id);
+    this.svg.classList.add("is-playing");
+    var text = typeof cur === "string" ? "" : cur.caption || "";
+    this.caption.hidden = !text;
+    this.caption.innerHTML = '<span class="fs-caption-step">' + escapeHtml(s.label || "Scenario") + " · step " + (index + 1) + " of " + s.steps.length + "</span>" + markdown(text);
+    this.updateCounter();
+    return cur;
+  };
+
+  /* Connectors between two scenario steps, passing through parallel bars if needed. */
+  function findPath(model, a, b, edgeId) {
+    if (edgeId) { var named = model.edges.filter(function (e) { return e.id === edgeId; }); if (named.length) return named; }
+    var direct = model.edges.filter(function (e) { return e.from === a && e.to === b; });
+    if (direct.length) return direct.slice(0, 1);
+    var seen = {}, queue = [{ n: a, path: [] }];
+    while (queue.length) {
+      var cur = queue.shift();
+      for (var i = 0; i < cur.n.outs.length; i++) {
+        var e = cur.n.outs[i];
+        if (e.to === b) return cur.path.concat([e]);
+        if (e.to.shape === "bar" && !seen[e.to.id] && cur.path.length < 3) { seen[e.to.id] = true; queue.push({ n: e.to, path: cur.path.concat([e]) }); }
+      }
+    }
+    return [];
+  }
+
+  FlowChart.prototype.play = function () {
+    var self = this, s = this.scenario();
+    if (!s) return;
+    this.playing = true;
+    this.setPlayLabel();
+    if (this.stepIndex === undefined || this.stepIndex < 0 || this.stepIndex >= s.steps.length - 1) this.goTo(0);
+    var tick = function () {
+      var step = s.steps[self.stepIndex];
+      var text = typeof step === "string" ? "" : (step.caption || "");
+      var ms = (step && step.ms) || s.stepMs || self.config.stepMs || clamp(2400 + text.length * 38, 2800, 9000);
+      self.timer = setTimeout(function () {
+        if (!self.playing) return;
+        if (self.stepIndex >= s.steps.length - 1) { self.pause(); return; }
+        self.goTo(self.stepIndex + 1);
+        tick();
+      }, ms);
+    };
+    tick();
+  };
+  FlowChart.prototype.pause = function () {
+    this.playing = false;
+    clearTimeout(this.timer);
+    this.setPlayLabel();
+  };
+  FlowChart.prototype.stop = function () { this.playing = false; clearTimeout(this.timer); };
+  FlowChart.prototype.setPlayLabel = function () {
+    if (!this.playButton) return;
+    this.playButton.querySelector(".cortex-button__face").innerHTML = iconHtml(this.playing ? "pause" : "play", "fs-icon") + "<span>" + (this.playing ? "Pause" : (this.stepIndex >= 0 ? "Resume" : "Play")) + "</span>";
+  };
+  FlowChart.prototype.step = function (delta) {
+    var s = this.scenario();
+    if (!s) return;
+    this.pause();
+    this.goTo((this.stepIndex === undefined || this.stepIndex < 0 ? (delta > 0 ? -1 : 0) : this.stepIndex) + delta);
+    this.setPlayLabel();
+  };
+  FlowChart.prototype.restart = function () { this.pause(); this.stepIndex = -1; this.play(); };
+
+  /* ------------------------------------------------------------------ loading */
+
+  function loadConfig(source) {
+    if (typeof source === "object") return Promise.resolve(source);
+    var inlineEl = source.charAt(0) === "#" && document.querySelector(source);
+    if (inlineEl) {
+      try { return Promise.resolve(JSON.parse(inlineEl.textContent)); }
+      catch (err) { return Promise.reject(new Error("The inline config is not valid JSON: " + err.message)); }
+    }
+    return fetch(source, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("Could not load " + source + " (" + r.status + ").");
+      return r.text();
+    }).then(function (text) {
+      try { return JSON.parse(text); } catch (err) { throw new Error(source + " is not valid JSON: " + err.message); }
+    });
+  }
+
+  /* <div data-flow-storm data-config="flows/a.json"> or
+     data-configs='[{"label":"A","src":"flows/a.json"},{"label":"B","src":"#inline-id"}]' */
+  function mount(host, options) {
+    options = options || {};
+    var list = host.getAttribute("data-configs");
+    var entries = list ? JSON.parse(list) : [{ src: host.getAttribute("data-config") }];
+    var chartHost;
+    var instance = null;
+    if (entries.length > 1) {
+      var tabs = h("div", { className: "fs-tabs", role: "tablist", "aria-label": host.getAttribute("data-tabs-label") || "Flowcharts" }, host);
+      chartHost = h("div", { className: "fs-tab-panel", role: "tabpanel" }, host);
+      var buttons = entries.map(function (entry, i) {
+        var b = h("button", { type: "button", role: "tab", className: "fs-tab", "aria-selected": i === 0 ? "true" : "false", id: "fs-tab-" + (++counter) }, tabs, entry.label || "Flow " + (i + 1));
+        b.addEventListener("click", function () { open(i); });
+        b.addEventListener("keydown", function (ev) {
+          var k = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+          if (k) { ev.preventDefault(); var j = (i + k + entries.length) % entries.length; buttons[j].focus(); open(j); }
+        });
+        return b;
+      });
+      var open = function (i) {
+        buttons.forEach(function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1; });
+        chartHost.setAttribute("aria-labelledby", buttons[i].id);
+        show(entries[i].src);
+      };
+      ready().then(function () { open(0); });
+    } else {
+      chartHost = h("div", null, host);
+      ready().then(function () { show(entries[0].src); });
+    }
+    function show(src) {
+      return loadConfig(src).then(function (config) {
+        if (instance) instance.destroy();
+        instance = new FlowChart(chartHost, config, options);
+        host.flowChart = instance;
+        return instance;
+      }).catch(function (err) {
+        chartHost.innerHTML = "";
+        var box = h("div", { className: "fs-error", role: "alert" }, chartHost);
+        box.textContent = err.message;
+      });
+    }
+    return host;
+  }
+
+  function ready() {
+    return document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  }
+
+  function mountAll(options) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-flow-storm]"), function (host) { mount(host, options); });
+  }
+
+  root.FlowStorm = {
+    version: VERSION,
+    kinds: KINDS,
+    edgeKinds: EDGE_KINDS,
+    tones: TONES,
+    validate: validate,
+    render: function (host, config, options) { return new FlowChart(host, config, options); },
+    loadConfig: loadConfig,
+    mount: mount,
+    mountAll: mountAll,
+    ready: ready,
+    markdown: markdown
+  };
+})(typeof window !== "undefined" ? window : globalThis);

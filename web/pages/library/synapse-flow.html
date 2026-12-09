@@ -3,301 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Annotated deployment flow | Divergent Cortex</title>
-<meta name="description" content="Interactive engineering flowchart design example with deployment decisions and failure paths.">
+<title>Synapse review workflow, interactive flowchart | Divergent Cortex</title>
+<meta name="description" content="How a Synapse task gets to resolved: admission, build and handoff, parallel Huginn and Muninn review, the REWORK and PASS gates, close-out and the evidence ledger, as an interactive flowchart.">
+<link rel="canonical" href="https://divergentcortex.github.io/library/synapse/flow.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Synapse review workflow, interactive flowchart">
+<meta property="og:description" content="Step through how a Synapse task is admitted, built, reviewed by two isolated reviewers and resolved.">
+<meta property="og:url" content="https://divergentcortex.github.io/library/synapse/flow.html">
 <link rel="stylesheet" href="./flow-tokens.css">
+<link rel="stylesheet" href="./flow-button.css">
+<link rel="stylesheet" href="./flow-storm.css">
 <style>
   @font-face { font-family: Almendra; src: url("./Almendra-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   * { box-sizing: border-box; }
-  body { margin: 0; color: var(--cortex-text-primary); background: radial-gradient(ellipse at 35% 0%, var(--cortex-threshold-deep), transparent 50%), var(--cortex-void); font: var(--cortex-text-body)/var(--cortex-leading-body) var(--cortex-font-sans); padding: var(--cortex-space-xl) var(--cortex-space-lg) var(--cortex-space-xxl); font-variant-ligatures: none; }
-  .sheet { max-width: 1440px; margin: auto; }
-  header { margin-bottom: var(--cortex-space-lg); border-inline-start: 2px solid var(--cortex-threshold-luminous); padding-inline-start: var(--cortex-space-lg); }
-  .eyebrow, .hint, .meta { font: var(--cortex-text-label)/var(--cortex-leading-label) var(--cortex-font-mono); letter-spacing: .08em; color: var(--cortex-steel-bright); }
-  .eyebrow { text-transform: uppercase; color: var(--cortex-threshold-bloom); }
-  h1, h3 { font-family: var(--cortex-font-display); font-weight: 400; line-height: var(--cortex-leading-heading); margin: var(--cortex-space-sm) 0; }
-  h1 { font-size: var(--cortex-text-display); }
-  .lead { max-width: 80ch; margin: 0; color: var(--cortex-ink-prose); }
-  code { font-family: var(--cortex-font-mono); color: var(--cortex-data-frost); font-size: .9em; }
-  a { color: var(--cortex-data-frost); }
-  .layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr); gap: var(--cortex-space-lg); align-items: start; }
-  .canvas, aside { border: var(--cortex-hairline) solid var(--cortex-blue-ash); background: var(--cortex-surface); box-shadow: var(--cortex-panel-depth); }
-  .canvas { padding: var(--cortex-space-sm); overflow-x: auto; background: radial-gradient(ellipse at 50% 20%, var(--cortex-atmosphere), transparent 65%), var(--cortex-background); border-top-color: var(--cortex-threshold-luminous); }
-  svg.flow { display: block; width: 100%; max-width: 760px; min-width: 480px; height: auto; margin-inline: auto; }
-  .flow text { font-family: var(--cortex-font-mono); font-size: 12px; fill: var(--cortex-text-primary); pointer-events: none; }
-  .flow .sub, .flow .lbl { font-size: 10px; fill: var(--cortex-steel-bright); }
-  .flow .lbl.failure { fill: var(--cortex-status-critical-bright); }
-  .flow .lbl.success { fill: var(--cortex-status-ok); }
-  .node { cursor: pointer; --node-light: var(--cortex-threshold-luminous); }
-  .node rect, .node.gate path { fill: var(--cortex-surface-elevated); stroke: var(--node-light); stroke-width: 1.2; transition: fill var(--cortex-motion-control), stroke-width var(--cortex-motion-control), filter var(--cortex-motion-control); }
-  .node rect { rx: 3; }
-  .node.term rect { rx: 17; }
-  .node.gate { --node-light: var(--cortex-far-sodium); }
-  .node.gate path { fill: var(--cortex-far-sodium-quiet); }
-  .node.ok { --node-light: var(--cortex-status-ok); }
-  .node.ok rect { fill: var(--cortex-status-ok-deep); }
-  .node.bad { --node-light: var(--cortex-status-critical); }
-  .node.bad rect { fill: var(--cortex-status-critical-deep); }
-  .node:is(:hover, :focus-visible, .active) :is(rect, path) { stroke-width: 2.4; filter: drop-shadow(0 0 6px var(--node-light)); }
-  .node:focus-visible { outline: 2px solid var(--cortex-data-frost); outline-offset: 3px; }
-  .node.active :is(rect,path) { fill: color-mix(in srgb, var(--node-light) 22%, var(--cortex-surface)); }
-  .edge { stroke: var(--cortex-data-frost); stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
-  .edge.no { stroke: var(--cortex-status-critical); stroke-dasharray: 5 4; marker-end: url(#arrow-rust); }
-  .edge.yes { stroke: var(--cortex-status-ok); marker-end: url(#arrow-olive); }
-  aside { position: sticky; top: var(--cortex-space-lg); padding: var(--cortex-space-lg); border-top: 2px solid var(--cortex-threshold-luminous); }
-  aside .hint { color: var(--cortex-threshold-bloom); }
-  aside h3 { font-size: var(--cortex-text-panel-title); color: var(--cortex-text-primary); }
-  aside .meta { color: var(--cortex-data-frost); padding-bottom: var(--cortex-space-md); border-bottom: 1px solid var(--cortex-cold-slate); }
-  aside p { color: var(--cortex-ink-prose); }
-  aside pre { font: var(--cortex-text-data)/var(--cortex-leading-data) var(--cortex-font-mono); color: var(--cortex-data-frost); background: var(--cortex-void); box-shadow: var(--cortex-panel-well); border: 1px solid var(--cortex-cold-slate); padding: var(--cortex-space-md); white-space: pre-wrap; overflow-wrap: anywhere; }
-  .legend { display: flex; flex-wrap: wrap; gap: var(--cortex-space-md); margin-top: var(--cortex-space-md); font: var(--cortex-text-label)/var(--cortex-leading-label) var(--cortex-font-mono); color: var(--cortex-steel-bright); }
-  .legend span { display: inline-flex; align-items: center; gap: var(--cortex-space-sm); }
-  .chip { width: 22px; height: 14px; border: 1px solid var(--cortex-threshold-luminous); border-radius: var(--cortex-radius-sm); background: var(--cortex-surface-elevated); }
-  .chip.gate { transform: rotate(45deg); width: 12px; height: 12px; border-color: var(--cortex-far-sodium); background: var(--cortex-far-sodium-quiet); }
-  .chip.ok { background: var(--cortex-status-ok-deep); border-color: var(--cortex-status-ok); }
-  .chip.bad { background: var(--cortex-status-critical-deep); border-color: var(--cortex-status-critical); }
-  @media (max-width: 920px) { .layout { grid-template-columns: minmax(0,1fr); } aside { position: static; } }
-  @media (prefers-reduced-motion: reduce) { .node rect, .node.gate path { transition: none; } }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--cortex-text-primary);
+    background: radial-gradient(ellipse at 30% 0%, var(--cortex-threshold-deep), transparent 55%), var(--cortex-void);
+    font: var(--cortex-text-body)/var(--cortex-leading-body) var(--cortex-font-sans);
+    font-variant-ligatures: none;
+    padding: 28px 28px 64px;
+  }
+  .sheet { max-width: 1680px; margin: 0 auto; }
+  .page-head { margin-bottom: 26px; border-inline-start: 2px solid var(--cortex-threshold-luminous); padding-inline-start: 18px; }
+  .page-eyebrow { font: 11px var(--cortex-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cortex-threshold-bloom); }
+  .page-eyebrow a { color: inherit; text-decoration: none; }
+  .page-eyebrow a:hover { text-decoration: underline; }
+  h1 { font-family: var(--cortex-font-display); font-weight: 400; font-size: var(--cortex-text-display); line-height: var(--cortex-leading-heading); margin: 8px 0 6px; font-variant-ligatures: none; }
+  .page-lead { max-width: 78ch; margin: 0; color: var(--cortex-ink-prose); }
+  noscript p { color: var(--cortex-ink-prose); }
+  footer { margin-top: 40px; color: var(--cortex-steel); font-size: 13px; }
 </style>
 </head>
 <body>
-<div class="sheet">
-
-  <header>
-    <div class="eyebrow">Divergent Cortex / Engineering Library / Interactive workflow</div>
-    <h1>What happens when you <code>git push</code></h1>
-    <p class="lead">
-      Illustrative deployment pipeline for <code>acme/web</code> using GitHub Actions and Argo. This is a design example, not the Synapse production pipeline. Click any step to see what runs, how long it usually takes, and where it can short-circuit.
-    </p>
-  <p><a href="/library/synapse/">Return to Synapse engineering article</a></p>
+<main class="sheet">
+  <header class="page-head">
+    <div class="page-eyebrow"><a href="/library/">Divergent Cortex Library</a> / Synapse</div>
+    <h1>Synapse review workflow</h1>
+    <p class="page-lead">An interactive flowchart of how a Synapse task moves from admission to resolved. Select a step for the rule behind it, or play a scenario. The second tab is an illustrative deployment pipeline drawn by the same engine.</p>
   </header>
 
-  <div class="layout">
+  <div data-flow-storm data-tabs-label="Flowcharts" data-configs='[{"label":"Synapse review workflow","src":"./configs/synapse-review.json"},{"label":"Deploy pipeline (illustrative example)","src":"./configs/deploy-example.json"}]'></div>
 
-    <div>
-      <div class="canvas">
-        <svg class="flow" viewBox="0 0 620 682" role="group" aria-label="Interactive deployment flowchart">
-          <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="var(--cortex-data-frost)"/>
-            </marker>
-            <marker id="arrow-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="var(--cortex-status-critical)"/>
-            </marker>
-            <marker id="arrow-olive" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="var(--cortex-status-ok)"/>
-            </marker>
-          </defs>
+  <noscript>
+    <p>This flowchart needs JavaScript. In short: a task is admitted through create_task, which checks it against every earlier task. A builder claims it and records work against revision R0, writing a handoff if its context reaches 80%. Moving to review dispatches Huginn and Muninn in parallel, each without sight of the other's report. One REWORK returns the task for the next revision; two PASS verdicts from distinct non-owner reviewers send it to documentation (Mimir) and sync (Saga), and it resolves once remote publication is verified.</p>
+  </noscript>
 
-          <!-- edges -->
-          <path class="edge" d="M310,68 V84"/>
-          <path class="edge" d="M310,122 V150"/>
-          <path class="edge" d="M310,188 V216"/>
-          <path class="edge yes" d="M310,264 V292"/>
-          <text class="lbl success" x="320" y="282">pass</text>
-          <path class="edge no" d="M268,240 H195"/>
-          <text class="lbl failure" x="198" y="229">fail</text>
-          <path class="edge" d="M310,330 V358"/>
-          <path class="edge" d="M310,396 V424"/>
-          <path class="edge yes" d="M310,472 V500"/>
-          <text class="lbl" x="320" y="490">healthy</text>
-          <path class="edge no" d="M352,448 H477 V506"/>
-          <text class="lbl failure" x="485" y="480">canary fails</text>
-          <path class="edge" d="M310,538 V566"/>
-          <path class="edge" d="M310,604 V632"/>
-
-          <!-- nodes -->
-          <g class="node term" data-k="push" role="button" tabindex="0" aria-pressed="false">
-            <rect x="230" y="34" width="160" height="34"/>
-            <text x="310" y="55" text-anchor="middle">git push main</text>
-          </g>
-
-          <g class="node" data-k="ci" role="button" tabindex="0" aria-pressed="false">
-            <rect x="210" y="84" width="200" height="38"/>
-            <text x="310" y="100" text-anchor="middle">CI · lint + typecheck</text>
-            <text class="sub" x="310" y="116" text-anchor="middle">~2 min · ci.yml</text>
-          </g>
-
-          <g class="node" data-k="test" role="button" tabindex="0" aria-pressed="false">
-            <rect x="210" y="150" width="200" height="38"/>
-            <text x="310" y="166" text-anchor="middle">Unit + integration tests</text>
-            <text class="sub" x="310" y="182" text-anchor="middle">~6 min · 3 shards</text>
-          </g>
-
-          <g class="node gate" data-k="gate-tests" role="button" tabindex="0" aria-pressed="false">
-            <path d="M310,216 L352,240 L310,264 L268,240 Z"/>
-            <text x="310" y="244" text-anchor="middle">pass?</text>
-          </g>
-
-          <g class="node bad" data-k="status" role="button" tabindex="0" aria-pressed="false">
-            <rect x="15" y="222" width="180" height="38"/>
-            <text x="105" y="238" text-anchor="middle">Post failure status</text>
-            <text class="sub" x="105" y="254" text-anchor="middle">slack #deploys</text>
-          </g>
-
-          <g class="node" data-k="build" role="button" tabindex="0" aria-pressed="false">
-            <rect x="210" y="292" width="200" height="38"/>
-            <text x="310" y="308" text-anchor="middle">Build + push image</text>
-            <text class="sub" x="310" y="324" text-anchor="middle">ghcr.io/acme/web</text>
-          </g>
-
-          <g class="node" data-k="canary" role="button" tabindex="0" aria-pressed="false">
-            <rect x="210" y="358" width="200" height="38"/>
-            <text x="310" y="374" text-anchor="middle">Argo canary 5%</text>
-            <text class="sub" x="310" y="390" text-anchor="middle">10 min soak</text>
-          </g>
-
-          <g class="node gate" data-k="gate-canary" role="button" tabindex="0" aria-pressed="false">
-            <path d="M310,424 L352,448 L310,472 L268,448 Z"/>
-            <text x="310" y="452" text-anchor="middle">SLO ok?</text>
-          </g>
-
-          <g class="node" data-k="promote" role="button" tabindex="0" aria-pressed="false">
-            <rect x="210" y="500" width="200" height="38"/>
-            <text x="310" y="516" text-anchor="middle">Promote 25 → 50 → 100%</text>
-            <text class="sub" x="310" y="532" text-anchor="middle">~8 min</text>
-          </g>
-
-          <g class="node bad" data-k="rollback" role="button" tabindex="0" aria-pressed="false">
-            <rect x="392" y="506" width="170" height="38"/>
-            <text x="477" y="522" text-anchor="middle">Auto-rollback</text>
-            <text class="sub" x="477" y="538" text-anchor="middle">revert image tag</text>
-          </g>
-
-          <g class="node" data-k="smoke" role="button" tabindex="0" aria-pressed="false">
-            <rect x="210" y="566" width="200" height="38"/>
-            <text x="310" y="582" text-anchor="middle">Smoke tests in prod</text>
-            <text class="sub" x="310" y="598" text-anchor="middle">playwright · 90s</text>
-          </g>
-
-          <g class="node ok term" data-k="done" role="button" tabindex="0" aria-pressed="false">
-            <rect x="230" y="632" width="160" height="34"/>
-            <text x="310" y="653" text-anchor="middle">Deploy complete</text>
-          </g>
-        </svg>
-      </div>
-
-      <div class="legend">
-        <span><i class="chip"></i> process step</span>
-        <span><i class="chip gate"></i> decision</span>
-        <span><i class="chip ok"></i> terminal success</span>
-        <span><i class="chip bad"></i> failure path</span>
-      </div>
-    </div>
-
-    <aside id="panel" aria-live="polite">
-      <div class="hint">Select a workflow step</div>
-      <h3 id="p-title">git push main</h3>
-      <div class="meta" id="p-meta">trigger · 0s</div>
-      <p id="p-body">A push or merge to <code>main</code> fires the <code>deploy</code> workflow. Pushes to other branches stop after CI and never reach the image build.</p>
-      <pre id="p-code">on:
-  push:
-    branches: [main]</pre>
-    </aside>
-
-  </div>
-</div>
-
-<script>
-const DETAIL = {
-  push: {
-    title: "git push main",
-    meta: "trigger · 0s",
-    body: "A push or merge to <code>main</code> fires the <code>deploy</code> workflow. Pushes to other branches stop after CI and never reach the image build.",
-    code: "on:\n  push:\n    branches: [main]"
-  },
-  ci: {
-    title: "CI · lint + typecheck",
-    meta: "github actions · ~2 min",
-    body: "Runs ESLint and <code>tsc --noEmit</code> in parallel. This is the only job that also runs on pull-request branches, so it stays fast on purpose.",
-    code: "jobs:\n  lint:\n    run: pnpm lint && pnpm typecheck"
-  },
-  test: {
-    title: "Unit + integration tests",
-    meta: "github actions · ~6 min · 3 shards",
-    body: "Vitest unit suite plus the API integration tests against an ephemeral Postgres. Sharded three ways; the slowest shard gates the pipeline.",
-    code: "strategy:\n  matrix:\n    shard: [1, 2, 3]\nrun: pnpm test --shard ${{ matrix.shard }}/3"
-  },
-  "gate-tests": {
-    title: "Tests pass?",
-    meta: "decision",
-    body: "Any shard failing short-circuits here. Nothing is built, and a red status is posted back to the PR and to <code>#deploys</code>.",
-    code: "needs: [test]\nif: success()"
-  },
-  status: {
-    title: "Post failure status",
-    meta: "side-effect · ~5s",
-    body: "The <code>notify</code> job posts the failing shard's summary to Slack and sets the commit status to <code>failure</code>. Pipeline ends.",
-    code: "uses: slackapi/slack-github-action@v1\nwith:\n  channel: '#deploys'"
-  },
-  build: {
-    title: "Build + push image",
-    meta: "github actions · ~4 min",
-    body: "Docker buildx with layer caching. Tags the image with the short SHA and pushes to GHCR. This is the first step that produces an artifact.",
-    code: "tags: ghcr.io/acme/web:${{ github.sha }}"
-  },
-  canary: {
-    title: "Argo canary 5%",
-    meta: "argo rollouts · 10 min soak",
-    body: "Argo shifts 5% of traffic to the new ReplicaSet and watches the error-rate and p95 SLOs for ten minutes before deciding.",
-    code: "steps:\n  - setWeight: 5\n  - pause: { duration: 10m }\n  - analysis: slo-check"
-  },
-  "gate-canary": {
-    title: "Canary healthy?",
-    meta: "decision · analysis template",
-    body: "The <code>slo-check</code> analysis compares error rate and p95 against the previous revision. Either metric breaching for two consecutive intervals fails the gate.",
-    code: "successCondition: result.error_rate < 0.5\n               && result.p95_ms < 800"
-  },
-  promote: {
-    title: "Promote 25 → 50 → 100%",
-    meta: "argo rollouts · ~8 min",
-    body: "Three more weight steps with a short pause between each. The same analysis runs at every step, so a late regression still aborts.",
-    code: "- setWeight: 25\n- pause: { duration: 2m }\n- setWeight: 50\n- pause: { duration: 2m }\n- setWeight: 100"
-  },
-  rollback: {
-    title: "Auto-rollback",
-    meta: "argo rollouts · ~30s",
-    body: "On a failed analysis Argo flips traffic back to the stable ReplicaSet and marks the rollout <code>Degraded</code>. A page goes to the on-call.",
-    code: "abort:\n  scaleDownDelaySeconds: 30"
-  },
-  smoke: {
-    title: "Smoke tests in prod",
-    meta: "github actions · ~90s",
-    body: "A tiny Playwright suite hits the public URL: load the homepage, sign in with a synthetic account, create and delete one record.",
-    code: "run: pnpm playwright test smoke/\nenv:\n  BASE_URL: https://acme.app"
-  },
-  done: {
-    title: "Deploy complete",
-    meta: "terminal · ~30 min total",
-    body: "Commit status flips to <code>success</code>, the rollout is marked <code>Healthy</code>, and the SHA is recorded as the new stable revision.",
-    code: "✓ web@a1b9e3f live on prod"
-  }
-};
-
-const nodes = document.querySelectorAll(".node");
-const T = document.getElementById("p-title");
-const M = document.getElementById("p-meta");
-const B = document.getElementById("p-body");
-const C = document.getElementById("p-code");
-
-function selectNode(n) {
-    nodes.forEach(x => { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
-    n.classList.add("active");
-    n.setAttribute("aria-pressed", "true");
-    const d = DETAIL[n.dataset.k];
-    if (!d) return;
-    T.textContent = d.title;
-    M.textContent = d.meta;
-    B.innerHTML = d.body;
-    C.textContent = d.code;
-}
-nodes.forEach(n => {
-  n.setAttribute("aria-label", DETAIL[n.dataset.k].title);
-  n.addEventListener("click", () => selectNode(n));
-  n.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectNode(n); }
-  });
-});
-selectNode(document.querySelector('.node[data-k="push"]'));
-</script>
+  <footer>Charts are drawn by Flow Storm from JSON configs. Created and engineered by Curtis Leggett.</footer>
+</main>
+<script src="./flow-storm-icons.js"></script>
+<script src="./flow-storm.js"></script>
+<script>FlowStorm.mountAll();</script>
 </body>
 </html>

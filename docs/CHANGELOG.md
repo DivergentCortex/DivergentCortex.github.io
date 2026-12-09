@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Library flowchart on the Flow Storm engine
+
+`/library/synapse/flow.html` now draws its charts from JSON configs with the Flow Storm engine, kept in `web/pages/library/flow-storm/` and maintained in the mindmap repository. The first tab is the Synapse review workflow, built from the Library's Synapse facts: create_task admission, build with the 80% context handoff, Proving Grounds dispatch with at most two live review pairs, Huginn and Muninn in parallel, the single-REWORK and two non-owner PASS gates, Mimir and Saga close-out with Memexon publication check, and the evidence ledger. Its #3112 scenario follows the authored demo scenario. The second tab keeps the illustrative deployment pipeline. The build copies the engine, configs, schema, tokens, button styles and font into `library/synapse/`.
+
 ### Unversioned flowchart density adjustment
 
 Reduced the interactive deployment example SVG height from 880 to 682 units by shortening process nodes and connector gaps, retaining label sizes, decision paths, all twelve interactive steps and the detail panel. No unrelated site changes.

@@ -1,0 +1,668 @@
+{
+  "$schema": "../flow-storm.schema.json",
+  "title": "How a Synapse task gets to resolved",
+  "lead": "A task moves from admission through build, independent review and close-out. Every stage writes to the revision ledger, and no builder can approve its own work. Select any step for the rule behind it, or play a scenario.",
+  "ariaLabel": "Synapse task lifecycle and review flowchart",
+  "caption": "States follow the Synapse task lifecycle: open, claimed, in_progress, review, reviewing, documentation, sync, resolved.",
+  "select": "create",
+  "stepMs": 2600,
+  "legend": {
+    "labels": {
+      "start": "Work enters",
+      "end": "Resolved",
+      "gate": "Rule check",
+      "fork": "Parallel review starts",
+      "join": "Verdicts collected",
+      "store": "Ledger or journal",
+      "document": "Record",
+      "rework": "Returned for rework",
+      "evidence": "Evidence written",
+      "wait": "Waits",
+      "handoff": "Custody handoff"
+    }
+  },
+  "domains": {
+    "coordination": {
+      "label": "Synapse coordination",
+      "tone": "frost",
+      "description": "Tasks, revisions and gates held in the PostgreSQL coordination store."
+    },
+    "review": {
+      "label": "Proving Grounds",
+      "tone": "threshold",
+      "description": "Headless review dispatch and the Raven pair."
+    },
+    "evidence": {
+      "label": "Evidence",
+      "tone": "verdant",
+      "description": "Records the gates read from."
+    }
+  },
+  "groups": [
+    {
+      "id": "admit",
+      "label": "Admission",
+      "icon": "list-todo",
+      "tone": "frost",
+      "domain": "coordination",
+      "area": {
+        "col": 1,
+        "row": 1
+      }
+    },
+    {
+      "id": "build",
+      "label": "Build",
+      "icon": "wrench",
+      "tone": "nebula",
+      "domain": "coordination",
+      "area": {
+        "col": 1,
+        "row": 2
+      }
+    },
+    {
+      "id": "review",
+      "label": "Independent review",
+      "icon": "scale",
+      "tone": "threshold",
+      "domain": "review",
+      "area": {
+        "col": 2,
+        "row": 1,
+        "rowSpan": 2
+      }
+    },
+    {
+      "id": "close",
+      "label": "Close-out",
+      "icon": "badge-check",
+      "tone": "ok",
+      "domain": "coordination",
+      "area": {
+        "col": 3,
+        "row": 1
+      }
+    },
+    {
+      "id": "ledger",
+      "label": "Evidence",
+      "icon": "database",
+      "tone": "verdant",
+      "domain": "evidence",
+      "layout": "grid",
+      "columns": 1,
+      "area": {
+        "col": 3,
+        "row": 2
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "kind": "start",
+      "group": "admit",
+      "label": "Work requested",
+      "sub": "operator or advisor",
+      "icon": "inbox",
+      "detail": {
+        "meta": "entry",
+        "body": "Work reaches Synapse as a task. A fleet-scope advisor can create, assign and hand off tasks in any project, and the operator keeps the final decision."
+      }
+    },
+    {
+      "id": "create",
+      "group": "admit",
+      "label": "create_task",
+      "sub": "full-history title similarity",
+      "icon": "file-search",
+      "detail": {
+        "meta": "admission",
+        "body": "`create_task` compares the new title against every task the project has ever had before it opens anything.",
+        "fields": [
+          {
+            "label": "Store",
+            "value": "PostgreSQL"
+          },
+          {
+            "label": "Exposed by",
+            "value": "Connexon MCP"
+          }
+        ]
+      }
+    },
+    {
+      "id": "overlap",
+      "kind": "gate",
+      "group": "admit",
+      "label": "Overlaps a task?",
+      "detail": {
+        "title": "Does it overlap existing work?",
+        "body": "When the title is close to an existing task, admission is held until the caller shows it read that task and explains why the new one is different."
+      }
+    },
+    {
+      "id": "receipts",
+      "group": "admit",
+      "label": "Read and justify",
+      "sub": "get_task receipt + distinctness",
+      "icon": "file-pen",
+      "detail": {
+        "meta": "admission rule",
+        "body": "The caller needs an explicit `get_task` read receipt for each overlapping task and a written justification of why this work is distinct."
+      }
+    },
+    {
+      "id": "opened",
+      "group": "admit",
+      "label": "Task opened at R0",
+      "sub": "state: open",
+      "icon": "milestone",
+      "detail": {
+        "meta": "state: open",
+        "body": "A task is a ledger of numbered specification revisions, not a mutable card. The first revision is R0."
+      }
+    },
+    {
+      "id": "claim",
+      "group": "build",
+      "label": "Builder claims",
+      "sub": "claimed → in_progress",
+      "icon": "user-check",
+      "detail": {
+        "meta": "states: claimed, in_progress",
+        "body": "The seat claiming the task acts under the identity its launcher recorded. An agent never supplies who it is, and a process with no admitted seat is refused."
+      }
+    },
+    {
+      "id": "work",
+      "group": "build",
+      "label": "Implement",
+      "sub": "work receipts on the active revision",
+      "icon": "code",
+      "detail": {
+        "meta": "state: in_progress",
+        "body": "Work receipts, handoffs and verdicts attach to the revision they belong to. File changes go through Axon, which reports each operation against the task revision."
+      }
+    },
+    {
+      "id": "ceiling",
+      "kind": "gate",
+      "group": "build",
+      "label": "Context at 80%?",
+      "detail": {
+        "title": "Has the seat reached its context ceiling?",
+        "body": "Synapse reads each seat's context from its terminal every 15 seconds. A seat near the ceiling writes a handoff instead of pushing on."
+      }
+    },
+    {
+      "id": "handoff",
+      "group": "build",
+      "label": "Write handoff",
+      "sub": "next seat takes custody",
+      "icon": "handshake",
+      "detail": {
+        "meta": "handoff record",
+        "body": "The handoff lists what is done, what is open and what to check. The next seat takes custody with the record intact, on any provider."
+      }
+    },
+    {
+      "id": "submit",
+      "group": "build",
+      "label": "Move to review",
+      "sub": "state: review",
+      "icon": "send",
+      "detail": {
+        "meta": "state: review",
+        "body": "A builder cannot resolve its own task. Moving to review is the builder's last step on this revision."
+      }
+    },
+    {
+      "id": "revise",
+      "group": "build",
+      "label": "Next revision",
+      "sub": "R1, R2 … carries the fix",
+      "icon": "history",
+      "detail": {
+        "meta": "rework",
+        "body": "The rework record attaches to the revision that failed and the fix lands as the next revision. A PASS on an earlier revision does not resolve the current one."
+      }
+    },
+    {
+      "id": "dispatch",
+      "group": "review",
+      "label": "Proving Grounds dispatch",
+      "sub": "checks reviewer MCP inventory",
+      "icon": "radar",
+      "detail": {
+        "meta": "headless dispatch",
+        "body": "Moving a task to review invokes Proving Grounds. It checks each reviewer's declared MCP inventory before launching the pair, and recovers interrupted jobs across restarts."
+      }
+    },
+    {
+      "id": "slot",
+      "kind": "gate",
+      "group": "review",
+      "label": "Pair slot free?",
+      "detail": {
+        "title": "Is a review slot free?",
+        "body": "Live review pairs are capped at two concurrent jobs, four Raven processes in all."
+      }
+    },
+    {
+      "id": "queue",
+      "group": "review",
+      "label": "Queued",
+      "sub": "max two live pairs",
+      "icon": "hourglass",
+      "detail": {
+        "meta": "state: review",
+        "body": "The job waits for one of the two pair slots."
+      }
+    },
+    {
+      "id": "fork",
+      "kind": "fork",
+      "group": "review",
+      "label": "Same materials, no shared channel",
+      "detail": {
+        "title": "Parallel, isolated review",
+        "meta": "state: reviewing",
+        "body": "Both reviewers get the same change and the same evidence brief. Neither sees the other's report."
+      }
+    },
+    {
+      "id": "huginn",
+      "group": "review",
+      "label": "Huginn",
+      "sub": "inventor",
+      "icon": "bird",
+      "detail": {
+        "meta": "Raven reviewer",
+        "body": "Hunts opportunity, simplification and stronger architecture, and asks what code should not exist at all."
+      }
+    },
+    {
+      "id": "muninn",
+      "group": "review",
+      "label": "Muninn",
+      "sub": "skeptic",
+      "icon": "feather",
+      "detail": {
+        "meta": "Raven reviewer",
+        "body": "Hunts hidden flaws, failure modes and operational danger, and draws on transcripts, changelogs and recorded decisions as memory."
+      }
+    },
+    {
+      "id": "join",
+      "kind": "join",
+      "group": "review",
+      "label": "Two verdicts",
+      "detail": {
+        "title": "Verdicts collected",
+        "body": "Two separate reports from two lenses. A gap between them is signal that reaches the builder."
+      }
+    },
+    {
+      "id": "anyRework",
+      "kind": "gate",
+      "group": "review",
+      "label": "Any REWORK?",
+      "detail": {
+        "title": "Did either reviewer return it?",
+        "body": "Verdict quorum is asymmetric. A single REWORK from either reviewer returns the task immediately."
+      }
+    },
+    {
+      "id": "quorum",
+      "kind": "gate",
+      "group": "review",
+      "label": "Two non-owner PASS?",
+      "detail": {
+        "title": "PASS quorum on the current revision",
+        "body": "PASS needs two distinct reviewer identities, neither of them the task's owner, on the revision under review. Advisors carry no voting weight and cannot cast a verdict."
+      }
+    },
+    {
+      "id": "mimir",
+      "group": "close",
+      "label": "Mimir: documentation",
+      "sub": "state: documentation",
+      "icon": "book-open",
+      "detail": {
+        "meta": "state: documentation",
+        "body": "Mimir reconciles the approved behavior with the documentation and records the documentation commit."
+      }
+    },
+    {
+      "id": "saga",
+      "group": "close",
+      "label": "Saga: sync",
+      "sub": "state: sync",
+      "icon": "git-merge",
+      "detail": {
+        "meta": "state: sync",
+        "body": "Saga lands the approved commit set on the shared branch."
+      }
+    },
+    {
+      "id": "memexon",
+      "group": "close",
+      "label": "Publication verified",
+      "sub": "through Memexon",
+      "icon": "shield-check",
+      "detail": {
+        "meta": "sync check",
+        "body": "The sync stage verifies the commit set against remote publication through Memexon before the task can resolve."
+      }
+    },
+    {
+      "id": "resolved",
+      "kind": "end",
+      "group": "close",
+      "label": "Resolved",
+      "icon": "circle-check",
+      "detail": {
+        "meta": "state: resolved",
+        "body": "Resolved by the gates, not by the builder."
+      }
+    },
+    {
+      "id": "revLedger",
+      "kind": "store",
+      "group": "ledger",
+      "label": "Revision ledger",
+      "sub": "receipts, handoffs, verdicts, rework",
+      "detail": {
+        "meta": "PostgreSQL",
+        "body": "Every record attaches to the revision it belongs to: R0, R1 and up."
+      }
+    },
+    {
+      "id": "axonJournal",
+      "kind": "store",
+      "group": "ledger",
+      "label": "Axon journal",
+      "sub": "file operations by revision",
+      "detail": {
+        "meta": "Axon",
+        "body": "Axon, not Synapse, holds custody of file changes. Synapse keeps the operation history bound to task revisions."
+      }
+    },
+    {
+      "id": "brief",
+      "kind": "document",
+      "group": "ledger",
+      "label": "Evidence brief",
+      "sub": "for the reviewers",
+      "detail": {
+        "meta": "built from Axon history",
+        "body": "Synapse formats an evidence brief for reviewers from the Axon operation history."
+      }
+    },
+    {
+      "id": "audit",
+      "kind": "document",
+      "group": "ledger",
+      "label": "Advisor audit log",
+      "sub": "every advisor action",
+      "detail": {
+        "meta": "audit table",
+        "body": "An advisor holds up to 12 operator-controlled capabilities, which fail closed. Every advisor action is written to the audit log."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "create"
+    },
+    {
+      "from": "create",
+      "to": "overlap"
+    },
+    {
+      "from": "overlap",
+      "to": "receipts",
+      "kind": "yes",
+      "label": "similar",
+      "side": "right"
+    },
+    {
+      "from": "receipts",
+      "to": "opened",
+      "kind": "flow"
+    },
+    {
+      "from": "overlap",
+      "to": "opened",
+      "kind": "no",
+      "label": "distinct"
+    },
+    {
+      "from": "opened",
+      "to": "claim",
+      "kind": "handoff"
+    },
+    {
+      "from": "claim",
+      "to": "work"
+    },
+    {
+      "from": "work",
+      "to": "ceiling"
+    },
+    {
+      "from": "ceiling",
+      "to": "handoff",
+      "kind": "yes",
+      "label": "80%",
+      "side": "right"
+    },
+    {
+      "from": "handoff",
+      "to": "work",
+      "kind": "handoff",
+      "label": "custody",
+      "back": true
+    },
+    {
+      "from": "ceiling",
+      "to": "submit",
+      "kind": "no",
+      "label": "room left"
+    },
+    {
+      "from": "revise",
+      "to": "work",
+      "kind": "rework",
+      "back": true
+    },
+    {
+      "from": "submit",
+      "to": "dispatch",
+      "kind": "handoff",
+      "label": "review"
+    },
+    {
+      "from": "dispatch",
+      "to": "slot"
+    },
+    {
+      "from": "slot",
+      "to": "queue",
+      "kind": "no",
+      "label": "both busy",
+      "side": "right"
+    },
+    {
+      "from": "queue",
+      "to": "slot",
+      "kind": "wait",
+      "back": true
+    },
+    {
+      "from": "slot",
+      "to": "fork",
+      "kind": "yes",
+      "label": "free"
+    },
+    {
+      "from": "fork",
+      "to": "huginn",
+      "kind": "parallel"
+    },
+    {
+      "from": "fork",
+      "to": "muninn",
+      "kind": "parallel"
+    },
+    {
+      "from": "huginn",
+      "to": "join",
+      "kind": "parallel"
+    },
+    {
+      "from": "muninn",
+      "to": "join",
+      "kind": "parallel"
+    },
+    {
+      "from": "join",
+      "to": "anyRework"
+    },
+    {
+      "from": "anyRework",
+      "to": "revise",
+      "kind": "rework",
+      "label": "REWORK returns it"
+    },
+    {
+      "from": "anyRework",
+      "to": "quorum",
+      "kind": "no",
+      "label": "none"
+    },
+    {
+      "from": "quorum",
+      "to": "mimir",
+      "kind": "yes",
+      "label": "PASS ×2"
+    },
+    {
+      "from": "mimir",
+      "to": "saga"
+    },
+    {
+      "from": "saga",
+      "to": "memexon"
+    },
+    {
+      "from": "memexon",
+      "to": "resolved",
+      "kind": "delivery"
+    },
+    {
+      "from": "work",
+      "to": "axonJournal",
+      "kind": "telemetry",
+      "label": "operations"
+    },
+    {
+      "from": "axonJournal",
+      "to": "brief",
+      "kind": "evidence"
+    },
+    {
+      "from": "brief",
+      "to": "fork",
+      "kind": "evidence",
+      "label": "evidence brief"
+    },
+    {
+      "from": "join",
+      "to": "revLedger",
+      "kind": "evidence",
+      "label": "verdicts"
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "#3112: Muninn returns R0, R1 carries the fix",
+      "description": "From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "steps": [
+        {
+          "node": "opened",
+          "caption": "Axon task #3112 is open: a policy-gate change."
+        },
+        {
+          "node": "work",
+          "caption": "R0 is built and its receipts attach to R0."
+        },
+        {
+          "node": "submit",
+          "caption": "R0 goes to review."
+        },
+        {
+          "node": "fork",
+          "caption": "Huginn and Muninn get the same materials and work apart."
+        },
+        {
+          "node": "huginn",
+          "caption": "Huginn passes R0: hot path, durability and back-pressure verified."
+        },
+        {
+          "node": "muninn",
+          "caption": "Muninn reproduces a window of about 40 ms during policy reload in which a call ran with no policy evaluated."
+        },
+        {
+          "node": "anyRework",
+          "caption": "One REWORK is enough. The task goes back."
+        },
+        {
+          "node": "revise",
+          "caption": "R1 carries the fix and closes two related fail-open paths."
+        },
+        {
+          "node": "ceiling",
+          "caption": "The Claude seat crosses 80% context at 06:38."
+        },
+        {
+          "node": "handoff",
+          "caption": "It writes handoff H1, and a Codex seat takes custody with the record intact."
+        },
+        {
+          "node": "submit",
+          "caption": "R1 goes back to both reviewers. Huginn's PASS on R0 does not count for R1."
+        }
+      ]
+    },
+    {
+      "label": "A clean pass",
+      "description": "The path when nothing is returned.",
+      "steps": [
+        "request",
+        "create",
+        "overlap",
+        "opened",
+        "claim",
+        "work",
+        "ceiling",
+        "submit",
+        "dispatch",
+        "slot",
+        "fork",
+        "huginn",
+        "muninn",
+        "join",
+        "anyRework",
+        "quorum",
+        "mimir",
+        "saga",
+        "memexon",
+        "resolved"
+      ]
+    }
+  ]
+}

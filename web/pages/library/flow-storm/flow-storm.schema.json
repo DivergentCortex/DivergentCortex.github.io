@@ -1,0 +1,527 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "flow-storm.schema.json",
+  "title": "Flow Storm chart config",
+  "description": "One flowchart. Groups are panels on a grid, nodes sit in groups, edges connect nodes, scenarios step through them.",
+  "type": "object",
+  "required": [
+    "nodes"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "lead": {
+      "type": "string",
+      "description": "Intro paragraph; mini-markdown allowed."
+    },
+    "ariaLabel": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string"
+    },
+    "select": {
+      "type": "string",
+      "description": "Node id selected on load."
+    },
+    "autoplay": {
+      "type": [
+        "boolean",
+        "string"
+      ],
+      "description": "true, or a scenario label, to play on load."
+    },
+    "stepMs": {
+      "type": "integer",
+      "minimum": 200
+    },
+    "maxScale": {
+      "type": "number"
+    },
+    "width": {
+      "type": "integer",
+      "description": "Minimum canvas width."
+    },
+    "nodeWidth": {
+      "type": "integer"
+    },
+    "gridGap": {
+      "type": "integer"
+    },
+    "direction": {
+      "enum": [
+        "TB",
+        "LR"
+      ]
+    },
+    "valign": {
+      "enum": [
+        "top",
+        "center",
+        "bottom"
+      ]
+    },
+    "legend": {
+      "oneOf": [
+        {
+          "const": false,
+          "description": "Hide the legend."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "labels": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Override legend wording for node kinds and edge kinds."
+            },
+            "shapesTitle": {
+              "type": "string"
+            },
+            "edgesTitle": {
+              "type": "string"
+            },
+            "domainsTitle": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "domains": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "tone": {
+            "enum": [
+              "threshold",
+              "frost",
+              "verdant",
+              "sodium",
+              "nebula",
+              "ok",
+              "warning",
+              "critical",
+              "steel"
+            ]
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string",
+            "description": "Lucide icon name from flow-storm-icons.js."
+          },
+          "tone": {
+            "enum": [
+              "threshold",
+              "frost",
+              "verdant",
+              "sodium",
+              "nebula",
+              "ok",
+              "warning",
+              "critical",
+              "steel"
+            ]
+          },
+          "domain": {
+            "type": "string"
+          },
+          "layout": {
+            "enum": [
+              "TB",
+              "LR",
+              "grid"
+            ]
+          },
+          "area": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "col": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "row": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "colSpan": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "rowSpan": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 4,
+                "description": "[col, row, colSpan, rowSpan]"
+              }
+            ]
+          },
+          "frame": {
+            "type": "boolean"
+          },
+          "uniform": {
+            "type": "boolean",
+            "description": "Give every node in the group the same width."
+          },
+          "columns": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "gap": {
+            "type": "integer"
+          },
+          "rankGap": {
+            "type": "integer"
+          },
+          "nodeWidth": {
+            "type": "integer"
+          },
+          "align": {
+            "enum": [
+              "box",
+              "spine"
+            ],
+            "description": "box centres the whole group; spine (default) keeps the first flow node centred."
+          },
+          "valign": {
+            "enum": [
+              "top",
+              "center",
+              "bottom"
+            ]
+          }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "start",
+              "end",
+              "step",
+              "gate",
+              "store",
+              "document",
+              "fork",
+              "join",
+              "note"
+            ],
+            "default": "step"
+          },
+          "label": {
+            "type": "string"
+          },
+          "sub": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "tone": {
+            "enum": [
+              "threshold",
+              "frost",
+              "verdant",
+              "sodium",
+              "nebula",
+              "ok",
+              "warning",
+              "critical",
+              "steel"
+            ]
+          },
+          "domain": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "rank": {
+            "type": "integer",
+            "description": "Force the node's row (TB) or column (LR) inside its group."
+          },
+          "near": {
+            "type": "string",
+            "description": "For a node with no flow edges: the node it sits beside."
+          },
+          "side": {
+            "enum": [
+              "left",
+              "right",
+              "top"
+            ],
+            "description": "Which side of its 'near' node it sits on."
+          },
+          "detail": {
+            "type": "object",
+            "description": "What the side panel shows when the node is selected.",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "meta": {
+                "type": "string",
+                "description": "Small line under the title."
+              },
+              "kind": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string",
+                "description": "Mini-markdown: `code`, **bold**, lines starting with '- ' become a list, blank lines split paragraphs."
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "tone": {
+                      "enum": [
+                        "threshold",
+                        "frost",
+                        "verdant",
+                        "sodium",
+                        "nebula",
+                        "ok",
+                        "warning",
+                        "critical",
+                        "steel"
+                      ]
+                    }
+                  }
+                }
+              },
+              "code": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string",
+                "description": "Where the claim comes from."
+              }
+            }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "flow",
+              "yes",
+              "no",
+              "parallel",
+              "rework",
+              "wait",
+              "evidence",
+              "telemetry",
+              "reference",
+              "handoff",
+              "delivery"
+            ],
+            "default": "flow"
+          },
+          "label": {
+            "type": "string"
+          },
+          "side": {
+            "enum": [
+              "left",
+              "right",
+              "top"
+            ],
+            "description": "Push this branch off the spine to one side."
+          },
+          "fromSide": {
+            "enum": [
+              "top",
+              "bottom",
+              "left",
+              "right"
+            ]
+          },
+          "toSide": {
+            "enum": [
+              "top",
+              "bottom",
+              "left",
+              "right"
+            ]
+          },
+          "back": {
+            "type": "boolean",
+            "description": "Treat as a loop back; it does not push the target down a rank."
+          },
+          "both": {
+            "type": "boolean",
+            "description": "Arrowheads at both ends."
+          },
+          "tone": {
+            "enum": [
+              "threshold",
+              "frost",
+              "verdant",
+              "sodium",
+              "nebula",
+              "ok",
+              "warning",
+              "critical",
+              "steel"
+            ]
+          },
+          "labelAt": {
+            "enum": [
+              "start",
+              "middle"
+            ]
+          },
+          "detail": {
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "steps"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "stepMs": {
+            "type": "integer"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "description": "Node id."
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "node"
+                  ],
+                  "properties": {
+                    "node": {
+                      "type": "string"
+                    },
+                    "caption": {
+                      "type": "string"
+                    },
+                    "edge": {
+                      "type": "string"
+                    },
+                    "ms": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

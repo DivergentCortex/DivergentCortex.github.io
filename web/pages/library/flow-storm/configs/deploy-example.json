@@ -1,0 +1,318 @@
+{
+  "$schema": "../flow-storm.schema.json",
+  "title": "What happens when you `git push`",
+  "lead": "Illustrative deployment pipeline for `acme/web` using GitHub Actions and Argo. This is a design example, not the Synapse production pipeline. Click any step to see what runs, how long it usually takes, and where it can short-circuit.",
+  "ariaLabel": "Interactive deployment flowchart",
+  "select": "push",
+  "legend": {
+    "labels": {
+      "start": "Trigger",
+      "end": "Terminal success",
+      "step": "Process step",
+      "gate": "Decision",
+      "no": "Failure path",
+      "yes": "Success path"
+    }
+  },
+  "groups": [
+    {
+      "id": "ci",
+      "label": "Continuous integration",
+      "icon": "git-branch",
+      "tone": "frost",
+      "area": {
+        "col": 1,
+        "row": 1
+      }
+    },
+    {
+      "id": "release",
+      "label": "Progressive delivery",
+      "icon": "rocket",
+      "tone": "threshold",
+      "area": {
+        "col": 1,
+        "row": 2
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "push",
+      "kind": "start",
+      "group": "ci",
+      "label": "git push main",
+      "icon": "git-commit-horizontal",
+      "detail": {
+        "meta": "trigger · 0s",
+        "body": "A push or merge to `main` fires the `deploy` workflow. Pushes to other branches stop after CI and never reach the image build.",
+        "code": "on:\n  push:\n    branches: [main]"
+      }
+    },
+    {
+      "id": "ci",
+      "group": "ci",
+      "label": "CI · lint + typecheck",
+      "sub": "~2 min · ci.yml",
+      "icon": "list-checks",
+      "detail": {
+        "meta": "github actions · ~2 min",
+        "body": "Runs ESLint and `tsc --noEmit` in parallel. This is the only job that also runs on pull-request branches, so it stays fast on purpose.",
+        "code": "jobs:\n  lint:\n    run: pnpm lint && pnpm typecheck"
+      }
+    },
+    {
+      "id": "test",
+      "group": "ci",
+      "label": "Unit + integration tests",
+      "sub": "~6 min · 3 shards",
+      "icon": "test-tube",
+      "detail": {
+        "meta": "github actions · ~6 min · 3 shards",
+        "body": "Vitest unit suite plus the API integration tests against an ephemeral Postgres. Sharded three ways; the slowest shard gates the pipeline.",
+        "code": "strategy:\n  matrix:\n    shard: [1, 2, 3]\nrun: pnpm test --shard ${{ matrix.shard }}/3"
+      }
+    },
+    {
+      "id": "gate-tests",
+      "kind": "gate",
+      "group": "ci",
+      "label": "pass?",
+      "tone": "sodium",
+      "detail": {
+        "meta": "decision",
+        "body": "Any shard failing short-circuits here. Nothing is built, and a red status is posted back to the PR and to `#deploys`.",
+        "code": "needs: [test]\nif: success()",
+        "title": "Tests pass?"
+      }
+    },
+    {
+      "id": "status",
+      "group": "ci",
+      "label": "Post failure status",
+      "sub": "slack #deploys",
+      "icon": "bell",
+      "tone": "critical",
+      "detail": {
+        "meta": "side-effect · ~5s",
+        "body": "The `notify` job posts the failing shard's summary to Slack and sets the commit status to `failure`. Pipeline ends.",
+        "code": "uses: slackapi/slack-github-action@v1\nwith:\n  channel: '#deploys'"
+      }
+    },
+    {
+      "id": "build",
+      "group": "ci",
+      "label": "Build + push image",
+      "sub": "ghcr.io/acme/web",
+      "icon": "package",
+      "detail": {
+        "meta": "github actions · ~4 min",
+        "body": "Docker buildx with layer caching. Tags the image with the short SHA and pushes to GHCR. This is the first step that produces an artifact.",
+        "code": "tags: ghcr.io/acme/web:${{ github.sha }}"
+      }
+    },
+    {
+      "id": "canary",
+      "group": "release",
+      "label": "Argo canary 5%",
+      "sub": "10 min soak",
+      "icon": "activity",
+      "detail": {
+        "meta": "argo rollouts · 10 min soak",
+        "body": "Argo shifts 5% of traffic to the new ReplicaSet and watches the error-rate and p95 SLOs for ten minutes before deciding.",
+        "code": "steps:\n  - setWeight: 5\n  - pause: { duration: 10m }\n  - analysis: slo-check"
+      }
+    },
+    {
+      "id": "gate-canary",
+      "kind": "gate",
+      "group": "release",
+      "label": "SLO ok?",
+      "tone": "sodium",
+      "detail": {
+        "meta": "decision · analysis template",
+        "body": "The `slo-check` analysis compares error rate and p95 against the previous revision. Either metric breaching for two consecutive intervals fails the gate.",
+        "code": "successCondition: result.error_rate < 0.5\n               && result.p95_ms < 800",
+        "title": "Canary healthy?"
+      }
+    },
+    {
+      "id": "promote",
+      "group": "release",
+      "label": "Promote 25 → 50 → 100%",
+      "sub": "~8 min",
+      "icon": "route",
+      "detail": {
+        "meta": "argo rollouts · ~8 min",
+        "body": "Three more weight steps with a short pause between each. The same analysis runs at every step, so a late regression still aborts.",
+        "code": "- setWeight: 25\n- pause: { duration: 2m }\n- setWeight: 50\n- pause: { duration: 2m }\n- setWeight: 100"
+      }
+    },
+    {
+      "id": "rollback",
+      "group": "release",
+      "label": "Auto-rollback",
+      "sub": "revert image tag",
+      "icon": "rotate-ccw",
+      "tone": "critical",
+      "detail": {
+        "meta": "argo rollouts · ~30s",
+        "body": "On a failed analysis Argo flips traffic back to the stable ReplicaSet and marks the rollout `Degraded`. A page goes to the on-call.",
+        "code": "abort:\n  scaleDownDelaySeconds: 30"
+      }
+    },
+    {
+      "id": "smoke",
+      "group": "release",
+      "label": "Smoke tests in prod",
+      "sub": "playwright · 90s",
+      "icon": "globe",
+      "detail": {
+        "meta": "github actions · ~90s",
+        "body": "A tiny Playwright suite hits the public URL: load the homepage, sign in with a synthetic account, create and delete one record.",
+        "code": "run: pnpm playwright test smoke/\nenv:\n  BASE_URL: https://acme.app"
+      }
+    },
+    {
+      "id": "done",
+      "kind": "end",
+      "group": "release",
+      "label": "Deploy complete",
+      "icon": "circle-check",
+      "detail": {
+        "meta": "terminal · ~30 min total",
+        "body": "Commit status flips to `success`, the rollout is marked `Healthy`, and the SHA is recorded as the new stable revision.",
+        "code": "✓ web@a1b9e3f live on prod"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "push",
+      "to": "ci"
+    },
+    {
+      "from": "ci",
+      "to": "test"
+    },
+    {
+      "from": "test",
+      "to": "gate-tests"
+    },
+    {
+      "from": "gate-tests",
+      "to": "build",
+      "kind": "yes",
+      "label": "pass"
+    },
+    {
+      "from": "gate-tests",
+      "to": "status",
+      "kind": "no",
+      "label": "fail",
+      "side": "left"
+    },
+    {
+      "from": "build",
+      "to": "canary"
+    },
+    {
+      "from": "canary",
+      "to": "gate-canary"
+    },
+    {
+      "from": "gate-canary",
+      "to": "promote",
+      "kind": "yes",
+      "label": "healthy"
+    },
+    {
+      "from": "gate-canary",
+      "to": "rollback",
+      "kind": "no",
+      "label": "canary fails",
+      "side": "right"
+    },
+    {
+      "from": "promote",
+      "to": "smoke"
+    },
+    {
+      "from": "smoke",
+      "to": "done",
+      "kind": "delivery"
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "Green deploy",
+      "steps": [
+        {
+          "node": "push",
+          "caption": "A merge to `main` starts the deploy workflow."
+        },
+        {
+          "node": "ci",
+          "caption": "Lint and typecheck run first, in parallel."
+        },
+        {
+          "node": "test",
+          "caption": "Three test shards run; the slowest one gates the pipeline."
+        },
+        {
+          "node": "gate-tests",
+          "caption": "Every shard passed."
+        },
+        {
+          "node": "build",
+          "caption": "The image is built, tagged with the short SHA and pushed."
+        },
+        {
+          "node": "canary",
+          "caption": "Argo sends 5% of traffic to the new revision and soaks for ten minutes."
+        },
+        {
+          "node": "gate-canary",
+          "caption": "Error rate and p95 stay inside the SLO."
+        },
+        {
+          "node": "promote",
+          "caption": "Traffic steps to 25, 50, then 100%, with the same analysis at every step."
+        },
+        {
+          "node": "smoke",
+          "caption": "A short Playwright suite checks the live site."
+        },
+        {
+          "node": "done",
+          "caption": "The SHA becomes the new stable revision."
+        }
+      ]
+    },
+    {
+      "label": "Canary rollback",
+      "steps": [
+        {
+          "node": "push",
+          "caption": "A merge to `main` starts the deploy workflow."
+        },
+        {
+          "node": "build",
+          "caption": "CI and tests pass, and the image is built."
+        },
+        {
+          "node": "canary",
+          "caption": "The canary takes 5% of traffic."
+        },
+        {
+          "node": "gate-canary",
+          "caption": "p95 breaches the SLO for two consecutive intervals."
+        },
+        {
+          "node": "rollback",
+          "caption": "Argo flips traffic back to the stable ReplicaSet and pages on-call."
+        }
+      ]
+    }
+  ]
+}
