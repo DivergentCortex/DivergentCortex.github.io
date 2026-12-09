@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Synapse scenarios: fuller narratives for the mechanism scenarios
+
+Real-time agent communication, Automatic context management, Diagnosing and correcting agent behavior and Complete engineering task lifecycle had one-line narratives. Each now says what happens, what it demonstrates, and that it shows the general path, because the authored demo holds no single incident for them.
+
 ### Unversioned Synapse reference: parallel junctions keep their text
 
 The built technical reference skipped the four parallel junctions, so two explanations never reached the page: that Huginn and Muninn never see each other's report, and that a clear behavioral fix does not wait for the other specialist. Junctions with text now appear under their group like any other step, and the reference has a heading for all 79 steps of the operational map.

@@ -2419,7 +2419,7 @@
     {
       "label": "Real-time agent communication",
       "description": "A message posted by one agent reaches another agent's terminal whole, without colliding with anything typed there.",
-      "narrative": "Delivery path through the wake bridge.",
+      "narrative": "How one agent's message reaches another. A seat posts to a project thread, PostgreSQL wakes the waiting seats, and the wake bridge pastes the whole framed message into a Codex seat's terminal under that seat's input lock. Demonstrates LISTEN/NOTIFY delivery and terminal input that cannot collide. The general delivery path, not one recorded message.",
       "steps": [
         {
           "node": "say",
@@ -2462,7 +2462,7 @@
     {
       "label": "Automatic context management",
       "description": "When a session reaches half its context window, Synapse asks it how to compact and runs the compaction only while it is idle.",
-      "narrative": "Default threshold for Claude seats.",
+      "narrative": "Compaction that never lands mid-turn. The 15-second sweep sees a Claude seat cross 50% of its context, asks the seat for its own compaction strategy, and submits /compact only once the pane is idle. Demonstrates context monitoring read straight from the terminal and compaction on the seat's terms. The default path for Claude seats, not one recorded session.",
       "steps": [
         {
           "node": "sweep",
@@ -2512,7 +2512,7 @@
     {
       "label": "Diagnosing and correcting agent behavior",
       "description": "When an agent misbehaves, two specialists find the cause and correct its instructions, and later work shows whether it helped.",
-      "narrative": "How a behavior problem is fixed without typing into the pane.",
+      "narrative": "Fixing an agent's instructions rather than its output. A seat writes prose into its terminal that nobody asked for, the advisor sends the case to Doctor and Mentor, and whoever has the fix corrects the agent's definition or skill. Later work shows whether it held. Demonstrates behavioral repair without typing into the pane. The demo data holds no Doctor or Mentor record, so this is the general path.",
       "steps": [
         {
           "node": "chatter",
@@ -2539,7 +2539,7 @@
     {
       "label": "Complete engineering task lifecycle",
       "description": "A task goes from creation through building, independent review, documentation and publication to resolved.",
-      "narrative": "The path when nothing is returned.",
+      "narrative": "One task from start to finish with nothing returned. It is admitted against the project's whole task history, built on R0 with every file change journaled by Axon, passed by Huginn and Muninn independently, documented by Mimir, landed by Saga and verified before it resolves. Demonstrates every gate a task passes. The general path, not one recorded task.",
       "steps": [
         {
           "node": "create",
