@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Flow Storm: light on lines replaces the looping march
+
+During playback in the Synapse flow chart, each step runs one pulse of Sodium light along the connectors it came in by, leg after leg, and leaves the line lit and still. Branches leaving a parallel bar, such as the two reviewers, light together. The pulse runs once per step, so nothing moves after a scenario ends; this removes the marching dashes that looped on the current connector, which DESIGN.md bans. Steps a scenario skips are joined by the shortest working route, never through a decision, so no outcome is guessed. Reduced motion shows the lit path with no pulse. Synced from mindmap `e643c02`.
+
 ### Unversioned Flow Storm: Portal material in more contrast and forced colours
 
 Under `prefers-contrast: more` and forced colours, Flow Storm steps drop their halo, shadows, tint and bevel, and the lit jamb carries each step. Forced colours draw steps in system colours and mark focus, selection and the playing step with Highlight. Flow Storm's own `DESIGN.md`, in the mindmap repository, records which site frontend standards the engine follows and where it departs and why. Synced from mindmap `2c9053a`.

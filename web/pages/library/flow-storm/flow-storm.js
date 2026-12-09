@@ -2392,6 +2392,62 @@
     this.model.nodes.forEach(function (n) { if (n.el) n.el.classList.remove("is-visited", "is-current"); });
     this.model.edges.forEach(function (e) { if (e.el) e.el.classList.remove("is-traversed", "is-current"); if (e.labelEl) e.labelEl.classList.remove("is-traversed"); });
     this.svg.classList.remove("is-playing");
+    this.clearPulse();
+  };
+
+  /* ------------------------------------------------------------------ light on lines */
+
+  // Chart units per second the pulse travels, the length of its lit stretch, the time
+  // bounds for one leg, and the most a whole step's pulse may take (steps last 2.8 s or more).
+  var PULSE = { speed: 760, seg: 110, min: 560, max: 1400, total: 2200 };
+
+  FlowChart.prototype.clearPulse = function () {
+    (this.pulses || []).forEach(function (p) {
+      if (p.anim) p.anim.cancel();
+      if (p.el.parentNode) p.el.parentNode.removeChild(p.el);
+    });
+    this.pulses = [];
+  };
+
+  /* One pass of light along the step's routed path. Each leg starts where the last ended;
+     legs that leave the same parallel bar start together. It runs once and never loops. */
+  FlowChart.prototype.pulse = function (legs) {
+    this.clearPulse();
+    if (!legs.length || prefersReducedMotion()) return;
+    var self = this, at = 0, total = 0;
+    var timed = legs.map(function (leg) {
+      var runs = [];
+      leg.forEach(function (e) {
+        var line = e.el && e.el.querySelector(".fs-edge-line");
+        var len = line && line.getTotalLength ? line.getTotalLength() : 0;
+        if (len > 0) runs.push({ line: line, len: len, ms: clamp(len / PULSE.speed * 1000, PULSE.min, PULSE.max) });
+      });
+      var ms = runs.reduce(function (m, r) { return Math.max(m, r.ms); }, 0);
+      total += ms;
+      return { runs: runs, ms: ms };
+    });
+    var fit = total > PULSE.total ? PULSE.total / total : 1;
+    timed.forEach(function (leg) {
+      leg.runs.forEach(function (r) {
+        if (!r.line.animate) return;
+        var g = el("g", { "class": "fs-edge-pulse", "aria-hidden": "true" }, r.line.parentNode);
+        var d = r.line.getAttribute("d");
+        el("path", { d: d, "class": "fs-pulse-halo" }, g);
+        el("path", { d: d, "class": "fs-pulse-core" }, g);
+        var seg = Math.min(PULSE.seg, r.len);
+        g.style.setProperty("--fs-pulse-dash", seg + " " + (r.len + seg));
+        var p = { el: g };
+        p.anim = g.animate([
+          { strokeDashoffset: seg, opacity: 0 },
+          { opacity: 1, offset: 0.1 },
+          { opacity: 1, offset: 0.82 },
+          { strokeDashoffset: -r.len, opacity: 0 }
+        ], { duration: r.ms * fit, delay: at, easing: "cubic-bezier(0.45, 0, 0.55, 1)", fill: "both" });
+        p.anim.onfinish = function () { if (g.parentNode) g.parentNode.removeChild(g); };
+        self.pulses.push(p);
+      });
+      at += leg.ms * fit;
+    });
   };
 
   FlowChart.prototype.updateCounter = function () {
@@ -2406,7 +2462,7 @@
     index = clamp(index, 0, s.steps.length - 1);
     this.clearTrail();
     this.svg.classList.add("is-playing");
-    var prevNode = null;
+    var prevNode = null, legs = [];
     for (var i = 0; i <= index; i++) {
       var step = s.steps[i];
       var id = typeof step === "string" ? step : step.node;
@@ -2420,6 +2476,7 @@
           if (i === index) e.el.classList.add("is-current");
           e.from.el.classList.add("is-visited");
         });
+        if (i === index) legs = pulseLegs(path);
       }
       prevNode = n;
     }
@@ -2431,6 +2488,7 @@
     this.select(node.id, { scenario: true });
     this.focusNode(node);
     this.svg.classList.add("is-playing");
+    this.pulse(legs);
     var text = typeof cur === "string" ? "" : cur.caption || "";
     this.caption.hidden = !text;
     this.caption.innerHTML = '<span class="fs-caption-step">' + escapeHtml(s.label || "Scenario") + " · step " + (index + 1) + " of " + s.steps.length + "</span>" + markdown(text);
@@ -2442,6 +2500,16 @@
     this.updateCounter();
     return cur;
   };
+
+  /* The step's path as timed legs. A leg leaving a parallel bar carries the bar's other
+     branches with it, so a fork lights all its routes at once. */
+  function pulseLegs(path) {
+    return path.map(function (e) {
+      var from = e.from;
+      if (from.shape === "bar" && from.outs.length > 1) return from.outs.filter(function (o) { return o.el; });
+      return [e];
+    });
+  }
 
   /* Connectors between two scenario steps, passing through parallel bars if needed. */
   function findPath(model, a, b, edgeId) {
@@ -2455,6 +2523,28 @@
         var e = cur.n.outs[i];
         if (e.to === b) return cur.path.concat([e]);
         if (e.to.shape === "bar" && !seen[e.to.id] && cur.path.length < 3) { seen[e.to.id] = true; queue.push({ n: e.to, path: cur.path.concat([e]) }); }
+      }
+    }
+    return routeBetween(a, b);
+  }
+
+  /* A scenario may skip steps the work still passes through. The shortest route along
+     the chart's working connectors fills the gap; side links that only point at records
+     (evidence, telemetry, reference) are not routes. The route never passes through a
+     decision, since that would pick an outcome the scenario didn't state. No route within
+     six hops, no path. */
+  var NOT_ROUTES = { evidence: true, telemetry: true, reference: true };
+  function routeBetween(a, b) {
+    var seen = {}, queue = [{ n: a, path: [] }];
+    seen[a.id] = true;
+    while (queue.length) {
+      var cur = queue.shift();
+      if (cur.path.length >= 6) continue;
+      for (var i = 0; i < cur.n.outs.length; i++) {
+        var e = cur.n.outs[i];
+        if (NOT_ROUTES[e.kind] || !e.el) continue;
+        if (e.to === b) return cur.path.concat([e]);
+        if (!seen[e.to.id] && e.to.shape !== "diamond") { seen[e.to.id] = true; queue.push({ n: e.to, path: cur.path.concat([e]) }); }
       }
     }
     return [];

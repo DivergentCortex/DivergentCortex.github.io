@@ -412,15 +412,15 @@
 .fs-svg.is-playing .fs-edge-label:not(.is-traversed) { opacity: 0.35; }
 .fs-node.is-visited { opacity: 1; }
 .fs-edge.is-traversed .fs-edge-line { opacity: 1; stroke-width: 2; }
-.fs-edge.is-current .fs-edge-line {
-  stroke: var(--fs-trace);
-  stroke-width: 2.4;
-  stroke-dasharray: 7 5;
-  animation: fs-march 0.9s linear infinite;
-}
-@keyframes fs-march { to { stroke-dashoffset: -24; } }
+/* The connector into the current step holds a steady Sodium line. The pulse below runs
+   along it once when the step arrives, then leaves the line lit and still. */
+.fs-edge.is-current .fs-edge-line { stroke: var(--fs-trace); stroke-width: 2.4; }
+.fs-edge-pulse { pointer-events: none; stroke-dasharray: var(--fs-pulse-dash); }
+.fs-edge-pulse path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: inherit; stroke-dashoffset: inherit; }
+.fs-pulse-halo { stroke: var(--fs-trace); stroke-opacity: 0.28; stroke-width: 9; }
+.fs-pulse-core { stroke: color-mix(in srgb, var(--fs-trace) 55%, var(--cortex-portal-ink-lit)); stroke-width: 2.6; }
 @media (prefers-reduced-motion: reduce) {
-  .fs-edge.is-current .fs-edge-line { animation: none; stroke-dasharray: none; }
+  .fs-edge-pulse { display: none; }
   .fs-node, .fs-edge-line { transition: none; }
 }
 
@@ -623,6 +623,9 @@ details.fs-section:not([open]) > summary { margin-bottom: 0; }
   .fs-node-face, .fs-node-plate { fill: Canvas; }
   .fs-node-title, .fs-node-sub { fill: CanvasText; }
   .fs-node:is(:focus-visible, .is-selected, .is-current) .fs-node-jamb { stroke: Highlight; stroke-width: 3; }
+  .fs-edge.is-current .fs-edge-line { stroke: Highlight; }
+  .fs-pulse-halo { display: none; }
+  .fs-pulse-core { stroke: Highlight; }
 }
 
 .fs-details-step {
