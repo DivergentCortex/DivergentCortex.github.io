@@ -23,7 +23,7 @@ const ENGINE_CONTROLS = { scenarios: false, playback: false } as const
 
 /* Scenario playback stays off the public page until every scenario has been watched end
    to end; ?scenarios shows it for that review. */
-const SCENARIOS_READY = false
+const SCENARIOS_READY = true
 const showScenarios = () => SCENARIOS_READY || new URLSearchParams(window.location.search).has('scenarios')
 /** `?scenario=N` opens on that scenario (counted from 1), so a link can point at one. */
 const startScenario = (count: number) => {

@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Synapse scenarios back on the public page
+
+The scenario picker, its description and the playback controls show on the Synapse Library page again. All eight scenarios pass the edge check, and each was played end to end on the live site: every step lands on a real line of the chart, Huginn and Muninn light together in independent review and the full lifecycle, Doctor and Mentor light together in behavioral repair, and each run ends on the fitted chart with the steps played.
+
 ### Unversioned Flow Storm 2026.12.09.017: scenario description under the picker
 - The picked scenario's description shows on its own line under the scenario picker and follows the pick, where before it was only a tooltip. The schema documents scenario `description` and `narrative`. The Library page keeps its own scenario controls hidden, so it is unchanged there. Synced from mindmap `flow-storm/`
 
