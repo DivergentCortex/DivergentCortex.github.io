@@ -13,7 +13,7 @@
 
   var SVGNS = "http://www.w3.org/2000/svg";
   // The changelog entry (docs/CHANGELOG.md) that last changed the engine.
-  var VERSION = "2026.12.09.013";
+  var VERSION = "2026.12.09.014";
 
   /* ------------------------------------------------------------------ vocabulary */
 
@@ -2218,14 +2218,25 @@
     if (w === v.w && Math.abs(x - v.x) < 0.5 && Math.abs(y - v.y) < 0.5) return null;
     return { x: x, y: y, w: w, h: h };
   };
-  /* The floating caption sits at the foot of the part of the frame in the window, so a frame
-     taller than the window still shows it. */
+  /* The floating caption sits at the foot of the part of the frame the reader sees, so a frame
+     taller than the window still shows it. It is placed from the top of the box it is
+     positioned in, which starts with the frame, so the details panel growing the figure below
+     the frame cannot push it down. The reader's view ends at the foot of the scrolling area or
+     the window, whichever comes first. */
   FlowChart.prototype.placeCaption = function () {
     var cap = this.caption;
     if (!cap || !cap.classList.contains("fs-caption-float")) return;
-    var F = this.viewport.getBoundingClientRect(), H = root.innerHeight || 800;
-    var below = Math.max(0, F.bottom - H);
-    cap.style.bottom = Math.round(clamp(14 + below, 14, Math.max(14, F.height - cap.offsetHeight - 14))) + "px";
+    var F = this.viewport.getBoundingClientRect();
+    var P = (cap.offsetParent || this.viewport).getBoundingClientRect();
+    var H = root.innerHeight || 800, viewBottom = H;
+    if (!this.host.matches(":fullscreen")) {
+      var sc = scrollParent(this.stage);
+      if (sc !== document.scrollingElement && sc !== document.documentElement) viewBottom = Math.min(H, sc.getBoundingClientRect().bottom);
+    }
+    var capH = cap.offsetHeight, foot = Math.min(F.bottom, viewBottom);
+    var highest = F.top - P.top + 14, lowest = F.bottom - P.top - capH - 14;
+    cap.style.top = Math.round(clamp(foot - P.top - capH - 14, highest, Math.max(highest, lowest))) + "px";
+    cap.style.bottom = "auto";
   };
   FlowChart.prototype.zoom = function (factor, cx, cy) {
     var v = this.view, m = this.model;
