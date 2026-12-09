@@ -1668,8 +1668,10 @@
     }
     if (show.fit) button("Fit", "scan", function () { self.fit(); }, "quiet", { title: "Fit the whole chart" });
     if (this.opts.expandHref) {
-      var link = h("a", { className: "cortex-button fs-button", href: this.opts.expandHref, "data-variant": "quiet", "data-size": "small", "data-compact": true, title: this.opts.expandLabel || "Open the full chart" }, bar);
-      h("span", { className: "cortex-button__face" }, link).innerHTML = iconHtml("external-link", "fs-icon") + "<span>" + escapeHtml(this.opts.expandLabel || "Full chart") + "</span>";
+      // Icon only, like full screen, so the toolbar keeps one row while a scenario plays.
+      var expandLabel = this.opts.expandLabel || "Open the full chart";
+      var link = h("a", { className: "cortex-button fs-button", href: this.opts.expandHref, "data-variant": "quiet", "data-size": "small", "data-compact": true, title: expandLabel, "aria-label": expandLabel }, bar);
+      h("span", { className: "cortex-button__face" }, link).innerHTML = iconHtml("external-link", "fs-icon");
     }
     if (show.fullscreen && this.host.requestFullscreen) button("", "maximize", function () { self.fullscreen(); }, "quiet", { "aria-label": "Full screen", title: "Full screen" });
     if (this.options.toolbarExtra) this.options.toolbarExtra(bar, button);
