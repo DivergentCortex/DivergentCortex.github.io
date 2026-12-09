@@ -11,6 +11,7 @@ import { usePath } from '@/core/runtime/navigation'
 import { doorIdentity } from './doorIdentity'
 import { EcosystemDiagram } from './EcosystemDiagram'
 import library from './library.json'
+import '@/core/layout/EngineeringArticle.css'
 
 const entries = [...library.products, ...library.articles]
 type Entry = typeof entries[number]
@@ -26,48 +27,68 @@ function EntryCard({ entry }: { entry: Entry }) {
   )
 }
 
-function ProductDetails({ detail }: { detail: NonNullable<typeof library.products[number]['detail']> }) {
+type Detail = NonNullable<typeof library.products[number]['detail']>
+type Topic = { title: string; text: string; points?: readonly string[]; href?: string }
+
+function ArticleTopics({ title, topics, accent }: { title: string; topics: readonly Topic[]; accent?: string }) {
+  return <PageSection title={title}>
+    <div className="cortex-article-topics">
+      {topics.map(topic => <Card key={topic.title} accent={accent} title={topic.title}
+        footer={topic.href && <Button href={topic.href} variant="secondary" size="small">Open demonstration</Button>}>
+        <p>{topic.text}</p>
+        {!!topic.points?.length && <ul>{topic.points.map(point => <li key={point}>{point}</li>)}</ul>}
+      </Card>)}
+    </div>
+  </PageSection>
+}
+
+function ProductDetails({ detail, accent }: { detail: Detail; accent?: string }) {
   return <>
-    <Card title="Problem and system relationships"><p>{detail.problem}</p><p>{detail.purpose}</p><p>{detail.fits}</p></Card>
-    <Card title="Architecture">{detail.architecture.map(section => <section key={section.title}><h3>{section.title}</h3><p>{section.text}</p>{'points' in section && section.points && <ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>}</section>)}</Card>
-    <Card title="Engineering decisions">{detail.engineering.map(section => <section key={section.title}><h3>{section.title}</h3><p>{section.text}</p>{'points' in section && section.points && <ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>}</section>)}</Card>
-    <Card title="Capabilities">{detail.capabilities.map(item => <section key={item.title}><h3>{item.title}</h3><p>{item.text}</p></section>)}</Card>
-    <Card title="Practical scenarios">{detail.scenarios.map(item => <section key={item.title}><h3>{item.title}</h3><p>{item.text}</p></section>)}{'also' in detail && <p>{detail.also}</p>}</Card>
-    <Card title="How it differs"><p>{detail.differs}</p></Card>
-    <Card title="Implementation status"><p>{detail.status}</p></Card>
-    <Card title="Explore the demonstration"><p>{detail.try}</p>{detail.explore.map(item => <section key={item.title}><h3><Button href={item.href} variant="quiet">{item.title}</Button></h3><p>{item.text}</p></section>)}</Card>
+    <PageSection title="Problem and system relationships">
+      <div className="cortex-article-pair">
+        <Card title="The problem" accent={accent}><p>{detail.problem}</p></Card>
+        <Card title="System responsibilities" accent={accent}><p>{detail.purpose}</p><p>{detail.fits}</p></Card>
+      </div>
+    </PageSection>
+    <ArticleTopics title="Architecture" topics={detail.architecture} accent={accent} />
+    <ArticleTopics title="Engineering decisions" topics={detail.engineering} accent={accent} />
+    <ArticleTopics title="Capabilities" topics={detail.capabilities} accent={accent} />
+    <ArticleTopics title="Practical scenarios" topics={detail.scenarios} accent={accent} />
+    {'also' in detail && detail.also && <Card title="Additional applications" accent={accent}><p>{detail.also}</p></Card>}
+    <PageSection title="Technical distinctions and status">
+      <div className="cortex-article-pair">
+        <Card title="How it differs" accent={accent}><p>{detail.differs}</p></Card>
+        <Card title="Implementation status" accent={accent}><p>{detail.status}</p></Card>
+      </div>
+    </PageSection>
+    <PageSection title="Explore the demonstration"><p>{detail.try}</p></PageSection>
+    <ArticleTopics title="Demonstration features" topics={detail.explore} accent={accent} />
   </>
 }
 
 function Article({ entry }: { entry: Entry }) {
   const product = library.products.some(item => item.id === entry.id)
+  const accent = doorIdentity(entry.id, entry.name).accent
   return (
-    <>
+    <div className="cortex-engineering-article">
       <PageHeader title={entry.name} description={entry.subtitle} />
-      <div className="cortex-page-row">
-        <PageSection title="Overview" data-flex="main">
-          <Card footer={
-            <ControlRow>
-              <Button href="/library/" variant="quiet">Library home</Button>
-              {product && <Button href={`/${entry.id}/`}>Explore demonstration</Button>}
-            </ControlRow>
-          }>
-            <p>{entry.intro}</p>
-          </Card>
-          {entry.sections.map(([title, description]) => (
-            <Card key={title} title={title}><p>{description}</p></Card>
-          ))}
-          {'detail' in entry && <ProductDetails detail={entry.detail} />}
-        </PageSection>
-        <PageSection title="Current scope" data-flex="aside">
-          <Card><p>{entry.status}</p></Card>
-          <Card title="Author">
-            <p>{library.author.name}</p>
-            <RecessedWell>Creator of Divergent Cortex</RecessedWell>
-          </Card>
-        </PageSection>
-      </div>
-    </>
+      <PageSection title="Overview">
+        <Card accent={accent} footer={
+          <ControlRow>
+            <Button href="/library/" variant="quiet">Library home</Button>
+            {product && <Button href={`/${entry.id}/`}>Explore demonstration</Button>}
+          </ControlRow>
+        }><p>{entry.intro}</p></Card>
+      </PageSection>
+      <ArticleTopics title="Engineering at a glance" topics={entry.sections.map(([title, text]) => ({ title, text }))} accent={accent} />
+      {'detail' in entry && <ProductDetails detail={entry.detail} accent={accent} />}
+      <PageSection title="Current scope and authorship">
+        <div className="cortex-article-pair">
+          <Card title="Current scope" accent={accent}><p>{entry.status}</p></Card>
+          <Card title="Author"><p>{library.author.name}</p><RecessedWell>Creator of Divergent Cortex</RecessedWell></Card>
+        </div>
+      </PageSection>
+    </div>
   )
 }
 

@@ -138,6 +138,8 @@ Axon Operations (`web/pages/axon/AxonWorkspace.tsx`) is the first consumer. Its 
 
 ## Publishing
 
+Library engineering articles use full-width chapters with Foundation's paired topic cards, product accents and visible lists. Scope and author attribution sit at the end rather than consuming a permanent side column. The Library landing page retains its existing system rail. Authentic screenshots and operational diagrams require separate evidence-backed additions; no placeholder imagery is shipped.
+
 Portal copy is a concise introduction and demonstration invitation. Full technical explanations, scenarios and architecture belong to the corresponding Library article in `web/pages/library/library.json`; both React and the static entrypoint generator read that same structured article. Preserve the Library card layout and do not replace the portal with decorative diagrams.
 
 The website source is in `web/` and `foundation/`. The bundled TypeScript dependencies in `_modules/ts/` make a clean checkout buildable without private repository access.

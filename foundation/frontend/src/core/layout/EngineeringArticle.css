@@ -1,0 +1,42 @@
+/* Shared long-form engineering article layout, using Foundation surfaces and tokens. */
+.cortex-engineering-article {
+  display: grid;
+  gap: var(--cortex-space-xl);
+  min-inline-size: 0;
+}
+.cortex-engineering-article .cortex-page-section {
+  gap: var(--cortex-space-md);
+}
+.cortex-engineering-article .cortex-card__body {
+  padding: var(--cortex-space-sm) var(--cortex-space-lg) var(--cortex-space-lg);
+  gap: var(--cortex-space-md);
+  line-height: var(--cortex-leading-body);
+  overflow-wrap: anywhere;
+}
+.cortex-engineering-article .cortex-card__head {
+  padding-inline: var(--cortex-space-lg);
+  padding-block-start: var(--cortex-space-lg);
+}
+.cortex-engineering-article .cortex-card__title {
+  line-height: var(--cortex-leading-heading);
+  color: var(--card-accent, var(--cortex-text-primary));
+}
+.cortex-engineering-article p { margin: 0; }
+.cortex-engineering-article ul {
+  list-style: disc;
+  padding-inline-start: var(--cortex-space-lg);
+  margin: 0;
+  display: grid;
+  gap: var(--cortex-space-sm);
+}
+.cortex-engineering-article li::marker { color: var(--card-accent, var(--cortex-data-frost)); }
+.cortex-article-pair, .cortex-article-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cortex-space-md);
+  align-items: start;
+}
+.cortex-article-topics > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 64rem) {
+  .cortex-article-pair, .cortex-article-topics { grid-template-columns: minmax(0, 1fr); }
+}
