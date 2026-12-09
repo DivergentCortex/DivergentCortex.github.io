@@ -20,6 +20,12 @@ export function highlights(item) {
   return [...byTitle].map(([title, html]) => ({ title, html }))
 }
 
+/** Each workspace config's technical reference as HTML, built in Node so the page never waits for the engine. */
+export function libraryReferences() {
+  return Object.fromEntries([...library.products, ...library.articles].filter(item => item.workspace)
+    .map(item => [item.workspace.config, referenceHtml(productConfig(item), { markdown, headingLevel: 3 })]))
+}
+
 /** A workspace product's article: its workflows by name, then the whole technical reference from its one config, folded. */
 function workspaceHtml(item) {
   const config = productConfig(item)

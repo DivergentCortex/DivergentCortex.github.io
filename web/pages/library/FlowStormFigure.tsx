@@ -21,6 +21,10 @@ export type FlowStormFigureProps = {
   expandLabel?: string
   /** Opens a workflow a step's details link to. Return false to let the chart load it in place. */
   openWorkflow?: FlowStormOptions['openWorkflow']
+  /** Called once the chart is drawn, with the chart, so the page can drive it. */
+  onRender?: (chart: FlowStormChart) => void
+  /** Called after the chart selects a step and fills its details panel. */
+  onSelect?: (node: unknown, chart: FlowStormChart) => void
 }
 
 let engine: Promise<FlowStormApi> | undefined
@@ -61,9 +65,13 @@ async function loadSource(source: FlowStormSource): Promise<object> {
  * keeps its details dock beside the drawing when there is room and under it
  * when there is not, and is destroyed on unmount.
  */
-export function FlowStormFigure({ config, presentation = 'expanded', controls, expandHref, expandLabel, openWorkflow }: FlowStormFigureProps) {
+export function FlowStormFigure({ config, presentation = 'expanded', controls, expandHref, expandLabel, openWorkflow, onRender, onSelect }: FlowStormFigureProps) {
   const workflowHandler = useRef(openWorkflow)
   workflowHandler.current = openWorkflow
+  const renderHandler = useRef(onRender)
+  renderHandler.current = onRender
+  const selectHandler = useRef(onSelect)
+  selectHandler.current = onSelect
   const host = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<{ status: 'loading' | 'ready' | 'error'; detail?: string }>({ status: 'loading' })
   const controlsKey = JSON.stringify(controls ?? null)
@@ -84,6 +92,8 @@ export function FlowStormFigure({ config, presentation = 'expanded', controls, e
           expandHref,
           expandLabel,
           openWorkflow: (src, link) => workflowHandler.current ? workflowHandler.current(src, link) : false,
+          onRender: drawn => renderHandler.current?.(drawn),
+          onSelect: (node, drawn) => selectHandler.current?.(node, drawn),
         })
         setState({ status: 'ready' })
       })

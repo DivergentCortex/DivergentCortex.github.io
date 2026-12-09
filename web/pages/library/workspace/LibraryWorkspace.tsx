@@ -1,13 +1,39 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react'
+import { Button } from '@/core/components/Button'
 import { ContentState } from '@/core/components/ContentState'
+import { Select } from '@/core/components/FormControls'
+import { ControlRow } from '@/core/layout/Workspace'
 import { FlowStormFigure, loadEngine } from '../FlowStormFigure'
+import type { FlowStormChart } from '../flow-storm/flow-storm.js'
+import { appendContext, markParallel, type PanelConfig } from './chartPanel'
 import { referenceHtml } from './flowReference.js'
 import { focusConfig } from './focusConfig'
 import './LibraryWorkspace.css'
 
-/* Scenario playback stays off the public page until every scenario follows real edges
-   and has been watched end to end. */
-const SCENARIOS_HIDDEN = { scenarios: false, playback: false } as const
+/** The technical references the showcase build renders from the configs (see vite.showcase.config.mts). */
+declare const __LIBRARY_REFERENCE__: Record<string, string> | undefined
+const builtReference = (file: string) => typeof __LIBRARY_REFERENCE__ === 'undefined' ? undefined : __LIBRARY_REFERENCE__[file]
+
+/** The element id of a product's folded technical reference, for controls that open it. */
+export const REFERENCE_ID = 'technical-reference'
+
+/* The engine's own scenario strip and playback keys are replaced by the selector below. */
+const ENGINE_CONTROLS = { scenarios: false, playback: false } as const
+
+/* Scenario playback stays off the public page until every scenario has been watched end
+   to end; ?scenarios shows it for that review. */
+const SCENARIOS_READY = false
+const showScenarios = () => SCENARIOS_READY || new URLSearchParams(window.location.search).has('scenarios')
+
+type Scenario = { label: string; description?: string; narrative?: string; steps: readonly unknown[] }
+type Driven = FlowStormChart & {
+  useScenario(index: number): void
+  step(delta: number): void
+  restart(): void
+  playing?: boolean
+  stepIndex?: number
+}
 
 export type Workflow = {
   id: string
@@ -53,6 +79,24 @@ export function LibraryWorkspace({ spec, label }: { spec: WorkspaceSpec; label: 
   const [select, setSelect] = useState<string>()
   const workflow = spec.workflows.find(w => w.id === current) ?? spec.workflows[0]
   const focused = useMemo(() => config && focusConfig(config, workflow.domains, select ?? workflow.select), [config, workflow, select])
+  const panel = config as PanelConfig | undefined
+  const intro = workflow.domains?.length ? panel?.domains?.[workflow.domains[0]]?.detail?.body : undefined
+  const scenarios = ((focused as { scenarios?: Scenario[] } | undefined)?.scenarios ?? [])
+  const chart = useRef<Driven | undefined>(undefined)
+  const [scenario, setScenario] = useState(0)
+  const [play, setPlay] = useState({ step: -1, playing: false })
+  const [scenariosShown] = useState(showScenarios)
+
+  const sync = useCallback(() => {
+    const c = chart.current
+    if (c) setPlay({ step: c.stepIndex ?? -1, playing: !!c.playing })
+  }, [])
+  useEffect(() => {
+    if (!play.playing) return
+    const timer = window.setInterval(sync, 400)
+    return () => window.clearInterval(timer)
+  }, [play.playing, sync])
+  useEffect(() => { setScenario(0); setPlay({ step: -1, playing: false }) }, [focused])
 
   function open(id: string, step?: string) {
     setSelect(step)
@@ -71,6 +115,19 @@ export function LibraryWorkspace({ spec, label }: { spec: WorkspaceSpec; label: 
     return true
   }
 
+  function choose(index: number) {
+    setScenario(index)
+    chart.current?.useScenario(index)
+    sync()
+  }
+  function act(run: (c: Driven) => void) {
+    const c = chart.current
+    if (!c) return
+    run(c)
+    sync()
+  }
+
+  const active = scenarios[scenario]
   return <section className="cortex-library-workspace" aria-label={`${label} engineering workspace`}>
     <div className="fs-tabs" role="tablist" aria-label="Workflows">
       {spec.workflows.map(w => <button key={w.id} type="button" role="tab" className="fs-tab"
@@ -86,26 +143,63 @@ export function LibraryWorkspace({ spec, label }: { spec: WorkspaceSpec; label: 
           document.getElementById(`workflow-tab-${next.id}`)?.focus()
         }}>{w.label}</button>)}
     </div>
-    <div role="tabpanel" aria-labelledby={`workflow-tab-${workflow.id}`}>
-      {error ? <p role="alert">{error}</p> : focused && <FlowStormFigure config={focused} presentation="expanded" controls={SCENARIOS_HIDDEN} openWorkflow={openWorkflow} />}
+    <div role="tabpanel" aria-labelledby={`workflow-tab-${workflow.id}`} className="cortex-library-workspace__panel">
+      {intro && <p className="cortex-library-workspace__intro">{intro}</p>}
+      {scenariosShown && active && <div className="cortex-library-scenario">
+        <Select label="Scenario" compact value={String(scenario)} onValueChange={value => choose(Number(value))}
+          options={scenarios.map((s, i) => ({ value: String(i), label: s.label }))} />
+        {active.description && <p className="cortex-library-scenario__description">{active.description}</p>}
+        <ControlRow>
+          <Button size="small" onClick={() => act(c => c.playing ? c.pause() : c.play())}>
+            {play.playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}{play.playing ? 'Pause' : play.step >= 0 ? 'Resume' : 'Play'}
+          </Button>
+          <Button size="small" variant="quiet" iconOnly aria-label="Previous step" onClick={() => act(c => c.step(-1))}><SkipBack aria-hidden="true" /></Button>
+          <Button size="small" variant="quiet" iconOnly aria-label="Next step" onClick={() => act(c => c.step(1))}><SkipForward aria-hidden="true" /></Button>
+          <Button size="small" variant="quiet" iconOnly aria-label="Start over" onClick={() => act(c => c.restart())}><RotateCcw aria-hidden="true" /></Button>
+          <span className="cortex-library-scenario__count" aria-live="polite">{play.step >= 0 ? `Step ${play.step + 1} of ${active.steps.length}` : `${active.steps.length} steps`}</span>
+        </ControlRow>
+      </div>}
+      {error ? <p role="alert">{error}</p> : focused && <FlowStormFigure config={focused} presentation="expanded" controls={ENGINE_CONTROLS}
+        openWorkflow={openWorkflow}
+        onRender={drawn => { chart.current = drawn as Driven; if (scenario) chart.current.useScenario(scenario) }}
+        onSelect={(node, drawn) => {
+          markParallel(drawn)
+          if (panel) appendContext(node, drawn, panel, label, REFERENCE_ID)
+          if (chart.current === drawn) sync()
+        }} />}
     </div>
   </section>
 }
 
-/** The product config as a technical reference, folded under its summary until asked for. */
+/** The product config as a technical reference, folded under its summary until asked for.
+    The showcase build supplies the HTML; elsewhere it is rendered once the engine is loaded. */
 export function LibraryReference({ spec }: { spec: WorkspaceSpec }) {
+  const built = builtReference(spec.config)
   const { config } = useProductConfig(spec.config)
-  const [html, setHtml] = useState<string>()
-  const [open, setOpen] = useState(false)
+  const [html, setHtml] = useState(built)
   useEffect(() => {
-    if (!config || !open || html) return
+    if (html || !config) return
     let live = true
     loadEngine().then(api => { if (live) setHtml(referenceHtml(config, { markdown: api.markdown, headingLevel: 3 })) })
     return () => { live = false }
-  }, [config, open, html])
-  return <details className="cortex-library-reference" onToggle={event => setOpen(event.currentTarget.open)}>
+  }, [config, html])
+  useEffect(() => {
+    if (!html || !window.location.hash.startsWith('#ref-')) return
+    const details = document.getElementById(REFERENCE_ID)
+    if (details instanceof HTMLDetailsElement) details.open = true
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
+  }, [html])
+  return <details className="cortex-library-reference" id={REFERENCE_ID}>
     <summary>Technical reference</summary>
     <p className="cortex-library-reference__lead">Complete engineering documentation, drawn from the same configuration as the workflows above.</p>
-    {html ? <div className="cortex-library-reference__body" dangerouslySetInnerHTML={{ __html: html }} /> : open && <ContentState status="loading" />}
+    {html ? <div className="cortex-library-reference__body" dangerouslySetInnerHTML={{ __html: html }} /> : <ContentState status="loading" />}
   </details>
+}
+
+/** Opens the folded technical reference and brings it into view. */
+export function openReference() {
+  const details = document.getElementById(REFERENCE_ID)
+  if (!(details instanceof HTMLDetailsElement)) return
+  details.open = true
+  details.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
 }

@@ -1,13 +1,31 @@
 /* A product's Library article: the Flow Storm workspace leads; the reference waits folded. */
+.cortex-engineering-article.cortex-library-product { gap: var(--cortex-space-lg); }
 .cortex-library-product__intro {
   display: grid;
-  gap: var(--cortex-space-md);
+  gap: var(--cortex-space-sm);
   max-inline-size: 78ch;
   color: var(--cortex-ink-prose, var(--cortex-text-primary));
 }
 .cortex-library-workspace { display: grid; min-inline-size: 0; }
-.cortex-library-workspace .fs-tabs { margin-bottom: var(--cortex-space-md); }
+.cortex-library-workspace .fs-tabs { margin-bottom: var(--cortex-space-sm); }
+.cortex-library-workspace__panel { display: grid; gap: var(--cortex-space-sm); min-inline-size: 0; }
+.cortex-library-workspace__intro { max-inline-size: 90ch; margin: 0; color: var(--cortex-steel); }
+/* Scenario selector: the choice, what it shows, then the playback keys. */
+.cortex-library-scenario {
+  display: grid;
+  grid-template-columns: minmax(14rem, max-content) 1fr;
+  align-items: center;
+  gap: var(--cortex-space-xs) var(--cortex-space-md);
+}
+.cortex-library-scenario__description { margin: 0; color: var(--cortex-ink-prose, var(--cortex-text-primary)); max-inline-size: 70ch; }
+.cortex-library-scenario > .cortex-control-row { grid-column: 1 / -1; }
+.cortex-library-scenario__count { color: var(--cortex-steel); font-variant-numeric: tabular-nums; align-self: center; }
+@media (max-width: 40rem) { .cortex-library-scenario { grid-template-columns: 1fr; } }
+/* Domain and product text the page adds under a step's details. */
+.cortex-library-panel > summary { cursor: pointer; }
+.cortex-library-panel .fs-link { display: inline-block; margin-block-start: var(--cortex-space-xs); color: var(--cortex-threshold-bloom); }
 .cortex-library-reference {
+  scroll-margin-block-start: var(--cortex-space-xl);
   border-block-start: 1px solid color-mix(in srgb, var(--cortex-blue-ash) 70%, transparent);
   padding-block-start: var(--cortex-space-md);
 }

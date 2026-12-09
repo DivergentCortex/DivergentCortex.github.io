@@ -11,7 +11,7 @@ import { usePath } from '@/core/runtime/navigation'
 import { doorIdentity } from './doorIdentity'
 import { EcosystemDiagram } from './EcosystemDiagram'
 import library from './library.json'
-import { LibraryReference, LibraryWorkspace } from './workspace/LibraryWorkspace'
+import { LibraryReference, LibraryWorkspace, openReference } from './workspace/LibraryWorkspace'
 import '@/core/layout/EngineeringArticle.css'
 
 const entries = [...library.products, ...library.articles]
@@ -71,6 +71,7 @@ type Workspace = NonNullable<Extract<Entry, { workspace?: unknown }>['workspace'
 
 /** A product told through its Flow Storm workspace: one demonstration entry, the workflows, then the full reference folded. */
 function WorkspaceArticle({ entry, workspace }: { entry: Entry; workspace: Workspace }) {
+  // The header stays short so the workspace starts on the first screen.
   return (
     <div className="cortex-engineering-article cortex-library-product">
       <PageHeader title={entry.name} description={entry.subtitle} />
@@ -78,12 +79,11 @@ function WorkspaceArticle({ entry, workspace }: { entry: Entry; workspace: Works
         <p>{entry.intro}</p>
         <ControlRow>
           <Button href={workspace.demo.href}>{workspace.demo.label}</Button>
+          <Button variant="secondary" onClick={openReference}>Technical reference</Button>
           <Button href="/library/" variant="quiet">Library home</Button>
         </ControlRow>
       </div>
-      <PageSection title="Explore the engineering system">
-        <LibraryWorkspace spec={workspace} label={entry.name} />
-      </PageSection>
+      <LibraryWorkspace spec={workspace} label={entry.name} />
       <LibraryReference spec={workspace} />
       <footer className="cortex-library-product__credit">Created and engineered by {library.author.name}</footer>
     </div>

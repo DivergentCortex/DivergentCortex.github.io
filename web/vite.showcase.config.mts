@@ -1,6 +1,7 @@
 import { resolve } from 'node:path'
 import foundation from '../foundation/frontend/createViteConfig.ts'
 import { rebootBuildInputs } from '../ops/reboot/buildInputs.ts'
+import { libraryReferences } from '../ops/install-library-entrypoints.mjs'
 
 function showcaseVersionManifest() {
   return {
@@ -41,7 +42,11 @@ export default async (env: Parameters<typeof foundation>[0]) => {
   return {
     ...config,
     base: '/.runtime/showcase/site/',
-    define: { 'import.meta.env.VITE_SHOWCASE': 'true' },
+    define: {
+      'import.meta.env.VITE_SHOWCASE': 'true',
+      // The Library's technical references, rendered from their configs at build time.
+      __LIBRARY_REFERENCE__: JSON.stringify(libraryReferences()),
+    },
     plugins: [...(config.plugins ?? []), rebootBuildInputs(), showcaseVersionManifest(), {
       name: 'showcase-public-site-config',
       enforce: 'pre',
