@@ -11,6 +11,7 @@ root = Path(sys.argv[1]).resolve()
 if not root.is_dir():
     raise SystemExit(f"Missing generated website: {root}")
 analytics = re.search(r'"token":"([^"]+)"', (Path(__file__).resolve().parent / "cloudflare-web-analytics.html").read_text())[1]
+google = (Path(__file__).resolve().parent / "google-analytics.html").read_text().strip()
 files = sorted(path for path in root.rglob("*") if path.is_file())
 terms = ("career", "vulture", "livery", "curts", "resume", "b&r", "job hunt", "synapse-advisor", "real home path")
 home = str(Path.home())
@@ -86,6 +87,8 @@ for path in files:
         parser.feed(text)
         if not text.startswith("google-site-verification:") and (text.count(analytics) != 1 or text.count("<!-- Cloudflare Web Analytics -->") != 1):
             errors.append((path.relative_to(root), 'missing or duplicate analytics beacon'))
+        if not text.startswith("google-site-verification:") and (text.count(google) != 1 or text.count("<!-- Google Analytics -->") != 1 or text.count("G-XESQFB13ZW") != 2):
+            errors.append((path.relative_to(root), 'missing or duplicate Google Analytics tag'))
         if path.name == 'index.html' and (parser.headings != 1 or not parser.paragraphs or parser.canonical != 1 or parser.description != 1):
             errors.append((path.relative_to(root), 'missing or duplicate static SEO content'))
         if path.name == 'index.html':

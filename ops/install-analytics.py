@@ -1,4 +1,4 @@
-"""Add the site's Cloudflare Web Analytics beacon to every page of the generated public website.
+"""Add the site's Cloudflare and Google Analytics tags to every page of the generated public website.
 
 Pages the Library shows inside a frame (a publication's `embed` in library.json) get the same
 beacon behind a check that the page is the top window, so a visit counts once: the framing page
@@ -12,6 +12,7 @@ from pathlib import Path
 ops = Path(__file__).resolve().parent
 root = Path(sys.argv[1]).resolve()
 snippet = (ops / "cloudflare-web-analytics.html").read_text().strip()
+google = (ops / "google-analytics.html").read_text().strip()
 library = json.loads((ops.parent / "web/pages/library/library.json").read_text())
 framed = {item["embed"]["src"].lstrip("/") for item in library.get("publications", []) if item.get("embed")}
 
@@ -32,9 +33,10 @@ if (window.top === window) {{
 for path in sorted(root.rglob("*.html")):
     page = path.read_text()
     block = guarded if path.relative_to(root).as_posix() in framed else snippet
-    if block in page:
+    blocks = [tag for tag in (block, google) if tag not in page]
+    if not blocks:
         continue
     head = page.lower().rfind("</head>")
     if head < 0:
         raise SystemExit(f"{path.relative_to(root)}: no </head> to place the analytics beacon in")
-    path.write_text(page[:head] + block + "\n" + page[head:])
+    path.write_text(page[:head] + "\n".join(blocks) + "\n" + page[head:])
