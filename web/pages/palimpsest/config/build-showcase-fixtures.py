@@ -28,7 +28,7 @@ VIEWS = {
         "rate-limits-live", "session-windows", "usage-latest", "alerts",
     ),
     "corpus": ("coverage", "cortex-sessions"),
-    "provider-usage": ("latest",),
+    "provider": ("latest",),
 }
 
 PROJECTS = ("myelindrite", "axon", "identity", "sccm", "winget", "sentinel")
@@ -186,7 +186,8 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     for family, payload in source.items():
         projected = fixture.document(family, payload)
-        (args.output / f"{family}.json").write_text(json.dumps(projected, separators=(",", ":")) + "\n")
+        filename = "provider-usage.json" if family == "provider" else f"{family}.json"
+        (args.output / filename).write_text(json.dumps(projected, separators=(",", ":")) + "\n")
     summary = source["usage"]["summary"]["rows"][0]
     range_data = {"from": summary["from_date"], "to": summary["to_date"]}
     (args.output.parent.parent / "showcase-range.json").write_text(json.dumps(range_data, indent=2) + "\n")

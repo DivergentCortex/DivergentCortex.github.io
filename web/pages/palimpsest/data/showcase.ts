@@ -1,12 +1,11 @@
 import paths from '../../../../config/paths.json' with { type: 'json' }
 import range from '../config/showcase-range.json' with { type: 'json' }
 
-const fixtureRoot = `/${paths.pages.palimpsest.capture_source.json}`
+const captureFiles: Readonly<Partial<Record<string, string>>> = paths.pages.palimpsest.data
 const documents = new Map<string, Promise<Record<string, unknown>>>()
-const families = new Set(['usage', 'forensics', 'health', 'agent', 'operations', 'cli', 'corpus', 'provider-usage'])
 
-function fixture(origin: string, family: string): Promise<Record<string, unknown>> {
-  const url = new URL(fixtureRoot + family + '.json', origin).href
+function fixture(origin: string, file: string): Promise<Record<string, unknown>> {
+  const url = new URL(`/${file}`, origin).href
   const loaded = documents.get(url)
   if (loaded) return loaded
   const pending = fetch(url).then(response => {
@@ -27,13 +26,14 @@ const rangeTotals = new Set(['summary', 'projects', 'models', 'flow', 'flow-node
 
 export async function readPalimpsestShowcase(url: URL): Promise<unknown> {
   const prefix = '/upstream/palimpsest/api/'
-  const [family, endpoint] = url.pathname.slice(prefix.length).split('/')
-  if (!url.pathname.startsWith(prefix) || !families.has(family)) throw new Error('This Palimpsest request has no demo response.')
-  const view = endpoint ?? url.searchParams.get('view') ?? (family === 'health' ? 'health' : '')
+  const family = url.pathname.slice(prefix.length)
+  const file = Object.hasOwn(captureFiles, family) ? captureFiles[family] : undefined
+  if (!url.pathname.startsWith(prefix) || !file) throw new Error('This Palimpsest request has no demo response.')
+  const view = url.searchParams.get('view') ?? (family === 'health' ? 'health' : '')
   const from = url.searchParams.get('from')
   const to = url.searchParams.get('to')
   const project = url.searchParams.get('project')
-  const data = await fixture(url.origin, family)
+  const data = await fixture(url.origin, file)
   let response: unknown = data[view]
   if (family === 'cli') response = member(response, url.searchParams.get('source'))
   if (family === 'usage') {

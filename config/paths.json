@@ -68,7 +68,7 @@
         "forensics": "web/pages/palimpsest/config/forensics.json",
         "health": "web/pages/palimpsest/config/health.json",
         "operations": "web/pages/palimpsest/config/operations.json",
-        "provider-usage": "web/pages/palimpsest/config/provider-usage.json",
+        "provider": "web/pages/palimpsest/config/provider-usage.json",
         "usage": "web/pages/palimpsest/config/usage.json"
       },
       "captures": {
@@ -157,7 +157,7 @@
           "sessions"
         ],
         "provider-usage-latest": [
-          "provider-usage",
+          "provider",
           "latest"
         ],
         "claude-rate-limits-live": [

@@ -147,7 +147,7 @@ export const AREA_ROUTES: Record<AreaId, readonly RouteId[]> = {
 
 export const SNAPSHOT_REQUESTS = {
   'agent-sessions': '/api/agent?view=sessions',
-  'provider-usage-latest': '/api/provider-usage/latest',
+  'provider-usage-latest': '/api/provider?view=latest',
   'claude-rate-limits-live': '/api/cli?view=rate-limits-live&source=claude',
   'codex-rate-limits-live': '/api/cli?view=rate-limits-live&source=codex',
   'claude-session-windows': '/api/cli?view=session-windows&source=claude',
@@ -177,6 +177,12 @@ export const COMMON_REQUESTS = {
   'cap-forensics-weekly': '/upstream/palimpsest/api/forensics?view=cap-forensics-weekly',
 } as const
 
+export function agentActivityRequest(filters?: Parameters<typeof appendUsageFilters>[1]): string {
+  const query = new URLSearchParams({ view: 'activity-by-agent' })
+  appendUsageFilters(query, filters)
+  return `/upstream/palimpsest/api/agent?${query}`
+}
+
 export function formatRequestLine(route: string, project: string, range?: UsageRange): string | undefined {
   if (USAGE_RANGE_ROUTES.includes(route as UsageRangeRoute)) {
     return range?.from && range.to
@@ -184,16 +190,13 @@ export function formatRequestLine(route: string, project: string, range?: UsageR
       : undefined
   }
   if (route === 'activity-by-agent') {
-    const query = new URLSearchParams()
-    appendUsageFilters(query, {
+    return agentActivityRequest({
       project: project === 'all projects' ? undefined : project,
       sources: range?.sources,
       providers: range?.providers,
       lanes: range?.lanes,
       models: range?.models,
     })
-    const qs = query.toString()
-    return qs ? `/upstream/palimpsest/api/agent/activity-by-agent?${qs}` : '/upstream/palimpsest/api/agent/activity-by-agent'
   }
   if (route === 'block-composition' && range?.from && range.to) {
     const query = new URLSearchParams({ view: 'block-composition', from: range.from, to: range.to })

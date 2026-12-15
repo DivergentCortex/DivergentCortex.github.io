@@ -17,7 +17,7 @@ import { PipelineArea } from './boards/PipelineBoard'
 import { QuotasArea } from './boards/QuotasBoard'
 import { SystemArea } from './boards/SystemBoard'
 import { UsageArea } from './boards/UsageBoard'
-import { AREA_ROUTES, COMMON_REQUESTS, type AreaId } from './data/liveRequests'
+import { agentActivityRequest, AREA_ROUTES, COMMON_REQUESTS, type AreaId } from './data/liveRequests'
 import { useBoardSnapshots } from './data/useBoardSnapshots'
 import { useOperations } from './data/useOperations'
 import { appendUsageFilters, type UsageRange } from './data/usageRequests'
@@ -62,16 +62,11 @@ export function PalimpsestWorkspace() {
   const liveDailyState = useLiveResponse<CaptureEnvelope<UsageDailyStateRow>>(COMMON_REQUESTS['usage-daily-state'], 30000)
   const liveClaudeAlerts = useLiveResponse<CaptureEnvelope>(COMMON_REQUESTS['claude-alerts'], 30000)
   const liveTokenAlerts = useLiveResponse<CaptureEnvelope>(COMMON_REQUESTS['claude-token-check-alerts'], 30000)
-  const activityQuery = new URLSearchParams()
-  appendUsageFilters(activityQuery, {
+  const activityUrl = agentActivityRequest({
     project: effectiveProject,
     lanes: selectedLanes,
     models: selectedModels,
   })
-  const activityParams = activityQuery.toString()
-  const activityUrl = activityParams
-    ? `/upstream/palimpsest/api/agent/activity-by-agent?${activityParams}`
-    : '/upstream/palimpsest/api/agent/activity-by-agent'
   const liveActivity = useLiveResponse<CaptureEnvelope>(activityUrl, 30000, usageActive)
   const liveClaudeUsage = useLiveResponse<{ ok?: boolean }>(COMMON_REQUESTS['claude-usage-latest'], 30000, usageActive || area === 'quotas')
   const weeksReady = weeks.isSuccess && weeks.data?.ok !== false

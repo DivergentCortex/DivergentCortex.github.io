@@ -27,7 +27,7 @@ The showcase transport reads Synapse route files from `web/pages/synapse/config/
 
 ## Palimpsest fixtures
 
-`python3 web/pages/palimpsest/config/build-showcase-fixtures.py <captures> <output>` projects raw captures (one `<family>.json` per route family) into public fixtures and writes `showcase-range.json` two directories above `<output>`. [Architecture](ARCHITECTURE.md#showcase-data-coverage) states what the projection withholds. `config/cli.json` and `config/operations.json` are not rewritten without an operator order that names them.
+`python3 web/pages/palimpsest/config/build-showcase-fixtures.py <captures> <output>` projects raw grouped captures (one `<family>.json` per route family) into public fixtures. The `provider.json` input supplies the grouped `latest` response; the public registry serves it from `provider-usage.json`, which is a fixture filename, not an HTTP route. The projection writes `showcase-range.json` two directories above `<output>`. [Architecture](ARCHITECTURE.md#showcase-data-coverage) states what the projection withholds. `config/cli.json` and `config/operations.json` are not rewritten without an operator order that names them.
 
 ### Palimpsest system and adapter data
 
