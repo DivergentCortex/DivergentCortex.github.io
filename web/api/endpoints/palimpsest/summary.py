@@ -59,9 +59,9 @@ def relay_handler(name: str, provider_path: str, timeout: float, parameters: fro
 
 READ_ROUTES = (
     ("/summary", "read_summary", "/api/health", READ_TIMEOUT_SECONDS, NO_PARAMETERS),
-    ("/component-health", "read_component_health", "/api/component/health", OPS_READ_TIMEOUT_SECONDS, NO_PARAMETERS),
-    ("/adapter-status", "read_adapter_status", "/api/adapter/status", OPS_READ_TIMEOUT_SECONDS, NO_PARAMETERS),
-    ("/claude/context-sessions", "read_claude_context_sessions", "/api/claude/context-sessions", CONTEXT_READ_TIMEOUT_SECONDS, NO_PARAMETERS),
+    ("/component-health", "read_component_health", "/api/operations?view=component-health", OPS_READ_TIMEOUT_SECONDS, NO_PARAMETERS),
+    ("/adapter-status", "read_adapter_status", "/api/operations?view=adapter-status", OPS_READ_TIMEOUT_SECONDS, NO_PARAMETERS),
+    ("/claude/context-sessions", "read_claude_context_sessions", "/api/cli?source=claude&view=context-sessions", CONTEXT_READ_TIMEOUT_SECONDS, NO_PARAMETERS),
 )
 
 for route_path, function_name, provider_path, timeout, parameters in READ_ROUTES:
@@ -71,16 +71,17 @@ for route_path, function_name, provider_path, timeout, parameters in READ_ROUTES
 @router.get("/agent/usage-daily")
 def read_agent_usage_daily(request: Request) -> JSONResponse:
     """V7's newest served local day, passed back unchanged as from and to; the page names that day tokens today."""
-    query = checked_query(request, USAGE_PARAMETERS, "/api/agent/usage-daily")
+    query = checked_query(request, USAGE_PARAMETERS, "/api/agent?view=usage-daily")
     if isinstance(query, JSONResponse):
         return query
-    day_source = get_v7(request, "/api/agent/usage-daily", [("limit", "1")], USAGE_READ_TIMEOUT_SECONDS)
+    selector = ("view", "usage-daily")
+    day_source = get_v7(request, "/api/agent", [selector, ("limit", "1")], USAGE_READ_TIMEOUT_SECONDS)
     if day_source.status_code != 200:
         return day_source
     payload = json.loads(day_source.body) if day_source.body else None
     rows = payload.get("rows") if isinstance(payload, dict) else None
     day = rows[0].get("local_date") if isinstance(rows, list) and rows and isinstance(rows[0], dict) else None
     if not isinstance(day, str) or not day:
-        log("V7 read refused: target=/api/agent/usage-daily, reason=day_unavailable", "warning")
+        log("V7 read refused: target=/api/agent?view=usage-daily, reason=day_unavailable", "warning")
         return failure(503, "day_unavailable", "Palimpsest V7 serves no usage day yet; retry after V7 records one.")
-    return get_v7(request, "/api/agent/usage-daily", [("from", day), ("to", day), *query], USAGE_READ_TIMEOUT_SECONDS)
+    return get_v7(request, "/api/agent", [selector, ("from", day), ("to", day), *query], USAGE_READ_TIMEOUT_SECONDS)

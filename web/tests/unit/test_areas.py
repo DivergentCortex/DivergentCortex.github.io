@@ -8,6 +8,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
+import site_settings
 from area_routers import discover_routers
 from conftest import area_app
 from fastapi.testclient import TestClient
@@ -21,6 +22,20 @@ from fixtures.v7_fixture import (
     fixture_v7,
 )
 
+
+
+@pytest.fixture
+def real_settings():
+    """Build the relay test app with the Palimpsest and Synapse backends only."""
+    read_config = site_settings.load_config
+
+    def relay_config(path):
+        config = read_config(path)
+        areas = [area for area in config["areas"] if area["id"] in {"palimpsest", "synapse"}]
+        return {**config, "areas": areas}
+
+    with patch.object(site_settings, "load_config", relay_config):
+        return site_settings.load_settings()
 EMPTY_USAGE = {"ok": True, "rows": [], "returned": 0, "available": 0, "offset": 0, "complete": True, "next_offset": None}
 
 
@@ -74,10 +89,11 @@ def test_usage_read_sends_the_served_day_unchanged(area_settings, app_settings):
     assert response.status_code == 200
     assert response.json() == {**USAGE, "relay_service_version": app.state.version}
     assert len(REQUESTS) == 2
-    assert REQUESTS[0] == "/api/agent/usage-daily?limit=1"
+    assert REQUESTS[0] == "/api/agent?view=usage-daily&limit=1"
     second = urlsplit(REQUESTS[1])
-    assert second.path == "/api/agent/usage-daily"
+    assert second.path == "/api/agent"
     assert parse_qs(second.query) == {
+        "view": ["usage-daily"],
         "from": [USAGE["rows"][0]["local_date"]],
         "to": [USAGE["rows"][0]["local_date"]],
         "offset": ["100"],
@@ -87,7 +103,7 @@ def test_usage_read_sends_the_served_day_unchanged(area_settings, app_settings):
 
 
 def test_usage_read_without_a_served_day_answers_the_error_envelope(area_settings, app_settings):
-    with fixture_v7(payloads={"/api/agent/usage-daily": EMPTY_USAGE}) as backend:
+    with fixture_v7(payloads={"/api/agent?view=usage-daily": EMPTY_USAGE}) as backend:
         settings = replace(area_settings, areas=(replace(area_settings.areas[0], backend_url=backend),))
         app = area_app(settings, app_settings)
         response = TestClient(app).get("/api/palimpsest/agent/usage-daily")
@@ -97,7 +113,7 @@ def test_usage_read_without_a_served_day_answers_the_error_envelope(area_setting
         "relay_service_version": app.state.version,
     }
     assert response.headers["X-Relay-Service-Version"] == app.state.version
-    assert REQUESTS == ["/api/agent/usage-daily?limit=1"]
+    assert REQUESTS == ["/api/agent?view=usage-daily&limit=1"]
 
 
 def test_usage_read_refuses_a_parameter_the_provider_does_not_accept(area_settings, app_settings):

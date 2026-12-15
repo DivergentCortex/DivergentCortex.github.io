@@ -45,8 +45,8 @@ USAGE = {"ok": True, "rows": [{
     "sessions": 1, "total_tokens": 1200,
 }], "returned": 1, "available": 1, "offset": 0, "complete": True, "next_offset": None}
 PAYLOADS = {
-    "/api/health": HEALTH, "/api/component/health": COMPONENTS,
-    "/api/adapter/status": ADAPTERS, "/api/agent/usage-daily": USAGE,
+    "/api/health": HEALTH, "/api/operations?view=component-health": COMPONENTS,
+    "/api/operations?view=adapter-status": ADAPTERS, "/api/agent?view=usage-daily": USAGE,
 }
 ERROR = {"ok": False, "error": {"code": "internal_error", "message": "fixture V7 read failed"}}
 # Every request the fixture served, in order. The context manager clears it, and tests assert on it.
@@ -68,7 +68,9 @@ def fixture_v7(status=200, payloads=None, raw=False):
                 self.end_headers()
                 self.wfile.write(body)
                 return
-            payload = table[urlsplit(self.path).path] if status == 200 else ERROR
+            target = urlsplit(self.path)
+            key = self.path.partition("&")[0] if target.path == "/api/agent" else self.path
+            payload = table[key] if status == 200 else ERROR
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
