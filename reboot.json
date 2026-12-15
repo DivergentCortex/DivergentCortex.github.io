@@ -155,8 +155,8 @@
       "endpoint": "site"
     },
     {
-      "label": "axon_operations_data",
-      "path_ref": "pages.axon.data.operations",
+      "label": "axon_data",
+      "path_ref": "pages.axon.data.axon",
       "expect": "json",
       "endpoint": "site"
     }
