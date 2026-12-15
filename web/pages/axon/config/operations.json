@@ -21,9 +21,13 @@
     }
   ],
   "counts": {
-    "operations": 81,
+    "operations": 87,
     "applied": 81,
-    "refused": 0
+    "refused": 6
+  },
+  "status_tones": {
+    "Applied": "ok",
+    "Refused": "sodium"
   },
   "metrics": [
     {
@@ -107,10 +111,64 @@
     "filters": "Choose All, Applied or Refused.",
     "freshness": "Fixed showcase snapshot.",
     "caveats": [
-      "The sample covers operations attached to the included Axon tasks. It contains applied records."
+      "The sample covers operations attached to the included Axon tasks. The refused records are illustrative examples of operations Axon declined before anything was changed."
     ]
   },
   "operations": [
+    {
+      "id": "AX-18609",
+      "task_id": 3112,
+      "created_at": "2026-12-03 07:11:48",
+      "operation_kind": "File change",
+      "status": "Refused",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18608",
+      "task_id": 3112,
+      "created_at": "2026-12-03 06:52:10",
+      "operation_kind": "Execution",
+      "status": "Refused",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18607",
+      "task_id": 3113,
+      "created_at": "2026-12-03 03:58:31",
+      "operation_kind": "File change",
+      "status": "Refused",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 2
+    },
+    {
+      "id": "AX-18606",
+      "task_id": 3113,
+      "created_at": "2026-12-02 22:41:07",
+      "operation_kind": "File change",
+      "status": "Refused",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18605",
+      "task_id": 3104,
+      "created_at": "2026-12-02 04:15:52",
+      "operation_kind": "Execution",
+      "status": "Refused",
+      "observed_agent_id": "axon-mcp-developer-i1-codex",
+      "resources_count": 1
+    },
+    {
+      "id": "AX-18604",
+      "task_id": 3080,
+      "created_at": "2026-11-25 13:05:19",
+      "operation_kind": "File change",
+      "status": "Refused",
+      "observed_agent_id": "axon-axon-maestro-i1-claude",
+      "resources_count": 3
+    },
     {
       "id": "AX-18590",
       "task_id": 3112,
