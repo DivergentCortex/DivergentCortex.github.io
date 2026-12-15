@@ -1745,6 +1745,8 @@
             "generation_hash": "demo-myelindrite-synapse-advisor-i1-claude",
             "context_used_pct": 83,
             "context_left_pct": null,
+            "weekly_left_pct": 71,
+            "usage_5h_pct": 34,
             "context_window": "600k",
             "used": "496k",
             "last_seen_at": "2026-12-03 07:15:00"
@@ -1779,6 +1781,8 @@
                 "generation_hash": "demo-axon-axon-maestro-i1-claude",
                 "context_used_pct": 81,
                 "context_left_pct": null,
+                "weekly_left_pct": 80,
+                "usage_5h_pct": 22,
                 "context_window": "600k",
                 "used": "486k",
                 "last_seen_at": "2026-12-03 06:55:20"
@@ -1798,6 +1802,8 @@
                 "generation_hash": "demo-axon-mcp-developer-i1-codex",
                 "context_used_pct": null,
                 "context_left_pct": 60,
+                "weekly_left_pct": 58,
+                "usage_5h_pct": 52,
                 "context_window": "475K",
                 "used": null,
                 "last_seen_at": "2026-12-03 07:08:44"
@@ -1832,6 +1838,8 @@
                 "generation_hash": "demo-office-2026-sccm-engineer-i1-codex",
                 "context_used_pct": null,
                 "context_left_pct": 48,
+                "weekly_left_pct": 64,
+                "usage_5h_pct": 41,
                 "context_window": "475K",
                 "used": null,
                 "last_seen_at": "2026-12-03 07:13:35"
@@ -1851,6 +1859,8 @@
                 "generation_hash": "demo-office-2026-powershell-7-expert-i1-gemini",
                 "context_used_pct": 40,
                 "context_left_pct": null,
+                "weekly_left_pct": null,
+                "usage_5h_pct": null,
                 "context_window": "600k",
                 "used": "242k",
                 "last_seen_at": "2026-12-03 04:08:14"
@@ -1885,6 +1895,8 @@
                 "generation_hash": "demo-threat-analysis-security-engineer-i1-gemini",
                 "context_used_pct": 74,
                 "context_left_pct": null,
+                "weekly_left_pct": null,
+                "usage_5h_pct": null,
                 "context_window": "600k",
                 "used": "443k",
                 "last_seen_at": "2026-12-03 07:03:19"
@@ -1904,6 +1916,8 @@
                 "generation_hash": "demo-threat-analysis-api-engineer-i1-grok",
                 "context_used_pct": 66,
                 "context_left_pct": null,
+                "weekly_left_pct": null,
+                "usage_5h_pct": null,
                 "context_window": "600k",
                 "used": "393k",
                 "last_seen_at": "2026-12-03 07:15:00"
@@ -1936,6 +1950,8 @@
               "generation_hash": "demo-myelindrite-synapse-advisor-i1-claude",
               "context_used_pct": 83,
               "context_left_pct": null,
+              "weekly_left_pct": 71,
+              "usage_5h_pct": 34,
               "context_window": "600k",
               "used": "496k",
               "last_seen_at": "2026-12-03 07:15:00"
@@ -1955,6 +1971,8 @@
               "generation_hash": "demo-axon-axon-maestro-i1-claude",
               "context_used_pct": 81,
               "context_left_pct": null,
+              "weekly_left_pct": 80,
+              "usage_5h_pct": 22,
               "context_window": "600k",
               "used": "486k",
               "last_seen_at": "2026-12-03 06:55:20"
@@ -1974,6 +1992,8 @@
               "generation_hash": "demo-axon-mcp-developer-i1-codex",
               "context_used_pct": null,
               "context_left_pct": 60,
+              "weekly_left_pct": 58,
+              "usage_5h_pct": 52,
               "context_window": "475K",
               "used": null,
               "last_seen_at": "2026-12-03 07:08:44"
@@ -1993,6 +2013,8 @@
               "generation_hash": "demo-office-2026-sccm-engineer-i1-codex",
               "context_used_pct": null,
               "context_left_pct": 48,
+              "weekly_left_pct": 64,
+              "usage_5h_pct": 41,
               "context_window": "475K",
               "used": null,
               "last_seen_at": "2026-12-03 07:13:35"
@@ -2012,6 +2034,8 @@
               "generation_hash": "demo-office-2026-powershell-7-expert-i1-gemini",
               "context_used_pct": 40,
               "context_left_pct": null,
+              "weekly_left_pct": null,
+              "usage_5h_pct": null,
               "context_window": "600k",
               "used": "242k",
               "last_seen_at": "2026-12-03 04:08:14"
@@ -2031,6 +2055,8 @@
               "generation_hash": "demo-threat-analysis-security-engineer-i1-gemini",
               "context_used_pct": 74,
               "context_left_pct": null,
+              "weekly_left_pct": null,
+              "usage_5h_pct": null,
               "context_window": "600k",
               "used": "443k",
               "last_seen_at": "2026-12-03 07:03:19"
@@ -2050,6 +2076,8 @@
               "generation_hash": "demo-threat-analysis-api-engineer-i1-grok",
               "context_used_pct": 66,
               "context_left_pct": null,
+              "weekly_left_pct": null,
+              "usage_5h_pct": null,
               "context_window": "600k",
               "used": "393k",
               "last_seen_at": "2026-12-03 07:15:00"
