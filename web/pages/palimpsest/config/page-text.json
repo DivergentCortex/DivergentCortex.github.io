@@ -74,6 +74,7 @@
     },
     "flow_records": "source-to-model records",
     "daily_records": "daily lane records",
+    "range_tokens": "tracked tokens in range",
     "cost_unavailable": "daily costs not reported"
   },
   "labels": {

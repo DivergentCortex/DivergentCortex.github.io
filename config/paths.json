@@ -40,33 +40,36 @@
       "entry": "palimpsest/index.html",
       "page": "web/pages/palimpsest/mockup/Palimpsest.dc.html",
       "endpoint": "web/pages/palimpsest/mockup/mock-endpoint.js",
-      "api": "web/pages/palimpsest/config/api.legacy.json",
-      "sources": "web/pages/palimpsest/config/sources.legacy.json",
       "strings": "web/pages/palimpsest/config/page-text.json",
       "help": "web/pages/palimpsest/config/help.config.json",
-      "page_config": "web/pages/palimpsest/config/page.legacy.json",
-      "showcase_data": "web/pages/palimpsest/config/showcase-data.legacy.json",
-      "historical_adapter_capture": "web/pages/palimpsest/config/adapter-status-handoff.legacy.json",
-      "presentation_series": "web/pages/palimpsest/config/usage-series.legacy.json",
       "client_log": "web/pages/palimpsest/config/client-log.json",
       "dir": "web/pages/palimpsest/",
-      "post_api": "web/pages/palimpsest/config/data/post_api/",
+      "post_api": "web/pages/palimpsest/config/",
+      "served": [
+        "agent.json",
+        "cli.json",
+        "corpus.json",
+        "forensics.json",
+        "health.json",
+        "operations.json",
+        "provider-usage.json",
+        "usage.json"
+      ],
       "capture_source": {
         "source": "json",
         "routes": {},
-        "json": "web/pages/palimpsest/config/data/post_api/",
-        "scenario": "web/pages/palimpsest/config/data/scenario/",
+        "json": "web/pages/palimpsest/config/",
         "api": "/api"
       },
       "data": {
-        "agent": "web/pages/palimpsest/config/data/post_api/agent.json",
-        "cli": "web/pages/palimpsest/config/data/post_api/cli.json",
-        "corpus": "web/pages/palimpsest/config/data/post_api/corpus.json",
-        "forensics": "web/pages/palimpsest/config/data/post_api/forensics.json",
-        "health": "web/pages/palimpsest/config/data/post_api/health.json",
-        "operations": "web/pages/palimpsest/config/data/post_api/operations.json",
-        "provider-usage": "web/pages/palimpsest/config/data/post_api/provider-usage.json",
-        "usage": "web/pages/palimpsest/config/data/post_api/usage.json"
+        "agent": "web/pages/palimpsest/config/agent.json",
+        "cli": "web/pages/palimpsest/config/cli.json",
+        "corpus": "web/pages/palimpsest/config/corpus.json",
+        "forensics": "web/pages/palimpsest/config/forensics.json",
+        "health": "web/pages/palimpsest/config/health.json",
+        "operations": "web/pages/palimpsest/config/operations.json",
+        "provider-usage": "web/pages/palimpsest/config/provider-usage.json",
+        "usage": "web/pages/palimpsest/config/usage.json"
       },
       "captures": {
         "usage-summary": [
@@ -287,16 +290,29 @@
       "page": "web/pages/synapse/mockup/Synapse Watch.dc.html",
       "config": "web/pages/synapse/config/",
       "dir": "web/pages/synapse/",
-      "post_api": "web/pages/synapse/config/data/post_api/",
+      "post_api": "web/pages/synapse/config/",
+      "served": [
+        "advisor.json",
+        "agents.json",
+        "dispatch.json",
+        "fleet.json",
+        "projects.json",
+        "research.json",
+        "sessions.json",
+        "settings.json",
+        "tasks.json",
+        "telemetry.json",
+        "thread.json"
+      ],
       "capture_source": {
         "source": "json",
         "routes": {},
-        "json": "web/pages/synapse/config/data/post_api/",
+        "json": "web/pages/synapse/config/",
         "scenario": null,
         "api": "/api/synapse"
       },
       "data": {
-        "tasks": "web/pages/synapse/config/data/post_api/tasks.json"
+        "tasks": "web/pages/synapse/config/tasks.json"
       },
       "message_module": "web/pages/synapse/mockup/synapse-messages.mjs",
       "status_glyphs": {
@@ -408,9 +424,13 @@
       "page": "web/pages/myelindrite/mockup/myelindrite.dc.html",
       "config": "web/pages/myelindrite/config/",
       "dir": "web/pages/myelindrite/",
-      "post_api": "web/pages/myelindrite/config/data/post_api/",
+      "post_api": "web/pages/myelindrite/config/",
+      "served": [
+        "sessions.json"
+      ],
       "data": {
-        "sessions": "web/pages/myelindrite/config/data/post_api/sessions.json"
+        "sessions": "web/pages/myelindrite/config/sessions.json",
+        "launcher": "web/pages/myelindrite/config/launcher.json"
       }
     },
     "telemetry": {
@@ -420,8 +440,12 @@
       "strings": "web/pages/telemetry/config/page-text.json",
       "help": "web/pages/telemetry/config/help.config.json",
       "client_log": "web/pages/telemetry/config/client-log.json",
+      "post_api": "web/pages/telemetry/config/",
+      "served": [
+        "showcase.json"
+      ],
       "data": {
-        "showcase": "web/pages/telemetry/config/data/post_api/showcase.json"
+        "showcase": "web/pages/telemetry/config/showcase.json"
       },
       "captures": {
         "summary": [
@@ -612,9 +636,13 @@
     "axon": {
       "route": "axon/",
       "entry": "axon/index.html",
-      "page": "web/pages/axon/mockup/axon.dc.html",
+      "dir": "web/pages/axon/",
+      "post_api": "web/pages/axon/config/",
+      "served": [
+        "axon.json"
+      ],
       "data": {
-        "operations": "web/pages/axon/config/operations.json"
+        "axon": "web/pages/axon/config/axon.json"
       }
     }
   }
