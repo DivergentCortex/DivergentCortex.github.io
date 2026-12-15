@@ -1,4 +1,4 @@
-import configuration from '../config/data/example/launcher.json'
+import configuration from '../config/launcher.json'
 import type { LaunchRun, ProviderRow, StageRow } from './types'
 
 const preview = configuration.preview

@@ -4,6 +4,9 @@
   gap: var(--cortex-space-xs);
   min-block-size: 108px;
 }
+/* The named minimum replaces the grid's own content height as its flex floor, so a short column would
+   squeeze a long grid and draw its rows over what follows. */
+.cortex-data-card-stats[data-hold-height] { flex-shrink: 0; }
 [data-card-treatment='data'] > .cortex-card__body { container-type: inline-size; }
 @container (max-width: 18rem) {
   .cortex-data-card-stats { grid-template-columns: minmax(0, 1fr); }

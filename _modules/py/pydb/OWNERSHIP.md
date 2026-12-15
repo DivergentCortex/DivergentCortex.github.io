@@ -1,0 +1,17 @@
+# First-party ownership
+
+This directory is Divergent Cortex fleet source code, not vendor code or an
+external dependency. It has no external upstream implementation.
+
+Author changes here and test them here. Consumers use one project-base _modules
+link to the whole modules repository and bare-name Python imports after their
+entry-point bootstrap. Packaging materializes the whole link. A packaged copy
+is not an authoring location; fix the canonical source.
+
+pydb owns runtime database connection lifecycle, parameterized execution and
+SQL-keyed results. Agents keep migrations, DDL and audits on governed database
+MCP tools. Credential retrieval belongs to pysecrets, config to pyconfig,
+validation to pyvalidate, public errors to pyerrors and recording to pylogger.
+
+The current package is partial and is not approved for service adoption. See
+[status and proof boundaries](docs/README.md).

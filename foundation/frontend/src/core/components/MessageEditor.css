@@ -1,0 +1,5 @@
+.cortex-message-editor { display: flex; flex-direction: column; gap: var(--cortex-space-sm); width: 100%; min-width: 0; }
+.cortex-message-editor .cortex-message-editor__field { min-height: var(--cortex-message-field-height); }
+.cortex-message-editor__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
+.cortex-message-editor__bar .cortex-action-toolbar { flex: 0 1 auto; }
+.cortex-message-editor__bar > :last-child:not(.cortex-action-toolbar) { margin-inline-start: auto; }

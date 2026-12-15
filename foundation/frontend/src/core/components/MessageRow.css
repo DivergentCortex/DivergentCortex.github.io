@@ -8,6 +8,25 @@
   background: var(--message-row-ground, linear-gradient(160deg, var(--cortex-tile-top), var(--cortex-tile-bottom)));
   box-shadow: var(--cortex-control-depth);
 }
+.cortex-message[data-conversation-role] {
+  background: transparent;
+  box-shadow: none;
+  padding: var(--cortex-space-sm) 0;
+}
+.cortex-message[data-conversation-role] .cortex-message__main {
+  inline-size: fit-content;
+  max-inline-size: 90%;
+  padding-inline-start: var(--cortex-space-sm);
+  border-inline-start: var(--cortex-stripe) solid var(--cortex-data-frost);
+}
+.cortex-message[data-conversation-role='local'] .cortex-message__main {
+  justify-self: end;
+  padding-inline: 0 var(--cortex-space-sm);
+  border-inline-start: 0;
+  border-inline-end: var(--cortex-stripe) solid var(--cortex-threshold-luminous);
+}
+.cortex-message[data-conversation-role='remote'] .cortex-message__identity { color: var(--cortex-data-frost); }
+.cortex-message[data-conversation-role='local'] .cortex-message__identity { color: var(--cortex-threshold-luminous); }
 .cortex-message[data-staged] { background: color-mix(in srgb, var(--cortex-threshold-deep) 70%, var(--cortex-panel-ground)); }
 .cortex-message[data-tone='attention'] { background: var(--cortex-attention-ground); box-shadow: inset var(--cortex-stripe) 0 0 var(--cortex-far-sodium), var(--cortex-control-depth); }
 .cortex-message[data-tone='warning'] { box-shadow: inset var(--cortex-stripe) 0 0 var(--cortex-status-warning), var(--cortex-control-depth); }

@@ -43,6 +43,7 @@ export interface PaneRow {
   reading_status: string
   context_used_pct: number | null
   context_left_pct: number | null
+  weekly_left_pct: number | null
   context_window: string | null
   used: string | null
   reading_age_seconds: number | null
@@ -121,10 +122,12 @@ export function useSeatSignals(projectPath: string | null, agents: readonly Agen
   }
   const agentsById = new Map(agents.map(agent => [agent.agent_id, agent]))
   const models = new Map<string, SeatModel>()
+  const paneRows = new Map<string, PaneRow>()
   for (const row of panes.data?.rows ?? []) {
     if (!row.agent_id) continue
     const seat = agentsById.get(row.agent_id)
     if (!seat || seat.tmux_session !== row.session) continue
+    paneRows.set(row.agent_id, row)
     const model = seatModel(seat, row)
     if (model) models.set(row.agent_id, model)
     if (context.has(row.agent_id) || row.activity === 'unknown' || row.reading_status !== 'read') continue
@@ -175,6 +178,7 @@ export function useSeatSignals(projectPath: string | null, agents: readonly Agen
     seats: new Map((summary.data?.seats ?? []).map(seat => [seat.agent_id, seat])),
     context,
     models,
+    paneRows,
   }
 }
 

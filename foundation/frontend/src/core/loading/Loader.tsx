@@ -1,6 +1,7 @@
 import './Loader.css'
 
-export type LoaderVariant = 'spinner' | 'skeleton' | 'inline' | 'page' | 'button'
+/** `viewport` holds a screen of height while a long list loads, so the controls under it do not jump. */
+export type LoaderVariant = 'spinner' | 'skeleton' | 'inline' | 'page' | 'button' | 'viewport'
 
 interface LoaderProps {
   variant?: LoaderVariant

@@ -1,10 +1,20 @@
-export { realPathIfPresent } from "./real-path.js";
-export type PathInput = unknown;
+import { realPathIfPresent, realPath, containedRealPath } from "./real-path.js";
+import { getProjectRoot, resolveProjectRoot, ProjectRootNotFound } from "./project-root.js";
+import { type PathInput } from "./text.js";
+export type { PathInput } from "./text.js";
+export type { ProjectRoot, ProjectRootOptions } from "./project-root.js";
 declare function normalizePath(value: PathInput): string;
 declare function joinPath(...parts: PathInput[]): string;
 declare function resolvePath(...parts: PathInput[]): string;
 declare function fileExists(target: PathInput): boolean;
 declare function directoryExists(target: PathInput): boolean;
+/**
+ * The native path of an absolute target strictly below an absolute root, relative to it, or
+ * null for a relative argument, the root itself and anything outside it. Lexical only: no
+ * disk access, no symlink resolution, not a containment or authorization check. Mirrors
+ * pypaths.project_relative_path.
+ */
+declare function projectRelativePath(target: string, projectRoot: string): string | null;
 /**
  * Create the directory and any missing ancestors, and return its resolved path. An existing
  * directory is left alone. A failure from the filesystem (a file in the way, a permission
@@ -22,12 +32,6 @@ declare function ensureDirectory(target: PathInput): string;
  * TypeError.
  */
 declare function leafName(value: string): string;
-/**
- * True when the path is absolute under native rules, without touching disk. A trailing
- * separator does not change the answer. Empty or whitespace-only input throws TypeError,
- * like the other path functions.
- */
-declare function isAbsolutePath(value: PathInput): boolean;
 /**
  * Canonical form of a relative name that must stay under some root, without touching
  * disk: either separator splits segments, empty and "." segments are dropped, and the
@@ -57,20 +61,6 @@ declare function joinPathList(entries: readonly string[]): string;
  * import.meta.url. This is the one place that may do so: it is the canonical paths module.
  */
 declare function getModuleRoot(): string;
+/** Directory of the script, symlinks resolved. Defaults to the running script, then this file. */
 declare function getScriptRoot(scriptPath?: PathInput): string;
-/**
- * Nearest enclosing project root: the closest directory, the starting one and the
- * filesystem root included, holding any existing marker (_modules, package.json,
- * pyproject.toml, .git, docs/CHANGELOG.md or CHANGELOG.md). A nested project wins over
- * its parent, and a dangling symlink does not count as a marker. Mirrors shpaths
- * get_project_root.
- *
- * An existing directory start begins there; any other path begins at its parent.
- * Relative paths resolve against the working directory. With no argument the search
- * starts from process.argv[1] when it exists (its parent for a file), else the working
- * directory. Resolution is lexical: no symlink is resolved, and the search only reads
- * filesystem metadata. Empty or whitespace-only input, or a search that finds no
- * marker, throws an Error naming the failure and the recovery.
- */
-declare function getProjectRoot(start?: PathInput): string;
-export { normalizePath, joinPath, resolvePath, fileExists, directoryExists, ensureDirectory, getModuleRoot, getScriptRoot, getProjectRoot, leafName, isAbsolutePath, normalizeRelativeName, joinPathList, };
+export { normalizePath, joinPath, resolvePath, fileExists, directoryExists, ensureDirectory, getModuleRoot, getScriptRoot, getProjectRoot, resolveProjectRoot, ProjectRootNotFound, realPath, containedRealPath, realPathIfPresent, projectRelativePath, leafName, normalizeRelativeName, joinPathList, };

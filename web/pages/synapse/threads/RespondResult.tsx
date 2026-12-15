@@ -1,8 +1,11 @@
 import { Button } from '@/core/components/Button'
 import { Well } from '@/core/components/Surface'
 import { RecessedWell } from '@/core/components/RecessedWell'
+import { Thumbnails } from '@/core/components/Thumbnails'
+import type { StagedAttachment } from '@/core/runtime/useAttachments'
 import { OperatorSession } from '../boards/OperatorSession'
-import { SYSTEM_DESTINATION, type RespondPayload } from './respondPayload'
+import { useState } from 'react'
+import { hasFleetAddress, SYSTEM_DESTINATION, type RespondPayload } from './respondPayload'
 import type { ThreadPostReceipt } from './postMessage'
 
 interface RespondResultProps {
@@ -11,6 +14,7 @@ interface RespondResultProps {
   receipt: ThreadPostReceipt | null
   wholeProjects: readonly string[]
   projectName: (path: string) => string
+  attachments: readonly StagedAttachment[]
   authenticated: boolean
   pending: boolean
   error: string
@@ -20,8 +24,11 @@ interface RespondResultProps {
   onClose: () => void
 }
 
-export function RespondResult({ payload, destination, receipt, wholeProjects, projectName, authenticated, pending, error, destinationUnavailable, onSend, onEdit, onClose }: RespondResultProps) {
+export function RespondResult({ payload, destination, receipt, wholeProjects, projectName, attachments, authenticated, pending, error, destinationUnavailable, onSend, onEdit, onClose }: RespondResultProps) {
   const broadcast = payload.project_path === SYSTEM_DESTINATION
+  // Synapse reads @system on the body's first line, and @fleet anywhere, as an all-systems directive whatever project it is posted in.
+  const allSystems = broadcast || hasFleetAddress(payload.body)
+  const [confirming, setConfirming] = useState(false)
   const projectWideWake = !broadcast && /^(?:To @|CC: Copy to @)/im.test(payload.body)
     && /\B@all(?![\w-])/i.test(payload.body)
   const distribution = receipt?.system_directive
@@ -43,6 +50,16 @@ export function RespondResult({ payload, destination, receipt, wholeProjects, pr
     <div className="cortex-respond__actions"><Button variant="primary" onClick={onClose}>Done</Button></div>
   </section>
 
+  if (confirming) return <section className="cortex-respond__result" aria-label="Confirm send to all systems">
+    <RecessedWell tone="warning" role="alert">This message goes to every project and every agent as a system directive.</RecessedWell>
+    <h3 className="cortex-respond__subject">{payload.topic}</h3>
+    <div className="cortex-respond__actions">
+      <Button variant="secondary" autoFocus onClick={() => setConfirming(false)} disabled={pending}>Cancel</Button>
+      <Button variant="consequential" disabled={!authenticated || pending || destinationUnavailable}
+        onClick={() => { setConfirming(false); onSend() }}>{pending ? 'Posting...' : 'Send to all systems'}</Button>
+    </div>
+  </section>
+
   return <section className="cortex-respond__result" aria-label="Review message">
     <dl className="cortex-respond__details">
       <div><dt className="cortex-field-label">Send to</dt><dd>{destination}</dd></div>
@@ -52,6 +69,8 @@ export function RespondResult({ payload, destination, receipt, wholeProjects, pr
     </dl>
     <h3 className="cortex-respond__subject">{payload.topic}</h3>
     <Well className="cortex-respond__preview" role="region" aria-label="Message preview" tabIndex={0}>{payload.body}</Well>
+    <Thumbnails label="Screenshots attached to this message"
+      items={attachments.map(item => ({ id: String(item.id), src: item.url, label: item.file.name || `Screenshot ${item.id}` }))} />
     {projectWideWake && <RecessedWell tone="warning" role="status">@all requests a project-wide wake even with named recipients.</RecessedWell>}
     {!authenticated && <OperatorSession />}
     {destinationUnavailable && <p role="status">A selected project is absent from the active-project list. Edit the message to update its destinations.</p>}
@@ -59,7 +78,7 @@ export function RespondResult({ payload, destination, receipt, wholeProjects, pr
     <div className="cortex-respond__actions">
       <Button variant="quiet" size="small" onClick={onEdit} disabled={pending}>Edit message</Button>
       <Button variant="quiet" size="small" onClick={onClose} disabled={pending}>Cancel</Button>
-      <Button variant={broadcast ? 'consequential' : 'primary'} onClick={onSend} disabled={!authenticated || pending || destinationUnavailable}>
+      <Button variant={allSystems ? 'consequential' : 'primary'} onClick={allSystems ? () => setConfirming(true) : onSend} disabled={!authenticated || pending || destinationUnavailable}>
         {pending ? 'Posting…' : broadcast ? 'Post to all projects' : wholeProjects.length ? 'Post to selected projects' : 'Post message'}
       </Button>
     </div>

@@ -9,11 +9,21 @@ export const LIVE_OPERATIONS_ROUTES = [
   'engine-commands', 'ingest-failures', 'source-file-changes', 'source-keys',
   'sweeps-summary', 'ingest-failures-summary', 'audit-session-agent-binding',
   'audit-session-agent-binding-totals', 'audit-title-coverage', 'audit-subagent-metadata',
+  'sweeps-summary-preview', 'engine-commands-preview', 'ingest-failures-summary-preview',
 ] as const
 
+/** The card previews: the same views, with the server returning only the rows a card shows. */
+const PREVIEW_VIEWS: Partial<Record<string, string>> = {
+  'sweeps-summary-preview': 'sweeps-summary',
+  'engine-commands-preview': 'engine-commands',
+  'ingest-failures-summary-preview': 'ingest-failures-summary',
+}
+
 export function operationsRequest(route: typeof LIVE_OPERATIONS_ROUTES[number]): string {
-  const query = new URLSearchParams({ view: route })
-  if (route === 'engine-runs' || route === 'engine-commands') query.set('limit', '1000')
+  const previewView = PREVIEW_VIEWS[route]
+  const query = new URLSearchParams({ view: previewView ?? route })
+  if (previewView) query.set('limit', '4')
+  else if (route === 'engine-runs' || route === 'engine-commands') query.set('limit', '1000')
   return `/upstream/palimpsest/api/operations?${query}`
 }
 

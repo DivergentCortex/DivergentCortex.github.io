@@ -6,10 +6,14 @@
   overflow-wrap: anywhere;
 }
 .cortex-chart-observations summary {
-  display: grid;
-  place-items: center;
-  inline-size: var(--cortex-space-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cortex-space-xs);
+  inline-size: fit-content;
+  min-inline-size: var(--cortex-space-xl);
   block-size: var(--cortex-space-xl);
+  padding-inline: var(--cortex-space-sm);
   margin-inline-start: auto;
   border: var(--cortex-hairline) solid var(--cortex-control-edge);
   border-radius: var(--cortex-radius-sm);
@@ -32,13 +36,28 @@
   box-shadow: var(--cortex-panel-depth);
   padding: var(--cortex-space-sm);
 }
-.cortex-chart-observations ul {
-  display: grid;
-  gap: var(--cortex-space-sm);
+.cortex-chart-observations__panel > div {
   max-block-size: var(--cortex-gauge-height);
   overflow: auto;
-  list-style: none;
-  margin: 0;
   padding: var(--cortex-space-xs);
 }
-.cortex-chart-observations button { white-space: normal; overflow-wrap: anywhere; }
+.cortex-chart-observations [role='columnheader'] { text-transform: capitalize; }
+.cortex-chart-observations [data-align='right'] { overflow-wrap: normal; white-space: nowrap; }
+.cortex-chart-observations [role='row']:first-child { position: sticky; inset-block-start: 0; z-index: 1; background: var(--cortex-surface); }
+/* Compact dashboard charts tuck the keyboard-accessible observations toggle into the top-right corner so the chart band keeps its vertical budget. */
+.cortex-chart-region[data-sizing='compact'] > .cortex-chart-observations {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  z-index: 2;
+}
+.cortex-chart-region[data-sizing='compact'] > .cortex-chart-observations summary {
+  min-inline-size: var(--cortex-space-lg);
+  block-size: var(--cortex-space-lg);
+  padding-inline: 0;
+}
+.cortex-chart-region[data-sizing='compact'] > .cortex-chart-observations summary span { display: none; }
+.cortex-chart-region[data-sizing='compact'] > .cortex-chart-observations .cortex-chart-observations__panel {
+  inset: calc(100% + var(--cortex-space-xs)) 0 auto auto;
+  min-inline-size: var(--cortex-card-min-width);
+}

@@ -2,6 +2,8 @@
 
 Needs operator approval before it goes into Foundation in the repo.
 
+This is the proposal record as written. Several entries (for example Row.css, SourceDialog, MetricTile and ChoiceTile) now exist in Foundation source; the [component registry](frontend/index.md#shared-component-registry) records what is built. Presence in source does not record operator approval.
+
 | Addition | Where | Why |
 |---|---|---|
 | Link as button: `a.cortex-button { text-decoration: none; color: inherit; }` | components/Button.css | Navigation buttons (site bar, "See the fleet in Synapse") are links. Without it they render underlined like text. Button.tsx would also need an `asChild` or `href` option. |
@@ -14,7 +16,7 @@ Needs operator approval before it goes into Foundation in the repo.
 | Clickable things look like controls | FormControls.css (segmented options, native select), ChipFilterBar.css, SelectBox.css | Unchosen segmented options and off chips were bare mono text, and the select box had no visible edge. Each now sits on the control face with a bevel; chosen/on is raised with a violet underline; the select box takes Control Edge at 16px. DESIGN.md Segmented control and Chip filter bar rows change to match. |
 | ChoiceTile, CodeSurface/Terminal, field and section labels | components/ChoiceTile.css (imported by foundation.css) | A launcher needs large pressable tiles (project with its icon, agent, provider with its seat colour), the DESIGN.md code surface and a terminal, and the DESIGN.md uppercase mono filter and section labels. None of these existed as classes. Replaces LogStream (same need). |
 | Share bar colours follow the series palette | components/Meter.css `.cortex-share [data-slot]` | Slots 2 and 3 were Far Sodium and Status OK, which DESIGN.md forbids as series colours. Now series 2, 1, 3, 4. |
-| Layer scale also fixes the pop-out over the bar | see Layer scale | N/A |
+| Layer scale also fixes the pop-out over the bar | see Layer scale | — |
 | Dark native pickers everywhere | theme/base.css (`color-scheme: dark`, `select option` rules) | Every native dropdown opened a white list on every page. One rule in base styles fixes all of them. Foundation's Select (Radix) already draws its own dark menu; this covers native selects and browser pickers. |
 
 ## AppShell: sidebar site mode and top-bar tray (operator asked, Nov 17)

@@ -2,7 +2,7 @@
 // connect function admission defaults to, and openIdentityLogs. No connection is opened: the
 // identity host leases one only on first use, and these tests never use it.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -137,7 +137,7 @@ test("openIdentityLogs writes presence and reclamation to their own files and ev
 
 test("openIdentityLogs takes the project's logs folder from start and can leave ident.binding to the host", () => {
   const project = mkdtempSync(join(tmpdir(), "tsidentity-project-"));
-  writeFileSync(join(project, "package.json"), "{}");
+  mkdirSync(join(project, "_modules"));
   mkdirSync(join(project, "src"));
   openIdentityLogs("axon.identity", { start: join(project, "src", "server.ts"), includeBinding: false });
   log("reservation record", "info", { target: "ident.reservations" });

@@ -30,16 +30,13 @@
 .cortex-agent-card__chip[data-task-status='rework'] { color: var(--cortex-status-warning); }
 
 /* The icon identifies the signal and the strip shows its recent samples. */
-.cortex-agent-card__signals { display: flex; flex-direction: column; gap: var(--cortex-stripe); }
-.cortex-agent-card__signal { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--cortex-space-xs); }
+.cortex-agent-card__signals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cortex-space-xs); inline-size: 100%; }
+.cortex-agent-card__signal { display: flex; align-items: center; gap: var(--cortex-space-xs); min-width: 0; padding: var(--cortex-space-xs); border: var(--cortex-hairline) solid var(--cortex-control-shadow); background: var(--cortex-void); }
+.cortex-agent-card__signal-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--cortex-text-data); color: var(--cortex-steel-bright); }
+.cortex-agent-card__signal-text[data-value-state='warning'] { color: var(--cortex-status-warning); }
+.cortex-agent-card__signal-text[data-value-state='critical'] { color: var(--cortex-status-critical); }
+.cortex-agent-card__signal-text[data-value-state='good'] { color: var(--cortex-status-ok); }
 .cortex-agent-card__signal-icon { color: var(--cortex-steel); }
-.cortex-agent-card__signal-label { color: var(--cortex-text-primary); }
-.cortex-agent-card__signal:has(.cortex-agent-card__signal-label):has(> :nth-child(3)) {
-  grid-template-columns: auto max-content minmax(0, 1fr);
-}
-.cortex-agent-card__signal[data-value-state='good'] :is(.cortex-agent-card__signal-label, .cortex-agent-card__signal-icon) {
-  color: var(--cortex-status-ok);
-}
 
 .cortex-agent-card__unmonitored { color: var(--cortex-steel-bright); }
 

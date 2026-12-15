@@ -1,8 +1,48 @@
 import type { ReactNode } from 'react'
 import './Workspace.css'
 
-export function Workspace({ title, description, children, dataDense = false }: { title: string; description?: string; children: ReactNode; dataDense?: boolean }) {
-  return <div className={`cortex-workspace${dataDense ? ' cortex-workspace--data' : ''}`}><header className="cortex-workspace__heading"><h1>{title}</h1>{description && <p>{description}</p>}</header>{children}</div>
+export function Workspace({ title, description, children, dataDense = false, density, singleColumn = false }: {
+  title: string
+  description?: string
+  children: ReactNode
+  dataDense?: boolean
+  density?: 'dashboard'
+  /** Keep the reading order vertical when individual bands manage their own columns. */
+  singleColumn?: boolean
+}) {
+  const classes = [
+    'cortex-workspace',
+    dataDense ? 'cortex-workspace--data' : '',
+    density === 'dashboard' ? 'cortex-workspace--dashboard' : '',
+  ].filter(Boolean).join(' ')
+  return <div className={classes} data-single-column={singleColumn || undefined}>
+    <header className="cortex-workspace__heading"><h1>{title}</h1>{description && <p>{description}</p>}</header>
+    {children}
+  </div>
+}
+
+/**
+ * A horizontal row of related panels in a dashboard workspace; `grow` claims the remaining viewport height for a bounded table or ledger.
+ * With `scroll`, a growing band is the desktop scroll region for everything under the fixed figures; narrow screens flow naturally.
+ */
+export function WorkspaceBand({ children, columns, grow = false, scroll = false }: {
+  children: ReactNode
+  columns?: 2 | 3 | 'summary' | 'governance'
+  grow?: boolean
+  scroll?: boolean
+}) {
+  return (
+    <div className={grow ? 'cortex-workspace-band cortex-workspace-band--grow' : 'cortex-workspace-band'}
+      data-columns={columns !== undefined ? String(columns) : undefined}
+      data-scroll={scroll || undefined} tabIndex={scroll ? 0 : undefined}>
+      {children}
+    </div>
+  )
+}
+
+/** Side-by-side pairing inside a panel, such as compact figures beside a chart or paired charts. */
+export function WorkspaceSplit({ children, ratio = 'even' }: { children: ReactNode; ratio?: 'even' | 'figuresChart' }) {
+  return <div className="cortex-workspace-split" data-ratio={ratio}>{children}</div>
 }
 
 /** A panel on the workspace. `surface` is `panel` (the raised card, default; `contained` is its older name) or `atmospheric` for no card at all. */

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
 import { createContext, SourceTextModule, SyntheticModule } from 'node:vm'
 import logger from '../../../../_modules/js/jslogger/index.js'
 import paths from '../../../../_modules/js/jspaths/index.js'
@@ -48,11 +49,12 @@ async function exercise(file, name, dependencies, globals = {}, browser = false)
   try {
     const sourceText = readFileSync(source, 'utf8')
     const context = createContext({
-      process: processState, Buffer, WebSocket, setTimeout, clearTimeout, performance, queueMicrotask,
+      process: processState, Buffer, URL, WebSocket, setTimeout, clearTimeout, performance, queueMicrotask,
       ...globals,
     })
     operation = 'link module'
-    const module = new SourceTextModule(sourceText, { context, identifier: source })
+    const module = new SourceTextModule(sourceText, { context, identifier: source,
+      initializeImportMeta: meta => { meta.url = pathToFileURL(source).href } })
     await module.link(async specifier => {
       if (!Object.hasOwn(dependencyLoaders, specifier)) {
         throw new Error('Unregistered chart test dependency: specifier=' + specifier +

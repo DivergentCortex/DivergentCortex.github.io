@@ -35,6 +35,11 @@ export function DialogHeading({ title, eyebrow, notice, onClose, closeLabel }: D
   )
 }
 
+/** Stacked blocks of a long reading inside a standard dialog, which scrolls as one. */
+export function DialogBody({ children }: { children: ReactNode }) {
+  return <div className="cortex-dialog-body">{children}</div>
+}
+
 export interface DialogProps {
   layout?: 'standard' | 'custom'
   onEscapeDismiss?: () => void

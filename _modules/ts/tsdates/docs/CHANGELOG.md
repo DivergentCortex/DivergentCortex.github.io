@@ -5,6 +5,36 @@ Changes to the `tsdates` family. History for this module before 2026-09-05 lives
 
 Version numbers come from docs/CHANGELOG.md; gaps are entries for other parts of the project.
 
+## [2026.12.13.2205] - pydates: an ambiguous reset time resolves to its earlier instant
+pydates: an ambiguous reset time resolves to its earlier instant
+
+next_local_clock_epoch_ms set no fold on the target, so during the repeated fall-back hour it inherited the fold of the current instant and picked the later occurrence. It now sets fold=0, matching tsdates, jsdates and shdates, with two shared cases in reset_clock_cases.json.
+
+## [2026.12.13.2202] - jsdates mirrors pydates, with job and reset clocks and tests
+### jsdates mirrors pydates, with job and reset clocks and tests
+
+- jsdates reads numbers as epoch seconds, accepts the pydates grammar and range, and adds index.js, the job clock and the reset clock. normalizeDate, parseDate, ingestDate, startOfLocalWeek, spanDays and fmtIsoShort are removed.
+- jsdates has tests over the fixtures every language runs; jslogger gains an `npm test` script, its browser test works on Node 22 and its cleanup tests pass Date objects.
+- tsdates and pydates docs describe the shared range and exports.
+
+## [2026.12.13.2201] - pydates and tsdates share one input grammar, range and shift
+### pydates and tsdates share one input grammar, range and shift
+
+- Both accept years 0002 to 9998 only, because zone conversion overflows at the edges. pydates trims ASCII whitespace only.
+- tsdates reads numbers as epoch seconds, accepts exactly the pydates grammar with no `new Date(string)` fallback, no day-month swap and no rollover of impossible dates, and adds shiftLocalDate.
+- tsdates removes normalizeDate, parseDate, ingestDate and utcIsoTimestamp. normalizeIngestionDate returns `datetime` and source types string, datetime and epoch-seconds.
+- The tsdates tests run `tests/date_cases.json`, the cases pydates runs.
+
+## [2026.12.13.2199] - fix(pydates): one fixed input grammar, one name per operation
+### fix(pydates): one fixed input grammar, one name per operation
+
+coerce_date accepts one documented grammar in place of whatever datetime.fromisoformat takes on the running interpreter, and reports an out-of-range number as TypeError. normalize_date, parse_date and ingest_date are removed. shift_local_date is added. The cases every language runs are in ts/tsdates/tests/date_cases.json. PowerShell is held to the same behavior as the other languages in py/INDEX.md and docs/ARCHITECTURE.md.
+
+## [2026.12.13.2188] - TypeScript families build incrementally, so tests no longer rewrite live dist files
+TypeScript families build incrementally, so tests no longer rewrite live dist files
+
+tspaths, tsconfig, tsdates, tslogger, tsprocess, tsidentity, tsmcp, tssecrets and tspostgres set incremental in tsconfig.json. A build or test with no source change writes nothing into dist/, which running consumers load and development servers watch. The tspaths and jspaths shared-case suites also check that no registry is read unless the caller passes one.
+
 ## [2026.11.29.2164] - Restore the TypeScript module tree after an npm install moved it aside
 Restore the TypeScript module tree after an npm install moved it aside
 

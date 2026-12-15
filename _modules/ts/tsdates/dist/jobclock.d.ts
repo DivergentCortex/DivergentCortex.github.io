@@ -13,10 +13,3 @@ export declare function utcBackupTimestamp(): string;
  * return the same value.
  */
 export declare function utcJobTimestamp(): string;
-/**
- * Return current UTC as a standard ISO 8601 instant (YYYY-MM-DDTHH:mm:ss.sssZ).
- *
- * No Python mirror exists yet. This runtime clock does not convert ingested
- * or stored dates.
- */
-export declare function utcIsoTimestamp(): string;

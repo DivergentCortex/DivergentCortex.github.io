@@ -67,7 +67,6 @@ function sectionRowView(row: BreakdownRow): SectionRowView {
 
 interface DetailModalProps {
   chain: readonly ChartOrModalSpec[]
-  showHarness: boolean
   onClose: () => void
   onBack: () => void
   onDrill: (nextSpec: ChartOrModalSpec) => void
@@ -77,14 +76,13 @@ interface DetailModalPanelProps extends DetailModalProps {
   spec: ChartOrModalSpec
 }
 
-export function DetailModal({ chain, showHarness, onClose, onBack, onDrill }: DetailModalProps) {
+export function DetailModal({ chain, onClose, onBack, onDrill }: DetailModalProps) {
   const spec = chain.length > 0 ? chain[chain.length - 1] : null
   if (!spec) return null
   return (
     <DetailModalPanel
       chain={chain}
       spec={spec}
-      showHarness={showHarness}
       onClose={onClose}
       onBack={onBack}
       onDrill={onDrill}
@@ -92,7 +90,7 @@ export function DetailModal({ chain, showHarness, onClose, onBack, onDrill }: De
   )
 }
 
-function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }: DetailModalPanelProps) {
+function DetailModalPanel({ chain, spec, onClose, onBack, onDrill }: DetailModalPanelProps) {
   const [armed, setArmed] = useState(false)
   const [note, setNote] = useState('')
 
@@ -115,13 +113,10 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
 
   const canBack = chain.length > 1
   const backLabel = canBack ? chain[chain.length - 2].title : ''
-  const isNew = spec.harness.startsWith('+')
-  const harnessText = `${isNew ? '' : '● '}${spec.harness}${isNew ? ' (new harness)' : ''}`
-  const harnessTone = isNew ? 'new' : undefined
   const returnedPart = spec.returned != null
     ? spec.available != null
-      ? `returned ${formatCount(spec.returned)} of ${formatCount(spec.available)}`
-      : `returned ${formatCount(spec.returned)}`
+      ? `showing ${formatCount(spec.returned)} of ${formatCount(spec.available)}`
+      : `${formatCount(spec.returned)} rows`
     : null
   const completePart = spec.complete === false ? 'incomplete' : spec.complete === true ? 'complete' : null
   const meta = [spec.units, spec.range, returnedPart, completePart].filter(Boolean).join(' · ')
@@ -206,7 +201,6 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
           ) : (
             <SpecChart
               spec={spec}
-              modalObservationWells={spec.sig === 'daily:series'}
               onPointClick={spec.next ? point => { const next = spec.next?.(point); if (next) onDrill(next) } : undefined}
             />
           ))}
@@ -244,7 +238,6 @@ function DetailModalPanel({ chain, spec, showHarness, onClose, onBack, onDrill }
           )}
         </div>
         <div className="cortex-overview__foot cortex-overview__bar">
-          {showHarness && <span data-tone={harnessTone}>{harnessText}</span>}
           <span>{hint}</span>
           <span className="cortex-overview__spacer" />
           {hasNote && <span data-tone={noteTone}>{noteText}</span>}

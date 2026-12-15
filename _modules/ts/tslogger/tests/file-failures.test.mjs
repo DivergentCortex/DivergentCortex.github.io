@@ -14,7 +14,7 @@ function captureStderr() {
 const readDir = directory => fs.readdirSync(directory).filter(name => name.endsWith(".log"))
   .map(name => fs.readFileSync(path.join(directory, name), "utf8")).join("");
 
-test("cleanupLogs records its start, each deletion and its total at the default file level", () => {
+test("cleanupLogs records what it archives and its total at the default file level", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "tslogger-cleanup-"));
   const own = path.join(root, "own");
   const target = path.join(root, "target");
@@ -26,9 +26,8 @@ test("cleanupLogs records its start, each deletion and its total at the default 
   initLog(path.join(own, "cleanup.log"));
   assert.equal(cleanupLogs(target, 7), 1);
   const content = readDir(own);
-  assert.match(content, /Starting log cleanup in: .*type="1"/);
-  assert.match(content, /Deleted expired log: file=old\.log/);
-  assert.match(content, /Log cleanup completed: path=.*deleted=1, expired=1/);
+  assert.match(content, /Archiving expired logs \(directory=.*files=1.*type="1"/);
+  assert.match(content, /Log cleanup completed \(directory=.*archived=1, candidates=1\)/);
   assert.equal(fs.existsSync(expired), false);
 });
 
@@ -46,7 +45,7 @@ test("an ordinary write and rotation produce no diagnostic noise", () => {
   assert.equal(stderr.text(), "");
 });
 
-test("rotation into an unusable archive location is reported, not swallowed", () => {
+test("a failed publication keeps the closed file and is recorded in the log", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "tslogger-rotation-"));
   configureLogging({});
   initLog(path.join(root, "rotate.log"));
@@ -54,14 +53,10 @@ test("rotation into an unusable archive location is reported, not swallowed", ()
   const active = fs.readdirSync(root).find(name => /^rotate_\d{8}\.log$/.test(name));
   assert.ok(active);
   fs.appendFileSync(path.join(root, active), "x".repeat(520_000));
-  fs.writeFileSync(path.join(root, ".archives"), "a file where the archive folder must go");
-  const stderr = captureStderr();
-  try {
-    assert.doesNotThrow(() => log("after-the-ceiling"));
-  } finally {
-    stderr.restore();
-  }
-  assert.match(stderr.text(), /\[tslogger\] rotation archive directory create failed/);
-  assert.match(stderr.text(), /\[tslogger\] rotation move failed/);
-  assert.ok(readDir(root).includes("after-the-ceiling"), "the record is still written");
+  fs.writeFileSync(path.join(root, ".archive"), "a file where the archive folder must go");
+  assert.doesNotThrow(() => log("after-the-ceiling"));
+  const content = readDir(root);
+  assert.match(content, /Log archival failed \(directory=.*type="2"/);
+  assert.ok(content.includes("after-the-ceiling"), "the record is still written");
+  assert.ok(fs.readdirSync(root).some(name => /^rotate_\d{8}_001\.log$/.test(name)), "the closed file is kept");
 });

@@ -1,6 +1,8 @@
-import { useLayoutEffect, useRef, type ComponentProps, type RefObject } from 'react'
+import { useContext, useLayoutEffect, useRef, type ComponentProps, type RefObject } from 'react'
 import { Button } from './Button'
 import { Textarea } from './FormControls'
+import { AttachmentControlsContext } from './attachmentControls'
+import './MessageEditor.css'
 
 const transforms = [
   { label: 'UPPERCASE', apply: (text: string) => text.toLocaleUpperCase() },
@@ -43,10 +45,17 @@ export function MessageEditor({ value, onValueChange, inputRef, ...props }: Mess
     onValueChange(next)
   }
 
-  return <Textarea {...props} ref={fieldRef} value={value} onChange={event => onValueChange(event.target.value)}
-    toolbar={<div className="cortex-action-toolbar" role="group" aria-label="Message text controls">
-      {transforms.map(({ label, apply: transform }) => <Button key={label} variant="quiet" size="small" type="button"
-        disabled={props.readOnly || props.disabled || !value} onMouseDown={event => event.preventDefault()}
-        onClick={() => apply(transform)}>{label}</Button>)}
-    </div>} />
+  const attachControls = useContext(AttachmentControlsContext)
+
+  return <div className="cortex-message-editor">
+    <Textarea {...props} ref={fieldRef} className="cortex-message-editor__field" value={value} onChange={event => onValueChange(event.target.value)} />
+    <div className="cortex-message-editor__bar">
+      <div className="cortex-action-toolbar" role="group" aria-label="Message text controls">
+        {transforms.map(({ label, apply: transform }) => <Button key={label} variant="quiet" size="small" type="button"
+          disabled={props.readOnly || props.disabled || !value} onMouseDown={event => event.preventDefault()}
+          onClick={() => apply(transform)}>{label}</Button>)}
+      </div>
+      {attachControls}
+    </div>
+  </div>
 }

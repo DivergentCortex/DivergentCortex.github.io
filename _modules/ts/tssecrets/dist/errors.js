@@ -16,6 +16,8 @@ export class VaultError extends Error {
         this.name = new.target.name;
     }
 }
+// The registry code tserrors classifies every vault failure as.
+Object.defineProperty(VaultError, Symbol.for("divergentcortex.errorCode"), { value: "dependency_unavailable" });
 /** The credential backend could not be reached: no session bus, no Secret Service, or a timeout. */
 export class BackendUnavailable extends VaultError {
 }

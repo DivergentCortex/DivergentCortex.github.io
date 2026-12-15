@@ -26,12 +26,3 @@ export function utcJobTimestamp() {
         pad(now.getUTCMinutes(), 2) +
         pad(now.getUTCSeconds(), 2));
 }
-/**
- * Return current UTC as a standard ISO 8601 instant (YYYY-MM-DDTHH:mm:ss.sssZ).
- *
- * No Python mirror exists yet. This runtime clock does not convert ingested
- * or stored dates.
- */
-export function utcIsoTimestamp() {
-    return new Date().toISOString();
-}

@@ -11,7 +11,7 @@ The goal is to keep the structure recognizable across languages so agents do not
 
 - `tslogger` - `logger.ts` and `cleanup.ts`
 - `tsdates`
-- `tspaths` - `src/paths.ts` and `src/real-path.ts` (compiled to `dist/`)
+- `tspaths` - `src/paths.ts`, `src/real-path.ts`, `src/project-root.ts` and `src/text.ts` (compiled to `dist/`)
 - `tsconfig`
 - `tsvalidate`
 - `tsprocess`
@@ -98,6 +98,11 @@ The project's base-directory `_modules` is one symlink directly to the entire `~
 `package-plugins.sh` dereferences symlinks into real files at package time, so there is no copy-or-link decision to make. Never hardcode an absolute `~/projects/modules` path in a runtime import; that is the one thing the packager cannot fix.
 Author every change here in canonical `modules/`. Never fork a local variant when a canonical family already covers the behavior.
 Full rules: `docs/architecture/language-consumption-rules.md`.
+
+### Builds write live files
+Each family's `dist/` is what running consumers load, and a development server restarts
+when a file in it is rewritten. Every family builds with `incremental`, so `npm run build`
+and `npm test` write into `dist/` only the output of sources that changed.
 
 ### Root-level files
 The only files outside family folders are `INDEX.md` and `node-shims.d.ts`, which declares ambient `fs`, `path`, `os` and `process` types for source that does not use the Node type package. No legacy helper files remain; archived root re-exports are recorded in the [consumer matrix](../docs/architecture/ts-consumer-matrix.md).

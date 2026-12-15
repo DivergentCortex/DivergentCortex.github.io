@@ -1,0 +1,1 @@
+../../docs/architecture/process-contract.md

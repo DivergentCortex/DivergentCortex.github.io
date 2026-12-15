@@ -1,6 +1,7 @@
 # tsdates architecture
 
-`dates.ts` retains ingestion parsing/normalization behavior.
+`dates.ts` owns ingestion parsing, normalization and calendar shifting, a mirror
+of pydates `dates`. It imports nothing, so browser bundles use it directly.
 `cmtrace.ts` owns local CMTrace serialization and compact log date stamps.
 `jobclock.ts` owns the UTC runtime clocks `utcJobTimestamp` (YYYYmmddHHMMSS) and
 `utcBackupTimestamp` (YYYY-MM-DDTHH-MM-SS-mmm), mirrors of pydates, which are

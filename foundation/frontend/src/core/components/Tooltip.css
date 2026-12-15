@@ -13,3 +13,11 @@
   white-space: normal;
   z-index: var(--cortex-layer-tooltip);
 }
+.cortex-tooltip[data-wrap='columns'] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(14, auto);
+  column-gap: var(--cortex-space-md);
+  max-width: 90dvw;
+  white-space: nowrap;
+}

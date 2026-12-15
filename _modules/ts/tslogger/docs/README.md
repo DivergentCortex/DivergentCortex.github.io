@@ -13,11 +13,16 @@ The log file takes info and above by default. Verbose and debug are written only
 "debug" }`, which beats `CMLOG_LEVEL`. Warning and error are never gated, an unrecognized
 `CMLOG_LEVEL` is ignored, and an invalid explicit level throws
 `RangeError("Unknown file log level.")` before any directory or file is touched. The console
-and the delivery relay are not gated. Name-only init (`initLog("srv.daemon")`, as in pylogger)
-is not available yet: `tspaths` has no project-root resolver equal to pypaths and no loader for
-`project_paths.ts`; see `docs/architecture/logger-contract.md` in the modules repository. Pass
-the path from the project's `project_paths` file and an owner-first name
-(`<system>.<component>[.<function>]`).
+and the delivery relay are not gated.
+
+`path` is a log name (`initLog("srv.daemon")`, as in pylogger) or a path template. A name has
+no separator and no `.log` suffix; the file goes into `LOGS` exported by the `project_paths.ts`
+of the project that contains the calling file, or `options.start`. A path script without `LOGS`
+is refused. Give the file an owner-first name (`<system>.<component>[.<function>]`).
+
+`options.consoleLevel` (`debug`, `verbose`, `info`, `success`, `warning` or `error`) filters the
+console only; an unknown name throws `RangeError("Unknown console log level.")` before any file
+opens. `closeLog(targetName?)` (alias `close_log`) releases one target, or every target.
 
 `declareTarget(name)` (also `declare_target`) names a target a library logs to without
 opening a file, port of pylogger `declare_target`. A library calls it once at import and logs

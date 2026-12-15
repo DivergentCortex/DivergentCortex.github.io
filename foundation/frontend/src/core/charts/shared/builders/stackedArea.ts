@@ -13,7 +13,7 @@ export function stackedArea<Row extends object>({ rows, columns, series = [], un
     })
   }
   return {
-    grid: { containLabel: true, left: '2%', right: '6%', top: '8%', bottom: '20%' },
+    grid: { outerBoundsMode: 'same', outerBoundsContain: 'axisLabel', left: '2%', right: '6%', top: '8%', bottom: '20%' },
     legend: { type: 'scroll', bottom: 0, left: 0, formatter: (id: string) => labels.get(id) ?? id },
     tooltip: { trigger: 'axis', confine: true, padding: 0, borderWidth: 0, backgroundColor: 'transparent',
       extraCssText: 'box-shadow:none', formatter: chartTooltip(columns, units) },

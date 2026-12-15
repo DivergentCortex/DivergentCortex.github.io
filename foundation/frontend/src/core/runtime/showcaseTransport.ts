@@ -1,9 +1,10 @@
+import paths from '../../../../../config/paths.json'
 import demoSkills from '../../../../../web/pages/synapse/config/demo-skills.json'
 import { readPalimpsestShowcase } from '../../../../../web/pages/palimpsest/data/showcase.ts'
 import { createCaptureReader, readViewFromFile, viewAnswers, type ViewParams } from '../data/captureSource.ts'
 import { rememberMessageTimes, replayCursor, replayTime, statusAsOf, type StatusChange, type TimedMessage } from './showcaseReplay'
 
-const directory = '/web/pages/synapse/config/data/post_api/'
+const directory = `/${paths.pages.synapse.capture_source.json}`
 const operatorSession = '/api/synapse/operator/session'
 const scopedFleetViews = new Set(['health', 'services', 'summary', 'terminal-inventory', 'terminal-frames', 'terminal-panes', 'terminal-history'])
 let reader: ReturnType<typeof createCaptureReader> | undefined
@@ -51,12 +52,15 @@ function showcaseModels(): Promise<{ models: ShowcaseModel[] }> {
 }
 
 
-function captures() {
+let axonReader: ReturnType<typeof createCaptureReader> | undefined
+/** Each page reads only its own config folder: Axon's captures live with Axon, every other route with Synapse. */
+function captures(route?: string) {
+  if (route === 'axon') return axonReader ??= createCaptureReader({ source: 'json', json: new URL(`/${paths.pages.axon.post_api}`, window.location.origin).href })
   return reader ??= createCaptureReader({ source: 'json', json: new URL(directory, window.location.origin).href })
 }
 
 async function read<T>(route: string, view: string, params: ViewParams) {
-  const result = await captures().readView<T>(route, view, params)
+  const result = await captures(route).readView<T>(route, view, params)
   if (!result.ok) throw new Error(result.message)
   return result.response
 }
@@ -131,7 +135,7 @@ async function taskList(params: Record<string, string>) {
 }
 
 async function primary<T>(route: string, view: string, params: Record<string, string>) {
-  const file = await captures().loadRoute(route)
+  const file = await captures(route).loadRoute(route)
   const seed = file.views?.[view] as { query?: Record<string, string> } | undefined
   const result = readViewFromFile<T>(file, view, {
     ...(seed?.query ?? {}),
@@ -305,7 +309,7 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
     return { ...captured.response, rows: captured.response.rows.map(row => ({ ...row, ...paneOverrides.get(String(row.agent_id)) })) }
   }
 
-  const result = await captures().readView(route, view, params)
+  const result = await captures(route).readView(route, view, params)
   if (result.ok) return result.response
   if (route === 'fleet' && scopedFleetViews.has(view)) return primary(route, view, params)
   if (route === 'agents' && params.agent_id && (view === 'tokens' || view === 'context')) return primary(route, view, params)

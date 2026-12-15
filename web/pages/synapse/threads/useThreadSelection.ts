@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import type { CopyProjection } from '../data/messageViews'
 import type { ThreadFilter, ThreadOrder } from './ThreadControls'
+import { usePersistedCopyOverrides } from './usePersistedCopyOverrides'
+import { usePersistedStagedIds } from './usePersistedStagedIds'
 
 export interface HandoffCounts { sent: number | null; unsent: number | null; unread: string | null }
 
@@ -10,8 +12,8 @@ export function useThreadSelection(
   setFilter: (filter: ThreadFilter) => void,
 ) {
   const [order, setOrder] = useState<ThreadOrder>('newest')
-  const [staged, setStaged] = useState<ReadonlySet<number>>(() => new Set())
-  const [copyOverrides, setCopyOverrides] = useState<ReadonlyMap<number, boolean>>(() => new Map())
+  const [staged, setStaged] = usePersistedStagedIds()
+  const [copyOverrides, setCopyOverrides] = usePersistedCopyOverrides()
   const [read, setRead] = useState<ReadonlySet<number>>(() => new Set())
 
   const projectedSent = projection?.sent_message_ids ?? []

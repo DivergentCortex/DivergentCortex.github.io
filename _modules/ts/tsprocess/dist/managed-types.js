@@ -5,6 +5,9 @@ export class ProcessError extends Error {
 export class ProcessTimeout extends ProcessError {
     name = "ProcessTimeout";
 }
+// The registry codes tserrors classifies these classes as.
+Object.defineProperty(ProcessError, Symbol.for("divergentcortex.errorCode"), { value: "dependency_unavailable" });
+Object.defineProperty(ProcessTimeout, Symbol.for("divergentcortex.errorCode"), { value: "timeout" });
 export function validateDuration(value) {
     if (typeof value !== "number" || !Number.isFinite(value) || value <= 0 || value > MAX_TIMEOUT_MS) {
         throw new RangeError("Managed deadlines must be finite, positive and within the timer range.");

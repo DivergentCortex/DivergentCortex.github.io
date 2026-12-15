@@ -9,6 +9,8 @@ interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
   titleMeta?: ReactNode
   /** Elevate a major contained section's title. */
   headingTreatment?: 'elevated'
+  /** 3 for a card inside a titled section, so its title sits under the section's. */
+  headingLevel?: 2 | 3
   /** A served provider, agent or collector name: the title then prints in that provider's colour beside its animated mark. */
   provider?: string | null
   actions?: ReactNode
@@ -27,9 +29,10 @@ interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
 }
 
 /** The raised panel, for content that is not a workspace section: columns, lanes and other free-standing cards. */
-export function Card({ title, titleMeta, headingTreatment, provider, actions, footer, scroll = false, accent, toolbar, bodyRef, valueState, children, className = '', style, ...props }: CardProps) {
+export function Card({ title, titleMeta, headingTreatment, headingLevel = 2, provider, actions, footer, scroll = false, accent, toolbar, bodyRef, valueState, children, className = '', style, ...props }: CardProps) {
   const accentStyle = accent ? { ...style, '--card-accent': accent } as CSSProperties : style
-  const heading = title && <h2 className="cortex-card__title">{provider ? <ProviderName provider={provider}>{title}</ProviderName> : title}</h2>
+  const Heading = headingLevel === 3 ? 'h3' : 'h2'
+  const heading = title && <Heading className="cortex-card__title">{provider ? <ProviderName provider={provider}>{title}</ProviderName> : title}</Heading>
   return (
     <section {...props} data-value-state={valueState} data-scroll={scroll || undefined} data-accent={accent ? '' : undefined} style={accentStyle} className={`cortex-card ${className}`}>
       {(title || actions) && (

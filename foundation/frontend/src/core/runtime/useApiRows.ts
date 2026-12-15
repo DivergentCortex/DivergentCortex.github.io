@@ -44,9 +44,10 @@ async function responseError(path: string, response: Response): Promise<ApiRespo
   return new ApiResponseError(`${path} responded ${response.status}`)
 }
 
+/** A read always reaches the server: a provider may mark a live answer cacheable for a day. */
 export async function fetchResponse<Payload>(path: string, signal: AbortSignal): Promise<Payload> {
   if (import.meta.env.VITE_SHOWCASE) return await readShowcaseResponse(path) as Payload
-  const response = await fetch(path, { signal, headers: { Accept: 'application/json' } })
+  const response = await fetch(path, { signal, cache: 'no-store', headers: { Accept: 'application/json' } })
   if (!response.ok) throw await responseError(path, response)
   return (await response.json()) as Payload
 }
@@ -76,6 +77,18 @@ export async function sendFile<Payload>(path: string, file: Blob, options: Pick<
     method: 'POST',
     headers: { Accept: 'application/json', 'Content-Type': file.type, ...options.headers },
     body: file,
+  })
+  if (!response.ok) throw await responseError(path, response)
+  return (await response.json()) as Payload
+}
+
+/** Sends a multipart form to a write endpoint and returns its JSON answer. The browser sets the form's content type and boundary. */
+export async function sendForm<Payload>(path: string, form: FormData, options: Pick<SendOptions, 'headers'> = {}): Promise<Payload> {
+  if (import.meta.env.VITE_SHOWCASE) throw new ApiResponseError('This action is unavailable in the demo.')
+  const response = await fetch(path, {
+    method: 'POST',
+    headers: { Accept: 'application/json', ...options.headers },
+    body: form,
   })
   if (!response.ok) throw await responseError(path, response)
   return (await response.json()) as Payload

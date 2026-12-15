@@ -25,9 +25,8 @@ export function isSystemMessage({ sender_role, sender_id }: ThreadMessage): bool
   return sender_role === 'system' || sender_id === 'synapse-system' || sender_id === 'synapse-launcher'
 }
 
-export function useMessages(project_path: string | null, filter: ThreadFilter = 'all', enabled = true, page = 1, replayUntil?: number) {
+export function useMessages(project_path: string | null, filter: ThreadFilter = 'all', enabled = true, page = 1) {
   return useSynapseResponse<MessageView>('thread', 'messages', {
     project_path, page: page === 1 ? undefined : page, page_size: 100, response_requested: filter === 'response' ? true : undefined,
-    replay_until: replayUntil,
   }, enabled)
 }

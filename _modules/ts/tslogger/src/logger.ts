@@ -1,19 +1,19 @@
 /**
  * logger.ts - minimal CMTrace-compatible sibling logger (Node stdlib, tsconfig env reads, tsdates formatting).
  *   import { log, initLog } from "./logger";
- *   initLog("/var/log/myapp/run.log");     // call once; actual file gets a date suffix
+ *   initLog("myapp.server");               // call once; <LOGS>/myapp.server_YYYYMMDD.log
  *   log("started", "info");
  *
  * File naming:
  *   initLog("logs/myapp.log") -> logs/myapp_20260809.log  (today's date)
- *   When that file reaches 500 KB it is renamed to logs/myapp_20260809_001.log
- *   and the next write opens a fresh logs/myapp_20260809.log.
+ *   Before a record would take that file past 500 KB it is closed as
+ *   logs/myapp_20260809_001.log and a fresh logs/myapp_20260809.log is opened.
  *   At midnight the date changes and logs/myapp_20260810.log is opened.
  *
- * Startup housekeeping (inside initLog):
- *   Files matching the base name with dates older than today are moved into
- *   logs/.archives/ and removed from logs/. See archiveStale() below for why
- *   this moves loose files instead of zipping them the way pylogger does.
+ * Archival:
+ *   Every closed log in the folder, size-rotated or from an earlier day, goes into
+ *   logs/.archive/.log_archive_YYYY-MM-DD.zip by its log day, at initLog, after a
+ *   rotation and after midnight.
  *
  * Level gate:
  *   The file takes info and above by default. Verbose and debug are dropped before the file
@@ -27,10 +27,13 @@
 import * as fs from "fs";
 import * as path from "path";
 import * as os from "os";
+import { fileURLToPath } from "node:url";
+import { loadProjectPathsSync } from "../../tspaths/dist/load-project-paths.js";
 // tsconfig/dist/index.js loads tslogger for its own diagnostics, so the environment reader is taken
 // from its leaf module: that keeps tslogger free of an import cycle through the tsconfig entry.
 import { getEnv } from "../../tsconfig/dist/env.js";
 import { formatCmtraceTime, formatLocalDateStamp } from "../../tsdates/dist/index.js";
+import { acquireLock, nextRotationPath, sweepLogs } from "./archive.js";
 import { configuredContext, configuredTarget, deliverRecord, reportLogFailure } from "./delivery.js";
 import { GATE_LEVELS, LEVEL_ALIAS, LEVEL_RANK } from "./levels.js";
 import type { CanonicalLevel as Level } from "./levels.js";
@@ -41,20 +44,16 @@ export type { LogOptions } from "./types.js";
 
 const TYPE: Record<Level, number> = { info: 1, success: 1, warning: 2, error: 3, verbose: 4, debug: 5 };
 const RESET = "\x1b[0m";
-const GRAY = "\x1b[90m", BLUE = "\x1b[34m", CYAN = "\x1b[36m";
-const CON: Record<Level, [string, string, string]> = {
-  info:    [" INFO ",    "\x1b[32m", "\x1b[37m"],
-  success: [" SUCCESS ", "\x1b[32m", "\x1b[32m"],
-  warning: [" WARNING ", "\x1b[33m", "\x1b[33m"],
-  error:   [" ERROR ",   "\x1b[31m", "\x1b[31m"],
-  verbose: [" VERBOSE ", "\x1b[90m", "\x1b[90m"],
-  debug:   [" DEBUG ",   "\x1b[35m", "\x1b[35m"],
+// Console scan-line color by severity; the whole line takes it.
+const COLOR: Record<Level, string> = {
+  info: "\x1b[32m", success: "\x1b[32m", warning: "\x1b[33m",
+  error: "\x1b[31m", verbose: "\x1b[90m", debug: "\x1b[35m",
 };
 
-// 500 KB active-file ceiling before size rotation kicks in. Matches
-// pylogger's _SIZE_LIMIT so all three language modules rotate at the
-// same threshold.
+// 500 KB active-file ceiling, pylogger's _SIZE_LIMIT: no file is written past it.
 const SIZE_LIMIT = 512_000;
+const TRUNCATED = " [truncated: entry exceeds 500 KB]";
+const ARCHIVE_RETRY_MS = 60_000;
 
 // File level gate. Mirrors pylogger: the file takes info and above by default; verbose and debug
 // are written only when CMLOG_LEVEL (or the level option of initLog) switches them on. Warning and
@@ -94,23 +93,40 @@ const DEFAULT_TARGET = "default";
 interface LogTarget {
   template: string;
   consoleEnabled: boolean;
+  consoleMinimum?: number;
   component?: string;
   /** File threshold fixed when the target is opened; unset on the never-opened default until first write. */
   threshold?: number;
+  /** Local day (YYYYMMDD) of the active file; a change means closed logs are waiting. */
+  stamp?: string;
+  archivePending?: boolean;
+  /** Epoch milliseconds before which a failed publication is not tried again. */
+  retryAfter?: number;
 }
 
 /** Options of initLog beyond path, console and target name. */
 export interface InitLogOptions {
   /** File gate: "info" (default), "verbose" or "debug". Warning and error are never gated. Beats CMLOG_LEVEL. */
   level?: "info" | "verbose" | "debug";
+  /** Console echo threshold; unset echoes every record. File output follows level. */
+  consoleLevel?: Level;
+  /** File whose project supplies LOGS for a log name; defaults to the calling file. */
+  start?: string;
+}
+
+/** Console threshold: unset passes every record. */
+function consoleThreshold(consoleLevel?: unknown): number {
+  if (consoleLevel === undefined || consoleLevel === null) return 0;
+  const name = typeof consoleLevel === "string" ? consoleLevel.toLowerCase() : "";
+  if (!Object.hasOwn(LEVEL_RANK, name)) throw new RangeError("Unknown console log level.");
+  return LEVEL_RANK[name as Level];
 }
 
 // The default target writes only where CMLOG_PATH points. With no initLog and no CMLOG_PATH its
 // template is empty: no file is written, and stderr names each caller once, so nothing lands in
 // the working folder. The console and delivery sinks still receive the record.
-const targets = new Map<string, LogTarget>([
-  [DEFAULT_TARGET, { template: (getEnv("CMLOG_PATH") || "").trim(), consoleEnabled: false }],
-]);
+const unopenedDefault = (): LogTarget => ({ template: (getEnv("CMLOG_PATH") || "").trim(), consoleEnabled: false });
+const targets = new Map<string, LogTarget>([[DEFAULT_TARGET, unopenedDefault()]]);
 const unconfiguredCallers = new Set<string>();
 
 // Target names a library has declared with declareTarget() but no host has opened yet.
@@ -130,6 +146,13 @@ export function declareTarget(targetName: string): void {
     throw new TypeError("targetName must be a non-empty string.");
   }
   declaredTargets.add(targetName);
+}
+
+/** Release one registered target, or every target when no name is given. Port of pylogger close_log. */
+export function closeLog(targetName?: string): void {
+  if (targetName === undefined) targets.clear();
+  else targets.delete(targetName);
+  if (!targets.has(DEFAULT_TARGET)) targets.set(DEFAULT_TARGET, unopenedDefault());
 }
 
 /**
@@ -166,10 +189,6 @@ function reportUnlessMissing(stage: string, error: unknown): void {
   reportLogFailure(stage);
 }
 
-function escapeRegex(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
 // 'logs/myapp.log' + '20260809' -> 'logs/myapp_20260809.log'
 function datedPath(template: string, stamp: string): string {
   const ext = path.extname(template);
@@ -177,174 +196,186 @@ function datedPath(template: string, stamp: string): string {
   return `${base}_${stamp}${ext}`;
 }
 
-// Next free sequence slot for a size-rotated file: myapp_20260809_001.log, _002, ...
-function nextSequenceInfo(template: string, stamp: string): { dir: string; archiveDir: string; fileName: string; archivePath: string } {
-  const ext = path.extname(template) || ".log";
-  const base = template.slice(0, template.length - ext.length);
-  const dir = path.dirname(path.resolve(template));
-  const baseName = path.basename(base);
-  const prefix = `${baseName}_${stamp}_`;
-  const archiveDir = path.join(dir, ".archives", stamp);
-
-  let existing: string[] = [];
+function fileSize(file: string): number {
   try {
-    existing = fs.readdirSync(dir).filter(
-      (name: string) => name.startsWith(prefix) && name.endsWith(ext)
-    );
+    return fs.statSync(file).size;
   } catch (error: unknown) {
-    reportUnlessMissing("rotation directory scan", error);
-  }
-  if (fs.existsSync(archiveDir)) {
-    try {
-      const archFiles = fs.readdirSync(archiveDir).filter(
-        (name: string) => name.startsWith(prefix) && name.endsWith(ext)
-      );
-      existing.push(...archFiles);
-    } catch (error: unknown) {
-      reportUnlessMissing("rotation archive scan", error);
-    }
-  }
-
-  let highest = 0;
-  for (const name of existing) {
-    const match = name.match(/_(\d{3,})(?:_\d+)?\.[^.]+$/);
-    if (match) {
-      const seq = parseInt(match[1], 10);
-      if (!Number.isNaN(seq) && seq > highest) {
-        highest = seq;
-      }
-    }
-  }
-
-  const nextSeq = String(highest + 1).padStart(3, "0");
-  const fileName = `${baseName}_${stamp}_${nextSeq}${ext}`;
-  const archivePath = path.join(archiveDir, fileName);
-  return { dir, archiveDir, fileName, archivePath };
-}
-
-function nextSequencePath(template: string, stamp: string): string {
-  return nextSequenceInfo(template, stamp).archivePath;
-}
-
-// Move dated log files older than today into logDir/.archives/YYYYMMDD/ as loose files.
-function archiveStale(logDir: string, baseName: string, todayStamp: string): void {
-  let entries: string[] = [];
-  try {
-    entries = fs.readdirSync(logDir);
-  } catch (error: unknown) {
-    reportUnlessMissing("archive directory scan", error);
-    return;
-  }
-
-  const pattern = new RegExp(`^${escapeRegex(baseName)}_(\\d{8})(?:_\\d{3,})?\\.log$`);
-  const stale = entries.filter((name: string) => {
-    const match = name.match(pattern);
-    return match !== null && match[1] < todayStamp;
-  });
-  if (stale.length === 0) {
-    return;
-  }
-
-  for (const name of stale) {
-    const match = name.match(pattern);
-    const dayFolder = match ? match[1] : todayStamp;
-    const archiveDir = path.join(logDir, ".archives", dayFolder);
-    try {
-      fs.mkdirSync(archiveDir, { recursive: true });
-    } catch {
-      reportLogFailure("archive directory create");
-    }
-    const src = path.join(logDir, name);
-    let dest = path.join(archiveDir, name);
-    if (fs.existsSync(dest)) {
-      try {
-        const mtimeMs = Math.floor(fs.statSync(src).mtimeMs);
-        const ext = path.extname(name);
-        const base = name.slice(0, name.length - ext.length);
-        dest = path.join(archiveDir, `${base}_${mtimeMs}${ext}`);
-      } catch (error: unknown) {
-        reportUnlessMissing("archive collision rename", error);
-      }
-    }
-    try {
-      fs.renameSync(src, dest);
-    } catch (error: unknown) {
-      // A concurrent startup that already archived this file (ENOENT) is a lost race, not an error.
-      reportUnlessMissing("archive move", error);
-    }
-  }
-}
-
-function activeLogPath(template: string): { path: string; stamp: string } {
-  const stamp = formatLocalDateStamp(new Date());
-  return { path: datedPath(template, stamp), stamp };
-}
-
-function rotateIfNeeded(activePath: string, stamp: string, template: string): void {
-  let size: number;
-  try {
-    size = fs.statSync(activePath).size;
-  } catch (error: unknown) {
-    // The active file not existing yet on this date means nothing to rotate.
     reportUnlessMissing("rotation size check", error);
-    return;
-  }
-  if (size >= SIZE_LIMIT) {
-    const { archiveDir, archivePath } = nextSequenceInfo(template, stamp);
-    try {
-      fs.mkdirSync(archiveDir, { recursive: true });
-    } catch {
-      reportLogFailure("rotation archive directory create");
-    }
-    let dest = archivePath;
-    if (fs.existsSync(dest)) {
-      try {
-        const mtimeMs = Math.floor(fs.statSync(activePath).mtimeMs);
-        const ext = path.extname(dest);
-        const base = dest.slice(0, dest.length - ext.length);
-        dest = `${base}_${mtimeMs}${ext}`;
-      } catch (error: unknown) {
-        reportUnlessMissing("rotation collision rename", error);
-      }
-    }
-    try {
-      fs.renameSync(activePath, dest);
-    } catch (error: unknown) {
-      // A concurrent writer that already rotated this file (ENOENT) is a lost race, not an error.
-      reportUnlessMissing("rotation move", error);
-    }
+    return 0;
   }
 }
 
-// initLog(path)                            -> configures the default target (original behavior)
+/** Close the active file under the template's rotation lock when incoming bytes would pass the ceiling. */
+function rotate(target: LogTarget, activePath: string, stamp: string, incoming: number): void {
+  const lockDir = `${path.resolve(target.template)}.rotating`;
+  try {
+    acquireLock(lockDir);
+    try {
+      const size = fileSize(activePath); // a peer may have rotated while this writer waited
+      if (size > 0 && size + incoming > SIZE_LIMIT) {
+        fs.renameSync(activePath, nextRotationPath(target.template, stamp));
+        target.archivePending = true;
+      }
+    } finally {
+      fs.rmdirSync(lockDir);
+    }
+  } catch (error: unknown) {
+    // A file a peer already renamed (ENOENT) is a lost race, not an error.
+    reportUnlessMissing("rotation move", error);
+  }
+}
+
+interface FileRecord {
+  message: string;
+  component: string;
+  context: string;
+  type: number;
+  source: string;
+}
+
+/** One CMTrace line with its newline; the message is cut so the line fits under the ceiling. */
+function cmtraceLine(record: FileRecord): Buffer {
+  const [time, date] = formatCmtraceTime(new Date());
+  const render = (message: string): Buffer => Buffer.from(
+    `<![LOG[${message}]LOG]!><time="${time}" date="${date}" component="${record.component}" ` +
+    `context="${record.context}" type="${record.type}" thread="${process.pid}" file="${record.source}">\n`,
+    "utf-8",
+  );
+  const full = render(record.message);
+  if (full.length <= SIZE_LIMIT) return full;
+  const characters = Array.from(record.message);
+  let lower = 0;
+  let upper = characters.length;
+  let fitted: Buffer | undefined;
+  while (lower <= upper) {
+    const middle = Math.floor((lower + upper) / 2);
+    const candidate = render(characters.slice(0, middle).join("") + TRUNCATED);
+    if (candidate.length <= SIZE_LIMIT) {
+      fitted = candidate;
+      lower = middle + 1;
+    } else {
+      upper = middle - 1;
+    }
+  }
+  const line = fitted ?? render(TRUNCATED.trim());
+  if (line.length > SIZE_LIMIT) throw new RangeError("Formatted log metadata exceeds the 500 KB ceiling");
+  return line;
+}
+
+function appendRecord(target: LogTarget, record: FileRecord): void {
+  const payload = cmtraceLine(record);
+  const stamp = formatLocalDateStamp(new Date());
+  if (target.stamp !== stamp) {
+    target.stamp = stamp;
+    target.archivePending = true;
+  }
+  const activePath = datedPath(target.template, stamp);
+  const size = fileSize(activePath);
+  if (size > 0 && size + payload.length > SIZE_LIMIT) rotate(target, activePath, stamp, payload.length);
+  fs.appendFileSync(activePath, payload);
+}
+
+/** Move the folder's closed logs into the ZIP archive. A failure keeps every file and is recorded. */
+function archiveClosed(target: LogTarget): void {
+  if (!target.archivePending || !target.stamp || Date.now() < (target.retryAfter ?? 0)) return;
+  target.archivePending = false;
+  const folder = path.dirname(path.resolve(target.template));
+  try {
+    sweepLogs(folder, target.stamp);
+  } catch (error: unknown) {
+    target.retryAfter = Date.now() + ARCHIVE_RETRY_MS;
+    const type = error instanceof Error ? error.constructor.name : "unknown";
+    const detail = error instanceof Error ? error.message : String(error);
+    try {
+      appendRecord(target, {
+        message: redact(`Log archival failed (directory=${folder}, error_type=${type}, error=${detail})`),
+        component: "archiveClosed", context: fileContext(), type: TYPE.warning, source: "logger.ts:0",
+      });
+    } catch {
+      reportLogFailure("archive");
+    }
+    target.archivePending = true;
+  }
+}
+
+function fileContext(configured?: string): string {
+  if (configured) return configured;
+  try {
+    return os.userInfo().username;
+  } catch {
+    return "unknown";
+  }
+}
+
+/** A log name has no separator and no .log suffix: "connexon.server". */
+function isLogName(candidate: string): boolean {
+  return Boolean(candidate) && !candidate.includes("/") && !candidate.includes(path.sep)
+    && !candidate.endsWith(".log");
+}
+
+/** The file of the nearest frame outside this module, when that frame has one. */
+function callingFile(): string | undefined {
+  const thisFile = fileURLToPath(import.meta.url);
+  for (const frame of (new Error().stack ?? "").split("\n").slice(1)) {
+    const location = /(?:\(|\s)((?:file:\/\/|\/|[A-Za-z]:\\)[^()]*?):\d+:\d+\)?$/.exec(frame)?.[1];
+    if (location === undefined) continue;
+    const file = location.startsWith("file:") ? fileURLToPath(location) : location;
+    if (file !== thisFile) return file;
+  }
+  return undefined;
+}
+
+/** Join a log name onto the LOGS folder of the project that contains the calling file. */
+function namedLogPath(name: string, start: string | undefined): string {
+  if (!start) throw new Error(`Log name '${name}' needs a calling file to find its project's LOGS folder.`);
+  const { LOGS } = loadProjectPathsSync<{ LOGS?: unknown }>(start);
+  if (typeof LOGS !== "string" || !LOGS) {
+    throw new Error(`The path script of the project containing '${start}' exports no LOGS folder.`);
+  }
+  return path.join(LOGS, `${name}.log`);
+}
+
+// initLog("connexon.server")               -> <LOGS>/connexon.server_YYYYMMDD.log, default target
 // initLog(path, true)                      -> default target, console echo on
 // initLog(path, false, "identity")         -> registers a named target alongside it
 //
+// A name has no separator and no .log suffix; its folder is LOGS of the path script of the project
+// that contains the calling file (or options.start). Anything else is a path template.
 // Call once per target. Registering a name that already exists replaces it.
 export function initLog(
   p: string, enableConsole = false, targetName: string = DEFAULT_TARGET, options: InitLogOptions = {},
 ): void {
   // An unknown level is refused before any directory or file is touched.
+  const consoleMinimum = consoleThreshold(options.consoleLevel);
   const threshold = fileThreshold(options.level);
+  if (isLogName(p)) p = namedLogPath(p, options.start ?? callingFile());
   const logDir = path.dirname(path.resolve(p));
   fs.mkdirSync(logDir, { recursive: true });
 
-  const baseName = path.basename(p, path.extname(p));
-  archiveStale(logDir, baseName, formatLocalDateStamp(new Date()));
-  targets.set(targetName, { template: p, consoleEnabled: enableConsole, threshold });
+  const stamp = formatLocalDateStamp(new Date());
+  const target: LogTarget = {
+    template: p, consoleEnabled: enableConsole, consoleMinimum, threshold, stamp, archivePending: true,
+  };
+  fs.appendFileSync(datedPath(p, stamp), "");
+  targets.set(targetName, target);
+  archiveClosed(target);
 }
 
 /** Parse one frame out of Error().stack. Fragile by nature - falls back safely. */
-function caller(extraDepth = 0): { func: string; line: number } {
+function caller(extraDepth = 0): { func: string; file: string; line: number } {
   const stack = new Error().stack;
-  if (!stack) return { func: "Unknown", line: 0 };
+  if (!stack) return { func: "Unknown", file: "Unknown", line: 0 };
   const lines = stack.split("\n");
   // [0]="Error", [1]=caller(), [2]=log(), [3]=consumer  -> index 3
   // extraDepth is the internal provenance control carried by LogOptions.depth.
   const frame = lines[3 + extraDepth] || lines[lines.length - 1] || "";
-  const m = frame.match(/at\s+(?:(.+?)\s+\()?(?:.*?):(\d+):\d+\)?/);
-  if (!m) return { func: "Unknown", line: 0 };
-  return { func: (m[1] || "anonymous").trim(), line: parseInt(m[2], 10) || 0 };
+  const m = frame.match(/at\s+(?:(.+?)\s+\()?(.*?):(\d+):\d+\)?$/);
+  if (!m) return { func: "Unknown", file: "Unknown", line: 0 };
+  return {
+    func: (m[1] || "anonymous").replace(/^\s*async\s+/, "").trim(),
+    file: path.basename(m[2].replace(/^\s*async\s+/, "")) || "Unknown",
+    line: parseInt(m[3], 10) || 0,
+  };
 }
 
 /** Public name of the CMTrace local time and date fields; tsdates formatCmtraceTime owns the conversion. */
@@ -357,12 +388,11 @@ export const _cmtraceTime = formatCmtraceTime;
 export function log(rawMessage: string, level: LogLevel = "info", options: LogOptions = {}): void {
   // Every message is redacted before any sink sees it (file, console, delivered record).
   const message = redact(rawMessage);
-  const { func, line } = caller(options.depth ?? 0);
+  // The file and console take one physical line per record.
+  const singleLine = String(message).replace(/\r/g, "\\r").replace(/\n/g, "\\n");
+  const { func, file, line } = caller(options.depth ?? 0);
   const canonicalLevel = LEVEL_ALIAS[level];
-  let user = options.context || configuredContext();
-  if (!user) {
-    try { user = os.userInfo().username; } catch { user = "unknown"; }
-  }
+  const user = fileContext(options.context || configuredContext());
   let target: LogTarget | undefined = targets.get(DEFAULT_TARGET)!;
   try {
     target = getTarget(options.target);
@@ -370,6 +400,7 @@ export function log(rawMessage: string, level: LogLevel = "info", options: LogOp
     reportLogFailure("target initialization");
   }
   if (!target) return; // declared by a library, not opened by a host: dropped by design
+  const fileTarget = target;
   const { template, consoleEnabled } = target;
   const component = options.component || target.component || func;
   if (target.threshold === undefined) target.threshold = fileThreshold();
@@ -382,20 +413,13 @@ export function log(rawMessage: string, level: LogLevel = "info", options: LogOp
   } else if (LEVEL_RANK[canonicalLevel] >= target.threshold) {
     // Records below the file threshold skip the file only; the console and the relay still get them.
     try {
-      const [time, date] = _cmtraceTime(new Date());
-      const logDir = path.dirname(path.resolve(template));
-      const baseName = path.basename(template, path.extname(template));
-      const { path: activePath, stamp } = activeLogPath(template);
-      archiveStale(logDir, baseName, stamp);
-      rotateIfNeeded(activePath, stamp, template);
-      const fileLine =
-        `<![LOG[${message}]LOG]!>` +
-        `<time="${time}" date="${date}" component="${component}" context="${user}" ` +
-        `type="${TYPE[canonicalLevel]}" thread="${process.pid}" file="${func}:${line}">\n`;
-      fs.appendFileSync(activePath, fileLine, "utf-8");
+      appendRecord(fileTarget, {
+        message: singleLine, component, context: user, type: TYPE[canonicalLevel], source: `${file}:${line}`,
+      });
     } catch {
       reportLogFailure("file write");
     }
+    archiveClosed(fileTarget);
   }
 
   try {
@@ -408,13 +432,11 @@ export function log(rawMessage: string, level: LogLevel = "info", options: LogOp
     reportLogFailure("record delivery");
   }
 
-  if (!consoleEnabled) return;
+  if (!consoleEnabled || LEVEL_RANK[canonicalLevel] < (fileTarget.consoleMinimum ?? 0)) return;
   try {
-    const [label, lc, mc] = CON[canonicalLevel];
-    const comp = component.length > 12 ? component.slice(0, 10) + ".." : component;
+    const [time] = formatCmtraceTime(new Date());
     process.stdout.write(
-      `${GRAY}[${RESET}${lc}${label}${RESET}${GRAY}] [${RESET}${BLUE}${comp}${RESET}` +
-      `${GRAY}] [${RESET}${CYAN}${line}${RESET}${GRAY}]${RESET}: ${mc}${message}${RESET}\n`
+      `${COLOR[canonicalLevel]}[${time}]::[${component}]::[${singleLine}]::[${file}:${line}]${RESET}\n`,
     );
   } catch {
     reportLogFailure("console write");
@@ -423,6 +445,7 @@ export function log(rawMessage: string, level: LogLevel = "info", options: LogOp
 
 export const declare_target = declareTarget;
 export const init_log = initLog;
+export const close_log = closeLog;
 export const writeLog = log;
 export const write_log = log;
 export const writeLogFinal = log;

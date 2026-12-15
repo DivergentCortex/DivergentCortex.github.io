@@ -19,7 +19,7 @@ from pyversion import get_version_string
 from starlette.exceptions import HTTPException
 
 from visage_foundation.app_settings import VERSION_UNAVAILABLE, AppSettings
-from visage_foundation.errors import http_error, internal_error, validation_error
+from visage_foundation.errors import CLIENT_ERROR_RESPONSES, http_error, internal_error, validation_error
 
 
 def create_app(settings: AppSettings, discover_routers: Callable[[], Sequence[APIRouter]]) -> FastAPI:
@@ -38,6 +38,7 @@ def create_app(settings: AppSettings, discover_routers: Callable[[], Sequence[AP
         app = FastAPI(
             title=settings.service_name,
             version=version,
+            responses=CLIENT_ERROR_RESPONSES,
             exception_handlers={
                 HTTPException: http_error,
                 RequestValidationError: validation_error,
@@ -45,7 +46,7 @@ def create_app(settings: AppSettings, discover_routers: Callable[[], Sequence[AP
             },
         )
         app.state.service_name = settings.service_name
-        app.state.version = version
+        app.state.version = None if version == VERSION_UNAVAILABLE else version
 
         operation = "middleware_installation"
         app.add_middleware(

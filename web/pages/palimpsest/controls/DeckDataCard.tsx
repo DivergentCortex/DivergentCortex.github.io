@@ -1,3 +1,4 @@
+import { ContentState } from '@/core/components/ContentState'
 import { DataCard, DataCardReading } from '@/core/components/DataCard'
 import { DataCardChart, DataCardEvidenceRow, DataCardNote, DataCardReadingRow, DataCardStat, DataCardStatsGrid } from '@/core/components/DataCardRows'
 import { RecessedWell, type WellTone } from '@/core/components/RecessedWell'
@@ -50,10 +51,11 @@ export function DeckDataCard({ tile, dateLike, rangeTip, coverageTip, statusTip,
           </RecessedWell>
         )}
       </DataCardEvidenceRow>
+      {tile.loading ? <ContentState status="loading" /> : <>
       {tile.unserved ? (
         <DataCardEvidenceRow><UnservedNotice>{tile.unserved}</UnservedNotice></DataCardEvidenceRow>
       ) : <DataCardReadingRow>
-        <DataCardReading valueState={tile.valueState}>{tile.value}</DataCardReading>
+        {tile.value && <DataCardReading valueState={tile.valueState}>{tile.value}</DataCardReading>}
         {tile.note && (
           <RecessedWell tone="quiet" utilityIcon="evidence" tooltip={noteTip}
             ariaLabel={`${tile.note}. ${noteTip ?? ''}`}>
@@ -78,6 +80,7 @@ export function DeckDataCard({ tile, dateLike, rangeTip, coverageTip, statusTip,
           </RecessedWell>
         </DataCardEvidenceRow>
       )}
+      </>}
     </DataCard>
   )
 }

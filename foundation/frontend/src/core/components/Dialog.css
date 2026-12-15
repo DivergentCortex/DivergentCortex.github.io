@@ -28,6 +28,8 @@
   justify-content: space-between;
   gap: var(--cortex-space-md);
 }
+/* A reading stack: blocks keep their content height and the dialog panel scrolls. */
+.cortex-dialog-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cortex-space-md); }
 .cortex-dialog-title-group { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cortex-space-sm); min-width: 0; }
 .cortex-dialog-heading h2 {
   font-size: var(--cortex-text-heading);

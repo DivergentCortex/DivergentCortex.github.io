@@ -1,6 +1,7 @@
 import { readFileSync, statSync } from "node:fs";
+import { isAbsolute } from "node:path";
 import { log } from "../../tslogger/dist/index.js";
-import { isAbsolutePath, joinPath, normalizeRelativeName, resolvePath } from "../../tspaths/dist/index.js";
+import { joinPath, normalizeRelativeName, resolvePath } from "../../tspaths/dist/index.js";
 import { isConfig } from "./config.js";
 /**
  * A declared file that could not be read, parsed or accepted as a JSON object. Carries
@@ -50,7 +51,7 @@ export function createConfigFileSet(options) {
         throw new TypeError("Config file set root must be a non-empty string.");
     if (typeof assemble !== "function")
         throw new TypeError("Config file set requires an assemble callback.");
-    if (!isAbsolutePath(rawRoot))
+    if (!isAbsolute(rawRoot))
         throw new RangeError("Config file set root must be an absolute path.");
     const root = resolvePath(rawRoot);
     const names = normalizeNames(rawFiles);

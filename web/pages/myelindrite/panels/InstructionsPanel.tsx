@@ -1,3 +1,4 @@
+import { LAUNCHER_UNAVAILABLE } from '../data/launcherData'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import type { CardId } from '../data/types'
 import type { Launcher } from '../launcher/useLauncher'
@@ -6,7 +7,7 @@ import { CardHelpButton } from './CardHelpButton'
 interface InstructionsPanelProps { launcherState: Launcher; onHelp: (card: CardId) => void }
 
 /** Instructions: the share bar of the composed prompt parts and the size the endpoint reports. */
-export function InstructionsPanel({ launcherState: { plan, refusal }, onHelp }: InstructionsPanelProps) {
+export function InstructionsPanel({ launcherState: { plan }, onHelp }: InstructionsPanelProps) {
   const activePlan = plan
   const parts = activePlan?.prompt_parts ?? []
   const label = activePlan ? activePlan.prompt_total_size : 'Unavailable'
@@ -30,7 +31,7 @@ export function InstructionsPanel({ launcherState: { plan, refusal }, onHelp }: 
             </span>
           ))}
         </div>
-      </div> : <p>{refusal}</p>}
+      </div> : <p>{LAUNCHER_UNAVAILABLE}</p>}
     </section>
   )
 }

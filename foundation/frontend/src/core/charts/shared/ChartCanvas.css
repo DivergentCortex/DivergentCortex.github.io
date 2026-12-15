@@ -1,4 +1,5 @@
 .cortex-chart-region {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--cortex-space-md);
@@ -13,6 +14,13 @@
   font-size: var(--cortex-text-data);
 }
 .cortex-chart-region[data-sizing='compactTrend'] > .cortex-chart { height: var(--cortex-chart-gauge-row-height); }
+.cortex-chart-region[data-framed] { height: var(--cortex-chart-trend-height); overflow-y: auto; }
+/* The chart takes the room above the table toggle, and scrolls only when its own rows need more. */
+.cortex-chart-region[data-framed] > .cortex-chart { flex: 1 0 0; }
+/* The table toggle stays in view on its own footer band, so scrolled rows end above it instead of running under the button. */
+.cortex-chart-region[data-framed] > .cortex-chart-observations { position: sticky; inset-block-end: 0; z-index: 2; flex: none; background: var(--cortex-surface); }
+.cortex-chart-region[data-sizing='compact'] { gap: 0; }
+.cortex-chart-region[data-sizing='compact'] > .cortex-chart { height: var(--cortex-chart-compact-height); font-size: var(--cortex-text-caption); }
 .cortex-chart-region[data-sizing='composition'] > .cortex-chart { height: var(--cortex-chart-composition-height); }
 .cortex-chart-region[data-sizing='gauge'] > .cortex-chart { height: var(--cortex-chart-gauge-height); }
 .cortex-chart-region[data-sizing='gaugeRow'] > .cortex-chart { height: var(--cortex-chart-gauge-row-height); }

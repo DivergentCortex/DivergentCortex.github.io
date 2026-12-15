@@ -1,5 +1,14 @@
 import { NOT_REPORTED } from './missing'
 
+/** Present the supplied wall clock to seconds without interpreting it in the browser's timezone. */
+export function formatStoredTimestamp(value: string | null | undefined): string {
+  if (!value) return NOT_REPORTED
+  const parts = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})(?:\.\d+)?(Z|[+-]\d{2}:?\d{2})?$/.exec(value)
+  if (!parts) return value
+  const [, date, time, zone] = parts
+  return zone ? `${date} ${time} ${zone}` : `${date} ${time}`
+}
+
 function pad(n: number): string {
   return String(n).padStart(2, '0')
 }

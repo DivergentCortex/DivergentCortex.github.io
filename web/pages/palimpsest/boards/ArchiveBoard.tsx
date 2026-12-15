@@ -134,19 +134,18 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
       units: '',
       range: selected.session_id ?? NOT_REPORTED,
       help: 'Where this conversation came from and how Palimpsest indexed it.',
-      harness: 'row-detail-drill · detail',
       fields: [
-        { label: 'session_id', value: selected.session_id ?? NOT_REPORTED, color: T.text },
-        { label: 'last_provider', value: selected.last_provider ?? NOT_REPORTED, color: T.text },
-        { label: 'last_model', value: selected.last_model ?? NOT_REPORTED, color: T.text },
-        { label: 'cwd', value: selected.cwd ?? NOT_REPORTED, color: T.text },
-        { label: 'messages', value: formatCount(selected.messages), color: T.text },
-        { label: 'events', value: formatCount(selected.events), color: T.text },
-        { label: 'total_tokens', value: formatTokens(selected.total_tokens), color: T.text },
-        { label: 'source_cost_usd', value: formatUsd(selected.source_cost_usd), color: T.text },
-        { label: 'first_ts', value: selected.first_ts ?? NOT_REPORTED, color: T.text },
-        { label: 'last_ts', value: selected.last_ts ?? NOT_REPORTED, color: T.text },
-        { label: 'file_path', value: selected.file_path ?? NOT_REPORTED, color: T.steelBright },
+        { label: 'Session ID', value: selected.session_id ?? NOT_REPORTED, color: T.text },
+        { label: 'Provider', value: selected.last_provider ?? NOT_REPORTED, color: T.text },
+        { label: 'Model', value: selected.last_model ?? NOT_REPORTED, color: T.text },
+        { label: 'Working folder', value: selected.cwd ?? NOT_REPORTED, color: T.text },
+        { label: 'Messages', value: formatCount(selected.messages), color: T.text },
+        { label: 'Events', value: formatCount(selected.events), color: T.text },
+        { label: 'Total tokens', value: formatTokens(selected.total_tokens), color: T.text },
+        { label: 'Cost reported by the source', value: formatUsd(selected.source_cost_usd), color: T.text },
+        { label: 'First activity', value: selected.first_ts ?? NOT_REPORTED, color: T.text },
+        { label: 'Last activity', value: selected.last_ts ?? NOT_REPORTED, color: T.text },
+        { label: 'Source file', value: selected.file_path ?? NOT_REPORTED, color: T.steelBright },
       ],
     })
   }
@@ -155,9 +154,9 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
     if (!selected) return
     const md = [
       `# ${sessionTitle(selected)}`,
-      `session_id: ${selected.session_id ?? NOT_REPORTED}`,
+      `Session ID: ${selected.session_id ?? NOT_REPORTED}`,
       `${selected.last_provider ?? NOT_REPORTED} · ${selected.last_model ?? NOT_REPORTED} · ${selected.cwd ?? NOT_REPORTED}`,
-      `messages: ${formatCount(selected.messages)} · events: ${formatCount(selected.events)} · total_tokens: ${formatTokens(selected.total_tokens)}`,
+      `Messages: ${formatCount(selected.messages)} · Events: ${formatCount(selected.events)} · Total tokens: ${formatTokens(selected.total_tokens)}`,
     ].join('\n')
     void copyWithFeedback(md)
   }
@@ -172,12 +171,12 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
       {coverageRows.length > 0 && (
         <PageSection title="Corpus coverage" onInfo={() => onOpenSource('count_conversations')}
           meta={<RecessedWell tone="frost" utilityIcon="evidence" tooltip={wellTips.corpus_coverage}>
-            <span>{formatCount(coverageEnvelope?.returned)} lanes</span>
+            <span>{formatCount(coverageEnvelope?.returned)} sources</span>
           </RecessedWell>}>
           <BalancedCardGrid>
             {coverageRows.map(lane => (
               <BalancedCardGridItem key={lane.source} size="compact">
-                <DataCard title={lane.source ?? NOT_REPORTED} provider={lane.source} onInfo={() => onOpenSource('count_conversations')}>
+                <DataCard title={formatLabel(lane.source)} provider={lane.source} onInfo={() => onOpenSource('count_conversations')}>
                   <DataCardEvidenceRow><RecessedWell tone="quiet"><span>{formatLabel(lane.kind)}</span></RecessedWell></DataCardEvidenceRow>
                   <DataCardReading>{formatCount(lane.records)} records</DataCardReading>
                   <DataCardEvidenceRow>
@@ -259,13 +258,13 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                   copy
                 </Button>
               </>}>
-              Message block bodies: {NOT_REPORTED} (Palimpsest's Cortex sessions view provides metadata and counts).
+              Message text: {NOT_REPORTED}. This page shows session details and counts.
             </RecordBlock>
             {selected && (
               <RecordBlock label="session metadata" tone="frost" body="mono"
                 meta={<RecessedWell tone="quiet"><span>{selected.last_model ?? NOT_REPORTED}</span></RecessedWell>}
                 end={<RecessedWell tone="quiet" utilityIcon="session"><span>{selected.first_ts ?? NOT_REPORTED}</span></RecessedWell>}>
-                {`session_id: ${selected.session_id ?? NOT_REPORTED}\ncwd: ${selected.cwd ?? NOT_REPORTED}\nmessages: ${formatCount(selected.messages)} (user ${formatCount(selected.user_messages)}, assistant ${formatCount(selected.assistant_messages)}, tool_results ${formatCount(selected.tool_results)})\ntokens: ${formatTokens(selected.total_tokens)} (input ${formatTokens(selected.input_tokens)}, output ${formatTokens(selected.output_tokens)}, cache_read ${formatTokens(selected.cache_read_tokens)})\nsource_cost_usd: ${formatUsd(selected.source_cost_usd)}`}
+                {`Session ID: ${selected.session_id ?? NOT_REPORTED}\nWorking folder: ${selected.cwd ?? NOT_REPORTED}\nMessages: ${formatCount(selected.messages)} (user ${formatCount(selected.user_messages)}, assistant ${formatCount(selected.assistant_messages)}, tool results ${formatCount(selected.tool_results)})\nTokens: ${formatTokens(selected.total_tokens)} (input ${formatTokens(selected.input_tokens)}, output ${formatTokens(selected.output_tokens)}, cache read ${formatTokens(selected.cache_read_tokens)})\nCost reported by the source: ${formatUsd(selected.source_cost_usd)}`}
               </RecordBlock>
             )}
           </Card>

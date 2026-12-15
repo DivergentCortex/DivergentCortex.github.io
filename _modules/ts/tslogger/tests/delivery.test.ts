@@ -39,7 +39,7 @@ test("lazy targets, cached identity, structured data and true caller attribution
   assert.deepEqual(records[0].data, { relay_only: "not-file-content" });
   assert.ok(Object.isFrozen(records[0]));
   const content = readLogs(directory);
-  assert.match(content, /file="consumerOperation:\d+"/);
+  assert.match(content, /file="delivery\.test\.js:\d+"/);
   assert.ok(content.includes('context="cached-agent"'));
   assert.ok(!content.includes("not-file-content"));
 });
@@ -118,8 +118,9 @@ test("provider and file failures preserve relay and host outcomes", () => {
   const existing = fs.readdirSync(root).find(name => /^maintenance_\d{8}\.log$/.test(name));
   assert.ok(existing);
   const stamp = existing.match(/_(\d{8})\.log$/)?.[1];
-  fs.mkdirSync(path.join(root, "unwritable_" + stamp + ".log"));
   initLog(path.join(root, "unwritable.log"), false, "unwritable");
+  fs.rmSync(path.join(root, "unwritable_" + stamp + ".log"));
+  fs.mkdirSync(path.join(root, "unwritable_" + stamp + ".log"));
   assert.doesNotThrow(() => log("file-failure", "error", { target: "unwritable" }));
   assert.equal(received, 2);
   configureLogging({});

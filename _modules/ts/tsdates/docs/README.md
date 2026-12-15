@@ -3,10 +3,22 @@
 Canonical TypeScript date parsing and ingestion normalization.
 `index.ts` and the compiled `dist/index.js` export the same family API.
 
-Existing exports: coerceDate, normalizeDate/parseDate, formatLocalDate,
-formatLocalDateTime, normalizeIngestionDate/ingestDate and their types.
+Ingestion exports mirror `pydates`, with the same input grammar, range and
+results (`py/pydates/docs/README.md`, Input grammar):
+
+- `coerceDate(value): Date`: a `Date`, epoch seconds or text in the grammar.
+  Throws `TypeError` for anything else, an impossible calendar date and a year
+  outside 0002 to 9998.
+- `formatLocalDate(value)`, `formatLocalDateTime(value)`: local `YYYY-MM-DD` and
+  `YYYY-MM-DD HH:MM:SS`.
+- `normalizeIngestionDate(value)`: `original`, `sourceType` (`string`,
+  `datetime` or `epoch-seconds`), `datetime`, `localDate`, `localDateTime`.
+- `shiftLocalDate(value, days)`: calendar arithmetic on `YYYY-MM-DD` text.
+  Throws `TypeError` for bad input and `RangeError` outside years 0001 to 9999.
+
 Collected timestamps normalize once at ingestion; downstream consumers do not
-reinterpret stored dates.
+reinterpret stored dates. `tests/date_cases.json` holds the cases every language
+runs.
 
 Logging exports:
 
@@ -48,10 +60,8 @@ Integer epoch milliseconds for runtime scheduling; not stored-date conversion:
   `tests/reset_clock_cases.json`; both `tests/resetclock.test.mjs` and
   `py/pydates/tests/test_reset_clock.py` run them.
 
-Run `npm ci && npm test`. The inherited ingestion smoke test pins its historical
-Pacific-time expectations through the test command's timezone. The new compatibility
-test compares against prebuilt tslogger and fixed byte strings. It also executes
-through Axon's sanctioned script runner with exit 0.
+Run `npm ci && npm test`. The date cases name their time zone. The CMTrace
+compatibility test compares against prebuilt tslogger and fixed byte strings.
 
 Consumers import `_modules/ts/tsdates/dist/index.js` with adjacent declarations.
 A rootDir=src consumer must not compile external date source. The repository ships

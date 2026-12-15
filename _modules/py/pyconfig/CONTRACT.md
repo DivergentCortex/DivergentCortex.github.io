@@ -1,0 +1,1 @@
+../../docs/architecture/config-contract.md

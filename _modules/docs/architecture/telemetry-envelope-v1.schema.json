@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://divergentcortex.local/schemas/telemetry-envelope-v1.json",
+  "title": "TelemetryEnvelopeV1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "envelope_version",
+    "event_id",
+    "produced_at",
+    "producer",
+    "correlation_id",
+    "causation_id",
+    "event_type",
+    "payload_schema_version",
+    "payload"
+  ],
+  "properties": {
+    "envelope_version": { "type": "integer", "const": 1 },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "produced_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$"
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["cli", "session_id", "agent_id"],
+      "properties": {
+        "cli": {
+          "type": "string",
+          "enum": ["claude", "codex", "gemini", "grok"]
+        },
+        "session_id": { "type": "string", "minLength": 1 },
+        "agent_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "correlation_id": { "type": "string", "minLength": 1 },
+    "causation_id": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "string",
+          "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+        }
+      ]
+    },
+    "event_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+    },
+    "payload_schema_version": { "type": "integer", "minimum": 1 },
+    "payload": { "type": "object" }
+  }
+}

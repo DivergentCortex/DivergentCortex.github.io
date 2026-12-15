@@ -76,4 +76,4 @@ const throughput = data.history_network_mbps.rows.map(row => ({
 data.history_network_aggregate = envelope(throughput)
 data.history_network_interface = envelope(throughput.map(row => ({ ...row, interface_label: 'eth0' })))
 
-writeFileSync(new URL('../config/data/post_api/showcase.json', import.meta.url), JSON.stringify(data, null, 2) + '\n')
+writeFileSync(new URL('../config/showcase.json', import.meta.url), JSON.stringify(data, null, 2) + '\n')

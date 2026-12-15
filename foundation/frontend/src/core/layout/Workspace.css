@@ -14,10 +14,48 @@
 .cortex-workspace__section--atmospheric { border-radius: 0; background: var(--cortex-surface-atmospheric); box-shadow: none; }
 .cortex-workspace__section > form { display: grid; min-width: 0; gap: var(--cortex-space-md); }
 .cortex-workspace__section--wide { grid-column: 1 / -1; }
+.cortex-workspace__section > .cortex-workspace__section { align-self: stretch; }
 .cortex-control-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cortex-space-sm); }
 .cortex-field { display: grid; min-width: 0; gap: var(--cortex-space-sm); }
 .cortex-field > label { color: var(--cortex-steel-bright); font: var(--cortex-text-label)/var(--cortex-leading-label) var(--cortex-font-mono); text-transform: uppercase; letter-spacing: var(--cortex-tracking-label); }
 @media (min-width: 768px) { .cortex-workspace { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
 @media (min-width: 768px) and (max-width: 1023px) { .cortex-workspace--data { grid-template-columns: minmax(0, 1fr); } }
+.cortex-workspace[data-single-column] { grid-template-columns: minmax(0, 1fr); }
 @container (min-width: 1024px) { .cortex-control-row { gap: var(--cortex-space-md); } }
+
+/* Desktop dashboard composition standard: fit one desktop viewport with side-by-side bands, compact chrome and bounded internal scrolling. */
+.cortex-workspace--dashboard { display: flex; flex-direction: column; gap: var(--cortex-space-sm); min-block-size: 0; }
+.cortex-workspace--dashboard > .cortex-workspace__heading { display: flex; flex-wrap: wrap; align-items: baseline; flex: none; gap: var(--cortex-space-xs) var(--cortex-space-sm); }
+.cortex-workspace--dashboard > .cortex-workspace__heading h1 { font-size: var(--cortex-text-panel-title); line-height: 1.1; }
+.cortex-workspace--dashboard > .cortex-workspace__heading p { font-size: var(--cortex-text-label); line-height: 1.25; }
+.cortex-workspace--dashboard .cortex-workspace__section { padding: var(--cortex-space-xs) var(--cortex-space-md); gap: var(--cortex-space-xs); min-block-size: 0; align-self: stretch; }
+.cortex-workspace--dashboard .cortex-workspace__section-head { flex: none; }
+.cortex-workspace--dashboard .cortex-workspace__section-titles { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--cortex-space-xs) var(--cortex-space-sm); }
+.cortex-workspace--dashboard .cortex-workspace__section h2 { font-size: var(--cortex-text-heading); line-height: 1.15; }
+.cortex-workspace--dashboard .cortex-workspace__section-caption { font-size: var(--cortex-text-caption); line-height: 1.15; }
+.cortex-workspace--dashboard .cortex-workspace__section > form { gap: var(--cortex-space-xs); }
+.cortex-workspace-band { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cortex-space-sm); min-block-size: 0; align-items: stretch; }
+.cortex-workspace-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cortex-space-sm); min-block-size: 0; align-items: stretch; }
+@media (min-width: 768px) {
+  .cortex-workspace-split[data-ratio='even'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .cortex-workspace-split[data-ratio='figuresChart'] { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+  .cortex-workspace-split[data-ratio='figuresChart'] .figure-card-grid[data-density='compact'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .cortex-workspace--dashboard { flex: 1 1 0; block-size: 100%; overflow: hidden; padding: var(--cortex-space-xs) var(--cortex-space-md) var(--cortex-space-sm); box-sizing: border-box; }
+  .cortex-workspace-band { flex: none; }
+  .cortex-workspace-band[data-columns='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cortex-workspace-band[data-columns='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cortex-workspace-band[data-columns='summary'] { grid-template-columns: minmax(0, 4.5fr) minmax(0, 5.5fr); }
+  .cortex-workspace-band[data-columns='governance'] { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .cortex-workspace-band--grow { display: flex; flex-direction: column; flex: 1 1 0; min-block-size: 0; }
+  .cortex-workspace-band--grow > .cortex-workspace__section { flex: 1 1 0; min-block-size: 0; }
+  .cortex-workspace-band--grow > .cortex-workspace__section > form,
+  .cortex-workspace-band--grow > .cortex-workspace__section > .cortex-action-toolbar { flex: none; }
+  /* A scrolling band keeps each child at its full height and scrolls them inside the viewport. */
+  .cortex-workspace-band--grow[data-scroll] { overflow-y: auto; scrollbar-width: thin; }
+  .cortex-workspace-band--grow[data-scroll] > * { flex: none; }
+}
 @media (prefers-contrast: more), (forced-colors: active) { .cortex-workspace__section { border: var(--cortex-hairline) solid var(--cortex-control-edge); box-shadow: none; } .cortex-workspace h1 { text-shadow: none; } }

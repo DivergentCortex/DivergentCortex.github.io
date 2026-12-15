@@ -10,14 +10,16 @@ The checkout contains local JSON, demonstration data and projected captures. Non
 | Synapse | [Route files and page settings](../web/pages/synapse/config/README.md) | Demo response files plus help, walkthrough, replay and client logging settings. |
 | MyelinDrite | [`web/pages/myelindrite/config/`](../web/pages/myelindrite/config/README.md) | Panel help, launcher examples and the session history fixture. |
 | Palimpsest | `web/pages/palimpsest/config/` | Panel help, page text, the captured date range and the fixture builder. |
-| Palimpsest fixtures | `web/pages/palimpsest/config/data/post_api/` | Projected response bodies read by `web/pages/palimpsest/data/showcase.ts`. |
-| Axon | `web/pages/axon/config/operations.json` | Example operations, counts and page strings. |
-| Telemetry | `web/pages/telemetry/config/` | Panel help, page text and the showcase capture `data/post_api/showcase.json`. |
+| Palimpsest fixtures | `web/pages/palimpsest/config/` | Projected response bodies (`agent`, `cli`, `corpus`, `forensics`, `health`, `operations`, `provider-usage`, `usage`) read by `web/pages/palimpsest/data/showcase.ts`. |
+| Axon | `web/pages/axon/config/axon.json` | Demo responses for the Axon views, read through `showcaseTransport.ts`. |
+| Telemetry | `web/pages/telemetry/config/` | Panel help, page text and the showcase capture `showcase.json`. |
+
+Every page reads only its own `config/` folder. The one registry of those paths is [`config/paths.json`](../config/paths.json): each page lists its config files under `pages.<page>`, and the loaders and build scripts read the paths from it, so a path changes in one place.
 | Telemetry live source | [`web/config/site.json`](../web/config/site.json) | `netdata_url` on the `telemetry` area, proxied by `web/vite.config.ts` outside the showcase build; see [Telemetry](ARCHITECTURE.md#telemetry). |
 
 ## Synapse response files
 
-The showcase transport reads Synapse route files from `web/pages/synapse/config/data/post_api/` as requests need them. See the [Synapse config guide](../web/pages/synapse/config/README.md) for the response layout.
+The showcase transport reads Synapse route files from `web/pages/synapse/config/` as requests need them. See the [Synapse config guide](../web/pages/synapse/config/README.md) for the response layout.
 
 ## Synapse walkthrough timing
 
@@ -25,7 +27,7 @@ The showcase transport reads Synapse route files from `web/pages/synapse/config/
 
 ## Palimpsest fixtures
 
-`python3 web/pages/palimpsest/config/build-showcase-fixtures.py <captures> <output>` projects raw captures (one `<family>.json` per route family) into public fixtures and writes `showcase-range.json` two directories above `<output>`. [Architecture](ARCHITECTURE.md#showcase-data-coverage) states what the projection withholds. `post_api/cli.json` and `post_api/operations.json` are not rewritten without an operator order that names them.
+`python3 web/pages/palimpsest/config/build-showcase-fixtures.py <captures> <output>` projects raw captures (one `<family>.json` per route family) into public fixtures and writes `showcase-range.json` two directories above `<output>`. [Architecture](ARCHITECTURE.md#showcase-data-coverage) states what the projection withholds. `config/cli.json` and `config/operations.json` are not rewritten without an operator order that names them.
 
 ### Palimpsest system and adapter data
 

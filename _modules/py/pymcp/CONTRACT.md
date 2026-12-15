@@ -1,0 +1,1 @@
+../../docs/architecture/mcp-contract.md

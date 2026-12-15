@@ -38,7 +38,7 @@ module.exports = async function siteViteConfig(environment: { command: 'build' |
         host: site.frontend.host,
         port: site.frontend.port,
         apiUrl: site.api.url,
-        publicDir: joinPath(webDir, 'public'),
+        publicDir: resolvePath(webDir, site.paths.site_root),
       },
     }
     const loaded = await loadConfigFromFile(factoryEnvironment, joinPath(frontendDir, 'createViteConfig.ts'))

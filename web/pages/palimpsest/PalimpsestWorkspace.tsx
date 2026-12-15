@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLiveResponse } from '@/core/runtime/useApiRows'
 import { logError } from '@modules/tslogger/browser'
 import { Button } from '@/core/components/Button'
@@ -20,11 +20,12 @@ import { UsageArea } from './boards/UsageBoard'
 import { AREA_ROUTES, COMMON_REQUESTS, type AreaId } from './data/liveRequests'
 import { useBoardSnapshots } from './data/useBoardSnapshots'
 import { useOperations } from './data/useOperations'
+import { appendUsageFilters, type UsageRange } from './data/usageRequests'
 import { useUsageRange } from './data/useUsageRange'
 import { DetailModal } from './popouts/DetailModal'
 import { SourceDialog } from './popouts/SourceDialog'
 import { formatCount, formatLocalTimestamp, NOT_REPORTED } from './format/format'
-import type { CaptureEnvelope, ChartOrModalSpec, HealthCapture, UsageDailyStateRow } from './data/types'
+import type { CaptureEnvelope, ChartOrModalSpec, HealthCapture, UsageDailyStateRow, UsageLaneSeriesRow, UsageModelRow } from './data/types'
 
 const LABELS: LabelMap = (strings as unknown as { labels?: LabelMap }).labels ?? {}
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
@@ -42,7 +43,8 @@ function readInitialArea(): AreaId {
 
 export function PalimpsestWorkspace() {
   const [area, setArea] = useState<AreaId>(readInitialArea)
-  const [srcOff, setSrcOff] = useState<Record<string, boolean>>({})
+  const [selectedLanes, setSelectedLanes] = useState<string[] | null>(null)
+  const [selectedModels, setSelectedModels] = useState<string[] | null>(null)
   const [project, setProject] = useState<string>('all projects')
   const usageActive = area === 'usage'
   const operations = useOperations(AREA_ROUTES[area])
@@ -51,6 +53,7 @@ export function PalimpsestWorkspace() {
   const [to, setTo] = useState(import.meta.env.VITE_SHOWCASE ? showcaseRange.to : '')
   const [preset, setPreset] = useState('')
   const rangeInitialized = useRef(Boolean(import.meta.env.VITE_SHOWCASE))
+  const effectiveProject = project === 'all projects' ? undefined : project
   const weeks = useLiveResponse<CaptureEnvelope<{ week_start_local_date: string; week_end_local_date: string; week_state: string }>>(
     COMMON_REQUESTS['cap-forensics-weekly'], 30000, usageActive || area === 'quotas',
   )
@@ -60,8 +63,16 @@ export function PalimpsestWorkspace() {
   const liveClaudeAlerts = useLiveResponse<CaptureEnvelope>(COMMON_REQUESTS['claude-alerts'], 30000)
   const liveTokenAlerts = useLiveResponse<CaptureEnvelope>(COMMON_REQUESTS['claude-token-check-alerts'], 30000)
   const activityQuery = new URLSearchParams()
-  if (project !== 'all projects') activityQuery.set('project', project)
-  const liveActivity = useLiveResponse<CaptureEnvelope>(`/upstream/palimpsest/api/agent/activity-by-agent?${activityQuery}`, 30000, usageActive)
+  appendUsageFilters(activityQuery, {
+    project: effectiveProject,
+    lanes: selectedLanes,
+    models: selectedModels,
+  })
+  const activityParams = activityQuery.toString()
+  const activityUrl = activityParams
+    ? `/upstream/palimpsest/api/agent/activity-by-agent?${activityParams}`
+    : '/upstream/palimpsest/api/agent/activity-by-agent'
+  const liveActivity = useLiveResponse<CaptureEnvelope>(activityUrl, 30000, usageActive)
   const liveClaudeUsage = useLiveResponse<{ ok?: boolean }>(COMMON_REQUESTS['claude-usage-latest'], 30000, usageActive || area === 'quotas')
   const weeksReady = weeks.isSuccess && weeks.data?.ok !== false
   const currentWeek = weeksReady ? weeks.data?.rows?.find(row => row.week_state === 'current') : undefined
@@ -97,18 +108,37 @@ export function PalimpsestWorkspace() {
       setPreset('current')
     }
   }, [currentWeek?.week_start_local_date, currentWeek?.week_end_local_date])
-  const usageRange = useUsageRange({ from, to, project: project === 'all projects' ? undefined : project }, usageActive)
+  const usageFilterRange = useMemo<UsageRange>(() => ({
+    from,
+    to,
+    project: effectiveProject,
+    lanes: selectedLanes,
+    models: selectedModels,
+  }), [from, to, effectiveProject, selectedLanes, selectedModels])
+  const usageRange = useUsageRange(usageFilterRange, usageActive)
+  const optionsEnabled = usageActive && Boolean(from && to)
   const projectOptionsQuery = new URLSearchParams({ view: 'projects', from, to })
-  const liveProjectOptions = useLiveResponse<CaptureEnvelope>(`/upstream/palimpsest/api/usage?${projectOptionsQuery}`, 30000, usageActive && Boolean(from && to))
+  const liveProjectOptions = useLiveResponse<CaptureEnvelope>(`/upstream/palimpsest/api/usage?${projectOptionsQuery}`, 30000, optionsEnabled)
+  const laneOptionsQuery = new URLSearchParams({ view: 'daily-by-lane-series', from, to })
+  const liveLaneOptions = useLiveResponse<CaptureEnvelope<UsageLaneSeriesRow>>(`/upstream/palimpsest/api/usage?${laneOptionsQuery}`, 30000, optionsEnabled)
+  const modelOptionsQuery = new URLSearchParams({ view: 'models', from, to })
+  const liveModelOptions = useLiveResponse<CaptureEnvelope<UsageModelRow>>(`/upstream/palimpsest/api/usage?${modelOptionsQuery}`, 30000, optionsEnabled)
   const blockQuery = new URLSearchParams({ view: 'block-composition', from, to })
-  const liveBlocks = useLiveResponse<CaptureEnvelope>(`/upstream/palimpsest/api/forensics?${blockQuery}`, 30000, usageActive && Boolean(from && to))
+  appendUsageFilters(blockQuery, usageFilterRange)
+  const liveBlocks = useLiveResponse<CaptureEnvelope>(`/upstream/palimpsest/api/forensics?${blockQuery}`, 30000, optionsEnabled)
   const liveErrors = [
     ['health', liveHealth],
     ...(area === 'system' ? [['component health', liveComponentHealth]] : []),
     ['daily state', liveDailyState],
     ['Claude alerts', liveClaudeAlerts],
     ['token-check alerts', liveTokenAlerts],
-    ...(usageActive ? [['activity', liveActivity], ['block composition', liveBlocks], ['project options', liveProjectOptions]] : []),
+    ...(usageActive ? [
+      ['activity', liveActivity],
+      ['block composition', liveBlocks],
+      ['project options', liveProjectOptions],
+      ['lane options', liveLaneOptions],
+      ['model options', liveModelOptions],
+    ] : []),
     ...(usageActive || area === 'quotas' ? [['Claude usage', liveClaudeUsage]] : []),
   ].flatMap(([name, result]) => {
     if (typeof name !== 'string' || !result || typeof result !== 'object' || !('isError' in result) || !('data' in result)) return []
@@ -125,6 +155,8 @@ export function PalimpsestWorkspace() {
     ...usageRange.data,
     'block-composition': liveBlocks.isError || liveBlocks.data?.ok === false ? undefined : liveBlocks.data,
     'project-options': liveProjectOptions.isError || liveProjectOptions.data?.ok === false ? undefined : liveProjectOptions.data,
+    'lane-options': liveLaneOptions.isError || liveLaneOptions.data?.ok === false ? undefined : liveLaneOptions.data,
+    'model-options': liveModelOptions.isError || liveModelOptions.data?.ok === false ? undefined : liveModelOptions.data,
     health: liveHealth.isError || liveHealth.data?.ok === false ? undefined : liveHealth.data,
     'component-health': liveComponentHealth.isError || liveComponentHealth.data?.ok === false ? undefined : liveComponentHealth.data,
     'usage-daily-state': liveDailyState.isError || liveDailyState.data?.ok === false ? undefined : liveDailyState.data,
@@ -133,9 +165,36 @@ export function PalimpsestWorkspace() {
     'activity-by-agent': liveActivity.isError || liveActivity.data?.ok === false ? undefined : liveActivity.data,
     'claude-usage-latest': liveClaudeUsage.isError || liveClaudeUsage.data?.ok === false ? undefined : liveClaudeUsage.data,
   }
+  // A range-bound card waits until the first range is chosen and every read it shows settles.
+  // A date the reader clears afterward starts no read, so it is not a loading state.
+  const awaitingRange = !rangeInitialized.current && !weeksError
+  const readPending = (route: string) => awaitingRange || Boolean(usageRange.pending[route])
+  const summaryPending = readPending('usage-summary')
+  const trendPending = readPending('usage-daily-by-lane-series')
+  const costPending = readPending('usage-cost-by-provider-series') || summaryPending
+  const dailyPending = trendPending || readPending('usage-daily-by-lane')
+  const modelsPending = readPending('usage-models') || summaryPending
+  const flowPending = readPending('usage-flow') || readPending('usage-flow-nodes')
+  const calendarPending = readPending('usage-calendar')
+  const projectsPending = readPending('projects')
+  const blocksPending = awaitingRange || (Boolean(from && to) && liveBlocks.isPending)
+  const activityPending = liveActivity.isPending
+  const claudeUsagePending = liveClaudeUsage.isPending
+  const usagePending = useMemo(() => ({
+    summary: summaryPending,
+    trend: trendPending,
+    daily: dailyPending,
+    cost: costPending,
+    models: modelsPending,
+    flow: flowPending,
+    calendar: calendarPending,
+    blocks: blocksPending,
+    activityWindows: activityPending,
+    projects: projectsPending,
+    claudeUsage: claudeUsagePending,
+  }), [summaryPending, trendPending, dailyPending, costPending, modelsPending, flowPending, calendarPending, blocksPending, activityPending, projectsPending, claudeUsagePending])
   const [sourceModal, setSourceModal] = useState<{ id: string; match?: { field: string; value: string } | null } | null>(null)
   const [modalChain, setModalChain] = useState<ChartOrModalSpec[]>([])
-  const showHarness = true
 
   useEffect(() => {
     document.title = (strings as { page_title?: string }).page_title || 'Palimpsest'
@@ -159,10 +218,6 @@ export function PalimpsestWorkspace() {
     const url = new URL(window.location.href)
     url.searchParams.set('area', nextArea)
     window.history.pushState(null, '', url)
-  }, [])
-
-  const toggleSource = useCallback((name: string) => {
-    setSrcOff(prev => ({ ...prev, [name]: !prev[name] }))
   }, [])
 
   const openSource = useCallback((id: string, match?: { field: string; value: string }) => {
@@ -194,16 +249,18 @@ export function PalimpsestWorkspace() {
   const dailyState = dailyStateEnvelope?.rows?.[0] ?? null
   const tokenAlertEnvelope = apiData['claude-token-check-alerts'] as CaptureEnvelope<Record<string, unknown>> | undefined
 
-  const headerEngine = health?.engine_state ? `engine ${health.engine_state}` : NOT_REPORTED
-  const headerLastIndexed = health?.last_tick_at ? `last tick ${formatLocalTimestamp(health.last_tick_at)}` : NOT_REPORTED
-  const headerGenerations = health?.open_generations != null ? `${formatCount(health.open_generations)} open generations` : NOT_REPORTED
-  const headerRows = dailyState?.usage_rows != null ? `${formatCount(dailyState.usage_rows)} ${displayLabel(LABELS, 'usage_rows')}` : NOT_REPORTED
-  const headerStatus = health?.degraded == null ? NOT_REPORTED : health.degraded ? 'degraded' : 'live'
+  // A value whose read has not settled reads as loading, not as unreported.
+  const unservedHealth = liveHealth.isPending ? 'loading' : NOT_REPORTED
+  const headerEngine = health?.engine_state ? `engine ${health.engine_state}` : unservedHealth
+  const headerLastIndexed = health?.last_tick_at ? `last tick ${formatLocalTimestamp(health.last_tick_at)}` : unservedHealth
+  const headerGenerations = health?.open_generations != null ? `${formatCount(health.open_generations)} tracked files` : unservedHealth
+  const headerRows = dailyState?.usage_rows != null ? `${formatCount(dailyState.usage_rows)} ${displayLabel(LABELS, 'usage_rows')}` : liveDailyState.isPending ? 'loading' : NOT_REPORTED
+  const headerStatus = health?.degraded == null ? unservedHealth : health.degraded ? 'degraded' : 'live'
   const claudeAlertEnvelope = apiData['claude-alerts'] as CaptureEnvelope<Record<string, unknown>> | undefined
   // The same two served counts the System page lists, side by side; nothing is added up here.
   const openAlertsText = [
-    claudeAlertEnvelope?.available != null ? `${formatCount(claudeAlertEnvelope.available)} claude` : `${NOT_REPORTED} claude`,
-    tokenAlertEnvelope?.available != null ? `${formatCount(tokenAlertEnvelope.available)} token-check` : `${NOT_REPORTED} token-check`,
+    claudeAlertEnvelope?.available != null ? `${formatCount(claudeAlertEnvelope.available)} claude` : `${liveClaudeAlerts.isPending ? 'loading' : NOT_REPORTED} claude`,
+    tokenAlertEnvelope?.available != null ? `${formatCount(tokenAlertEnvelope.available)} token count` : `${liveTokenAlerts.isPending ? 'loading' : NOT_REPORTED} token count`,
   ].join(' · ')
 
   return (
@@ -211,7 +268,6 @@ export function PalimpsestWorkspace() {
       sitePages={site.pages} homeHref={site.home} homeDoor={site.home_door}
       currentDoor="palimpsest" currentPage={area} onPage={id => selectArea(id as AreaId)}>
       <WorkspaceFrame>
-        {import.meta.env.VITE_SHOWCASE && <p className="cortex-visitor-intro">{visitorPages.palimpsest[area]}</p>}
         {weeksError && <RecessedWell tone="critical" role="alert">{weeksError}</RecessedWell>}
         {liveErrors && <RecessedWell tone="critical" role="alert">{liveErrors}</RecessedWell>}
         {usageRange.errorText && (
@@ -273,10 +329,12 @@ export function PalimpsestWorkspace() {
             <span>{headerStatus}</span>
           </RecessedWell>
         </StatusStrip>
+        {import.meta.env.VITE_SHOWCASE && <p className="cortex-visitor-intro">{visitorPages.palimpsest[area]}</p>}
 
         {area === 'usage' && (
           <UsageArea
             apiData={apiData}
+            pending={usagePending}
             preset={preset}
             onPreset={selectPreset}
             presetsAvailable={presetsAvailable}
@@ -284,8 +342,10 @@ export function PalimpsestWorkspace() {
             to={to}
             onFromChange={value => { rangeInitialized.current = true; setPreset(''); setFrom(value) }}
             onToChange={value => { rangeInitialized.current = true; setPreset(''); setTo(value) }}
-            srcOff={srcOff}
-            onToggleSource={toggleSource}
+            selectedLanes={selectedLanes}
+            onLanesChange={setSelectedLanes}
+            selectedModels={selectedModels}
+            onModelsChange={setSelectedModels}
             project={project}
             onProject={setProject}
             onOpenSource={openSource}
@@ -329,7 +389,7 @@ export function PalimpsestWorkspace() {
           sourceId={sourceModal?.id ?? null}
           match={sourceModal?.match ?? null}
           project={project}
-          range={{ from, to }}
+          range={usageFilterRange}
           apiData={apiData}
           pendingRoutes={{
             ...usageRange.pending,
@@ -350,7 +410,6 @@ export function PalimpsestWorkspace() {
 
         <DetailModal
           chain={modalChain}
-          showHarness={showHarness}
           onClose={closeModal}
           onBack={backModal}
           onDrill={drillModal}

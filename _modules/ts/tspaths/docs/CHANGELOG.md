@@ -5,6 +5,57 @@ Changes to the `tspaths` family. History for this module before 2026-09-05 lives
 
 Version numbers come from docs/CHANGELOG.md; gaps are entries for other parts of the project.
 
+## [2026.12.13.2218] - Logger and paths documents describe name-only init_log in TypeScript and JavaScript
+### Logger and paths documents describe name-only init_log in TypeScript and JavaScript
+The logger contract, the tslogger, jslogger and tspaths READMEs and the paths contract describe the log-name form, the path script and loader each language uses, loadProjectPathsSync, and that an installed tslogger copy needs a tspaths copy beside it.
+
+## [2026.12.13.2217] - Name-only init_log in TypeScript and JavaScript
+### Name-only init_log in TypeScript and JavaScript
+tslogger and jslogger accept a log name ("connexon.server") as pylogger does: a name has no separator and no .log suffix, and the file goes into LOGS of the project_paths script of the project that contains the calling file, or of options.start. A path script without LOGS is refused. tspaths adds loadProjectPathsSync, which requires project_paths.ts and returns the same instance as loadProjectPaths; tslogger imports it, so an installed copy of tslogger needs a tspaths copy of this version beside it. jslogger attributes a caller whose own file is named logger.js to that file.
+
+## [2026.12.13.2188] - TypeScript families build incrementally, so tests no longer rewrite live dist files
+TypeScript families build incrementally, so tests no longer rewrite live dist files
+
+tspaths, tsconfig, tsdates, tslogger, tsprocess, tsidentity, tsmcp, tssecrets and tspostgres set incremental in tsconfig.json. A build or test with no source change writes nothing into dist/, which running consumers load and development servers watch. The tspaths and jspaths shared-case suites also check that no registry is read unless the caller passes one.
+
+## [2026.12.13.2187] - tspaths and jspaths read no project registry unless the caller passes one
+tspaths and jspaths read no project registry unless the caller passes one
+
+As pypaths does: roots come from filesystem indicators and MYELINDRITE_ROOT is not read; resolveProjectRoot and getProjectRoot honor options.registry when given.
+
+## [2026.12.13.2185] - Paths pages state that joining restarts at a later absolute part
+Paths pages state that joining restarts at a later absolute part
+
+The shell, TypeScript and JavaScript API pages describe join behavior as pypaths has it and name it as no containment check.
+
+## [2026.12.13.2183] - joinPath and join_path restart at a later absolute part, as pypaths.join_path does
+joinPath and join_path restart at a later absolute part, as pypaths.join_path does
+
+joinPath in tspaths and jspaths and join_path in shpaths now equal pypaths.join_path: a later absolute part replaces what came before it, so none of them is a containment check. shpaths normalization keeps exactly two leading slashes, as os.path.normpath does, and resolve_path never adds a second separator after "/". The shared path cases, join_absolute included, run in ts, js and sh. tsconfig resolveConfigPath drops leading separators after "~" so the result stays under the home directory.
+
+## [2026.12.13.2180] - tspaths: the path-script loader has its own entry
+tspaths: the path-script loader has its own entry
+
+`loadProjectPaths`, `ProjectPathsNotFound` and `PROJECT_PATHS_FILE` live in `src/load-project-paths.ts` (`dist/load-project-paths.js`) and `index.js` does not export them, so importing tspaths, directly or through tslogger, carries no run-time `import()`. npm test passes 14 cases plus the smoke test; the tsconfig, tsidentity, tsprocess, tsmcp, tslogger and tsdates suites pass.
+
+## [2026.12.13.2178] - Paths: tspaths API page, index and contract describe the current functions
+Paths: tspaths API page, index and contract describe the current functions
+
+The tspaths API page lists each function beside its pypaths name and marks `joinPath` as the one that differs. The paths contract records that TypeScript resolves project roots and project-relative paths the Python way. An unused import leaves the tsidentity log test, whose project fixture now carries a `_modules` folder.
+
+## [2026.12.13.2177] - Paths: tspaths follows the pypaths behavior, proven by shared cases
+Paths: tspaths follows the pypaths behavior, proven by shared cases
+
+tspaths adds `realPath`, `containedRealPath`, `projectRelativePath`, `resolveProjectRoot`, `loadProjectPaths`, `PROJECT_PATHS_FILE`, `ProjectRootNotFound` and `ProjectPathsNotFound`. `getProjectRoot` asks the project registry first and then the `_modules` link, document links and `docs/`, so `package.json`, `pyproject.toml` and `.git` alone no longer mark a root. Normalized paths carry no trailing separator and keep a double leading one; existence checks answer false for non-strings; `getScriptRoot` resolves symlinks and refuses a blank path. `isAbsolutePath` is removed. `joinPath` still appends a later absolute part. `path_cases.json` drives both languages.
+
+## [2026.12.13.2174] - pypaths: keep filename whitespace, refuse empty paths in existence checks, add two TypeScript-parity functions, drop three unused wrappers
+pypaths: keep filename whitespace, refuse empty paths in existence checks, add two TypeScript-parity functions, drop three unused wrappers
+- paths.py and project_root.py keep surrounding whitespace in path input; blank input is still refused.
+- file_exists and directory_exists answer False for an empty string instead of testing the working directory.
+- Added normalize_relative_name and real_path_if_present, matching ts/tspaths.
+- Removed create_link, set_permissions and path_list_delimiter: each only renamed a standard-library call and no project imports them. mutations.py and its test are archived.
+- Added ts/tspaths/tests/path_cases.json, run by py/pypaths/tests/test_shared_cases.py.
+
 ## [2026.11.29.2164] - Restore the TypeScript module tree after an npm install moved it aside
 Restore the TypeScript module tree after an npm install moved it aside
 

@@ -1,6 +1,7 @@
+import paths from '../../../../config/paths.json' with { type: 'json' }
 import range from '../config/showcase-range.json' with { type: 'json' }
 
-const fixtureRoot = '/web/pages/palimpsest/config/data/post_api/'
+const fixtureRoot = `/${paths.pages.palimpsest.capture_source.json}`
 const documents = new Map<string, Promise<Record<string, unknown>>>()
 const families = new Set(['usage', 'forensics', 'health', 'agent', 'operations', 'cli', 'corpus', 'provider-usage'])
 

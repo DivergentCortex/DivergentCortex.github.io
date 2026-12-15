@@ -8,6 +8,8 @@ import { TextAction } from './TextAction'
 import './MessageRow.css'
 
 interface MessageRowProps {
+  /** Opt-in conversation alignment for the remote or local participant. */
+  conversationRole?: 'remote' | 'local'
   /** Normally a SelectBox. */
   select?: ReactNode
   /** Left items of the first line. The line wraps; its items are never cut short. */
@@ -49,7 +51,7 @@ interface MessageRowProps {
   replaceBody?: boolean
 }
 
-export function MessageRow({ select, header, headerPreview, metadataColumns, headerActions, headerEnd, meta, title, body, clampLines = 2, expanded, collapsed = 'clamp', tone = 'plain',
+export function MessageRow({ conversationRole, select, header, headerPreview, metadataColumns, headerActions, headerEnd, meta, title, body, clampLines = 2, expanded, collapsed = 'clamp', tone = 'plain',
   receded = false, sent = false, staged = false, actions, children, replaceBody = false }: MessageRowProps) {
   const folded = !expanded && collapsed === 'title'
   const previewColumn = collapsed === 'header'
@@ -64,7 +66,7 @@ export function MessageRow({ select, header, headerPreview, metadataColumns, hea
     )}
   </>
   return (
-    <article className="cortex-message" data-columns={metadataColumns || undefined} data-tone={tone} data-staged={staged || undefined}
+    <article className="cortex-message" data-conversation-role={conversationRole} data-columns={metadataColumns || undefined} data-tone={tone} data-staged={staged || undefined}
       data-receded={receded ? (sent ? 'sent' : 'read') : undefined} data-folded={folded || undefined} data-expanded={expanded || undefined}>
       <div className="cortex-message__select">{select}</div>
       <div className="cortex-message__main">

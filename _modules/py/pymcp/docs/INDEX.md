@@ -1,0 +1,22 @@
+# pymcp Index
+
+- [README](README.md): consumption, test command and example startup.
+- [ARCHITECTURE](ARCHITECTURE.md): pipeline and security boundaries.
+- [TOOLS](TOOLS.md): exported API and defaults.
+- [CHANGELOG](CHANGELOG.md): canonical project history.
+- ../registry.py: Param, Operation, Registry and signature conversion.
+- ../surface.py: legacy/family definitions, surface switch and tool references.
+- ../dispatch.py: envelope translation and describe.
+- ../result.py: plain results and optional invocation.
+- ../server_version.py: set_server_version, the release reported as serverInfo.version.
+- ../testing.py: consumer consistency, imports and equivalence assertions.
+- ../__init__.py: public exports only.
+- ../examples/minimal_server.py: standalone stdio entry point.
+- ../examples/server.py: real SDK adapter.
+- ../examples/operations.py: isolated two-family sample registry.
+- ../examples/paths.py: canonical example path anchors.
+- ../examples/requirements.txt: example-only dependencies.
+- ../examples/logs/README.md: file logging inventory.
+- ../tests/: registry, discovery, translation, execution, equivalence and SDK transport regressions.
+- ../CONTRACT.md: canonical shared MCP technical contract link.
+- ../OWNERSHIP.md: first-party source and distribution rule.

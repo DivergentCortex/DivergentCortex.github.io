@@ -2,6 +2,21 @@
 
 Version numbers come from docs/CHANGELOG.md; gaps are entries for other parts of the project.
 
+## [2026.12.13.2188] - TypeScript families build incrementally, so tests no longer rewrite live dist files
+TypeScript families build incrementally, so tests no longer rewrite live dist files
+
+tspaths, tsconfig, tsdates, tslogger, tsprocess, tsidentity, tsmcp, tssecrets and tspostgres set incremental in tsconfig.json. A build or test with no source change writes nothing into dist/, which running consumers load and development servers watch. The tspaths and jspaths shared-case suites also check that no registry is read unless the caller passes one.
+
+## [2026.12.13.2183] - joinPath and join_path restart at a later absolute part, as pypaths.join_path does
+joinPath and join_path restart at a later absolute part, as pypaths.join_path does
+
+joinPath in tspaths and jspaths and join_path in shpaths now equal pypaths.join_path: a later absolute part replaces what came before it, so none of them is a containment check. shpaths normalization keeps exactly two leading slashes, as os.path.normpath does, and resolve_path never adds a second separator after "/". The shared path cases, join_absolute included, run in ts, js and sh. tsconfig resolveConfigPath drops leading separators after "~" so the result stays under the home directory.
+
+## [2026.12.13.2176] - Paths: blank script paths are refused, and config file sets call node:path directly
+Paths: blank script paths are refused, and config file sets call node:path directly
+
+`pypaths.get_script_root` raises TypeError for a blank path instead of returning the parent of the working directory. The pypaths README drops the removed `path_list_delimiter` section. `tsconfig` file sets check an absolute root with `node:path` `isAbsolute`, so they no longer import `isAbsolutePath` from tspaths.
+
 ## [2026.11.29.2164] - Restore the TypeScript module tree after an npm install moved it aside
 Restore the TypeScript module tree after an npm install moved it aside
 

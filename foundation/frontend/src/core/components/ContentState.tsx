@@ -14,11 +14,10 @@ export function ContentState({ status, detail, onRetry }: {
     {status === 'loading' ? <Loader label="Loading content" /> :
       status === 'error' ? <ErrorNotice title="Request failed" detail={detail} /> :
         <p role="status" aria-live="polite">
-          {status === 'empty' ? 'No observations for this selection.' :
+          {detail ?? (status === 'empty' ? 'No observations for this selection.' :
             status === 'unavailable' ? 'Data unavailable.' :
               status === 'stale' ? 'Showing stale observations; refresh failed.' :
-                'Observation state unknown.'}
-          {detail && <span> {detail}</span>}
+                'Observation state unknown.')}
         </p>}
     {onRetry && status !== 'loading' && <Button compact variant="quiet" onClick={onRetry}>Retry</Button>}
   </div>

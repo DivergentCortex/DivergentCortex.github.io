@@ -1,3 +1,5 @@
+import { FormattedText } from '@/core/components/FormattedText'
+import { RecessedWell } from '@/core/components/RecessedWell'
 import type { StatusHistoryRow } from './types'
 import { statusText } from './taskPresentation'
 
@@ -10,8 +12,11 @@ export function TaskStatusHistory({ rows }: { rows: readonly StatusHistoryRow[] 
         <span className="cortex-task-board__cell">{row.previous_status ? statusText(row.previous_status) : 'none'}</span>
         <span className="cortex-task-history__arrow" aria-hidden="true">→</span>
         <span className="cortex-task-board__cell">{statusText(row.new_status)}</span>
-        <time className="cortex-task-history__time">{row.changed_at}</time>
-        {(row.actor_id || row.rationale) && <span className="cortex-task-board__note cortex-task-view__history-note">{row.actor_id ?? 'unknown'}{row.rationale ? ` · ${row.rationale}` : ''}</span>}
+        <RecessedWell title="Changed at"><time dateTime={row.changed_at}>{row.changed_at}</time></RecessedWell>
+        {(row.actor_id || row.rationale) && <div className="cortex-task-board__note cortex-task-view__history-note">
+          <RecessedWell tone="quiet" title="Actor">{row.actor_id ?? 'unknown'}</RecessedWell>
+          {row.rationale && <FormattedText text={row.rationale} />}
+        </div>}
       </div>)}
     </div>
   </details>

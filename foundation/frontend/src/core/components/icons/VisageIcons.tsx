@@ -33,8 +33,8 @@ ICONS['utility:coverage'] = `<svg color="var(--cortex-far-sodium, #ff9e1b)" xmln
 COLORS['utility:dateRange'] = 'var(--cortex-data-frost, #5ee7ff)';
 COLORS['utility:coverage'] = 'var(--cortex-far-sodium, #ff9e1b)';
 export type StatusKey = 'working' | 'reviewing' | 'idle' | 'stalled' | 'attention' | 'queued' | 'starting' | 'offline' | 'paused' | 'completed' | 'rework' | 'blocked';
-function Glyph({id,label,size=16}:{id:string,label:string,size?:number}) {
-  return <span className="cv-icon" role="img" aria-label={label} title={label}
+function Glyph({id,label,size=16}:{id:string,label?:string,size?:number}) {
+  return <span className="cv-icon" role={label ? 'img' : undefined} aria-label={label} title={label}
     style={{width:size,height:size,color:COLORS[id]??'var(--cortex-steel-bright, #ada9c4)'}}
     dangerouslySetInnerHTML={{__html:ICONS[id]??ICONS['utility:agent']}} />;
 }
@@ -46,9 +46,10 @@ export function ProviderIcon({provider,size=16,withBadge=false}:{provider:string
     <Glyph id={'providers:'+resolved} label={provider} size={size}/>
   </span>;
 }
-export function StatusIcon({status,duration,size=16}:{status:StatusKey,duration?:string|number,size?:number}) {
-  const label=duration===undefined?status:`${status} ${duration}`;
-  return <span className="cv-status" style={{color:COLORS['status:'+status]}} title={label}>
+/** `decorative` is for a caller that names the state itself: the icon then carries no name or tooltip of its own. */
+export function StatusIcon({status,duration,size=16,decorative=false}:{status:StatusKey,duration?:string|number,size?:number,decorative?:boolean}) {
+  const label=decorative?undefined:duration===undefined?status:`${status} ${duration}`;
+  return <span className="cv-status" style={{color:COLORS['status:'+status]}} title={label} aria-hidden={decorative||undefined}>
     <Glyph id={'status:'+status} label={label} size={size}/>
     {duration!==undefined&&<span className="cv-time">{duration}</span>}
   </span>;

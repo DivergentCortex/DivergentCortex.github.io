@@ -76,7 +76,8 @@ def test_app_builds_with_no_website_directory(settings: AppSettings, endpoints: 
     client = TestClient(app)
     assert client.get("/api/probe").json() == {"probe": "ok"}
     assert app.state.service_name == "probe-service"
-    assert app.state.version == "unavailable"
+    assert app.state.version is None
+    assert app.version == "unavailable"
     assert app.title == "probe-service"
 
 
@@ -210,10 +211,10 @@ def test_discovery_failure_is_logged_once_and_zero_matches_are_valid(
     [
         ("/missing", 404, "not_found"),
         ("/explicit_missing", 404, "not_found"),
-        ("/validated?limit=probe-input", 422, "invalid_request"),
+        ("/validated?limit=probe-input", 400, "InvalidArgument"),
         ("/explode", 500, "internal_error"),
-        ("/forbidden", 403, "http_403"),
-        ("/structured_detail", 409, "http_409"),
+        ("/forbidden", 403, "forbidden"),
+        ("/structured_detail", 409, "conflict"),
     ],
 )
 def test_framework_errors_have_one_safe_envelope_and_error_record(
@@ -243,10 +244,14 @@ def test_framework_errors_have_one_safe_envelope_and_error_record(
 
     assert not (tmp_path / "web").exists()
     app = create_app(settings, lambda: [router])
+    documented = app.openapi()["paths"]["/validated"]["get"]["responses"]
+    assert "422" not in documented
+    assert "4XX" in documented
     response = TestClient(app, raise_server_exceptions=False).get(path)
     body = response.json()
     assert response.status_code == status
-    assert set(body) == {"error"}
+    assert set(body) == {"service_version", "error"}
+    assert body["service_version"] is None
     assert set(body["error"]) == {"code", "message"}
     assert body["error"]["code"] == code
     assert isinstance(body["error"]["message"], str)
@@ -256,7 +261,7 @@ def test_framework_errors_have_one_safe_envelope_and_error_record(
         assert body["error"]["message"] == (
             f"No resource at GET {path}. Check the route against GET /openapi.json."
         )
-    if status == 422:
+    if status == 400:
         assert body["error"]["message"].startswith("Request failed validation: query.limit ")
         assert body["error"]["message"].endswith("Correct the named field and retry.")
     if status == 500:

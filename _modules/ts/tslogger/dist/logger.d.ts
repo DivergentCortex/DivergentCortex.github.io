@@ -1,10 +1,15 @@
 import { formatCmtraceTime } from "../../tsdates/dist/index.js";
+import type { CanonicalLevel as Level } from "./levels.js";
 import type { LogLevel, LogOptions } from "./types.js";
 export type { LogOptions } from "./types.js";
 /** Options of initLog beyond path, console and target name. */
 export interface InitLogOptions {
     /** File gate: "info" (default), "verbose" or "debug". Warning and error are never gated. Beats CMLOG_LEVEL. */
     level?: "info" | "verbose" | "debug";
+    /** Console echo threshold; unset echoes every record. File output follows level. */
+    consoleLevel?: Level;
+    /** File whose project supplies LOGS for a log name; defaults to the calling file. */
+    start?: string;
 }
 /**
  * Name a target a library logs to, without opening a file.
@@ -16,6 +21,8 @@ export interface InitLogOptions {
  * Port of pylogger declare_target.
  */
 export declare function declareTarget(targetName: string): void;
+/** Release one registered target, or every target when no name is given. Port of pylogger close_log. */
+export declare function closeLog(targetName?: string): void;
 /**
  * True when targetName was opened by initLog, declared by declareTarget, or named by the delivery
  * configuration. A caller that must not have its records rerouted (client log ingestion) checks
@@ -28,6 +35,7 @@ export declare const _cmtraceTime: typeof formatCmtraceTime;
 export declare function log(rawMessage: string, level?: LogLevel, options?: LogOptions): void;
 export declare const declare_target: typeof declareTarget;
 export declare const init_log: typeof initLog;
+export declare const close_log: typeof closeLog;
 export declare const writeLog: typeof log;
 export declare const write_log: typeof log;
 export declare const writeLogFinal: typeof log;

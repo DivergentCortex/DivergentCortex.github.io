@@ -1,4 +1,4 @@
-import { SYSTEM_DESTINATION, SYSTEM_KIND } from './respondPayload'
+import { SYSTEM_KIND } from './respondPayload'
 import type { ThreadMessage } from './ThreadMessages'
 
 export type Correlation = 'this' | 'none' | 'other'
@@ -37,7 +37,8 @@ function startingFields(source: ThreadMessage | null, chosen: Correlation) {
 }
 
 export function initialDraft(source: ThreadMessage | null, project_path: string | null): RespondDraft {
-  const destination = project_path ?? SYSTEM_DESTINATION
+  // No project means no destination yet: @system is only ever a deliberate choice, never a default.
+  const destination = project_path ?? ''
   const correlation: Correlation = source === null ? 'none' : 'this'
   const start = startingFields(source, correlation)
   return { destination, correlation, chosenKey: '', kind: start.kind, topicDraft: start.topicDraft, body: start.prefix }

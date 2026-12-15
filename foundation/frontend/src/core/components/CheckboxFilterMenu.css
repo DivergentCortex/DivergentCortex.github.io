@@ -1,0 +1,75 @@
+.cortex-filter-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cortex-space-xs);
+  min-inline-size: max(var(--radix-dropdown-menu-trigger-width), 16rem);
+  max-inline-size: min(var(--radix-dropdown-menu-content-available-width), 28rem);
+}
+
+.cortex-filter-menu__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cortex-space-xs);
+  padding-block-end: var(--cortex-space-xs);
+  border-block-end: var(--cortex-hairline) solid var(--cortex-border-subtle);
+}
+
+.cortex-filter-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cortex-space-xs);
+  max-block-size: min(var(--radix-dropdown-menu-content-available-height), 18rem);
+  overflow-y: auto;
+  padding-block: var(--cortex-stripe);
+}
+
+.cortex-filter-menu__list > .cortex-action-menu__item + .cortex-action-menu__item {
+  margin-block-start: 0;
+}
+
+.cortex-filter-menu__item {
+  justify-content: flex-start;
+  gap: var(--cortex-space-sm);
+}
+
+.cortex-filter-menu__box {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--cortex-space-md);
+  block-size: var(--cortex-space-md);
+  border: var(--cortex-hairline) solid var(--cortex-control-edge);
+  border-radius: var(--cortex-radius-sm);
+  background: var(--cortex-control-face);
+  color: var(--cortex-threshold-bloom);
+}
+
+.cortex-filter-menu__item[data-state='checked'] .cortex-filter-menu__box {
+  border-color: var(--cortex-threshold-luminous);
+  background: var(--cortex-threshold-deep);
+}
+
+.cortex-filter-menu__swatch {
+  flex: none;
+  inline-size: var(--cortex-space-sm);
+  block-size: var(--cortex-space-sm);
+  border-radius: var(--cortex-radius-pill);
+  background: var(--filter-swatch, var(--cortex-steel));
+}
+
+.cortex-filter-menu__label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cortex-filter-menu__empty {
+  margin: 0;
+  padding: var(--cortex-space-sm);
+  color: var(--cortex-steel);
+  font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono);
+}

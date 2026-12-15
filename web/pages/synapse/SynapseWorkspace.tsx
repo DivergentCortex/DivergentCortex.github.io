@@ -462,7 +462,7 @@ export function SynapseWorkspace() {
       </div>
       {dialog.request && <RespondDialog key={dialog.request.sequence} request={dialog.request} returnFocus={dialog.returnFocus}
         projects={dialog.request.mode === 'new' ? servedProjects : projectRead.data?.projects ?? null}
-        activeProject={projectRead.data?.active_project ?? null} onClose={dialog.close} />}
+        activeProject={projectRead.data?.active_project ?? null} onClose={dialog.close} onSent={dialog.markSent} />}
       {modal !== null && <OverviewModal<{ id: string }> open historyDepth={overview.length} view={modal === 'advisor' ? 'advisor' : undefined}
         historyView={{ key: overviewHistoryKey, value: overview.map(entry => entry.page) }}
         onClose={closeOverview}

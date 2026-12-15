@@ -13,6 +13,10 @@ export class ProcessTimeout extends ProcessError {
   override name = "ProcessTimeout";
 }
 
+// The registry codes tserrors classifies these classes as.
+Object.defineProperty(ProcessError, Symbol.for("divergentcortex.errorCode"), { value: "dependency_unavailable" });
+Object.defineProperty(ProcessTimeout, Symbol.for("divergentcortex.errorCode"), { value: "timeout" });
+
 export interface ManagedProcessOptions {
   env: Readonly<NodeJS.ProcessEnv>;
   cwd?: string;

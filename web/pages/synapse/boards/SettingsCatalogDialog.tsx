@@ -4,7 +4,7 @@ import { Button } from '@/core/components/Button'
 import { ContentState } from '@/core/components/ContentState'
 import { Input, Select, Textarea, Toggle } from '@/core/components/FormControls'
 import { MessageDialog } from '@/core/components/MessageDialog'
-import { RecordBlock } from '@/core/components/RecordBlock'
+import { SettingCell } from '@/core/components/SettingCell'
 import { SectionHeader } from '@/core/components/SectionHeader'
 import { Card } from '@/core/components/Surface'
 import { RecessedWell } from '@/core/components/RecessedWell'
@@ -44,6 +44,9 @@ export const automationKeys = {
   utilization: 'notify.sweep.codex_auto_compaction_percent',
   tokenWarnings: 'notify.sweep.token_consumption_warning_enabled',
   contextNotices: 'notify.sweep.context_notice_enabled',
+  contextNoticeTokens: 'notify.sweep.context_notice_tokens',
+  claudeCompaction: 'notify.sweep.claude_auto_compaction_enabled',
+  claudeUtilization: 'notify.sweep.claude_auto_compaction_percent',
 }
 
 const settingLabels: Partial<Record<string, string>> = {
@@ -61,7 +64,7 @@ const settingLabels: Partial<Record<string, string>> = {
 function isMessageSetting(item: CatalogItem, heading: string) {
   return item.is_template || item.key === 'operator.template.zero_token'
     || heading === 'Presence announcements'
-    || (item.key.startsWith('notify.') && !item.key.startsWith('notify.sweep.codex_auto_compaction_'))
+    || (item.key.startsWith('notify.') && !/^notify\.sweep\.(?:codex|claude)_auto_compaction_/.test(item.key))
 }
 
 function catalogGroups(groups: SettingsCatalog['groups'], scope: SettingsCatalogScope) {
@@ -180,23 +183,33 @@ export function SettingEditor({ item, compact = false }: { item: CatalogItem; co
     {current === 'true' ? 'On' : 'Off'}
   </RecessedWell>
 
-  return <RecordBlock label={item.label} tone="frost" body="prose" meta={item.provenance_label} end={<span role="status">{status}</span>}>
+  const note = <>
     {!compact && item.description && <p>{item.description}</p>}
     {item.is_template && item.placeholders.length > 0 && <p>Placeholders {item.placeholders.map(name => `{${name}}`).join(', ')}</p>}
     {item.requires_restart && <RecessedWell tone="warning" statusIcon="attention">Requires a restart</RecessedWell>}
-    {!editable ? item.effective_value ?? 'Not reported' : <form className="cortex-row-list" onSubmit={event => {
+    {save.error && <p role="status"><StateValue state="critical">{save.error.message}</StateValue></p>}
+  </>
+  const cellStatus = <>
+    <span>{item.provenance_label}</span>
+    <span role="status">{status}</span>
+  </>
+
+  if (!editable) return <SettingCell label={item.label} status={cellStatus} note={note} control={<>{item.effective_value ?? 'Not reported'}</>} />
+
+  return <SettingCell label={item.label} status={cellStatus} note={note}
+    onSubmit={event => {
       event.preventDefault()
       if (valid && dirty && !save.isPending) save.mutate()
-    }}>
-      {boolean && valid ? <Toggle label={value === 'true' ? 'On' : 'Off'} aria-label={item.label} checked={value === 'true'}
-        disabled={save.isPending} onCheckedChange={enabled => setDraft(String(enabled))} />
-        : boolean ? <Select label={item.label} value={value} onValueChange={setDraft} pending={save.isPending} compact options={[
+    }}
+    control={boolean && valid ? <Toggle label={value === 'true' ? 'On' : 'Off'} aria-label={item.label} checked={value === 'true'}
+      disabled={save.isPending} onCheckedChange={enabled => setDraft(String(enabled))} />
+      : boolean ? <Select label={item.label} value={value} onValueChange={setDraft} pending={save.isPending} compact options={[
         { value: 'true', label: 'On' }, { value: 'false', label: 'Off' },
       ]} /> : item.is_template || item.value_type === 'text' ? <Textarea aria-label={item.label} value={value}
         onChange={event => setDraft(event.target.value)} pending={save.isPending} rows={4} />
         : <Input aria-label={item.label} value={value} onChange={event => setDraft(event.target.value)}
           inputMode={integer ? 'numeric' : undefined} pending={save.isPending} compact />}
-      <div className="cortex-respond__actions">
+    actions={<>
         {item.default_value != null && item.default_value !== value && <Button type="button" size="small" variant="secondary"
           disabled={save.isPending} onClick={() => setDraft(item.default_value ?? null)}>Use default value</Button>}
         {dirty && <Button type="button" size="small" variant="secondary" disabled={save.isPending}
@@ -204,10 +217,7 @@ export function SettingEditor({ item, compact = false }: { item: CatalogItem; co
         <Button type="submit" disabled={!valid || !dirty || save.isPending}>
           {save.isPending ? 'Saving…' : 'Save'}
         </Button>
-      </div>
-      {save.error && <p role="status"><StateValue state="critical">{save.error.message}</StateValue></p>}
-    </form>}
-  </RecordBlock>
+    </>} />
 }
 
 const workerStates = {
@@ -263,11 +273,21 @@ export function AutomationPolicySettings({ signedIn }: { signedIn: boolean }) {
           {status.checked_at}
         </time></RecessedWell>}
       </Card>
+      <Card title="Automatic Claude compaction" accent="var(--cortex-door-light-frost)"
+        actions={<CardHelpButton entryKey="settings_claude_compaction" />}>
+        <FactStrip size="wide">
+          {control(automationKeys.claudeCompaction, 'Automatic compaction')}
+          {control(automationKeys.claudeUtilization, 'Context utilization (%)')}
+        </FactStrip>
+        <RecessedWell tone="quiet">Queued preparation messages are expedited immediately.</RecessedWell>
+      </Card>
       <Card title="Warnings and notifications" accent="var(--cortex-door-light-verdant)">
         <FactStrip size="wide">
           {control(automationKeys.tokenWarnings, 'Token-consumption warnings')}
           {control(automationKeys.contextNotices, 'Context notifications')}
+          {control(automationKeys.contextNoticeTokens, 'Notification threshold (tokens)')}
         </FactStrip>
+        <RecessedWell tone="quiet">Token-consumption warnings are independent of context management. The notification threshold is an absolute token count for every provider.</RecessedWell>
       </Card>
     </FactStrip>
   </section>

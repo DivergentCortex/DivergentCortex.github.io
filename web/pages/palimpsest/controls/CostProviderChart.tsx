@@ -3,7 +3,7 @@ import type { EChartsOption } from 'echarts'
 import { ChartCanvas, type ChartClickMeta } from '@/core/charts/shared/ChartCanvas'
 import { chartTooltip } from '@/core/charts/shared/tooltip'
 import { ContentState } from '@/core/components/ContentState'
-import { chartTokens, fade, paletteColor } from '../charts/chartTokens'
+import { chartTokens, fade, laneColor } from '../charts/chartTokens'
 import { NOT_REPORTED } from '../format/format'
 import type { CostProviderChartData, CostProviderPoint } from '../data/types'
 
@@ -13,7 +13,7 @@ interface LongRow {
   series: string
 }
 
-const longColumns = { category: 'category', value: 'value', series: 'series' } as const
+const longColumns = { category: 'category', value: 'value', series: 'series', headings: { category: 'date', series: 'provider' } } as const
 
 /**
  * Cost by provider: one line per provider, over the shared served dates. Drawn with the same
@@ -34,14 +34,14 @@ export function CostProviderChart({ title, units, data, mini = false, onSelect }
     return data.rows.flatMap(r => cats.map((cat, i) => ({ category: cat, series: r.provider ?? NOT_REPORTED, value: r.cost_usd_series[i] ?? null })))
   }, [data, cats])
   const option = useMemo<EChartsOption>(() => ({
-    grid: mini ? { left: 0, right: 0, top: 4, bottom: 0 } : { containLabel: true, left: '1%', right: '3%', top: 24, bottom: 36 },
+    grid: mini ? { left: 0, right: 0, top: 4, bottom: 0 } : { outerBoundsMode: 'same', outerBoundsContain: 'axisLabel', left: '1%', right: '3%', top: 24, bottom: 36 },
     legend: mini ? { show: false } : { type: 'scroll', bottom: 0, left: 0 },
     tooltip: { trigger: 'axis', confine: true, padding: 0, borderWidth: 0, backgroundColor: 'transparent',
       extraCssText: 'box-shadow:none', formatter: chartTooltip(longColumns, units) },
     xAxis: { type: 'category', boundaryGap: false, data: cats, show: !mini },
     yAxis: { type: 'value', show: !mini, name: units },
     series: (data?.rows ?? []).map((r, i) => {
-      const color = paletteColor(tokens, i)
+      const color = laneColor(tokens, r.provider ?? NOT_REPORTED, i)
       return {
         type: 'line' as const, name: r.provider ?? NOT_REPORTED, smooth: 0.35, smoothMonotone: 'x' as const,
         showSymbol: !mini && cats.length <= 31, connectNulls: false, data: r.cost_usd_series,
@@ -63,5 +63,5 @@ export function CostProviderChart({ title, units, data, mini = false, onSelect }
       }
     : undefined
 
-  return <ChartCanvas option={option} rows={rows} columns={longColumns} label={title} sizing="trend" onSelect={handleSelect} />
+  return <ChartCanvas option={option} rows={rows} columns={longColumns} label={title} sizing="trend" units={units} onSelect={handleSelect} />
 }

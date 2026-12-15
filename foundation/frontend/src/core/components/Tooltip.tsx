@@ -17,9 +17,10 @@ export function Tooltip({ text, children }: { text: string; children: ReactEleme
 }
 
 /** Chart vendors receive a safe DOM surface, never interpolated HTML. */
-export function tooltipSurface(lines: readonly string[]): HTMLElement {
+export function tooltipSurface(lines: readonly string[], wrapColumns = false): HTMLElement {
   const surface = document.createElement('div')
   surface.className = 'cortex-tooltip'
+  if (wrapColumns) surface.dataset.wrap = 'columns'
   for (const line of lines) {
     const entry = document.createElement('div')
     entry.textContent = line

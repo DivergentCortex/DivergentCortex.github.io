@@ -30,17 +30,6 @@ const siteConfig = {
       group: 'Site',
       component: lazy(() => import('./pages/overview/OverviewPage')),
     },
-    ...(import.meta.env.DEV ? [{
-      path: '/examples',
-      title: 'Components',
-      group: 'Foundation',
-      component: lazy(() => import('./pages/examples/ExamplesPage')),
-    }, {
-      path: '/examples/charts',
-      title: 'Charts',
-      group: 'Foundation',
-      component: lazy(() => import('./pages/examples/CinematicExamplesPage')),
-    }] : []),
     ...areas.flatMap((area) => area.pages),
   ],
 } satisfies SiteConfig

@@ -1,6 +1,7 @@
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
+import AdmZip from "adm-zip";
 import { initLog, log, _cmtraceTime, formatCMTrace, getDatedLogPath, getDatedStartupLogPath, logEarly } from "../logger.js";
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "modules-ts-tslogger-"));
@@ -46,7 +47,7 @@ try {
   }
 }
 
-// Size rotation: exceed the 500 KB ceiling and confirm a _001 sequence file appears in .archives/YYYYMMDD/.
+// Size rotation: pass the 500 KB ceiling and confirm the closed _001 file is in the day's ZIP.
 // log() echoes to console unconditionally, so the oversized write is silenced here
 // to keep the test runner's captured output from ballooning.
 const stampMatch = datedFile.match(/^logger-smoke_(\d{8})\.log$/);
@@ -59,20 +60,41 @@ process.stdout.write = (() => true) as typeof process.stdout.write;
 log("x".repeat(520000));
 log("after rotation");
 process.stdout.write = originalWrite;
-const seqFile = path.join(tmpDir, ".archives", stamp, `logger-smoke_${stamp}_001.log`);
-if (!fs.existsSync(seqFile)) {
-  throw new Error("size rotation did not produce a _001 sequence file in .archives/YYYYMMDD/");
+const members = (day: string): string[] => {
+  const archive = path.join(tmpDir, ".archive", `.log_archive_${day}.zip`);
+  return fs.existsSync(archive) ? new AdmZip(archive).getEntries().map((entry) => entry.entryName) : [];
+};
+const today = `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6)}`;
+if (!members(today).includes(`logger-smoke_${stamp}_001.log`)) {
+  throw new Error("size rotation did not put the _001 file in the day's ZIP");
+}
+for (const name of fs.readdirSync(tmpDir).filter((f: string) => f.endsWith(".log"))) {
+  if (fs.statSync(path.join(tmpDir, name)).size > 512000) {
+    throw new Error(`${name} passed the 500 KB ceiling`);
+  }
 }
 
-// Archival: a stale dated file gets moved into .archives/YYYYMMDD/ on the next initLog.
-const staleFile = path.join(tmpDir, "logger-smoke_20200101.log");
+// Archival at initLog: earlier days, other targets' files and loose .archives folders all go to ZIPs.
+const staleFile = path.join(tmpDir, "other-service_20200101.log");
 fs.writeFileSync(staleFile, "stale\n");
+const looseFolder = path.join(tmpDir, ".archives", "20200102");
+fs.mkdirSync(looseFolder, { recursive: true });
+fs.writeFileSync(path.join(looseFolder, "logger-smoke_20200102.log"), "loose\n");
 initLog(logFile);
-if (!fs.existsSync(path.join(tmpDir, ".archives", "20200101", "logger-smoke_20200101.log"))) {
-  throw new Error("stale dated file was not archived to .archives/YYYYMMDD/");
+if (!members("2020-01-01").includes("other-service_20200101.log")) {
+  throw new Error("stale dated file was not archived to its day's ZIP");
 }
-if (fs.existsSync(staleFile)) {
-  throw new Error("stale file was not removed from the log dir");
+if (!members("2020-01-02").includes("logger-smoke_20200102.log")) {
+  throw new Error("loose archived file was not moved into its day's ZIP");
+}
+if (fs.existsSync(staleFile) || fs.existsSync(path.join(tmpDir, ".archives"))) {
+  throw new Error("archived sources were left in the log dir");
+}
+
+// A record is one physical line.
+log("first\r\nsecond");
+if (!fs.readFileSync(path.join(tmpDir, datedFile), "utf8").includes("<![LOG[first\\r\\nsecond]LOG]!>")) {
+  throw new Error("newlines were not escaped");
 }
 
 // Task J verification: startup failure / early logging without prior initLog

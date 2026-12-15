@@ -1,6 +1,7 @@
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
+import AdmZip from "adm-zip";
 import { cleanupLogs, cleanup_logs } from "../cleanup.js";
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "modules-ts-tslogger-cleanup-"));
@@ -27,7 +28,7 @@ if (cleanupLogs(emptyDir) !== 0) {
   throw new Error("cleanupLogs on an empty directory should return 0");
 }
 
-// Age-based deletion: files older than maxAgeDays are removed, newer ones survive.
+// Age-based archival: files older than maxAgeDays move into the ZIP archive, newer ones stay.
 const ageDir = path.join(tmpDir, "age");
 fs.mkdirSync(ageDir);
 const staleFile = path.join(ageDir, "old.log");
@@ -35,15 +36,19 @@ const freshFile = path.join(ageDir, "new.log");
 touchAt(staleFile, LONG_AGO);
 touchAt(freshFile, new Date());
 
-const deleted = cleanupLogs(ageDir, 7);
-if (deleted !== 1) {
-  throw new Error(`expected 1 file deleted, got ${deleted}`);
+const archived = cleanupLogs(ageDir, 7);
+if (archived !== 1) {
+  throw new Error(`expected 1 file archived, got ${archived}`);
 }
 if (fs.existsSync(staleFile)) {
-  throw new Error("stale log file was not deleted");
+  throw new Error("stale log file was not moved out of the folder");
+}
+const zips = fs.readdirSync(path.join(ageDir, ".archive"));
+if (zips.length !== 1 || !new AdmZip(path.join(ageDir, ".archive", zips[0])).getEntry("old.log")) {
+  throw new Error(`stale log file is not in the ZIP archive: ${zips.join(", ")}`);
 }
 if (!fs.existsSync(freshFile)) {
-  throw new Error("fresh log file should not have been deleted");
+  throw new Error("fresh log file should not have been archived");
 }
 
 // Non-.log files are left alone regardless of age.
@@ -65,7 +70,7 @@ touchAt(matchingFile, LONG_AGO);
 touchAt(otherFile, LONG_AGO);
 cleanupLogs(prefixDir, 7, "run");
 if (fs.existsSync(matchingFile)) {
-  throw new Error("file matching namePrefix should have been deleted");
+  throw new Error("file matching namePrefix should have been archived");
 }
 if (!fs.existsSync(otherFile)) {
   throw new Error("file not matching namePrefix should have been left alone");

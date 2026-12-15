@@ -15,7 +15,7 @@ import { DeckSection } from '../controls/DeckSection'
 import { claudeUsageBehaviorRows, claudeUsageItemRows } from '../controls/claudeUsageBreakdown'
 import { formatAge, formatAgeMinutes, formatCount, formatLabel, formatPercent, formatTokens, NOT_REPORTED, PAL, ROW_STRIPE, T } from '../format/format'
 import { PageHeader } from '@/core/components/PageHeader'
-import { displayLabel, rawNameTip, type LabelMap } from '@/core/format/labels'
+import { displayLabel, type LabelMap } from '@/core/format/labels'
 import type {
   CapForensicsDailyRow,
   CapForensicsIntervalRow,
@@ -91,6 +91,11 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
     () => (intervalEnvelope && Array.isArray(intervalEnvelope.rows) ? intervalEnvelope.rows : []),
     [intervalEnvelope],
   )
+  const intervalPreviewEnvelope = apiData['cap-forensics-intervals-preview'] as CaptureEnvelope<CapForensicsIntervalRow> | undefined
+  const intervalPreviewRows = useMemo(
+    () => (intervalPreviewEnvelope && Array.isArray(intervalPreviewEnvelope.rows) ? intervalPreviewEnvelope.rows : []),
+    [intervalPreviewEnvelope],
+  )
   const primaryRows = useMemo(() => providerRows.filter(row => row.is_primary_bucket === true), [providerRows])
   const codexWhamRow = providerRows.find(row => row.source === 'codex_wham_usage') ?? null
   const cliUsageCapture = apiData['claude-usage-latest'] as ClaudeUsageLatestCapture | undefined
@@ -118,7 +123,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       units: 'as reported',
       range: 'latest capture',
       help: `Every captured quota bucket for ${providerName}, with used percentage, reset and observation age.`,
-      harness: 'ledger-table',
       grid: 'minmax(160px,1.3fr) minmax(190px,1.15fr) 70px 90px minmax(140px,1fr) minmax(110px,0.8fr)',
       cols: [
         { label: 'window', align: 'left' },
@@ -135,8 +139,8 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           bg: ROW_STRIPE,
           stripe: `inset 2px 0 0 ${sv.f}`,
           cells: [
-            { t: displayLabel(LABELS, r.bucket_display_name ?? r.bucket_name ?? r.bucket_key), tip: rawNameTip(LABELS, r.bucket_display_name ?? r.bucket_name ?? r.bucket_key), color: T.text, align: 'left', bg: 'transparent', pad: '0' },
-            { t: displayLabel(LABELS, r.source), tip: rawNameTip(LABELS, r.source), provider: r.source, color: T.steel, align: 'left', bg: 'transparent', pad: '0' },
+            { t: displayLabel(LABELS, r.bucket_display_name ?? r.bucket_name ?? r.bucket_key), color: T.text, align: 'left', bg: 'transparent', pad: '0' },
+            { t: displayLabel(LABELS, r.source), provider: r.source, color: T.steel, align: 'left', bg: 'transparent', pad: '0' },
             { t: r.is_primary_bucket === true ? 'card face' : r.is_primary_bucket === false ? 'list only' : NOT_REPORTED, color: r.is_primary_bucket === true ? T.text : T.steel, align: 'left', bg: 'transparent', pad: '0' },
             { t: formatPercent(r.used_percent), color: valueStateInk[servedValueState(r.value_state) ?? 'info'], align: 'right', bg: 'transparent', pad: '0' },
             { t: r.resets_at_local ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
@@ -157,9 +161,8 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
     const dailyChrono = [...dailyRows].reverse()
     const latestDaily = dailyRows[0] ?? null
     const latestComparable = latestDaily
-    const dailyStart = dailyEnvelope?.range_start_local_date ?? null
-    const dailyRange = dailyChrono.length > 0
-      ? `${dailyStart ?? dailyChrono[0].local_date} → ${dailyChrono[dailyChrono.length - 1].local_date}`
+    const dailyRange = latestDaily?.first_local_date && latestDaily.last_local_date
+      ? `${latestDaily.first_local_date} → ${latestDaily.last_local_date}`
       : NOT_REPORTED
     const dailyCompleteNote = dailyEnvelope?.returned != null && dailyEnvelope?.available != null
       ? `${formatCount(dailyEnvelope.returned)} of ${formatCount(dailyEnvelope.available)} days${dailyEnvelope.complete === false ? ' · incomplete' : ''}`
@@ -173,9 +176,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       fmt: formatPercent,
       max: 100,
       help: panelHelp.capTrend ?? '',
-      harness: 'area-trend-drill',
       range: dailyRange,
-      rangeStart: dailyStart,
       cats: dailyChrono.map(r => r.local_date),
       series: [
         {
@@ -203,9 +204,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       units: '% gain',
       fmt: formatPercent,
       help: panelHelp.weeks ?? '',
-      harness: '+ week-compare',
       range: dailyRange,
-      rangeStart: dailyStart,
       cats: dailyChrono.map(r => r.local_date),
       series: [
         {
@@ -237,7 +236,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       units: 'tokens',
       fmt: formatTokens,
       help: panelHelp.capacity ?? '',
-      harness: '+ dual-axis-timeline',
       range: weeklyCompleteness,
       cats: weeklyRows.map(r => `${r.week_start_local_date} (${formatLabel(r.week_state)})`),
       values: weeklyRows.map(r => (r.implied_week_capacity_tokens != null ? Number(r.implied_week_capacity_tokens) : null)),
@@ -256,7 +254,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       title: strings.showcase.panels.windows,
       units: 'intervals',
       help: panelHelp.windows ?? '',
-      harness: '+ ledger-table',
       range: intervalCompleteness,
       returned: intervalEnvelope?.returned ?? null,
       available: intervalEnvelope?.available ?? null,
@@ -264,12 +261,12 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       grid: 'minmax(86px,0.7fr) minmax(135px,1.2fr) minmax(135px,1.2fr) 70px 80px minmax(110px,1fr) 90px',
       cols: [
         { label: 'detail', align: 'left' },
-        { label: 'start_ts_local', align: 'left' },
-        { label: 'end_ts_local', align: 'left' },
-        { label: 'span_m', align: 'right' },
-        { label: 'delta %', align: 'right' },
-        { label: 'total_tokens', align: 'right' },
-        { label: 'state', align: 'left' },
+        { label: 'started', align: 'left' },
+        { label: 'ended', align: 'left' },
+        { label: 'minutes', align: 'right' },
+        { label: 'gauge change %', align: 'right' },
+        { label: 'tokens', align: 'right' },
+        { label: 'window', align: 'left' },
       ],
       rows: intervalRows.map((r, idx) => ({
         bg: idx % 2 ? 'transparent' : ROW_STRIPE,
@@ -279,19 +276,18 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
           sig: `iv:${r.file_generation_id ?? idx}:${r.line_no ?? idx}`,
           title: `${r.start_ts_local ?? NOT_REPORTED} → ${r.end_ts_local ?? NOT_REPORTED}`,
           units: 'capture interval',
-          help: 'Served fields from api.claude_cap_forensics_intervals (forensics.json: cap-forensics-intervals).',
-          harness: 'row-detail-drill · detail',
+          help: 'What was recorded between two consecutive quota captures.',
           fields: [
-            { label: 'start_ts_local', value: r.start_ts_local ?? NOT_REPORTED, color: T.text },
-            { label: 'end_ts_local', value: r.end_ts_local ?? NOT_REPORTED, color: T.text },
-            { label: 'span_minutes', value: r.span_minutes != null ? String(r.span_minutes) : NOT_REPORTED, color: T.text },
-            { label: 'start_week_percent', value: formatPercent(r.start_week_percent), color: T.text },
-            { label: 'end_week_percent', value: formatPercent(r.end_week_percent), color: T.text },
-            { label: 'week_percent_delta', value: r.week_percent_delta != null ? String(r.week_percent_delta) : NOT_REPORTED, color: T.text },
-            { label: 'palimpsest_event_count', value: formatCount(r.palimpsest_event_count), color: T.text },
-            { label: 'palimpsest_total_tokens', value: formatTokens(r.palimpsest_total_tokens), color: T.text },
-            { label: 'capture_gap', value: r.capture_gap != null ? String(r.capture_gap) : NOT_REPORTED, color: r.capture_gap ? T.warn : T.text },
-            { label: 'window_state', value: r.window_state ?? NOT_REPORTED, color: T.steelBright },
+            { label: 'Started', value: r.start_ts_local ?? NOT_REPORTED, color: T.text },
+            { label: 'Ended', value: r.end_ts_local ?? NOT_REPORTED, color: T.text },
+            { label: 'Minutes', value: r.span_minutes != null ? String(r.span_minutes) : NOT_REPORTED, color: T.text },
+            { label: 'Weekly gauge at start', value: formatPercent(r.start_week_percent), color: T.text },
+            { label: 'Weekly gauge at end', value: formatPercent(r.end_week_percent), color: T.text },
+            { label: 'Gauge change (points)', value: r.week_percent_delta != null ? String(r.week_percent_delta) : NOT_REPORTED, color: T.text },
+            { label: 'Usage events', value: formatCount(r.palimpsest_event_count), color: T.text },
+            { label: 'Tokens', value: formatTokens(r.palimpsest_total_tokens), color: T.text },
+            { label: 'Missed captures', value: r.capture_gap != null ? (r.capture_gap ? 'yes' : 'no') : NOT_REPORTED, color: r.capture_gap ? T.warn : T.text },
+            { label: 'Window', value: formatLabel(r.window_state), color: T.steelBright },
           ],
         },
         cells: [
@@ -316,7 +312,6 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       units: '% of requests',
       fmt: formatPercent,
       help: panelHelp.cliUsage ?? '',
-      harness: 'ranked-bar-drill',
       range: cliLatest?.captured_ts_local ?? NOT_REPORTED,
       cats: barItems.length > 0
         ? barItems.map(it => `${it.member_name ?? it.member ?? NOT_REPORTED} (${formatLabel(it.dimension)} · window ${it.window_index ?? NOT_REPORTED})`)
@@ -327,7 +322,8 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
       available: (barItems.length > 0 ? cliUsageCapture?.window_items?.available : cliUsageCapture?.window_behaviors?.available) ?? null,
     }
 
-    const intervalNums = intervalRows.slice(0, 4).map((r, idx) => ({
+    // The card's short list is its own read with a served limit; the table lists the full read.
+    const intervalNums = intervalPreviewRows.map((r, idx) => ({
       label: `${r.end_ts_local ?? `interval-${idx}`} · ${r.span_minutes ?? NOT_REPORTED}m`,
       value: `${formatPercent(r.end_week_percent)} · ${formatLabel(r.window_state)}`,
       color: r.capture_gap ? T.warn : T.text,
@@ -417,7 +413,7 @@ export function QuotasArea({ apiData, onOpenSource, onOpenModal }: QuotasAreaPro
         onOpen: () => onOpenModal(cliUsageSpec),
       },
     ]
-  }, [dailyRows, dailyEnvelope, weeklyRows, weeklyEnvelope, intervalRows, intervalEnvelope, cliUsageCapture, onOpenSource, onOpenModal])
+  }, [dailyRows, dailyEnvelope, weeklyRows, weeklyEnvelope, intervalRows, intervalEnvelope, intervalPreviewRows, cliUsageCapture, onOpenSource, onOpenModal])
 
   return (
     <Page>

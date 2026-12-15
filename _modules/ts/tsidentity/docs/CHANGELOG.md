@@ -2,6 +2,21 @@
 
 Version numbers come from docs/CHANGELOG.md; gaps are entries for other parts of the project.
 
+## [2026.12.13.2188] - TypeScript families build incrementally, so tests no longer rewrite live dist files
+TypeScript families build incrementally, so tests no longer rewrite live dist files
+
+tspaths, tsconfig, tsdates, tslogger, tsprocess, tsidentity, tsmcp, tssecrets and tspostgres set incremental in tsconfig.json. A build or test with no source change writes nothing into dist/, which running consumers load and development servers watch. The tspaths and jspaths shared-case suites also check that no registry is read unless the caller passes one.
+
+## [2026.12.13.2178] - Paths: tspaths API page, index and contract describe the current functions
+Paths: tspaths API page, index and contract describe the current functions
+
+The tspaths API page lists each function beside its pypaths name and marks `joinPath` as the one that differs. The paths contract records that TypeScript resolves project roots and project-relative paths the Python way. An unused import leaves the tsidentity log test, whose project fixture now carries a `_modules` folder.
+
+## [2026.12.13.2177] - Paths: tspaths follows the pypaths behavior, proven by shared cases
+Paths: tspaths follows the pypaths behavior, proven by shared cases
+
+tspaths adds `realPath`, `containedRealPath`, `projectRelativePath`, `resolveProjectRoot`, `loadProjectPaths`, `PROJECT_PATHS_FILE`, `ProjectRootNotFound` and `ProjectPathsNotFound`. `getProjectRoot` asks the project registry first and then the `_modules` link, document links and `docs/`, so `package.json`, `pyproject.toml` and `.git` alone no longer mark a root. Normalized paths carry no trailing separator and keep a double leading one; existence checks answer false for non-strings; `getScriptRoot` resolves symlinks and refuses a blank path. `isAbsolutePath` is removed. `joinPath` still appends a later absolute part. `path_cases.json` drives both languages.
+
 ## [2026.11.29.2164] - Restore the TypeScript module tree after an npm install moved it aside
 Restore the TypeScript module tree after an npm install moved it aside
 

@@ -5,11 +5,11 @@ import logger from '../../../../_modules/js/jslogger/index.js'
 
 const widths = [375, 768, 1024, 1440]
 const titles = [
-  'Overview', 'Palimpsest: Journals', 'Synapse: Overview', 'Axon: Overview', 'Telemetry: Overview',
+  'Overview', 'Palimpsest: Journals', 'Synapse: Overview', 'Axon: Overview', 'Corvex: Overview',
   'Palimpsest: Sessions', 'Palimpsest: Search', 'Palimpsest: Settings',
   'Synapse: Tasks', 'Synapse: Messages', 'Synapse: Agents', 'Synapse: Decisions',
   'Axon: Files', 'Axon: History', 'Axon: Policies', 'Axon: Settings',
-  'Telemetry: CPU', 'Telemetry: GPU', 'Telemetry: Thermals', 'Telemetry: Network',
+  'Corvex: Findings', 'Corvex: Runs', 'Corvex: Rules', 'Corvex: Settings',
   'Foundation: Charts', 'Foundation: Controls', 'Foundation: Tables', 'Foundation: Theme', 'Foundation: Configuration',
 ]
 const fixtureSource = (configUrl, reactUrl) => `(async()=>{

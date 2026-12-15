@@ -17,9 +17,9 @@ interface Service {
 
 export function SystemBoard() {
   const serviceRead = useSynapseResponse<{ services: readonly Service[] }>('fleet', 'services', undefined, true, 5000)
-  const postgres = useSynapseResponse<{ telemetry: { total_connections: number | null; max_connections: number | null; connection_model: string | null } }>('telemetry', 'postgres')
-  const eventBus = useSynapseResponse<{ telemetry: { notification_queue_saturation_percent: number | null; listener_connections: number | null } }>('telemetry', 'event-bus')
-  const modules = useSynapseResponse<{ module_health: { diverged_count: number | null; total_modules_tracked: number | null } }>('telemetry', 'modules')
+  const postgres = useSynapseResponse<{ telemetry: { total_connections: number; max_connections: number; connection_model: string } }>('telemetry', 'postgres')
+  const eventBus = useSynapseResponse<{ telemetry: { notification_queue_saturation_percent: number; listener_connections: number } }>('telemetry', 'event-bus')
+  const modules = useSynapseResponse<{ module_health: { diverged_count: number; total_modules_tracked: number } }>('telemetry', 'modules')
   const database = postgres.data?.telemetry
   const events = eventBus.data?.telemetry
   const integrity = modules.data?.module_health
@@ -27,16 +27,16 @@ export function SystemBoard() {
   return <section aria-label="System" className="cortex-row-list">
     <FactStrip size="roomy">
       <FactWell label="Postgres connections" tone={postgres.error ? 'warning' : 'plain'}
-        note={postgres.error ?? database?.connection_model ?? undefined}>
-        {database?.total_connections != null && database.max_connections != null ? `${database.total_connections} of ${database.max_connections}` : postgres.pending ? 'Loading' : 'Not reported'}
+        note={postgres.error ?? database?.connection_model}>
+        {database ? `${database.total_connections} of ${database.max_connections}` : postgres.pending ? 'Loading' : 'Unavailable'}
       </FactWell>
       <FactWell label="Event bus queue" tone={eventBus.error ? 'warning' : 'plain'}
-        note={eventBus.error ?? (events?.listener_connections != null ? `${events.listener_connections} listeners` : undefined)}>
-        {events?.notification_queue_saturation_percent != null ? `${events.notification_queue_saturation_percent}% full` : eventBus.pending ? 'Loading' : 'Not reported'}
+        note={eventBus.error ?? (events ? `${events.listener_connections} listeners` : undefined)}>
+        {events ? `${events.notification_queue_saturation_percent}% full` : eventBus.pending ? 'Loading' : 'Unavailable'}
       </FactWell>
       <FactWell label="Module integrity" tone={modules.error || integrity?.diverged_count ? 'warning' : 'plain'}
         note={modules.error ?? undefined}>
-        {integrity?.diverged_count != null && integrity.total_modules_tracked != null ? `${integrity.diverged_count} of ${integrity.total_modules_tracked} diverged` : modules.pending ? 'Loading' : 'Not reported'}
+        {integrity ? `${integrity.diverged_count} of ${integrity.total_modules_tracked} diverged` : modules.pending ? 'Loading' : 'Unavailable'}
       </FactWell>
     </FactStrip>
     <SectionHeader title="Services" meta={services && <RecessedWell tone="frost">{services.length} reported</RecessedWell>} />

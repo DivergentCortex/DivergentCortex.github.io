@@ -1,17 +1,21 @@
-import { Table } from '@/core/components/DataSurfaces'
-import data from './config/operations.json'
+import { ContentState } from '@/core/components/ContentState'
+import { Table, ValueCell } from '@/core/components/DataSurfaces'
+import { useAxonView } from './data/useAxonView'
+import { FORMAT } from './format/format'
+import type { HeadlineRow } from './data/types'
 
+/** The Overview card reads Axon's headline counts from Synapse. */
 export function AxonSummary() {
+  const headline = useAxonView<HeadlineRow>('headline')
+  const row = headline.rows?.[0]
+  const text = (value: number | undefined) => value !== undefined ? FORMAT.count(value) : headline.pending ? 'loading' : 'unavailable'
+  if (headline.failure) return <ContentState status="error" detail={headline.failure} onRetry={headline.retry} />
   return (
-    <Table caption={data.summary_label}>
+    <Table caption="Axon operations">
       <thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead>
       <tbody>
-        {data.metrics.map(metric => (
-          <tr key={metric.key} data-field={metric.key}>
-            <th scope="row">{metric.label}</th>
-            <td>{data.counts[metric.key as keyof typeof data.counts]}</td>
-          </tr>
-        ))}
+        <tr data-field="operations"><th scope="row">operations</th><ValueCell tone={row ? 'violet' : 'quiet'}>{text(row?.operations)}</ValueCell></tr>
+        <tr data-field="agents"><th scope="row">agents</th><ValueCell tone={row ? 'violet' : 'quiet'}>{text(row?.agents)}</ValueCell></tr>
       </tbody>
     </Table>
   )

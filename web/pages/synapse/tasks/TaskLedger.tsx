@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { RecessedWell } from '@/core/components/RecessedWell'
+import { FormattedText } from '@/core/components/FormattedText'
 import { RadioGroup } from '@/core/components/FormControls'
 import type { LedgerEntry, TaskReview } from './types'
 import { ledgerTypes } from './taskPresentation'
@@ -14,15 +15,28 @@ function entryTitle(entry: LedgerEntry): string {
 }
 
 function LedgerRecord({ entry, expanded, onToggle }: { entry: LedgerEntry; expanded: boolean; onToggle: () => void }) {
-  const references = [entry.change_kind && `change kind: ${entry.change_kind}`, entry.artifact_path, entry.test_evidence, entry.candidate_sha && `candidate ${entry.candidate_sha}`].filter(Boolean)
+  const [clamped, setClamped] = useState(false)
   return <div className="cortex-task-view__ledger-entry" data-type={entry.type}>
     <div className="cortex-task-view__ledger-gutter"><span className="cortex-task-view__ledger-code">{entry.label}</span><span className="cortex-task-view__ledger-rail" /></div>
-    <Pressable className="cortex-task-view__ledger-body" aria-expanded={expanded} title={expanded ? 'Click to collapse' : 'Click to read all'} onClick={onToggle}>
-      <span className="cortex-task-view__ledger-head"><span className="cortex-task-view__ledger-title">{entryTitle(entry)}</span><span className="cortex-task-view__ledger-time">{entry.created_at}</span></span>
-      <span className="cortex-task-view__ledger-by">by <b>{entry.author_id ?? entry.reviewer_id ?? 'not reported'}</b></span>
-      {entry.summary && <span className="cortex-task-view__ledger-text">{entry.summary}</span>}
-      {references.map(reference => <span className="cortex-task-view__ledger-ref" key={String(reference)}>{reference}</span>)}
-    </Pressable>
+    <div className="cortex-task-view__ledger-body">
+      <Pressable className="cortex-task-view__ledger-head" data-clamped={clamped ? '' : undefined} aria-expanded={clamped ? expanded : undefined}
+        title={clamped ? (expanded ? 'Click to collapse' : 'Click to read all') : undefined} onClick={onToggle}>
+        <span className="cortex-task-view__ledger-title">{entryTitle(entry)}</span>
+        {clamped && <RecessedWell tone="violet">{expanded ? 'Collapse' : 'Read full text'}</RecessedWell>}
+        <RecessedWell title="Recorded at"><time dateTime={entry.created_at}>{entry.created_at}</time></RecessedWell>
+      </Pressable>
+      <div className="cortex-task-view__ledger-chips">
+        <RecessedWell tone="quiet" title="Author">by {entry.author_id ?? entry.reviewer_id ?? 'not reported'}</RecessedWell>
+        {entry.change_kind && <RecessedWell tone="violet" title="Change kind">{entry.change_kind}</RecessedWell>}
+        {entry.candidate_sha && <RecessedWell tone="frost" title="Candidate commit">candidate {entry.candidate_sha}</RecessedWell>}
+        {entry.artifact_path && <RecessedWell tone="frost" title="Artifact">{entry.artifact_path}</RecessedWell>}
+      </div>
+      {entry.summary && <FormattedText text={entry.summary} collapsed={!expanded} onClamped={setClamped} />}
+      {entry.test_evidence && <div className="cortex-task-view__ledger-evidence">
+        <RecessedWell tone="ok">Evidence</RecessedWell>
+        <FormattedText text={entry.test_evidence} collapsed={!expanded} onClamped={setClamped} />
+      </div>}
+    </div>
   </div>
 }
 
@@ -30,11 +44,11 @@ function ReviewRecord({ review }: { review: TaskReview }) {
   return <details className="cortex-task-board__fact">
     <summary className="cortex-task-view__review-head">
       <RecessedWell tone="frost">{review.verdict ?? 'no verdict'}</RecessedWell>
-      <span>{review.reviewer_id ?? 'not reported'}</span>
-      <time>{review.created_at}</time>
+      <RecessedWell tone="quiet">{review.reviewer_id ?? 'not reported'}</RecessedWell>
+      <RecessedWell><time dateTime={review.created_at}>{review.created_at}</time></RecessedWell>
       {review.in_current_cycle && <RecessedWell>current cycle</RecessedWell>}
     </summary>
-    <p className="cortex-task-view__prose">{review.review_text ?? 'Not reported'}</p>
+    {review.review_text ? <FormattedText text={review.review_text} /> : <RecessedWell tone="quiet">Not reported</RecessedWell>}
   </details>
 }
 
@@ -55,16 +69,19 @@ export function TaskLedger({ ledgerFor, servedTypes, reviews }: TaskLedgerProps)
   const ledger = ledgerFor(allLedgerEntries)
   const selection = servedTypes.includes(type) ? type : allLedgerEntries
   const selected = ledgerFor(selection)
-  const [expanded, setExpanded] = useState<ReadonlySet<number>>(() => new Set())
-  const toggle = (index: number) => setExpanded(previous => { const next = new Set(previous); if (next.has(index)) next.delete(index); else next.add(index); return next })
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set())
+  const toggle = (id: string) => setExpanded(previous => { const next = new Set(previous); if (next.has(id)) next.delete(id); else next.add(id); return next })
   return <section aria-label="Ledger" className="cortex-task-board__panel cortex-task-board__ledger cortex-task-view__ledger">
     <SectionHeader title="Ledger" />
-    {ledger === null ? <p className="cortex-task-view__section-note">No ledger response available.</p> : <>
+    {ledger === null ? <RecessedWell tone="quiet">No ledger response available.</RecessedWell> : <>
       {servedTypes.length > 0 && <LedgerFilter type={selection} servedTypes={servedTypes} onType={next => { setType(next); setExpanded(new Set()) }} />}
       <div className="cortex-task-view__ledger-list">
-        {selected === null && <p className="cortex-task-view__section-note">No ledger response is supplied for this selection.</p>}
-        {selected !== null && selected.length === 0 && <p className="cortex-task-view__section-note">The ledger response for this selection returned no entries.</p>}
-        {selected?.map((entry, index) => <LedgerRecord key={`${entry.type}-${entry.label}-${index}`} entry={entry} expanded={expanded.has(index)} onToggle={() => toggle(index)} />)}
+        {selected === null && <RecessedWell tone="quiet">No ledger response is supplied for this selection.</RecessedWell>}
+        {selected !== null && selected.length === 0 && <RecessedWell tone="quiet">The ledger response for this selection returned no entries.</RecessedWell>}
+        {selected?.map(entry => {
+          const id = `${entry.type}-${entry.label}`
+          return <LedgerRecord key={id} entry={entry} expanded={expanded.has(id)} onToggle={() => toggle(id)} />
+        })}
       </div>
     </>}
     {reviews && <details><summary className="cortex-task-history__heading">Reviews</summary>

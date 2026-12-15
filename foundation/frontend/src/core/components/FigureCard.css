@@ -1,0 +1,71 @@
+/* A figure card is a contained panel: the figure in the display face carries the tone, the label and detail stay quiet mono. */
+.figure-card {
+  display: grid;
+  align-content: start;
+  gap: var(--cortex-space-sm);
+  min-width: 0;
+  padding: var(--cortex-space-lg);
+  border-radius: var(--cortex-radius-panel);
+  background: var(--cortex-panel-surface);
+  box-shadow: var(--cortex-panel-depth), inset var(--cortex-metric-tile-edge) 0 0 var(--tone);
+}
+
+.figure-card__label {
+  font-family: var(--cortex-font-mono);
+  font-size: var(--cortex-text-label);
+  letter-spacing: var(--cortex-tracking-label);
+  text-transform: uppercase;
+  color: var(--cortex-steel-bright);
+}
+
+.figure-card__value {
+  font-family: var(--cortex-font-display, var(--cortex-font-mono));
+  font-size: var(--cortex-text-panel-metric);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--tone);
+}
+
+.figure-card-grid > .figure-card.figure-card--hero { flex-basis: 100%; }
+.figure-card--hero .figure-card__value { font-size: calc(var(--cortex-text-panel-metric) * 2); }
+
+.figure-card__detail {
+  font-family: var(--cortex-font-mono);
+  font-size: var(--cortex-text-label);
+  color: var(--cortex-steel);
+}
+
+.figure-card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cortex-space-md);
+}
+
+.figure-card-grid > .figure-card { flex: 1 1 var(--cortex-card-min-width); }
+
+.figure-card-grid[data-density='compact'] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.75rem, 1fr));
+  gap: var(--cortex-space-xs);
+}
+.figure-card-grid[data-density='compact'] > .figure-card {
+  padding: var(--cortex-space-sm) var(--cortex-space-md);
+  gap: var(--cortex-hairline);
+  border-radius: var(--cortex-radius-sm);
+}
+.figure-card-grid[data-density='compact'] .figure-card__label {
+  font-size: var(--cortex-text-caption);
+  line-height: 1.2;
+}
+.figure-card-grid[data-density='compact'] .figure-card__value {
+  font-size: var(--cortex-text-panel-title);
+  line-height: 1.05;
+}
+.figure-card-grid[data-density='compact'] .figure-card__detail {
+  font-size: var(--cortex-text-caption);
+  line-height: 1.2;
+}
+.figure-card-grid[data-density='compact'] > .figure-card.figure-card--hero { grid-column: auto; }
+.figure-card-grid[data-density='compact'] .figure-card--hero .figure-card__value { font-size: var(--cortex-text-panel-title); }
+
+@media (prefers-contrast: more), (forced-colors: active) { .figure-card { border: var(--cortex-hairline) solid var(--cortex-control-edge); box-shadow: none; } }

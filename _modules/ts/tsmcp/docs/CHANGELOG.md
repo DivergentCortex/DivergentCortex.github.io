@@ -2,6 +2,11 @@
 
 Version numbers come from docs/CHANGELOG.md; gaps are entries for other parts of the project.
 
+## [2026.12.13.2188] - TypeScript families build incrementally, so tests no longer rewrite live dist files
+TypeScript families build incrementally, so tests no longer rewrite live dist files
+
+tspaths, tsconfig, tsdates, tslogger, tsprocess, tsidentity, tsmcp, tssecrets and tspostgres set incremental in tsconfig.json. A build or test with no source change writes nothing into dist/, which running consumers load and development servers watch. The tspaths and jspaths shared-case suites also check that no registry is read unless the caller passes one.
+
 ## [2026.11.29.2164] - Restore the TypeScript module tree after an npm install moved it aside
 Restore the TypeScript module tree after an npm install moved it aside
 

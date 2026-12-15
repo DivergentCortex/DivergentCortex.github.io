@@ -55,6 +55,7 @@ const STATUS_TONES: Readonly<Record<string, WellTone>> = {
   connected: 'ok',
   ready: 'ok',
   healthy: 'ok',
+  degraded: 'warning',
   working: 'ok',
   resolved: 'ok',
   completed: 'ok',

@@ -96,6 +96,8 @@ export function chartTheme(element: HTMLElement) {
     visualMap: { inRange: { color: [color('threshold-deep'), color('threshold-shadow'),
       color('threshold-core'), color('threshold-intense'), color('threshold-luminous'), color('threshold-bloom')] },
       textStyle: label, borderColor: color('control-edge') },
+    dataZoom: { backgroundColor: color('void'), fillerColor: color('threshold-core'),
+      borderColor: color('cold-slate'), moveHandleSize: 0, textStyle: label },
     heatmap: {
       itemStyle: { borderColor: color('void'), borderWidth: number('hairline') },
       emphasis, select: emphasis, blur,

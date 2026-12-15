@@ -22,7 +22,7 @@ export function ChartPanel<Row extends object>({ source, title, units, summary, 
   if (query.isPending) return <ContentState status="loading" />
   if (query.error && !query.data) {
     const unavailable = query.error instanceof ApiResponseError &&
-      ['not_found', 'backend_unavailable', 'unavailable', 'http_404', 'http_503'].includes(query.error.code ?? '')
+      ['not_found', 'backend_unavailable', 'service_unavailable'].includes(query.error.code ?? '')
     return <ContentState status={unavailable ? 'unavailable' : 'error'}
       detail={query.error instanceof ApiResponseError && query.error.code ? query.error.code + ': ' + query.error.message : query.error.message}
       onRetry={() => { void query.refetch() }} />

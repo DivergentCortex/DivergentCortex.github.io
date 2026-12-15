@@ -82,13 +82,43 @@ button.cortex-metric-pill[data-has-tip] { cursor: pointer; }
   .cortex-metric-pill { border: var(--cortex-hairline) solid CanvasText; box-shadow: none; background: var(--cortex-void); }
 }
 .cortex-table-scroll { overflow-x: auto; min-width: 0; }
+/* A bounded table keeps a fixed height and scrolls its rows inside it, with the column headers held at the top. */
+.cortex-table-scroll[data-bounded] { max-height: calc(var(--cortex-control-compact) * 12); overflow-y: auto; scrollbar-width: thin; }
+.cortex-table-scroll[data-bounded] .cortex-table thead th { position: sticky; inset-block-start: 0; z-index: 1; }
+.cortex-workspace--dashboard .cortex-table caption { padding-bottom: var(--cortex-space-xs); color: var(--cortex-steel-bright); font: var(--cortex-weight-medium) var(--cortex-text-caption) / var(--cortex-leading-label) var(--cortex-font-mono); text-transform: uppercase; letter-spacing: var(--cortex-tracking-label); }
+.cortex-workspace--dashboard .cortex-table th, .cortex-workspace--dashboard .cortex-table td { padding: var(--cortex-space-xs) var(--cortex-space-xs); font-size: var(--cortex-text-caption); line-height: 1.25; }
+.cortex-workspace--dashboard .cortex-workspace-band--grow .cortex-table th,
+.cortex-workspace--dashboard .cortex-workspace-band--grow .cortex-table td { padding: var(--cortex-space-xs) var(--cortex-space-sm); font-size: var(--cortex-text-label); }
+.cortex-workspace--dashboard .cortex-table-scroll[data-bounded] { max-height: calc(var(--cortex-control-compact) * 3.3); }
+@media (min-width: 1280px) {
+  .cortex-workspace--dashboard .cortex-workspace-band--grow:not([data-scroll]) .cortex-table-scroll[data-bounded] { flex: 1 1 0; min-block-size: 0; max-height: none; }
+  /* Inside a scrolling band no height is left to fill, so a bounded table takes its own. */
+  .cortex-workspace--dashboard .cortex-workspace-band--grow[data-scroll] .cortex-table-scroll[data-bounded] { max-height: calc(var(--cortex-control-compact) * 12); }
+}
 .cortex-table { width: 100%; border-collapse: collapse; font: var(--cortex-text-data) var(--cortex-font-mono); font-variant-numeric: tabular-nums; color: var(--cortex-steel-bright); text-align: left; }
 .cortex-table caption { text-align: left; padding-bottom: var(--cortex-space-md); color: var(--cortex-text-primary); font: var(--cortex-weight-medium) var(--cortex-text-heading) var(--cortex-font-sans); }
 .cortex-table th { font-weight: var(--cortex-weight-regular); color: var(--cortex-steel-bright); }
-.cortex-table thead th { background: var(--cortex-void); }
+.cortex-table thead th { background: var(--cortex-surface-elevated); border-bottom-color: var(--cortex-blue-ash); vertical-align: bottom; }
+/* Headings inside a table share the header row's one band, so none of them reads as a key. */
+.cortex-table thead .cortex-column-heading { padding-inline: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--cortex-steel-bright); font-size: var(--cortex-text-data); }
 .cortex-table th, .cortex-table td { padding: var(--cortex-table-row-padding) var(--cortex-space-md); border-bottom: var(--cortex-hairline) solid var(--cortex-cold-slate); vertical-align: top; }
+/* The first cell names the row, whether it is a header or a data cell; a toned value keeps its own colour. */
+.cortex-table tbody tr > :first-child:not(.cortex-table__value) { color: var(--cortex-text-primary); }
+/* A long unbroken identifier breaks inside its cell instead of pushing the figures off screen. The empty block holds the column at sixteen characters, so ordinary words stay whole. */
+.cortex-table tbody tr > :first-child { overflow-wrap: anywhere; }
+/* An identifier that names a row keeps a readable measure in a wide table and breaks only past it. */
+.cortex-table__id { display: inline-block; inline-size: max-content; max-inline-size: clamp(24ch, 24vw, 44ch); overflow-wrap: anywhere; }
+.cortex-table tbody tr > :first-child::after { content: ''; display: block; inline-size: 16ch; }
 .cortex-table tr[aria-selected='true'] { background: var(--cortex-threshold-deep); color: var(--cortex-text-primary); }
+/* A button naming a row by a sentence wraps inside its cell; a short label keeps one line. */
+.cortex-table td > .cortex-button { inline-size: max-content; max-inline-size: clamp(32ch, 36vw, 72ch); }
+.cortex-table td > .cortex-button .cortex-button__face { white-space: normal; overflow-wrap: anywhere; text-align: start; }
 .cortex-table td[data-tone] { border-left: var(--cortex-stripe) solid var(--tone); }
+.cortex-table td.cortex-table__value { color: var(--tone); }
+/* A value served as warning or critical is marked by ground, stripe and weight, and its row by a leading stripe. Critical follows warning so it wins. */
+.cortex-table td.cortex-table__value:is(.cortex-tone--warning, .cortex-tone--critical) { background: var(--tone-deep); box-shadow: inset var(--cortex-metric-tile-edge) 0 0 var(--tone); font-weight: var(--cortex-weight-medium); }
+.cortex-table tbody tr:has(> .cortex-tone--warning, .cortex-state-mark[data-value-state='warning']) > :first-child { box-shadow: inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-warning); }
+.cortex-table tbody tr:has(> .cortex-tone--critical, .cortex-state-mark[data-value-state='critical']) > :first-child { box-shadow: inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-critical); }
 .cortex-feed { display: flex; flex-direction: column; gap: var(--cortex-space-md); padding: 0; margin: 0; list-style: none; }
 .cortex-feed__item { display: grid; gap: var(--cortex-space-xs); border-left: var(--cortex-stripe) solid var(--tone); padding-inline-start: var(--cortex-space-md); }
 .cortex-feed__meta { color: var(--cortex-steel-bright); font: var(--cortex-text-label) var(--cortex-font-mono); }
@@ -117,3 +147,4 @@ button.cortex-metric-pill[data-has-tip] { cursor: pointer; }
 }
 
 .cortex-table-loading { min-height: calc(var(--cortex-control-compact) * 6); }
+.cortex-nowrap { white-space: nowrap; }

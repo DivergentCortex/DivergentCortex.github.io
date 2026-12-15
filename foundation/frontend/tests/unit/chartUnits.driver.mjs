@@ -27,6 +27,7 @@ async function test(name, verify) {
 }
 try {
   server = await createServer({ root: frontend, configFile: false, plugins: [react()],
+    resolve: { alias: { '@modules': new URL('../../../../_modules/ts', import.meta.url).pathname } },
     cacheDir: paths.joinPath(evidence, 'vite-unit'), optimizeDeps: { noDiscovery: true, entries: [] },
     server: { middlewareMode: true }, appType: 'custom' })
   logger.log('Chart unit server ready: frontend=' + frontend + ', evidence=' + evidence, 'verbose')
@@ -216,17 +217,20 @@ try {
       assert.equal(painted.dataset.source, rows)
     }
     const html = renderToStaticMarkup(createElement(ChartCanvas, { option: {}, rows, columns, label: 'Tool outcomes' }))
-    assert.ok(html.includes('Missing category Missing series 0'))
-    assert.ok(html.includes('null null Missing observation'))
+    for (const reading of ['>Missing category<', '>Missing series<', '>0<', '>null<', '>not reported<', '>tool status<']) {
+      assert.ok(html.includes(reading), reading)
+    }
     const list = /aria-label="Chart data for Tool outcomes" aria-controls="([^"]+)"/.exec(html)?.[1]
-    assert.ok(list && html.includes('<ul id="' + list + '"'))
+    assert.ok(list && html.includes('<div id="' + list + '"'))
     globalThis.document = { createElement: () => ({ children: [], append(child) { this.children.push(child) } }) }
     try {
       const tooltip = chartTooltip(columns, 'calls')
       assert.equal(tooltip({ data: rows[0] }).children[0].textContent, 'Missing category Missing series 0 calls')
-      assert.equal(tooltip({ data: rows[1] }).children[0].textContent, 'null null Missing observation calls')
+      assert.equal(tooltip({ data: rows[1] }).children[0].textContent, 'null null not reported')
       assert.equal(tooltip({ data: { tool_status: undefined, provider: undefined, count: undefined } }).children[0].textContent,
-        'Missing category Missing series Missing observation calls')
+        'Missing category Missing series not reported')
+      assert.equal(chartTooltip(columns, 'USD')({ data: { ...rows[0], count: 1336.5 } }).children[0].textContent,
+        'Missing category Missing series $1,336.50')
       assert.equal(JSON.stringify(rows), before)
     } finally { delete globalThis.document }
   })
@@ -240,7 +244,7 @@ try {
       title: 'Evidence', children: createElement('li', {}, 'Literal evidence'),
     }))
     assert.match(disclosure, /<summary aria-label="Evidence" aria-controls="([^"]+)"/)
-    assert.ok(disclosure.includes('aria-label="Evidence" tabindex="0"><li>Literal evidence</li>'))
+    assert.ok(disclosure.includes('aria-label="Evidence" tabindex="0"><li>Literal evidence</li></div>'))
     assert.ok(!disclosure.includes('>Evidence</summary>'))
     const canvas = renderToStaticMarkup(createElement(ChartCanvas, {
       option: {}, rows, columns: { category: 'name', value: 'value' }, label: 'Observations',
@@ -250,7 +254,7 @@ try {
     const flow = renderToStaticMarkup(createElement(Sankey, { rows, links, label: 'Flow evidence' }))
     assert.equal(flow.match(/class="cortex-chart-observations"/g).length, 2)
     assert.ok(flow.includes('<summary aria-label="Flow connections"'))
-    assert.ok(flow.includes('<li>input to output: 0 tokens</li>'), flow)
+    for (const reading of ['>from<', '>to<', '>tokens<', '>input<', '>output<', '>0<']) assert.ok(flow.includes(reading), flow)
     assert.deepEqual(links, [{ source: 'input', target: 'output', value: 0 }])
   })
   await test('row detail keeps identity-only keyboard selection and delegates close and focus return to Dialog', async () => {
@@ -267,7 +271,7 @@ try {
       option: {}, rows: [{ agent_type: 'first', dispatch_count: 0 }],
       columns: props.columns, label: 'Dispatch', onSelect() {},
     }))
-    assert.ok(markup.includes('type="button"') && markup.includes('>first 0</span></button>'))
+    assert.ok(markup.includes('type="button"') && markup.includes('aria-label="Open first, 0"'))
     const { DrillModal } = await server.ssrLoadModule('/src/core/charts/shared/DrillModal.tsx')
     const returnFocus = { current: null }
     const onClose = () => {}

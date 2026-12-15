@@ -1,4 +1,4 @@
-import sessionExample from '../config/data/post_api/sessions.json'
+import sessionExample from '../config/sessions.json'
 import { useLiveResponse } from '@/core/runtime/useApiRows'
 import { useProjectRegistry } from '../../synapse/data/liveApi'
 import { presentRosterSeat, useRoster } from '../../synapse/data/rosterViews'

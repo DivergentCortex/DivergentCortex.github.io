@@ -1,138 +1,143 @@
-const DATE_ONLY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const DATE_ONLY_SLASH_RE = /^(\d{4})\/(\d{2})\/(\d{2})$/;
-const DATE_COMPACT_RE = /^(\d{4})(\d{2})(\d{2})$/;
-const DMY_SLASH_RE = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/;
-const DMY_DASH_RE = /^(\d{1,2})-(\d{1,2})-(\d{4})$/;
-const LOCAL_DATETIME_RE = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?$/;
-const LOCAL_DATETIME_SLASH_RE = /^(\d{4})\/(\d{2})\/(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?$/;
-const DMY_DATETIME_RE = /^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})[ T](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?$/;
+/** Canonical ingestion-time date helpers for the fleet standard. Mirrors pydates. */
+// The one input grammar of every language. ASCII digits, US order for the
+// year-last forms, and a time and offset only after a date.
+const DATE_TEXT = /^(?:(?<year>\d{4})(?<sep>[-/])(?<month>\d{1,2})\k<sep>(?<day>\d{1,2})|(?<usMonth>\d{1,2})(?<usSep>[-/])(?<usDay>\d{1,2})\k<usSep>(?<usYear>\d{4})|(?<compact>\d{8}))(?:[Tt ](?<hour>\d{1,2}):(?<minute>\d{2})(?::(?<second>\d{2})(?:\.(?<fraction>\d{1,9}))?)?(?<offset>[Zz]|[+-]\d{2}(?::?\d{2})?)?)?$/;
+const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const OUTER_WHITESPACE = /^[ \t\n\r\f\v]+|[ \t\n\r\f\v]+$/g;
+// Zone conversion overflows in the first and last representable years.
+const FIRST_YEAR = 2;
+const LAST_YEAR = 9998;
 function pad(value, width = 2) {
     return String(value).padStart(width, "0");
 }
-function isValidDate(value) {
-    return value instanceof Date && !Number.isNaN(value.getTime());
+/** UTC midnight of a calendar date, or null when the date does not exist. */
+function calendarDate(year, month, day) {
+    const date = new Date(0);
+    date.setUTCFullYear(year, month - 1, day);
+    const exists = year >= 1 && date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+    return exists ? date : null;
 }
-function fromParts(year, month, day, hour = 0, minute = 0, second = 0, millisecond = 0) {
-    return new Date(year, month - 1, day, hour, minute, second, millisecond);
+/** Minutes east of UTC, or null when the offset is out of range. */
+function offsetMinutes(text) {
+    if (text === "Z" || text === "z") {
+        return 0;
+    }
+    const digits = text.slice(1).replace(":", "");
+    const hours = Number(digits.slice(0, 2));
+    const minutes = Number(digits.slice(2) || "0");
+    if (hours > 23 || minutes > 59) {
+        return null;
+    }
+    return (text.startsWith("-") ? -1 : 1) * (hours * 60 + minutes);
 }
-function localDateString(date) {
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
-function localDateTimeString(date) {
-    return `${localDateString(date)} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
-}
-function coerceString(value) {
-    const trimmed = value.trim();
-    if (!trimmed) {
+function parseString(value) {
+    const text = value.replace(OUTER_WHITESPACE, "");
+    if (!text) {
         throw new TypeError("Date value cannot be empty.");
     }
-    if (/Z$|[+-]\d{2}:?\d{2}$/.test(trimmed)) {
-        const parsed = new Date(trimmed);
-        if (!Number.isNaN(parsed.getTime())) {
-            return parsed;
-        }
+    const parts = DATE_TEXT.exec(text)?.groups;
+    if (!parts) {
+        throw new TypeError(`Unsupported date value: ${text}`);
     }
-    let match = trimmed.match(LOCAL_DATETIME_RE) || trimmed.match(LOCAL_DATETIME_SLASH_RE);
-    if (match) {
-        const [, year, month, day, hour, minute, second = "0", ms = "0"] = match;
-        return fromParts(Number(year), Number(month), Number(day), Number(hour), Number(minute), Number(second), Number(ms.padEnd(3, "0")));
+    const unsupported = new TypeError(`Unsupported date value: ${text}`);
+    const compact = parts.compact;
+    const year = Number(compact ? compact.slice(0, 4) : (parts.year ?? parts.usYear));
+    const month = Number(compact ? compact.slice(4, 6) : (parts.month ?? parts.usMonth));
+    const day = Number(compact ? compact.slice(6) : (parts.day ?? parts.usDay));
+    const hour = Number(parts.hour ?? 0);
+    const minute = Number(parts.minute ?? 0);
+    const second = Number(parts.second ?? 0);
+    const millisecond = Number((parts.fraction ?? "").slice(0, 3).padEnd(3, "0"));
+    const date = calendarDate(year, month, day);
+    if (!date || year < FIRST_YEAR || year > LAST_YEAR || hour > 23 || minute > 59 || second > 59) {
+        throw unsupported;
     }
-    match = trimmed.match(DMY_DATETIME_RE);
-    if (match) {
-        const [, part1, part2, year, hour, minute, second = "0", ms = "0"] = match;
-        const isUsStyle = Number(part1) <= 12 && Number(part2) <= 31;
-        const month = isUsStyle ? Number(part1) : Number(part2);
-        const day = isUsStyle ? Number(part2) : Number(part1);
-        return fromParts(Number(year), month, day, Number(hour), Number(minute), Number(second), Number(ms.padEnd(3, "0")));
+    if (parts.offset === undefined) {
+        // Local wall-clock time: a skipped time moves forward, a repeated one takes the earlier.
+        const local = new Date(2000, 0, 1);
+        local.setFullYear(year, month - 1, day);
+        local.setHours(hour, minute, second, millisecond);
+        return local;
     }
-    match = trimmed.match(DATE_ONLY_RE) || trimmed.match(DATE_ONLY_SLASH_RE) || trimmed.match(DATE_COMPACT_RE);
-    if (match) {
-        const [, year, month, day] = match;
-        return fromParts(Number(year), Number(month), Number(day));
+    const offset = offsetMinutes(parts.offset);
+    if (offset === null) {
+        throw unsupported;
     }
-    match = trimmed.match(DMY_SLASH_RE) || trimmed.match(DMY_DASH_RE);
-    if (match) {
-        const [, part1, part2, year] = match;
-        const isUsStyle = Number(part1) <= 12 && Number(part2) <= 31;
-        const month = isUsStyle ? Number(part1) : Number(part2);
-        const day = isUsStyle ? Number(part2) : Number(part1);
-        return fromParts(Number(year), month, day);
-    }
-    const parsed = new Date(trimmed);
-    if (!Number.isNaN(parsed.getTime())) {
-        return parsed;
-    }
-    throw new TypeError(`Unsupported date value: ${trimmed}`);
+    date.setUTCHours(hour, minute - offset, second, millisecond);
+    return date;
 }
-function sourceType(value) {
-    if (isValidDate(value)) {
-        return "date";
-    }
-    if (typeof value === "number" || typeof value === "bigint") {
-        return "epoch-ms";
-    }
+function convert(value) {
     if (typeof value === "string") {
-        return "string";
+        return parseString(value);
     }
-    if (value === null) {
-        return "null";
+    if (value === null || value === undefined) {
+        throw new TypeError(`Date value cannot be ${value}.`);
     }
-    if (value === undefined) {
-        return "undefined";
-    }
-    return typeof value;
-}
-export function coerceDate(value) {
-    if (isValidDate(value)) {
+    if (value instanceof Date) {
         return new Date(value.getTime());
     }
-    if (typeof value === "number" && Number.isFinite(value)) {
-        return new Date(value);
+    if (typeof value === "number" || typeof value === "bigint") {
+        return new Date(Math.floor(Number(value) * 1000));
     }
-    if (typeof value === "bigint") {
-        return new Date(Number(value));
-    }
-    if (typeof value === "string") {
-        return coerceString(value);
-    }
-    if (value && typeof value === "object") {
-        const candidate = value;
-        if (typeof candidate.valueOf === "function") {
-            const primitive = candidate.valueOf();
-            if (isValidDate(primitive)) {
-                return new Date(primitive.getTime());
-            }
-            if (typeof primitive === "number" && Number.isFinite(primitive)) {
-                return new Date(primitive);
-            }
-        }
-    }
-    throw new TypeError(`Unsupported date type: ${String(value)}`);
+    throw new TypeError(`Unsupported date type: ${typeof value}`);
 }
-export function normalizeDate(value) {
-    const date = coerceDate(value);
-    if (Number.isNaN(date.getTime())) {
-        throw new TypeError(`Invalid date value: ${String(value)}`);
+/**
+ * Normalize a Date, epoch-seconds number or date string into a new Date.
+ *
+ * A value without an offset is local wall-clock time. Throws TypeError for
+ * anything outside the grammar, an impossible calendar date, a year outside
+ * 0002 to 9998 or another type.
+ */
+export function coerceDate(value) {
+    const result = convert(value);
+    const year = result.getFullYear();
+    if (!(year >= FIRST_YEAR && year <= LAST_YEAR)) {
+        throw new TypeError(`Unsupported date value: ${String(value)}`);
     }
-    return date;
+    return result;
 }
 export function formatLocalDate(value) {
     const date = coerceDate(value);
-    return localDateString(date);
+    return `${pad(date.getFullYear(), 4)}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 export function formatLocalDateTime(value) {
     const date = coerceDate(value);
-    return localDateTimeString(date);
+    return `${formatLocalDate(date)} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
 }
 export function normalizeIngestionDate(value) {
-    const date = normalizeDate(value);
+    const datetime = coerceDate(value);
+    const sourceType = typeof value === "string" ? "string" : value instanceof Date ? "datetime" : "epoch-seconds";
     return {
         original: value,
-        sourceType: sourceType(value),
-        date,
-        localDate: localDateString(date),
-        localDateTime: localDateTimeString(date),
+        sourceType,
+        datetime,
+        localDate: formatLocalDate(datetime),
+        localDateTime: formatLocalDateTime(datetime),
     };
 }
-export const parseDate = normalizeDate;
-export const ingestDate = normalizeIngestionDate;
+/**
+ * Return the YYYY-MM-DD date the given number of calendar days after value.
+ *
+ * Calendar arithmetic only, with no clock and no time zone. Throws TypeError
+ * for input that is not a YYYY-MM-DD date and an integer, and RangeError when
+ * the result falls outside years 0001 to 9999.
+ */
+export function shiftLocalDate(value, days) {
+    const match = typeof value === "string" ? ISO_DATE.exec(value) : null;
+    if (!match) {
+        throw new TypeError(`Date must be YYYY-MM-DD text, got ${String(value)}`);
+    }
+    if (!Number.isInteger(days)) {
+        throw new TypeError(`days must be an integer, got ${String(days)}`);
+    }
+    const date = calendarDate(Number(match[1]), Number(match[2]), Number(match[3]));
+    if (!date) {
+        throw new TypeError(`Unsupported date value: ${value}`);
+    }
+    date.setUTCDate(date.getUTCDate() + days);
+    const year = date.getUTCFullYear();
+    if (!(year >= 1 && year <= 9999)) {
+        throw new RangeError(`Shifted date is out of range: ${value} ${days} days`);
+    }
+    return `${pad(year, 4)}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
+}

@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
+import paths from '../../../../config/paths.json'
 import type { Envelope } from './types'
 import type { TelemetryRoute } from './routes'
 
-const capturePath = '/web/pages/telemetry/config/data/post_api/showcase.json'
+const capturePath = `/${paths.pages.telemetry.data.showcase}`
 
 async function loadCapture({ signal }: { signal: AbortSignal }): Promise<Record<string, Envelope>> {
   const response = await fetch(capturePath, { signal, headers: { Accept: 'application/json' } })

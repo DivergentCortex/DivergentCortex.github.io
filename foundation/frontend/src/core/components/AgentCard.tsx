@@ -57,6 +57,7 @@ export interface AgentCardProps {
   context: { percent: number | null; display: string | null; remaining?: boolean; details?: string; state?: ValueState } | null
   /** Help for the context row: what it measures and the view field it reads. */
   contextHelp: string
+  weekly_left_pct?: number | null
   model?: { label: string; help: string; warning?: boolean }
   /** Marks the absence of terminal monitoring independently of tool and context telemetry. */
   unmonitored?: { label: string; tip: string } | null
@@ -78,18 +79,18 @@ function signalLabel(name: string, signal: AgentSignal): string {
 function SignalRow({ icon: Icon, name, signal }: { icon: LucideIcon; name: string; signal: AgentSignal }) {
   const label = signalLabel(name, signal)
   return <Tooltip text={label}>
-    <span className="cortex-agent-card__signal" role="img" aria-label={label} data-value-state={signal.state ?? undefined}>
+    <span className="cortex-agent-card__signal" role="img" aria-label={label}>
       <Icon size={13} aria-hidden className="cortex-agent-card__signal-icon" />
-      {signal.label && <span className="cortex-agent-card__signal-label" aria-hidden="true">{signal.label}</span>}
       {signal.samples?.length
         ? <ActivityStrip values={signal.samples} tone={signal.state === 'missing' ? 'muted' : 'active'} label={signal.samplesLabel} compact />
-        : !signal.label && <Empty label={`${name} history unavailable`} />}
+        : signal.label || signal.age ? null : <Empty label={`${name} history not reported`} />}
+      {(signal.label || signal.age) && <span className="cortex-agent-card__signal-text" data-value-state={signal.state}>{[signal.label, signal.age].filter(Boolean).join(' · ')}</span>}
     </span>
   </Tooltip>
 }
 
 /** A compact agent card with independently available terminal, tool, and context readings. */
-export function AgentCard({ name, provider, role, activity, status, statusTip, quiet, task, terminal, tools, tokensRate, tokensTotal, context, contextHelp, model, unmonitored, selected, onToggle, onOpen, actions }: AgentCardProps) {
+export function AgentCard({ name, provider, role, activity, status, statusTip, quiet, task, terminal, tools, tokensRate, tokensTotal, context, contextHelp, weekly_left_pct, model, unmonitored, selected, onToggle, onOpen, actions }: AgentCardProps) {
   const selectLabel = `Select ${name.agent_id}`
   const tokenHelp = ['Context', context?.display, contextHelp, context?.details, tokensRate && `${tokensRate} tokens per minute`, tokensTotal && `${tokensTotal} tokens in total`]
     .filter(Boolean).join(' · ')
@@ -145,11 +146,14 @@ export function AgentCard({ name, provider, role, activity, status, statusTip, q
             <span className="cortex-agent-card__context">
               <Gauge size={13} aria-hidden className="cortex-agent-card__signal-icon" />
               {context.percent !== null && context.display
-                ? <><Meter label={context.details ? `Context used · ${context.details}` : 'Context used'} percent={context.remaining ? 100 - context.percent : context.percent} valueState={context.state} /><StateValue state={context.state}>{context.display}</StateValue></>
+                ? <><Meter label={context.remaining ? 'Context remaining' : 'Context used'} percent={context.percent} valueState={context.state} /><StateValue state={context.state}>{context.display}</StateValue></>
                 : <Empty label="context not reported" />}
             </span>
           </Tooltip>
         )}
+        {weekly_left_pct != null && <span className="cortex-agent-card__context">
+          <span>Weekly</span><Meter label="Weekly remaining" percent={weekly_left_pct} /><StateValue>{weekly_left_pct}% left</StateValue>
+        </span>}
       </Pressable>
       {actions}
     </article>

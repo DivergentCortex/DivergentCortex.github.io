@@ -7,21 +7,23 @@ export function DataCardEvidenceRow({ children }: { children: ReactNode }) {
   return <div className="cortex-data-card-evidence-row">{children}</div>
 }
 
-export function DataCardStatsGrid({ children }: { children: ReactNode }) {
-  return <div className="cortex-data-card-stats">{children}</div>
+/** A grid of figures. `holdHeight` keeps every row at its own height in a column that runs short, such as a long dialog. */
+export function DataCardStatsGrid({ children, holdHeight = false }: { children: ReactNode; holdHeight?: boolean }) {
+  return <div className="cortex-data-card-stats" data-hold-height={holdHeight || undefined}>{children}</div>
 }
 
 export function DataCardReadingRow({ children }: { children: ReactNode }) {
   return <div className="cortex-data-card-reading-row">{children}</div>
 }
 
-/** One labelled figure in a DataCardStatsGrid. `ink` colours the value only, for a served state; `provider` gives the label its provider identity colour and animated mark. */
-export function DataCardStat({ label, value, ink, provider }: { label: string; value: ReactNode; ink?: string; provider?: string | null }) {
+/** One labelled figure in a DataCardStatsGrid. `ink` colours the value only, for a served state; `provider` gives the label its provider identity colour and animated mark; `note` is a meter or short qualifier under the value. */
+export function DataCardStat({ label, value, ink, provider, note }: { label: string; value: ReactNode; ink?: string; provider?: string | null; note?: ReactNode }) {
   const text = typeof value === 'string' ? value : undefined
   return (
     <RecessedWell tone="quiet" stacked tooltip={text && `${label}: ${text}`} ariaLabel={text && `${label}: ${text}`}>
       <span className="cortex-data-card-stat__label">{provider ? <ProviderName provider={provider}>{label}</ProviderName> : label}</span>
       <span className="cortex-data-card-stat__value" tabIndex={0} style={ink ? { '--cortex-data-card-stat-ink': ink } as CSSProperties : undefined}>{value}</span>
+      {note}
     </RecessedWell>
   )
 }

@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { TaskRevisionDialog } from './TaskRevisionDialog'
-import { projectColor } from '@/core/components/ProjectMark'
 import { TaskAccountability } from './TaskAccountability'
 import { TaskDetailHeader } from './TaskDetailHeader'
 import { TaskDetails } from './TaskDetails'
@@ -25,14 +24,15 @@ export function TaskDetailView({ task, detail, onBack, onStep, revisionDraft, on
   const history = detail?.status_history?.status_history
   const specification = detail?.ledger_bundle?.effective_specification
   return <>
-    <TaskDetailHeader task={task} project_tone={projectColor(task.project_name)} revision={revision} onBack={onBack} onStep={onStep} />
+    <TaskDetailHeader task={task} revision={revision} onBack={onBack} onStep={onStep} />
     <div className="cortex-task-view__columns">
       <div className="cortex-task-view__column">
         <TaskAccountability task={task} accountability={detail?.accountability ?? null} />
         {history && <TaskStatusHistory rows={history} />}
-        <TaskSpecification onRevise={import.meta.env.VITE_SHOWCASE && specification ? () => setRevise(true) : undefined} revision={revision} description={specification?.description ?? task.description}
-          facts={[['artifact', specification?.artifact_path ?? task.artifact_path],
-            ['change kind', specification?.change_kind ?? null], ['test evidence', specification?.test_evidence ?? null]]} />
+        <TaskSpecification onRevise={import.meta.env.VITE_SHOWCASE && specification ? () => setRevise(true) : undefined} revision={revision}
+          fromTaskRecord={!specification} description={specification?.description ?? task.description}
+          facts={[['artifact', specification?.artifact_path ?? task.artifact_path], ['change kind', specification?.change_kind ?? null]]}
+          testEvidence={specification?.test_evidence ?? null} />
         <TaskDetails task={task} />
       </div>
       <TaskLedger ledgerFor={selection => readLedgerView(detail, selection)}

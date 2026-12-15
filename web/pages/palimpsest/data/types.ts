@@ -13,8 +13,6 @@ export interface CaptureEnvelope<T = Record<string, unknown>> {
   offset?: number | null
   complete?: boolean | null
   next_offset?: number | null
-  /** The served first date of a time series' data; a chart drawn from this envelope starts there. */
-  range_start_local_date?: string | null
   error?: { code?: string; message?: string }
 }
 
@@ -646,6 +644,8 @@ export interface CapForensicsDailyRow {
   anthropic_week_percent_end_value_state?: string | null
   anthropic_week_percent_gain_value_state?: string | null
   comparison_direction_value_state?: string | null
+  first_local_date?: string | null
+  last_local_date?: string | null
 }
 
 export interface CapForensicsWeeklyRow {
@@ -782,6 +782,8 @@ export interface BreakdownSection {
 }
 
 export interface UsageLaneSeriesRow {
+  provider?: string
+  source?: string
   usage_lane: string
   local_dates: string[]
   tracked_tokens_series: (number | null)[]
@@ -795,17 +797,15 @@ export interface ChartOrModalSpec {
   title: string
   units: string
   help: string
-  harness: string
   range?: string
-  /** The served first date of a time chart's data; see the Foundation ChartSpec. */
-  rangeStart?: string | null
+  /** What one ranked or sliced category is, as the column header of the chart's data table. */
+  categoryHeading?: string
   height?: string
   stack?: boolean
   max?: number
   color?: string
   fmt?: (v: number | null | undefined) => string
   usageLaneRows?: readonly UsageLaneSeriesRow[]
-  hiddenUsageLanes?: Readonly<Record<string, boolean>>
   cats?: string[]
   values?: (number | null)[]
   series?: Array<{ name: string; color: string; data: (number | null)[]; dashed?: boolean; noFill?: boolean }>
@@ -860,6 +860,8 @@ export interface TileItem {
   servedNote?: { label: string; value: string }
   /** A read the capture does not supply: the route and the reason, shown in the unserved notice in place of the reading. */
   unserved?: string
+  /** The tile's read has not settled: the card shows the loading state in place of its reading and chart. */
+  loading?: boolean
   spec: ChartOrModalSpec
   onInfo: () => void
   onOpen: () => void

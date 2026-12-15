@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
 import { logError } from '@modules/tslogger/browser'
 import { Table } from '@/core/components/DataSurfaces'
+import { SummaryReading } from '@/core/components/SummaryReading'
 import { useLiveResponse } from '@/core/runtime/useApiRows'
+import { stateTone } from './format/stateTone'
 
 interface FleetHealth { ok: boolean; health_status?: { overall?: string | null } }
 interface OnlineRoster { ok: boolean; available?: number | null }
@@ -18,14 +20,17 @@ export function SynapseSummary() {
     if (roster.error) logError(roster.error, { source: 'SynapseSummary roster' })
     else if (roster.data?.ok === false) logError(new Error('Synapse roster read failed'), { source: 'SynapseSummary roster' })
   }, [roster.error, roster.data])
-  const healthValue = health.isPending ? 'loading' : health.isError || !health.data?.ok ? 'unavailable' : health.data.health_status?.overall ?? 'not reported'
-  const online = roster.isPending ? 'loading' : roster.isError || !roster.data?.ok ? 'unavailable' : roster.data.available ?? 'not reported'
+  const overall = health.data?.health_status?.overall
   return (
     <Table caption="Synapse fleet">
       <thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead>
       <tbody>
-        <tr data-field="health"><th scope="row">health</th><td>{healthValue}</td></tr>
-        <tr data-field="online_agents"><th scope="row">online agents</th><td>{online}</td></tr>
+        <tr data-field="health"><th scope="row">health</th><td>
+          <SummaryReading pending={health.isPending} failed={health.isError || !health.data?.ok} value={overall} tone={stateTone(overall)} />
+        </td></tr>
+        <tr data-field="online_agents"><th scope="row">online agents</th><td>
+          <SummaryReading pending={roster.isPending} failed={roster.isError || !roster.data?.ok} value={roster.data?.available} />
+        </td></tr>
       </tbody>
     </Table>
   )

@@ -3,6 +3,7 @@ import { Button } from '@/core/components/Button'
 import { HelpButton } from '@/core/components/CardButtons'
 import { RecessedWell, type WellTone } from '@/core/components/RecessedWell'
 import { servedValueState } from '@/core/components/StateValue'
+import { displayLabel } from '@/core/format/labels'
 import type { StatusKey } from '@/core/components/icons/VisageIcons'
 import { Page, PageSection } from '@/core/layout/Page'
 import helpConfig from '../config/help.config.json'
@@ -29,6 +30,20 @@ function statusIconForTone(tone: WellTone): StatusKey {
   if (tone === 'critical') return 'blocked'
   if (tone === 'frost') return 'reviewing'
   return 'idle'
+}
+
+/** One served alert record as labelled values. */
+function AlertDetails({ record }: { record: object }) {
+  return (
+    <div className="cortex-row__journal">
+      {Object.entries(record).map(([field, value]) => (
+        <div key={field}>
+          <span className="cortex-row__fact-key">{displayLabel({}, field)}</span>{' '}
+          {value == null ? NOT_REPORTED : field === 'alert_kind' ? formatLabel(String(value)) : String(value)}
+        </div>
+      ))}
+    </div>
+  )
 }
 
 interface SystemAreaProps {
@@ -78,23 +93,23 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
       value: claudeAlertEnvelope?.available != null ? `${formatCount(claudeAlertEnvelope.available)} claude` : NOT_REPORTED,
       tone: 'quiet',
       note: tokenAlertEnvelope?.available != null
-        ? `${formatCount(tokenAlertEnvelope.available)} token-check · claude-alerts`
-        : 'claude-alerts',
+        ? `${formatCount(tokenAlertEnvelope.available)} token count`
+        : 'token count not reported',
     },
     {
       id: 'sys_database',
       valueState: servedValueState(health?.database_value_state),
       label: 'database',
-      value: health?.database ?? NOT_REPORTED,
+      value: health ? (health.ok ? 'connected' : 'not healthy') : NOT_REPORTED,
       tone: health ? (health.ok ? 'ok' : 'warning') : 'quiet',
       note: health
-        ? `migrations ${health.migrations_applied ?? NOT_REPORTED} · open generations ${formatCount(health.open_generations)}`
+        ? `schema updates ${health.migrations_applied ?? NOT_REPORTED} · tracked files ${formatCount(health.open_generations)}`
         : NOT_REPORTED,
     },
     {
       id: 'sys_adapters',
       valueState: servedValueState(health?.adapters_value_state),
-      label: 'adapters',
+      label: 'sources',
       value: health?.adapters_failing != null ? `${health.adapters_failing} failing` : NOT_REPORTED,
       tone: 'quiet',
       note: health
@@ -121,13 +136,10 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
       sig: 'sys:dbTables',
       title: strings.showcase.panels.dbTables,
       units: 'rows',
-      range: health?.database ?? NOT_REPORTED,
+      range: NOT_REPORTED,
       help: panelHelp.dbTables ?? '',
-      harness: 'ranked-bar-drill',
       fields: [
-        { label: 'database', value: health?.database ?? NOT_REPORTED, color: T.text },
-        { label: 'migrations_applied', value: health?.migrations_applied != null ? String(health.migrations_applied) : NOT_REPORTED, color: T.text },
-        { label: 'latest_migration', value: health?.latest_migration ?? NOT_REPORTED, color: T.steelBright },
+        { label: 'schema updates applied', value: health?.migrations_applied != null ? String(health.migrations_applied) : NOT_REPORTED, color: T.text },
         { label: 'table row counts', value: NOT_REPORTED, color: T.steelBright },
       ],
     }
@@ -135,10 +147,10 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
       {
         id: 'dbTables',
         title: strings.showcase.panels.dbTables,
-        range: health?.database ?? NOT_REPORTED,
+        range: NOT_REPORTED,
         value: NOT_REPORTED,
         note: '',
-        unserved: 'Palimpsest does not expose per-table row counts or sizes over HTTP.',
+        unserved: 'Row counts and sizes per table are not available yet.',
         help: panelHelp.dbTables ?? '',
         hasMini: false,
         hasNums: false,
@@ -191,7 +203,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
               <span>{claudeAlertEnvelope?.available != null ? formatCount(claudeAlertEnvelope.available) : NOT_REPORTED} claude alerts</span>
             </RecessedWell>
             <RecessedWell tone="frost" utilityIcon="tokens">
-              <span>{tokenAlertEnvelope?.available != null ? formatCount(tokenAlertEnvelope.available) : NOT_REPORTED} token-check alerts</span>
+              <span>{tokenAlertEnvelope?.available != null ? formatCount(tokenAlertEnvelope.available) : NOT_REPORTED} token count alerts</span>
             </RecessedWell>
           </>}>
           {visibleClaudeAlerts.length === 0 && visibleAlerts.length === 0 && (
@@ -244,19 +256,15 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                       </span>
                     </div>
                     <div className="cortex-row__facts">
-                      <RecessedWell tone="violet" utilityIcon="evidence"><span>claude-alerts</span></RecessedWell>
+                      <RecessedWell tone="violet" utilityIcon="evidence"><span>Claude alert</span></RecessedWell>
                       <RecessedWell tone="quiet" utilityIcon="session"><span>session {a.session_id ?? NOT_REPORTED}</span></RecessedWell>
                     </div>
                     <p className="cortex-row__body">{a.detail ?? NOT_REPORTED}</p>
                   </div>
-                  {isOpen && (
-                    <div className="cortex-row__journal">
-                      {JSON.stringify(a, null, 2)}
-                    </div>
-                  )}
+                  {isOpen && <AlertDetails record={a} />}
                   <div className="cortex-row__actions">
                     <Button variant="quiet" size="small" onClick={toggle} title="Show the alert record details">
-                      {isOpen ? 'Hide journal' : 'Show journal'}
+                      {isOpen ? 'Hide details' : 'Show details'}
                     </Button>
                     <span className="cortex-row__spacer" />
                     {st !== 'resolved' && (
@@ -322,14 +330,10 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                       {`text-only messages ${formatCount(a.text_only_messages)} (7 days ${formatCount(a.text_only_messages_7d)}) · median tool-call overhead ${formatCount(a.tool_call_median_overhead_tokens)} tokens`}
                     </p>
                   </div>
-                  {isOpen && (
-                    <div className="cortex-row__journal">
-                      {JSON.stringify(a, null, 2)}
-                    </div>
-                  )}
+                  {isOpen && <AlertDetails record={a} />}
                   <div className="cortex-row__actions">
                     <Button variant="quiet" size="small" onClick={toggle} title="Show the alert record details">
-                      {isOpen ? 'Hide journal' : 'Show journal'}
+                      {isOpen ? 'Hide details' : 'Show details'}
                     </Button>
                     <span className="cortex-row__spacer" />
                     {st !== 'resolved' && (
@@ -366,10 +370,10 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                   <div className="cortex-row__head">
                     <div className="cortex-row__chips">
                       <RecessedWell tone={tone} statusIcon={statusIconForTone(tone)}>
-                        <span>{v.state ?? NOT_REPORTED}</span>
+                        <span>{formatLabel(v.state)}</span>
                       </RecessedWell>
                       <span className="cortex-row__name">
-                        {v.component}
+                        {formatLabel(v.component)}
                       </span>
                     </div>
                   </div>
@@ -387,16 +391,15 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
                         onOpenModal({
                           kind: 'fields',
                           sig: `lg:${key}`,
-                          title: `${v.component} log`,
+                          title: `${formatLabel(v.component)} log`,
                           units: 'service events',
                           range: v.last_activity_at ?? NOT_REPORTED,
-                          help: 'Palimpsest provides engine run history through the operations API. Live log streaming is unavailable.',
-                          harness: '+ log-stream (component)',
+                          help: 'Past engine runs are recorded. Live logs are not available yet.',
                           fields: [
-                            { label: 'component', value: v.component, color: T.text },
-                            { label: 'state', value: v.state ?? NOT_REPORTED, color: T.text },
+                            { label: 'service', value: formatLabel(v.component), color: T.text },
+                            { label: 'state', value: formatLabel(v.state), color: T.text },
                             { label: 'detail', value: v.detail ?? NOT_REPORTED, color: T.steelBright },
-                            { label: 'log stream', value: NOT_REPORTED, color: T.steelBright },
+                            { label: 'live log', value: NOT_REPORTED, color: T.steelBright },
                           ],
                         })
                       }
@@ -428,7 +431,7 @@ export function SystemArea({ apiData, onOpenSource, onOpenModal }: SystemAreaPro
         </PageSection>
         <DeckSection
           title={strings.showcase.deck.system.title}
-          meta={health?.database ? `${health.database} · ${health.migrations_applied ?? NOT_REPORTED} migrations` : NOT_REPORTED}
+          meta={health?.migrations_applied != null ? `${health.migrations_applied} schema updates applied` : NOT_REPORTED}
           onDeckInfo={() => onOpenSource('deck_system')}
           tiles={dbTiles}
         />

@@ -5,6 +5,51 @@ Changes to the `tslogger` family. History for this module before 2026-09-05 live
 
 Version numbers come from docs/CHANGELOG.md; gaps are entries for other parts of the project.
 
+## [2026.12.13.2225] - Error handling family in Bash, and domain error marks for process and vault failures
+Error handling family in Bash, and domain error marks for process and vault failures
+
+sherrors ports pyerrors: the closed code registry, classify_error over a registry code, an error class name or an exit status (124 timeout, 126 forbidden, 127 not found, 141 dependency unavailable, other failures internal), error_message, error_status, public_error and error_report. A success and a cancellation are refused. shlogger exports log_error through index.sh, which records the same report text pylogger writes and attributes it to the caller.
+
+tsprocess, jsprocess and tssecrets error classes carry their registry codes, so tserrors and jserrors classify them without importing those families. The JavaScript and TypeScript loggers take a caller depth for logError. The tsprocess test of tslogger cleanup is removed; tslogger owns those cases.
+
+## [2026.12.13.2224] - Error handling family in TypeScript and JavaScript, with safe error recording in both loggers
+Error handling family in TypeScript and JavaScript, with safe error recording in both loggers
+
+tserrors and jserrors port pyerrors: the closed code registry with the same fixed messages and advisory statuses, CortexError and its named subclasses, classifyError, publicError and toReport. Classification loads no logger, framework or credential backend. A domain error class is recognized by its registry mark under Symbol.for("divergentcortex.errorCode"), never by its name. Runtime system error codes stand where Python uses TimeoutError, PermissionError, FileNotFoundError, ConnectionError and sqlite3.Error. A cancellation or a thrown non-Error is refused with TypeError. toReport returns no frames when the stack header cannot be delimited from the frames.
+
+tslogger and jslogger export logError, which records the code, error type, frames and context field names with every value omitted, in the same JSON text pylogger writes, attributed to the caller.
+
+## [2026.12.13.2223] - tslogger and jslogger: the console scan line and file field match pylogger
+### tslogger and jslogger: the console scan line and file field match pylogger
+
+The console line is `[time]::[component]::[message]::[file:line]`, colored whole by severity. The CMTrace `file` field in tslogger is the source file and line, not the function name, and the component is no longer shortened on the console. jslogger's `source` option, which no other family has, is removed; a caller names its component with `component`.
+
+## [2026.12.13.2220] - Logger documents describe declareTarget, closeLog and consoleLevel
+### Logger documents describe declareTarget, closeLog and consoleLevel
+The logger contract and the tslogger and jslogger READMEs describe the declare-and-drop target behavior, closeLog and consoleLevel.
+
+## [2026.12.13.2219] - declareTarget, closeLog and consoleLevel in the TypeScript and JavaScript loggers
+### declareTarget, closeLog and consoleLevel in the TypeScript and JavaScript loggers
+jslogger gains declareTarget: records for a declared name no host has opened are dropped, never written to the default target. tslogger and jslogger gain closeLog, which releases one target or all of them, and the initLog option consoleLevel, which filters the console only and refuses an unknown name with RangeError before any file opens. These match pylogger declare_target, close_log and console_level.
+
+## [2026.12.13.2218] - Logger and paths documents describe name-only init_log in TypeScript and JavaScript
+### Logger and paths documents describe name-only init_log in TypeScript and JavaScript
+The logger contract, the tslogger, jslogger and tspaths READMEs and the paths contract describe the log-name form, the path script and loader each language uses, loadProjectPathsSync, and that an installed tslogger copy needs a tspaths copy beside it.
+
+## [2026.12.13.2217] - Name-only init_log in TypeScript and JavaScript
+### Name-only init_log in TypeScript and JavaScript
+tslogger and jslogger accept a log name ("connexon.server") as pylogger does: a name has no separator and no .log suffix, and the file goes into LOGS of the project_paths script of the project that contains the calling file, or of options.start. A path script without LOGS is refused. tspaths adds loadProjectPathsSync, which requires project_paths.ts and returns the same instance as loadProjectPaths; tslogger imports it, so an installed copy of tslogger needs a tspaths copy of this version beside it. jslogger attributes a caller whose own file is named logger.js to that file.
+
+## [2026.12.13.2212] - tslogger archives closed logs into the daily ZIP, as pylogger does
+tslogger archives closed logs into the daily ZIP, as pylogger does
+
+Every closed log in the folder, size-rotated or from an earlier day, goes into logs/.archive/.log_archive_YYYY-MM-DD.zip at initLog, after a rotation and after midnight, and logs still in .archives/ day folders move into the same ZIPs. A source is removed only after the published ZIP reads back with the same bytes; a failed publication keeps the files, writes a warning record and retries after 60 seconds. The active file never passes 500 KB (an oversize record is truncated), newlines are escaped so a record is one line, and cleanupLogs archives expired logs instead of deleting them. initLog creates the active file and throws when it cannot. tslogger depends on adm-zip 0.6.1, loaded at first use.
+
+## [2026.12.13.2188] - TypeScript families build incrementally, so tests no longer rewrite live dist files
+TypeScript families build incrementally, so tests no longer rewrite live dist files
+
+tspaths, tsconfig, tsdates, tslogger, tsprocess, tsidentity, tsmcp, tssecrets and tspostgres set incremental in tsconfig.json. A build or test with no source change writes nothing into dist/, which running consumers load and development servers watch. The tspaths and jspaths shared-case suites also check that no registry is read unless the caller passes one.
+
 ## [2026.12.03.2170] - Client log intake contract documented across pylogger, tslogger and jslogger
 Client log intake contract documented across pylogger, tslogger and jslogger
 

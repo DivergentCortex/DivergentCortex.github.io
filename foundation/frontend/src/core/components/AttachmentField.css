@@ -1,0 +1,3 @@
+.cortex-attachments { display: flex; flex-direction: column; gap: var(--cortex-space-sm); width: 100%; min-width: 0; border-radius: var(--cortex-radius-md); }
+.cortex-attachments[data-dragging] { outline: var(--cortex-stripe) dashed var(--cortex-data-frost); outline-offset: var(--cortex-stripe); }
+.cortex-attachments__note { color: var(--cortex-steel); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }

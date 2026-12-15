@@ -32,8 +32,8 @@ export interface SiteShellProps {
   /** The area whose sidebar group holds the Portal link, the same on every page. Without it the link heads the other areas. */
   homeDoor?: string
   tray?: ReactNode
-  /** A viewport-sized workspace whose content owns its scroll regions. */
-  workspaceScroll?: 'panel'
+  /** A viewport-sized workspace whose content owns its scroll regions (`desktop-panel` clips only at desktop width). */
+  workspaceScroll?: 'panel' | 'desktop-panel'
   children: ReactNode
   onPage: (id: string) => void
 }
@@ -51,6 +51,13 @@ function readInitialSidebarOpen(): boolean {
 /** Shared project navigation: one shell for every page, with the door bar, the full site sidebar and the page tray. */
 export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, currentPage, homeHref = '/', homeDoor, tray, workspaceScroll, children, onPage }: SiteShellProps) {
   const [open, setOpen] = useState<boolean>(readInitialSidebarOpen)
+  const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(() => new Set(doors.filter(door => door.id !== currentDoor).map(door => door.id)))
+  const toggleGroup = (id: string) => setCollapsed(previous => {
+    const next = new Set(previous)
+    if (next.has(id)) next.delete(id)
+    else next.add(id)
+    return next
+  })
   const current = doors.find(door => door.id === currentDoor)
   const homeGroup = homeDoor !== undefined && doors.some(door => door.id === homeDoor) ? homeDoor : null
   const portalLink = <a className="app-shell__link" href={homeHref}>Portal</a>
@@ -88,8 +95,8 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
       <div className="app-shell__body">
         <nav className="app-shell__sidebar" id="site-nav" aria-label="Site navigation" hidden={!open}>
           <div className="app-shell__group" data-light={current?.light}>
-            <span className="app-shell__group-heading">{current?.display_name}</span>
-            {pages.map(page => {
+            <button type="button" className="app-shell__group-heading app-shell__group-toggle" aria-expanded={!collapsed.has(currentDoor)} onClick={() => toggleGroup(currentDoor)}>{current?.display_name}<span aria-hidden="true">{collapsed.has(currentDoor) ? '▸' : '▾'}</span></button>
+            {!collapsed.has(currentDoor) && pages.map(page => {
               const destination = sitePages?.find(item => item.door === currentDoor && item.id === page.id)
               return destination ? (
                 <a className="app-shell__link" data-current-area="" data-page-id={page.id} href={destination.href} key={page.id}
@@ -107,17 +114,17 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
                 </button>
               )
             })}
-            {homeGroup === currentDoor && portalLink}
+            {!collapsed.has(currentDoor) && homeGroup === currentDoor && portalLink}
           </div>
           <div className="app-shell__site">
             {homeGroup === null && portalLink}
             {sitePages && doors.filter(door => door.id !== currentDoor).map(door => (
               <div className="app-shell__group" data-light={door.light} key={door.id}>
-                <span className="app-shell__group-heading">{door.display_name}</span>
-                {sitePages.filter(page => page.door === door.id).map(page => (
+                <button type="button" className="app-shell__group-heading app-shell__group-toggle" aria-expanded={!collapsed.has(door.id)} onClick={() => toggleGroup(door.id)}>{door.display_name}<span aria-hidden="true">{collapsed.has(door.id) ? '▸' : '▾'}</span></button>
+                {!collapsed.has(door.id) && sitePages.filter(page => page.door === door.id).map(page => (
                   <a className="app-shell__link" href={page.href} key={page.id}>{page.title}</a>
                 ))}
-                {homeGroup === door.id && portalLink}
+                {!collapsed.has(door.id) && homeGroup === door.id && portalLink}
               </div>
             ))}
           </div>

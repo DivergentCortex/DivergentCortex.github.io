@@ -16,6 +16,24 @@
 @media (min-width: 1024px) {
   .cortex-workspace-frame[data-fit] { block-size: 100%; min-block-size: 0; }
 }
+/* Opt-in: inside the shell the frame fills the workspace below the header, not the whole viewport.
+   The frame reaches into the shell's padding so its light never ends against the text. */
+.app-shell__main > .cortex-workspace-frame[data-shell-fill] {
+  min-block-size: calc(100% + 2 * var(--cortex-space-md));
+  margin: calc(-1 * var(--cortex-space-md));
+  padding: var(--cortex-space-md);
+  box-sizing: border-box;
+}
+/* Opt-in gutter for a page whose shell gives it no padding, such as an area shell nested in the site host. */
+.cortex-workspace-frame[data-inset] { padding: var(--cortex-space-md); box-sizing: border-box; }
+@media (min-width: 1280px) {
+  .cortex-workspace-frame[data-viewport-fit] {
+    flex: 1 1 0;
+    min-block-size: 0;
+    block-size: 100%;
+    overflow: hidden;
+  }
+}
 .cortex-status-strip {
   display: flex;
   align-items: center;

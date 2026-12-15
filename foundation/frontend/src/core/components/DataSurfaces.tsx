@@ -19,10 +19,15 @@ export function MetricPill({ children, tone = 'quiet' }: { children: ReactNode; 
 }
 
 /** Slots retain the caller's field identities; this owner supplies semantics and density. */
-export function Table({ caption, children, ...props }: ComponentProps<'table'> & { caption: string }) {
-  return <div className="cortex-table-scroll" role="region" aria-label={caption} tabIndex={0}>
+export function Table({ caption, bounded = false, children, ...props }: ComponentProps<'table'> & { caption: string; bounded?: boolean }) {
+  return <div className="cortex-table-scroll" data-bounded={bounded || undefined} role="region" aria-label={caption} tabIndex={0}>
     <table {...props} className="cortex-table"><caption>{caption}</caption>{children}</table>
   </div>
+}
+
+/** A table cell whose served value takes the colour of what it measures. */
+export function ValueCell({ tone, children }: { tone: SurfaceTone; children: ReactNode }) {
+  return <td className={`cortex-table__value cortex-tone--${tone}`}>{children}</td>
 }
 
 export function Feed({ children, ...props }: ComponentProps<'ol'>) {

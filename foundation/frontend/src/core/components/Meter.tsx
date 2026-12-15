@@ -5,10 +5,12 @@ import { valueStateInk, type ValueState } from './StateValue'
 import './Meter.css'
 
 interface MeterProps {
-  /** A served percentage, 0 to 100. */
+  /** A served percentage, 0 to 100; with `max`, a served reading in its own unit. */
   percent?: number | string | null
+  /** The served value at the full track, in the unit of `percent` and `mark`. The stylesheet places both against it. */
+  max?: number | null
   fillColor?: string
-  /** A second served percentage drawn as a tick on the track, e.g. the highest the value has been. */
+  /** A second served value drawn as a tick on the track, e.g. the highest the value has been or a warning level. */
   mark?: number | null
   /** What the meter measures and its supplied state, for assistive technology. */
   label: string
@@ -18,15 +20,16 @@ interface MeterProps {
   valueState?: ValueState
 }
 
-/** A served percentage as a filled track. The track only draws the number; it sets no thresholds of its own. */
-export function Meter({ percent = null, mark = null, label, tone, fillColor, valueState }: MeterProps) {
+/** A served value as a filled track. The track only draws the number; it sets no thresholds of its own. */
+export function Meter({ percent = null, max = null, mark = null, label, tone, fillColor, valueState }: MeterProps) {
   const numeric = typeof percent === 'string' && percent.trim() !== '' ? Number(percent) : percent
   const reading = typeof numeric === 'number' && Number.isFinite(numeric) ? numeric : null
+  const place = (value: number) => max === null ? `${value}%` : `calc(${value} * 100% / ${max})`
   return (
-    <span className="cortex-meter" role={reading === null ? 'img' : 'meter'} aria-label={label} aria-valuemin={reading === null ? undefined : 0} aria-valuemax={reading === null ? undefined : 100} aria-valuenow={reading ?? undefined}>
+    <span className="cortex-meter" role={reading === null ? 'img' : 'meter'} aria-label={label} aria-valuemin={reading === null ? undefined : 0} aria-valuemax={reading === null ? undefined : max ?? 100} aria-valuenow={reading ?? undefined}>
       <span className="cortex-meter__fill" data-tone={tone} data-value-state={valueState}
-        style={{ '--meter': `${reading ?? 0}%`, background: valueState ? valueStateInk[valueState] : fillColor } as CSSProperties} />
-      {mark !== null && <span className="cortex-meter__mark" style={{ '--meter': `${mark}%` } as CSSProperties} />}
+        style={{ '--meter': place(reading ?? 0), background: valueState ? valueStateInk[valueState] : fillColor } as CSSProperties} />
+      {mark !== null && <span className="cortex-meter__mark" style={{ '--meter': place(mark) } as CSSProperties} />}
     </span>
   )
 }

@@ -10,7 +10,7 @@ interface ActivityStripProps {
   compact?: boolean
 }
 
-/** One small bar per time slot: tall when there was activity, short when there was none. */
+/** One small bar per time slot: full height for 1 (activity), half height for 0 (observed, unchanged), a thin dim dot for null (not reported). */
 export function ActivityStrip({ values, tone, label, compact = false }: ActivityStripProps) {
   return (
     <span className="cortex-activity" role="img" aria-label={label} data-tone={tone} data-compact={compact || undefined}>

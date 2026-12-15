@@ -18,8 +18,10 @@ export interface TaskRow {
   description: string | null
   owner_id: string | null
   lane: string | null
+  /** Ledger progress: revision, work receipt and verdict counts. */
+  execution_milestone: string | null
+  /** The roadmap milestone the task belongs to. */
   milestone: string | null
-  roadmap_milestone: string | null
   queue_position: number | null
   status: string
   target_phase: string | null

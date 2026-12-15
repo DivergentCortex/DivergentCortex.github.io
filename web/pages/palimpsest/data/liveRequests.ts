@@ -1,5 +1,5 @@
 import { LIVE_OPERATIONS_ROUTES, operationsRequest } from './useOperations'
-import { USAGE_RANGE_ROUTES, usageRangeRequest, type UsageRange, type UsageRangeRoute } from './usageRequests'
+import { appendUsageFilters, USAGE_RANGE_ROUTES, usageRangeRequest, type UsageRange, type UsageRangeRoute } from './usageRequests'
 
 export type AreaId = 'usage' | 'quotas' | 'archive' | 'pipeline' | 'system'
 
@@ -43,6 +43,7 @@ export const ROUTE_IDS = [
   'cap-forensics-daily',
   'cap-forensics-weekly',
   'cap-forensics-intervals',
+  'cap-forensics-intervals-preview',
   'quota-capture-gaps',
   'claude-usage-latest',
   'claude-alerts',
@@ -55,6 +56,9 @@ export const ROUTE_IDS = [
   'audit-session-agent-binding-totals',
   'audit-title-coverage',
   'audit-subagent-metadata',
+  'sweeps-summary-preview',
+  'engine-commands-preview',
+  'ingest-failures-summary-preview',
 ] as const
 export type RouteId = typeof ROUTE_IDS[number]
 
@@ -93,6 +97,7 @@ export const AREA_ROUTES: Record<AreaId, readonly RouteId[]> = {
     'cap-forensics-daily',
     'cap-forensics-weekly',
     'cap-forensics-intervals',
+    'cap-forensics-intervals-preview',
     'quota-capture-gaps',
     'claude-usage-latest',
     'claude-alerts',
@@ -119,6 +124,9 @@ export const AREA_ROUTES: Record<AreaId, readonly RouteId[]> = {
     'source-keys',
     'sweeps-summary',
     'ingest-failures-summary',
+    'sweeps-summary-preview',
+    'engine-commands-preview',
+    'ingest-failures-summary-preview',
     'audit-session-agent-binding',
     'audit-session-agent-binding-totals',
     'audit-title-coverage',
@@ -146,6 +154,7 @@ export const SNAPSHOT_REQUESTS = {
   'claude-context-sessions': '/api/cli?view=context-sessions&source=claude',
   'cap-forensics-daily': '/api/forensics?view=cap-forensics-daily&limit=2000',
   'cap-forensics-intervals': '/api/forensics?view=cap-forensics-intervals&limit=2000',
+  'cap-forensics-intervals-preview': '/api/forensics?view=cap-forensics-intervals&limit=4',
   'quota-capture-gaps': '/api/forensics?view=quota-capture-gaps',
   'corpus-cortex-sessions': '/api/corpus?view=cortex-sessions&limit=1000',
   'corpus-coverage': '/api/corpus?view=coverage',
@@ -176,11 +185,26 @@ export function formatRequestLine(route: string, project: string, range?: UsageR
   }
   if (route === 'activity-by-agent') {
     const query = new URLSearchParams()
-    if (project !== 'all projects') query.set('project', project)
-    return `/upstream/palimpsest/api/agent/activity-by-agent?${query}`
+    appendUsageFilters(query, {
+      project: project === 'all projects' ? undefined : project,
+      sources: range?.sources,
+      providers: range?.providers,
+      lanes: range?.lanes,
+      models: range?.models,
+    })
+    const qs = query.toString()
+    return qs ? `/upstream/palimpsest/api/agent/activity-by-agent?${qs}` : '/upstream/palimpsest/api/agent/activity-by-agent'
   }
   if (route === 'block-composition' && range?.from && range.to) {
-    return `/upstream/palimpsest/api/forensics?${new URLSearchParams({ view: 'block-composition', from: range.from, to: range.to })}`
+    const query = new URLSearchParams({ view: 'block-composition', from: range.from, to: range.to })
+    appendUsageFilters(query, {
+      project: project === 'all projects' ? undefined : project,
+      sources: range.sources,
+      providers: range.providers,
+      lanes: range.lanes,
+      models: range.models,
+    })
+    return `/upstream/palimpsest/api/forensics?${query}`
   }
   const operationsRoute = LIVE_OPERATIONS_ROUTES.find(candidate => candidate === route)
   if (operationsRoute) return operationsRequest(operationsRoute)

@@ -1,6 +1,12 @@
 .cortex-card { display: flex; flex-direction: column; min-width: 0; border-radius: var(--cortex-radius-panel); background: var(--cortex-panel-surface); box-shadow: var(--cortex-panel-depth); }
 .cortex-card[data-accent] { box-shadow: var(--cortex-panel-depth), inset 0 var(--cortex-stripe) 0 var(--card-accent); }
 .cortex-card[data-scroll] { min-height: 0; }
+/* A served state marks the whole card: a green glow, an amber edge that pulses, or a heavy red edge and glow. An accent line stays on top. */
+section.cortex-card[data-value-state='good'], section.cortex-card[data-value-state='ready'] { box-shadow: inset 0 var(--cortex-stripe) 0 var(--card-accent, transparent), var(--cortex-panel-depth), 0 0 14px color-mix(in srgb, var(--cortex-status-ok) 30%, transparent); }
+section.cortex-card[data-value-state='warning'] { box-shadow: inset 0 var(--cortex-stripe) 0 var(--card-accent, transparent), inset 0 0 0 var(--cortex-hairline) var(--cortex-status-warning), var(--cortex-panel-depth), 0 0 18px color-mix(in srgb, var(--cortex-status-warning) 45%, transparent); animation: cortex-card-warning 2.4s ease-in-out infinite; }
+section.cortex-card[data-value-state='critical'] { box-shadow: inset 0 0 0 var(--cortex-stripe) var(--cortex-status-critical), var(--cortex-panel-depth), 0 0 24px color-mix(in srgb, var(--cortex-status-critical) 55%, transparent); }
+@keyframes cortex-card-warning { 50% { box-shadow: inset 0 var(--cortex-stripe) 0 var(--card-accent, transparent), inset 0 0 0 var(--cortex-hairline) var(--cortex-status-warning), var(--cortex-panel-depth), 0 0 6px color-mix(in srgb, var(--cortex-status-warning) 20%, transparent); } }
+@media (prefers-reduced-motion: reduce) { section.cortex-card[data-value-state] { animation: none; } }
 .cortex-card__head { display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cortex-space-sm) var(--cortex-space-md); padding: var(--cortex-space-md) var(--cortex-space-md) var(--cortex-space-sm); }
 .cortex-card__heading { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); min-width: 0; }
 .cortex-card__title { margin: 0; color: var(--cortex-panel-ink); font: var(--cortex-weight-regular) var(--cortex-text-panel-title) / var(--cortex-leading-heading) var(--cortex-font-display); }
@@ -22,4 +28,7 @@
 
 @media (prefers-contrast: more), (forced-colors: active) {
   .cortex-card, .cortex-well, .cortex-card__head[data-treatment='elevated'] .cortex-card__title { border: var(--cortex-hairline) solid CanvasText; box-shadow: none; background: var(--cortex-void); }
+  section.cortex-card[data-value-state] { box-shadow: none; animation: none; }
+  section.cortex-card[data-value-state='warning'] { border: var(--cortex-stripe) dashed CanvasText; }
+  section.cortex-card[data-value-state='critical'] { border: var(--cortex-metric-tile-edge) solid CanvasText; }
 }

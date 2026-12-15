@@ -8,7 +8,9 @@
     {"name": "seconds and ms of now are ignored", "tz": "Etc/GMT+8", "now": "2026-03-10T20:00:59.999Z", "hour": 12, "minute": 1, "meridiem": null, "expected": "2026-03-10T20:01:00.000Z"},
     {"name": "summer time same day", "tz": "America/Los_Angeles", "now": "2026-07-15T19:00:00.000Z", "hour": 1, "minute": 15, "meridiem": "pm", "expected": "2026-07-15T20:15:00.000Z"},
     {"name": "summer time next day", "tz": "America/Los_Angeles", "now": "2026-07-15T19:00:00.000Z", "hour": 9, "minute": 0, "meridiem": "am", "expected": "2026-07-16T16:00:00.000Z"},
-    {"name": "roll across the fall-back day keeps wall clock", "tz": "America/Los_Angeles", "now": "2026-10-31T20:00:00.000Z", "hour": 12, "minute": 0, "meridiem": "pm", "expected": "2026-11-01T20:00:00.000Z"}
+    {"name": "roll across the fall-back day keeps wall clock", "tz": "America/Los_Angeles", "now": "2026-10-31T20:00:00.000Z", "hour": 12, "minute": 0, "meridiem": "pm", "expected": "2026-11-01T20:00:00.000Z"},
+    {"name": "ambiguous time is the earlier instant", "tz": "America/Los_Angeles", "now": "2026-11-01T07:00:00.000Z", "hour": 1, "minute": 30, "meridiem": "am", "expected": "2026-11-01T08:30:00.000Z"},
+    {"name": "second pass of the repeated hour rolls to next day", "tz": "America/Los_Angeles", "now": "2026-11-01T09:10:00.000Z", "hour": 1, "minute": 30, "meridiem": "am", "expected": "2026-11-02T09:30:00.000Z"}
   ],
   "elapsed": [
     {"start": 1000, "now": 4500, "expected": 3500},

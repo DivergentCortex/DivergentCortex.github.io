@@ -1,6 +1,8 @@
+import '@/core/components/Row.css'
 import '@/core/components/StatusCard.css'
 import '@/core/components/StatusCardGrid.css'
 import '@/core/components/MetricList.css'
+import '@/core/components/Popouts.css'
 import type { CSSProperties } from 'react'
 import { RecessedWell, type WellTone } from '@/core/components/RecessedWell'
 import { StatusIcon, UtilityIcon } from '@/core/components/icons/VisageIcons'
@@ -112,7 +114,7 @@ export function PerformanceBoard() {
     {summary && <section className="status-card-grid cortex-popout__fixed" aria-label="Fleet summary">
       {performanceCards.map(card => <SummaryCard key={card.label} card={card} summary={summary} />)}
     </section>}
-    {!summary && <ContentState status={summaryRead.pending || session.isPending ? 'loading' : 'unavailable'}
+    {!summary && <ContentState status={summaryRead.pending || session.isPending ? 'loading' : summaryRead.error || session.error ? 'error' : 'unavailable'}
       detail={summaryRead.error ?? session.error?.message ?? (authenticated ? 'Fleet summary unavailable.' : 'Sign in to read agent performance.')} />}
     <SectionHeader title="Leaderboard"
       meta={scoreboard && <RecessedWell tone="frost">{scoreboard.returned} of {scoreboard.available}</RecessedWell>}
@@ -123,6 +125,6 @@ export function PerformanceBoard() {
       </div>
       {scoreboard.items.map(renderRow)}
       {scoreboard.returned === 0 && <RecessedWell tone="quiet">0 rows returned</RecessedWell>}
-    </div> : authenticated && <ContentState status={scoreRead.pending ? 'loading' : 'unavailable'} detail={scoreRead.error ?? 'Leaderboard unavailable.'} />}
+    </div> : authenticated && <ContentState status={scoreRead.pending ? 'loading' : scoreRead.error ? 'error' : 'unavailable'} detail={scoreRead.error ?? 'Leaderboard unavailable.'} />}
   </div>
 }

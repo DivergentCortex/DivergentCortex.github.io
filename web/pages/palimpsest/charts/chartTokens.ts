@@ -4,11 +4,16 @@
  * (hex, or a color-mix() expression under forced-colors) into concrete sRGB, the same technique
  * core/charts/shared/chartTheme.ts uses, since ECharts' animator only accepts RGBA.
  */
+import { providerColor } from '@/core/components/ProviderName'
+
 let swatch: HTMLCanvasElement | null = null
 
 function resolve(name: string): string {
   const style = getComputedStyle(document.documentElement)
-  const value = style.getPropertyValue('--cortex-' + name).trim()
+  return paint(style.getPropertyValue('--cortex-' + name).trim())
+}
+
+function paint(value: string): string {
   if (!swatch) {
     swatch = document.createElement('canvas')
     swatch.width = swatch.height = 1
@@ -57,6 +62,18 @@ export function chartTokens(): ChartTokens {
     edge: resolve('control-edge'),
     elevated: resolve('surface-elevated'),
   }
+}
+
+/** A provider's identity colour as rgba for the canvas; a name that belongs to no provider takes the series rotation. */
+export function laneColor(tokens: ChartTokens, name: string, index: number): string {
+  const identity = providerColor(name)
+  return identity ? paintColor(identity) : paletteColor(tokens, index)
+}
+
+/** A CSS colour, `var()` token references included, as the rgba a canvas can draw. */
+export function paintColor(value: string): string {
+  const token = /^var\((--[a-z0-9-]+)(?:,\s*(.+))?\)$/i.exec(value)
+  return paint(token ? getComputedStyle(document.documentElement).getPropertyValue(token[1]).trim() || token[2] : value)
 }
 
 /** The series-1..4 and far-sodium rotation the demo's PAL cycled through, for an item list longer than 4. */

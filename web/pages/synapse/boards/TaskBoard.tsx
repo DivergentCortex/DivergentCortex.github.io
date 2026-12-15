@@ -39,7 +39,6 @@ export function TaskBoard({ initialTask, onExit, revisionDraft, onRevisionSaved 
   const registry = useProjectRegistry()
   const projects = registry.data?.projects ?? []
   const request = { ...selection, project_path: selection.project_path ?? registry.data?.active_project ?? projects[0]?.project_path ?? null }
-  const projectName = projects.find(project => project.project_path === request.project_path)?.display_name
   const { response, reason } = useTaskList(request, view === 'tasks')
   const shown = response?.items ?? []
   const selected = shown.find(task => task.task_id === selectedId) ?? (initialTask?.task_id === selectedId ? initialTask : null)
@@ -103,7 +102,6 @@ export function TaskBoard({ initialTask, onExit, revisionDraft, onRevisionSaved 
           {response === null && <RecessedWell tone="quiet">{reason ?? registry.error ?? (registry.pending ? 'Loading projects…' : 'Select a project to see tasks.')}</RecessedWell>}
           {response !== null && shown.length === 0 && <RecessedWell tone="quiet">{taskLabels.no_matches}</RecessedWell>}
           {shown.map(task => <TaskListRow key={task.task_id} task={task}
-            projectName={task.project_path === request.project_path ? projectName : undefined}
             selected={ticked.has(task.task_id)} onToggle={() => toggle(task.task_id)} onOpen={() => setSelectedId(task.task_id)} />)}
         </div>
       </div>

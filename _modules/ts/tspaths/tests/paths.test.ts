@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-import { directoryExists, ensureDirectory, fileExists, getModuleRoot, getProjectRoot, getScriptRoot, isAbsolutePath, normalizeRelativeName, joinPath, joinPathList, leafName, normalizePath, resolvePath } from "../paths.js";
+import { directoryExists, ensureDirectory, fileExists, getModuleRoot, getScriptRoot, normalizeRelativeName, joinPath, joinPathList, leafName, normalizePath, resolvePath } from "../paths.js";
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "tspaths-fixture-"));
 process.on("exit", () => fs.rmSync(tmpDir, { recursive: true, force: true }));
@@ -114,11 +114,7 @@ if (joinPathList([resolved, filePath]) !== `${resolved}${path.delimiter}${filePa
 }
 expectThrows(() => joinPathList([`a${path.delimiter}b`]), RangeError, "joinPathList entry holding the delimiter");
 
-// isAbsolutePath and normalizeRelativeName.
-if (!isAbsolutePath(resolved) || !isAbsolutePath(`${resolved}${path.sep}`) || isAbsolutePath("relative/dir")) {
-  throw new Error("isAbsolutePath gave the wrong answer");
-}
-expectThrows(() => isAbsolutePath(" "), TypeError, "isAbsolutePath blank");
+// normalizeRelativeName.
 for (const [input, expected] of [
   ["a.json", "a.json"], ["./sub//b.json", "sub/b.json"], [".\\sub\\b.json", "sub/b.json"],
   ["sub/./c d.json", "sub/c d.json"], ["a/b/", "a/b"],
@@ -134,85 +130,5 @@ for (const bad of ["", "  ", "a\0b", 5, null, undefined]) {
   expectThrows(() => normalizeRelativeName(bad as string), TypeError, `normalizeRelativeName(${JSON.stringify(bad)})`);
 }
 
-// getProjectRoot mirrors sh/shpaths/tests/test_paths.sh. The cases run with the package
-// directory as the working directory, which holds package.json.
-function failureMessage(run: () => unknown): string {
-  try {
-    run();
-  } catch (error) {
-    return error instanceof Error && error.constructor === Error ? error.message : `wrong error type: ${String(error)}`;
-  }
-  return "";
-}
-
-function expectRoot(actual: string, expected: string, label: string): void {
-  if (actual !== expected) {
-    throw new Error(`${label} gave ${actual}, expected ${expected}`);
-  }
-}
-
-const familyRoot = normalizePath(process.cwd());
-const projectScratch = fs.mkdtempSync(path.join(os.tmpdir(), "tspaths-root-"));
-try {
-  expectRoot(getProjectRoot(__dirname), familyRoot, "getProjectRoot(test directory)");
-  expectRoot(getProjectRoot(familyRoot), familyRoot, "getProjectRoot(package directory)");
-  expectRoot(getProjectRoot(path.join(familyRoot, "package.json")), familyRoot, "getProjectRoot(file start)");
-  expectRoot(getProjectRoot(), familyRoot, "getProjectRoot() from the running script");
-
-  const markers = ["_modules", "package.json", "pyproject.toml", ".git", path.join("docs", "CHANGELOG.md"), "CHANGELOG.md"];
-  markers.forEach((marker, index) => {
-    const root = path.join(projectScratch, `marker${index}`);
-    const deep = path.join(root, "subdir", "deep");
-    fs.mkdirSync(deep, { recursive: true });
-    fs.mkdirSync(path.dirname(path.join(root, marker)), { recursive: true });
-    if (marker === ".git") {
-      fs.mkdirSync(path.join(root, marker));
-    } else {
-      fs.writeFileSync(path.join(root, marker), "fixture", "utf8");
-    }
-    expectRoot(getProjectRoot(deep), root, `getProjectRoot() marked by ${marker}`);
-    expectRoot(getProjectRoot(root), root, `getProjectRoot() starting at the ${marker} root`);
-    expectRoot(getProjectRoot(path.join(deep, "missing.txt")), root, `getProjectRoot() from a missing path below ${marker}`);
-  });
-
-  const marked = path.join(projectScratch, "marker1");
-  expectRoot(getProjectRoot(path.relative(process.cwd(), path.join(marked, "subdir", "deep"))), marked, "getProjectRoot(relative start)");
-
-  const nested = path.join(marked, "packages", "subpkg");
-  fs.mkdirSync(nested, { recursive: true });
-  fs.writeFileSync(path.join(nested, "package.json"), "fixture", "utf8");
-  expectRoot(getProjectRoot(nested), nested, "getProjectRoot() prefers the nearest enclosing root");
-
-  const isolated = path.join(projectScratch, "isolated", "empty");
-  fs.mkdirSync(isolated, { recursive: true });
-  const unmarked = failureMessage(() => getProjectRoot(isolated));
-  if (!unmarked.includes("No project markers") || !unmarked.includes("provide an explicit path") || !unmarked.includes(isolated)) {
-    throw new Error(`getProjectRoot() on an unmarked directory gave: ${unmarked || "no error"}`);
-  }
-
-  for (const invalid of ["", "   ", "\t\n", null]) {
-    if (!failureMessage(() => getProjectRoot(invalid)).includes("Supply a valid, non-empty filesystem path.")) {
-      throw new Error(`getProjectRoot(${JSON.stringify(invalid)}) did not throw an Error with recovery guidance`);
-    }
-  }
-
-  if (path.sep === "/") {
-    const linked = path.join(projectScratch, "linked", "inner");
-    fs.mkdirSync(linked, { recursive: true });
-    fs.symlinkSync(path.join(projectScratch, "isolated"), path.join(path.dirname(linked), "_modules"));
-    expectRoot(getProjectRoot(linked), path.dirname(linked), "getProjectRoot() counts a symlink to an existing target");
-
-    const dangling = path.join(projectScratch, "dangling", "inner");
-    fs.mkdirSync(dangling, { recursive: true });
-    fs.symlinkSync(path.join(projectScratch, "absent-target"), path.join(dangling, "package.json"));
-    if (!failureMessage(() => getProjectRoot(dangling)).includes("No project markers")) {
-      throw new Error("getProjectRoot() counted a dangling symlink marker");
-    }
-    fs.writeFileSync(path.join(projectScratch, "dangling", "pyproject.toml"), "fixture", "utf8");
-    expectRoot(getProjectRoot(dangling), path.join(projectScratch, "dangling"), "getProjectRoot() skips a dangling symlink for the real parent marker");
-  }
-} finally {
-  fs.rmSync(projectScratch, { recursive: true, force: true });
-}
-
+// Project roots, real paths and containment run from path_cases.json in shared_cases.test.mjs.
 console.log("ts/tspaths smoke test passed");

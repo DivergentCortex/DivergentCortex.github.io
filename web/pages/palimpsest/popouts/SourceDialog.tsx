@@ -5,6 +5,7 @@ import { SourceDialog as SharedSourceDialog, type SourceField, type SourceValue 
 import { formatRequestLine } from '../data/liveRequests'
 import { NOT_REPORTED } from '../format/format'
 import type { CaptureEnvelope } from '../data/types'
+import type { UsageRange } from '../data/usageRequests'
 
 interface ShowcaseCardHelp {
   title?: string
@@ -29,7 +30,7 @@ interface SourceDialogProps {
   sourceId: string | null
   match?: { field: string; value: string } | null
   project: string
-  range?: { from: string; to: string }
+  range?: UsageRange
   apiData: Record<string, unknown>
   pendingRoutes?: Readonly<Record<string, boolean>>
   onClose: () => void

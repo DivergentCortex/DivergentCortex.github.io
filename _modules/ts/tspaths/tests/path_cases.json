@@ -1,0 +1,89 @@
+{
+  "normalize": [
+    {"value": "alpha//beta\\gamma", "expected": "alpha/beta/gamma"},
+    {"value": "a/b/", "expected": "a/b"},
+    {"value": "./", "expected": "."},
+    {"value": " a/b ", "expected": " a/b "},
+    {"value": "a/./b/../c", "expected": "a/c"},
+    {"value": "../a", "expected": "../a"},
+    {"value": "/..", "expected": "/"},
+    {"value": "/", "expected": "/"},
+    {"value": "//a/", "expected": "//a"},
+    {"value": "///a", "expected": "/a"},
+    {"value": "a/..", "expected": "."}
+  ],
+  "blank_invalid": [null, "", "   "],
+  "join": [
+    {"parts": ["a", "b"], "expected": "a/b"},
+    {"parts": ["a/", "b/"], "expected": "a/b"},
+    {"parts": ["a", "..", ".."], "expected": ".."},
+    {"parts": ["a", " b "], "expected": "a/ b "},
+    {"parts": ["/a", "b\\c"], "expected": "/a/b/c"}
+  ],
+  "join_absolute": [
+    {"parts": ["/a", "/b"], "expected": "/b"},
+    {"parts": ["a", "\\b", "c"], "expected": "/b/c"}
+  ],
+  "resolve": [
+    {"parts": ["/x", "y/"], "expected": "/x/y"},
+    {"parts": ["/x", "/y"], "expected": "/y"},
+    {"parts": ["/x", "..", ".."], "expected": "/"},
+    {"parts": ["/x", " y "], "expected": "/x/ y "}
+  ],
+  "relative_name": [
+    {"value": "./sub//b.json", "expected": "sub/b.json"},
+    {"value": "sub\\b.json", "expected": "sub/b.json"},
+    {"value": "a b/ c ", "expected": "a b/ c "},
+    {"value": "a/./b/", "expected": "a/b"}
+  ],
+  "relative_name_type_invalid": [null, 5, "", "   ", "a\u0000b"],
+  "relative_name_range_invalid": ["/x", "\\x", "C:x", "a/../b", "..", ".", "./"],
+  "project_relative": [
+    {"target": "/repo/src/missing.py", "root": "/repo", "expected": "src/missing.py"},
+    {"target": "/repo//src/./missing.py", "root": "/repo/", "expected": "src/missing.py"},
+    {"target": "/repo/src/../missing.py", "root": "/repo/.", "expected": "missing.py"},
+    {"target": "/repo", "root": "/repo", "expected": null},
+    {"target": "/repo-sibling/file.py", "root": "/repo", "expected": null},
+    {"target": "/repo/../other/file.py", "root": "/repo", "expected": null},
+    {"target": "/", "root": "/repo", "expected": null},
+    {"target": "src/file.py", "root": "/repo", "expected": null},
+    {"target": "/repo/file.py", "root": "", "expected": null},
+    {"target": "/repo/ file.py ", "root": "/repo", "expected": " file.py "},
+    {"target": "/repo/a\\b", "root": "/repo", "expected": "a\\b"},
+    {"target": "/repo/file.py", "root": "/", "expected": "repo/file.py"}
+  ],
+  "tree": {
+    "dirs": ["outer/docs", "outer/component/docs", "outer/component/deep", "outer/nested/_modules", "outer/nested/docs", "plain/inner", "repo/docs"],
+    "files": ["outer/docs/README.md", "outer/component/README.md", "outer/component/CHANGELOG.md", "outer/component/deep/file.txt", "repo/docs/a.md", "outside/secret.md"],
+    "links": {
+      "outer/_modules": "../absent-modules",
+      "outer/component/link.md": "../docs/README.md",
+      "repo/docs/file-link.md": "../../outside/secret.md",
+      "repo/dir-link": "../outside",
+      "repo-link": "repo",
+      "loop": "loop"
+    }
+  },
+  "project_root": [
+    {"start": "outer/component/deep/file.txt", "expected": "outer", "indicators": ["_modules", "docs"]},
+    {"start": "outer/nested", "expected": "outer/nested", "indicators": ["_modules", "docs"]},
+    {"start": "outer/component/missing.txt", "expected": "outer", "indicators": ["_modules", "docs"]}
+  ],
+  "real_path": [
+    {"parts": ["repo-link", "docs/a.md"], "expected": "repo/docs/a.md"},
+    {"parts": ["repo-link", "docs/missing.md"], "expected": "repo/docs/missing.md"},
+    {"parts": ["repo/dir-link/.."], "expected": ""},
+    {"parts": ["loop"], "expected": "loop"},
+    {"parts": ["repo/", "docs/"], "expected": "repo/docs"}
+  ],
+  "contained_real_path": [
+    {"root": "repo", "relative": "docs/a.md", "expected": "repo/docs/a.md"},
+    {"root": "repo-link", "relative": "docs/a.md", "expected": "repo/docs/a.md"},
+    {"root": "repo", "relative": "docs/missing.md", "expected": "repo/docs/missing.md"},
+    {"root": "repo", "relative": ".", "expected": "repo"},
+    {"root": "repo", "relative": "docs/file-link.md", "expected": null},
+    {"root": "repo", "relative": "dir-link/secret.md", "expected": null},
+    {"root": "repo", "relative": "../outside/secret.md", "expected": null},
+    {"root": "repo", "relative": "/etc/hosts", "expected": null}
+  ]
+}

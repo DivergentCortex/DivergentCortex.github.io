@@ -12,12 +12,15 @@ const STATE_ICONS: Record<ValueState, StatusKey> = {
   missing: 'offline',
 }
 
-/** A served state as one animated icon, the same size as the card's header buttons; the state's own word is its tooltip and label. */
-export function StateMark({ state, label }: { state?: ValueState | null; label: string }) {
+/** A served state as one animated icon, the same size as the card's header buttons; the state's own word is its tooltip and label.
+ * Without a label the word is already written beside it, so the icon is decoration only. */
+export function StateMark({ state, label }: { state?: ValueState | null; label?: string }) {
+  const icon = <StatusIcon status={STATE_ICONS[state ?? 'info']} size={20} decorative />
+  if (!label) return <span className="cortex-state-mark" aria-hidden="true" data-value-state={state ?? undefined}>{icon}</span>
   return (
     <Tooltip text={label}>
       <span className="cortex-state-mark" role="img" aria-label={label} data-value-state={state ?? undefined} tabIndex={0}>
-        <StatusIcon status={STATE_ICONS[state ?? 'info']} size={20} />
+        {icon}
       </span>
     </Tooltip>
   )

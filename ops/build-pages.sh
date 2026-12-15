@@ -16,10 +16,16 @@ foundation/frontend/node_modules/.bin/vite build \
 node ops/install-showcase-entrypoints.mjs "$output/showcase/index.html" "$output"
 rm "$output/showcase/index.html"
 
-for area in synapse palimpsest myelindrite telemetry; do
-  fixtures="web/pages/$area/config/data/post_api"
-  while IFS= read -r -d '' file; do install -D -m 0644 "$file" "$output/$file"; done \
-    < <(find "$fixtures" -maxdepth 1 -type f -name '*.json' -print0)
+for area in synapse palimpsest myelindrite telemetry axon; do
+  fixtures="$(jq -r --arg area "$area" '.pages[$area].post_api' config/paths.json)"
+  fixtures="${fixtures%/}"
+  if jq -e --arg area "$area" '.pages[$area].served' config/paths.json >/dev/null; then
+    while IFS= read -r name; do install -D -m 0644 "$fixtures/$name" "$output/$fixtures/$name"; done \
+      < <(jq -r --arg area "$area" '.pages[$area].served[]' config/paths.json)
+  else
+    while IFS= read -r -d '' file; do install -D -m 0644 "$file" "$output/$file"; done \
+      < <(find "$fixtures" -maxdepth 1 -type f -name '*.json' -print0)
+  fi
 done
 for asset in \
   web/pages/synapse/config/showcase-models.json \

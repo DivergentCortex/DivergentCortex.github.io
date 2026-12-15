@@ -101,6 +101,9 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
   )
   const failureEnvelope = apiData['ingest-failures-summary'] as CaptureEnvelope<IngestFailureSummaryRow> | undefined
   const failureRows = useMemo(() => envelopeRows(failureEnvelope), [failureEnvelope])
+  const sweepPreviewEnvelope = apiData['sweeps-summary-preview'] as CaptureEnvelope<SweepSummaryRow> | undefined
+  const commandPreviewEnvelope = apiData['engine-commands-preview'] as CaptureEnvelope<EngineCommandRow> | undefined
+  const failurePreviewEnvelope = apiData['ingest-failures-summary-preview'] as CaptureEnvelope<IngestFailureSummaryRow> | undefined
   const bindingEnvelope = apiData['audit-session-agent-binding'] as CaptureEnvelope<AuditBindingRow> | undefined
   const bindingTotalsEnvelope = apiData['audit-session-agent-binding-totals'] as CaptureEnvelope<AuditBindingTotalsRow> | undefined
   const titleEnvelope = apiData['audit-title-coverage'] as CaptureEnvelope<AuditTitleCoverageRow> | undefined
@@ -119,8 +122,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       title: 'Collectors',
       units: 'collectors',
       range: 'latest status',
-      help: 'Served rows from api.collector_status (/upstream/palimpsest/api/operations?view=collector-status).',
-      harness: '+ ledger-table',
+      help: 'Each collector, its current state, how fresh its data is and how many runs have failed in a row.',
       returned: collectorEnvelope?.returned ?? null,
       available: collectorEnvelope?.available ?? null,
       complete: collectorEnvelope?.complete ?? null,
@@ -137,10 +139,10 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: r.collector_state === 'failing' ? `inset 2px 0 0 ${T.crit}` : 'none',
         cells: [
-          { t: r.collector, provider: r.collector, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
+          { t: formatLabel(r.collector), provider: r.collector, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
           { t: formatLabel(r.kind), color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.collector_state ?? NOT_REPORTED, color: r.collector_state === 'ok' ? T.ok : T.warn, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.freshness ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
+          { t: formatLabel(r.collector_state), color: r.collector_state === 'ok' ? T.ok : T.warn, align: 'left', bg: 'transparent', pad: '0' },
+          { t: formatLabel(r.freshness), color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.since_capture_seconds != null ? formatAge(r.since_capture_seconds) : NOT_REPORTED, color: T.text, align: 'right', bg: 'transparent', pad: '0' },
           { t: formatCount(r.consecutive_failures), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
         ],
@@ -153,26 +155,25 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       title: 'Sweeps',
       units: 'sources',
       range: envelopeRange(sweepSummaryEnvelope, 'last 24 hours'),
-      help: 'Served rows from api.sweeps_summary (/upstream/palimpsest/api/operations?view=sweeps-summary), one row per source and sweep kind, counted over the last 24 hours.',
-      harness: '+ ledger-table',
+      help: 'One row per source and sweep type, counted over the last 24 hours.',
       returned: sweepSummaryEnvelope?.returned ?? null,
       available: sweepSummaryEnvelope?.available ?? null,
       complete: sweepSummaryEnvelope?.complete ?? null,
       grid: 'minmax(120px,1.2fr) 80px 95px 80px 80px 80px 80px',
       cols: [
         { label: 'source', align: 'left' },
-        { label: 'kind', align: 'left' },
-        { label: 'last_sweep_state', align: 'left' },
-        { label: 'sweeps_24h', align: 'right' },
-        { label: 'failed_24h', align: 'right' },
-        { label: 'stalled_now', align: 'right' },
-        { label: 'rows_inserted_24h', align: 'right' },
+        { label: 'type', align: 'left' },
+        { label: 'last sweep', align: 'left' },
+        { label: 'sweeps (24h)', align: 'right' },
+        { label: 'failed (24h)', align: 'right' },
+        { label: 'stalled now', align: 'right' },
+        { label: 'rows added (24h)', align: 'right' },
       ],
       rows: sweepSummaryRows.map((r, idx) => ({
         bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: r.last_sweep_state === 'failed' ? `inset 2px 0 0 ${T.crit}` : 'none',
         cells: [
-          { t: r.source ?? NOT_REPORTED, provider: r.source, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
+          { t: formatLabel(r.source), provider: r.source, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
           { t: formatLabel(r.kind), color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.last_sweep_state ?? NOT_REPORTED, color: r.last_sweep_state === 'completed' ? T.ok : T.warn, align: 'left', bg: 'transparent', pad: '0' },
           { t: formatCount(r.sweeps_24h), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
@@ -191,19 +192,18 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       range: commandEnvelope?.returned != null && commandEnvelope?.available != null
         ? `${formatCount(commandEnvelope.returned)} of ${formatCount(commandEnvelope.available)}${commandEnvelope.complete === false ? ' · incomplete' : ''}`
         : 'recent',
-      help: 'Served rows from api.engine_commands (/upstream/palimpsest/api/operations?view=engine-commands).',
-      harness: '+ ledger-table',
+      help: 'Recent commands sent to the collection engine and how each one ended.',
       returned: commandEnvelope?.returned ?? null,
       available: commandEnvelope?.available ?? null,
       complete: commandEnvelope?.complete ?? null,
       grid: '70px minmax(110px,1fr) minmax(110px,1fr) 90px minmax(140px,1.2fr) minmax(140px,1.2fr) 80px',
       cols: [
-        { label: 'command_id', align: 'right' },
+        { label: 'id', align: 'right' },
         { label: 'command', align: 'left' },
         { label: 'source', align: 'left' },
         { label: 'state', align: 'left' },
-        { label: 'requested_at', align: 'left' },
-        { label: 'finished_at', align: 'left' },
+        { label: 'requested', align: 'left' },
+        { label: 'finished', align: 'left' },
         { label: 'rows', align: 'right' },
       ],
       rows: commandRows.map((r, idx) => ({
@@ -212,7 +212,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         cells: [
           { t: r.command_id != null ? String(r.command_id) : NOT_REPORTED, color: T.steelBright, align: 'right', bg: 'transparent', pad: '0' },
           { t: r.command ?? NOT_REPORTED, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.source ?? NOT_REPORTED, provider: r.source, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
+          { t: formatLabel(r.source), provider: r.source, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.command_state ?? NOT_REPORTED, color: r.command_state === 'completed' ? T.ok : T.warn, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.requested_at ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.finished_at ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
@@ -227,27 +227,26 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       title: 'Ingest failures',
       units: 'reasons',
       range: envelopeRange(failureEnvelope, 'by source and reason'),
-      help: 'Served rows from api.ingest_failures_summary (/upstream/palimpsest/api/operations?view=ingest-failures-summary), one row per source and failure reason, with file paths removed from the reason.',
-      harness: '+ ledger-table',
+      help: 'One row per source and failure reason. File paths are removed from the reason.',
       returned: failureEnvelope?.returned ?? null,
       available: failureEnvelope?.available ?? null,
       complete: failureEnvelope?.complete ?? null,
       grid: '95px 90px 80px 80px 80px minmax(140px,1fr) minmax(200px,2fr)',
       cols: [
         { label: 'source', align: 'left' },
-        { label: 'reason_kind', align: 'left' },
-        { label: 'failures_total', align: 'right' },
-        { label: 'failures_24h', align: 'right' },
-        { label: 'files_affected', align: 'right' },
-        { label: 'last_failed_at', align: 'left' },
-        { label: 'reason_pattern', align: 'left' },
+        { label: 'reason type', align: 'left' },
+        { label: 'all failures', align: 'right' },
+        { label: 'failures (24h)', align: 'right' },
+        { label: 'files affected', align: 'right' },
+        { label: 'last failed', align: 'left' },
+        { label: 'reason', align: 'left' },
       ],
       rows: failureRows.map((r, idx) => ({
         bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: `inset 2px 0 0 ${valueStateInk[servedValueState(r.failures_24h_value_state) ?? 'missing']}`,
         cells: [
-          { t: r.source ?? NOT_REPORTED, provider: r.source, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.reason_kind ?? NOT_REPORTED, color: valueStateInk[servedValueState(r.failures_24h_value_state) ?? 'missing'], align: 'left', bg: 'transparent', pad: '0' },
+          { t: formatLabel(r.source), provider: r.source, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
+          { t: formatLabel(r.reason_kind), color: valueStateInk[servedValueState(r.failures_24h_value_state) ?? 'missing'], align: 'left', bg: 'transparent', pad: '0' },
           { t: formatCount(r.failures_total), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
           { t: formatCount(r.failures_24h), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
           { t: formatCount(r.files_affected), color: T.steelBright, align: 'right', bg: 'transparent', pad: '0' },
@@ -263,15 +262,15 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         title: 'Collectors',
         range: collectorEnvelope?.returned != null ? `${formatCount(collectorEnvelope.returned)} collectors` : NOT_REPORTED,
         value: collectorEnvelope?.available != null ? formatCount(collectorEnvelope.available) : NOT_REPORTED,
-        note: collectorRows[0] ? `latest ${collectorRows[0].collector} · ${collectorRows[0].collector_state ?? NOT_REPORTED}` : NOT_REPORTED,
+        note: collectorRows[0] ? `latest ${formatLabel(collectorRows[0].collector)} · ${formatLabel(collectorRows[0].collector_state)}` : NOT_REPORTED,
         help: collectorSpec.help,
         hasMini: false,
         hasNums: collectorRows.length > 0,
         numsTotal: collectorEnvelope?.available ?? null,
-        nums: collectorRows.slice(0, 4).map((r, idx) => ({
-          label: `${r.collector} (${formatLabel(r.kind)})`,
+        nums: collectorRows.map((r, idx) => ({
+          label: `${formatLabel(r.collector)} (${formatLabel(r.kind)})`,
           provider: r.collector,
-          value: `${r.collector_state ?? NOT_REPORTED} · ${r.freshness ?? NOT_REPORTED}`,
+          value: `${formatLabel(r.collector_state)} · ${formatLabel(r.freshness)}`,
           color: r.collector_state === 'ok' ? T.ok : T.warn,
           stripe: PAL[idx % PAL.length],
         })),
@@ -287,12 +286,12 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         note: 'source and kind rows · last 24 hours',
         help: sweepsSpec.help,
         hasMini: false,
-        hasNums: sweepSummaryRows.length > 0,
-        numsTotal: sweepSummaryEnvelope?.available ?? null,
-        nums: sweepSummaryRows.slice(0, 4).map((r, idx) => ({
-          label: `${r.source ?? NOT_REPORTED} · ${formatLabel(r.kind)}`,
+        hasNums: envelopeRows(sweepPreviewEnvelope).length > 0,
+        numsTotal: sweepPreviewEnvelope?.available ?? null,
+        nums: envelopeRows(sweepPreviewEnvelope).map((r, idx) => ({
+          label: `${formatLabel(r.source)} · ${formatLabel(r.kind)}`,
           provider: r.source,
-          value: `${r.last_sweep_state ?? NOT_REPORTED} · ${formatCount(r.sweeps_24h)} sweeps 24h`,
+          value: `${formatLabel(r.last_sweep_state)} · ${formatCount(r.sweeps_24h)} sweeps 24h`,
           color: r.last_sweep_state === 'completed' ? T.ok : T.warn,
           stripe: PAL[idx % PAL.length],
         })),
@@ -308,10 +307,10 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         note: commandRows[0] ? `latest ${commandRows[0].command ?? NOT_REPORTED} · ${commandRows[0].command_state ?? NOT_REPORTED}` : 'no queued commands',
         help: commandsSpec.help,
         hasMini: false,
-        hasNums: commandRows.length > 0,
-        numsTotal: commandEnvelope?.available ?? null,
-        nums: commandRows.slice(0, 4).map((r, idx) => ({
-          label: `#${r.command_id ?? NOT_REPORTED} ${r.command ?? NOT_REPORTED} · ${r.source ?? NOT_REPORTED}`,
+        hasNums: envelopeRows(commandPreviewEnvelope).length > 0,
+        numsTotal: commandPreviewEnvelope?.available ?? null,
+        nums: envelopeRows(commandPreviewEnvelope).map((r, idx) => ({
+          label: `#${r.command_id ?? NOT_REPORTED} ${formatLabel(r.command)} · ${formatLabel(r.source)}`,
           provider: r.source,
           value: `${r.command_state ?? NOT_REPORTED} · finished ${r.finished_at ?? NOT_REPORTED}`,
           color: r.command_state === 'completed' ? T.ok : T.warn,
@@ -329,10 +328,10 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         note: failureEnvelope ? 'source and reason rows' : 'failure summary unavailable',
         help: failuresSpec.help,
         hasMini: false,
-        hasNums: failureRows.length > 0,
-        numsTotal: failureEnvelope?.available ?? null,
-        nums: failureRows.slice(0, 4).map((r) => ({
-          label: `${r.source ?? NOT_REPORTED} · ${r.reason_kind ?? NOT_REPORTED}`,
+        hasNums: envelopeRows(failurePreviewEnvelope).length > 0,
+        numsTotal: failurePreviewEnvelope?.available ?? null,
+        nums: envelopeRows(failurePreviewEnvelope).map((r) => ({
+          label: `${formatLabel(r.source)} · ${formatLabel(r.reason_kind)}`,
           provider: r.source,
           value: `last ${formatAge(r.last_failed_age_seconds)} · ${formatCount(r.failures_24h)} in 24h · ${formatCount(r.failures_total)} total`,
           color: valueStateInk[servedValueState(r.failures_24h_value_state) ?? 'missing'],
@@ -343,7 +342,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         onOpen: () => onOpenModal(failuresSpec),
       },
     ]
-  }, [collectorRows, collectorEnvelope, sweepSummaryRows, sweepSummaryEnvelope, commandRows, commandEnvelope, failureRows, failureEnvelope, onOpenSource, onOpenModal])
+  }, [collectorRows, collectorEnvelope, sweepSummaryRows, sweepSummaryEnvelope, sweepPreviewEnvelope, commandRows, commandEnvelope, commandPreviewEnvelope, failureRows, failureEnvelope, failurePreviewEnvelope, onOpenSource, onOpenModal])
 
   const auditCards = useMemo<AuditCard[]>(() => {
     const bindingRows = envelopeRows(bindingEnvelope)
@@ -359,18 +358,17 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       title: 'Session-to-agent binding',
       units: 'sessions',
       range: envelopeRange(bindingEnvelope, NOT_REPORTED),
-      help: 'Served rows from api.audit_session_agent_binding (/upstream/palimpsest/api/operations?view=audit-session-agent-binding), one row per provider, binding state and binding method.',
-      harness: '+ ledger-table',
+      help: 'How many sessions are linked to an agent, by provider, link state and link method.',
       returned: bindingEnvelope?.returned ?? null,
       available: bindingEnvelope?.available ?? null,
       complete: bindingEnvelope?.complete ?? null,
       grid: '90px 100px minmax(160px,1.6fr) 80px 90px',
       cols: [
         { label: 'provider', align: 'left' },
-        { label: 'binding_state', align: 'left' },
-        { label: 'binding_method', align: 'left' },
+        { label: 'link state', align: 'left' },
+        { label: 'link method', align: 'left' },
         { label: 'sessions', align: 'right' },
-        { label: 'sessions_with_disagreement', align: 'right' },
+        { label: 'sessions that disagree', align: 'right' },
       ],
       rows: bindingRows.map((r, idx) => ({
         bg: idx % 2 ? 'transparent' : ROW_STRIPE,
@@ -391,25 +389,24 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       title: 'Title coverage',
       units: 'conversations',
       range: envelopeRange(titleEnvelope, NOT_REPORTED),
-      help: 'Served rows from api.audit_title_coverage (/upstream/palimpsest/api/operations?view=audit-title-coverage), one row per corpus source.',
-      harness: '+ ledger-table',
+      help: 'How many conversations have titles, for each source.',
       returned: titleEnvelope?.returned ?? null,
       available: titleEnvelope?.available ?? null,
       complete: titleEnvelope?.complete ?? null,
       grid: 'minmax(120px,1.2fr) 110px 90px 90px 90px 80px',
       cols: [
         { label: 'source', align: 'left' },
-        { label: 'source_supplies_titles', align: 'left' },
+        { label: 'supplies titles', align: 'left' },
         { label: 'conversations', align: 'right' },
-        { label: 'titled_conversations', align: 'right' },
-        { label: 'untitled_conversations', align: 'right' },
-        { label: 'titled_share', align: 'right' },
+        { label: 'titled', align: 'right' },
+        { label: 'untitled', align: 'right' },
+        { label: 'titled share', align: 'right' },
       ],
       rows: titleRows.map((r, idx) => ({
         bg: idx % 2 ? 'transparent' : ROW_STRIPE,
         stripe: r.source_supplies_titles === false ? `inset 2px 0 0 ${T.warn}` : 'none',
         cells: [
-          { ...left(r.source), provider: r.source ?? undefined },
+          { ...left(formatLabel(r.source)), provider: r.source ?? undefined },
           left(servedFlag(r.source_supplies_titles, 'supplies titles', 'no titles'), r.source_supplies_titles ? T.ok : T.warn),
           right(r.conversations),
           right(r.titled_conversations),
@@ -425,17 +422,16 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       title: 'Subagent metadata',
       units: 'sessions',
       range: subagent?.newest_sampled_at ? `sampled ${subagent.newest_sampled_at}` : NOT_REPORTED,
-      help: 'Served row from api.audit_subagent_metadata (/upstream/palimpsest/api/operations?view=audit-subagent-metadata).',
-      harness: 'row-detail-drill',
+      help: 'Subagent sessions and how many of them have a name.',
       fields: [
-        { label: 'cohort_sessions', value: formatCount(subagent?.cohort_sessions), color: 'var(--cortex-text-primary)' },
-        { label: 'subagent_sessions', value: formatCount(subagent?.subagent_sessions), color: 'var(--cortex-text-primary)' },
-        { label: 'named_subagent_sessions', value: formatCount(subagent?.named_subagent_sessions), color: 'var(--cortex-text-primary)' },
-        { label: 'unnamed_subagent_sessions', value: formatCount(subagent?.unnamed_subagent_sessions), color: 'var(--cortex-text-primary)' },
-        { label: 'excluded_non_subagent_sessions', value: formatCount(subagent?.excluded_non_subagent_sessions), color: 'var(--cortex-text-primary)' },
-        { label: 'unclassified_sessions', value: formatCount(subagent?.unclassified_sessions), color: 'var(--cortex-text-primary)' },
-        { label: 'is_classification_complete', value: servedFlag(subagent?.is_classification_complete, 'yes', 'no'), color: 'var(--cortex-text-primary)' },
-        { label: 'uncovered_subagent_sessions', value: formatCount(subagent?.uncovered_subagent_sessions), color: 'var(--cortex-text-primary)' },
+        { label: 'Sessions checked', value: formatCount(subagent?.cohort_sessions), color: 'var(--cortex-text-primary)' },
+        { label: 'Subagent sessions', value: formatCount(subagent?.subagent_sessions), color: 'var(--cortex-text-primary)' },
+        { label: 'Named', value: formatCount(subagent?.named_subagent_sessions), color: 'var(--cortex-text-primary)' },
+        { label: 'Unnamed', value: formatCount(subagent?.unnamed_subagent_sessions), color: 'var(--cortex-text-primary)' },
+        { label: 'Not subagents', value: formatCount(subagent?.excluded_non_subagent_sessions), color: 'var(--cortex-text-primary)' },
+        { label: 'Not classified', value: formatCount(subagent?.unclassified_sessions), color: 'var(--cortex-text-primary)' },
+        { label: 'Classification complete', value: servedFlag(subagent?.is_classification_complete, 'yes', 'no'), color: 'var(--cortex-text-primary)' },
+        { label: 'Subagents not covered', value: formatCount(subagent?.uncovered_subagent_sessions), color: 'var(--cortex-text-primary)' },
       ],
       action: {
         label: 'Backfill subagent names',
@@ -451,8 +447,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       title: 'Index freshness · issue queue',
       units: 'conversations',
       range: NOT_REPORTED,
-      help: 'Palimpsest does not serve this audit view.',
-      harness: '+ ledger-table',
+      help: 'This check is not available yet.',
       fields: [{ label: 'Index freshness', value: NOT_REPORTED, color: T.steelBright }],
       action: {
         label: 'Reindex older sessions',
@@ -491,9 +486,9 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
           grid: 'minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr)',
           rows: titleRows.filter(r => r.lifecycle_state !== 'legacy').map(r => ({
             cells: [
-              { t: r.source ?? NOT_REPORTED, provider: r.source, align: 'left' as const, bg: 'transparent', pad: '0' },
+              { t: formatLabel(r.source), provider: r.source, align: 'left' as const, bg: 'transparent', pad: '0' },
               r.source_supplies_titles === false
-                ? { t: 'titles not served', color: T.steel, align: 'right' as const, bg: 'transparent', pad: '0', tip: 'source_supplies_titles is false: this source does not serve titles, so no untitled count exists.' }
+                ? { t: 'titles not served', color: T.steel, align: 'right' as const, bg: 'transparent', pad: '0', tip: 'This source does not supply titles, so there is no untitled count.' }
                 : { t: formatCount(r.untitled_conversations), color: T.text, align: 'right' as const, bg: 'transparent', pad: '0' },
               { t: formatCount(r.conversations), color: T.steelBright, align: 'right' as const, bg: 'transparent', pad: '0' },
             ],
@@ -532,9 +527,9 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
   const counts = [
     {
       id: 'count_conversations',
-      label: 'open generations',
+      label: 'tracked files',
       value: health?.open_generations != null ? formatCount(health.open_generations) : NOT_REPORTED,
-      note: health?.database ?? NOT_REPORTED,
+      note: 'files being followed now',
     },
     {
       id: 'count_message_blocks',
@@ -544,7 +539,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
     },
     {
       id: 'count_usage_events',
-      label: 'adapters',
+      label: 'sources',
       value: adapterEnvelope?.available != null ? formatCount(adapterEnvelope.available) : NOT_REPORTED,
       note: adapterEngine?.engine_state ? `engine ${adapterEngine.engine_state}` : NOT_REPORTED,
     },
@@ -557,18 +552,17 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
   ]
 
   const adapterLine = adapterEnvelope && !adapterEnvelope.error
-    ? `${adapterEnvelope.returned ?? NOT_REPORTED} adapters · engine ${adapterEngine?.engine_state ?? NOT_REPORTED} · run ${adapterEngine?.engine_run_id ?? NOT_REPORTED}`
-    : 'adapter data not reported'
+    ? `${adapterEnvelope.returned ?? NOT_REPORTED} sources · engine ${adapterEngine?.engine_state ?? NOT_REPORTED} · run ${adapterEngine?.engine_run_id ?? NOT_REPORTED}`
+    : 'source data not reported'
 
   const openAdapterDetail = (r: AdapterStatusRow) => {
     onOpenModal({
       kind: 'fields',
       sig: `ad:${r.source}`,
-      title: r.source,
+      title: formatLabel(r.source),
       units: r.kind,
       range: r.roots && r.roots.length > 0 ? r.roots.join(' · ') : 'read from captured documents',
-      harness: 'row-detail-drill',
-      help: 'From /upstream/palimpsest/api/operations?view=adapter-status. The view serves whether the last error is resolved or failing now.',
+      help: 'How this source is being read, and whether its last error is resolved or still failing.',
       fields: [
         { label: 'state', value: r.adapter_state ?? NOT_REPORTED, color: 'var(--cortex-text-primary)' },
         { label: 'freshness', value: r.freshness ?? NOT_REPORTED, color: 'var(--cortex-text-primary)' },
@@ -591,8 +585,8 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
     <Page>
       <PageHeader title={strings.screens.pipeline.title} description={strings.screens.pipeline.description} />
       <Card
-        aria-label="Indexer daemon"
-        title="Indexer daemon"
+        aria-label="Collection engine"
+        title="Collection engine"
         actions={<>
           <Button variant="primary" size="small"
             onClick={() => { setPipeNote('Index pass was not sent.'); setRebuildArmed(false) }}>
@@ -621,7 +615,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
           </RecessedWell>
           {rebuildArmed && (
             <RecessedWell tone="critical" statusIcon="attention" role="alert">
-              <span>Rebuilds every table from source. Click again to start.</span>
+              <span>Rebuilds all stored data from the source files. Click again to start.</span>
             </RecessedWell>
           )}
           {pipeNote && (
@@ -653,7 +647,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         meta={<>
           <RecessedWell tone="frost" utilityIcon="evidence"><span>{adapterLine}</span></RecessedWell>
           <RecessedWell tone="quiet"><span>tails · files read as they grow</span></RecessedWell>
-          <RecessedWell tone="quiet"><span>documents · whole files, captured by content hash</span></RecessedWell>
+          <RecessedWell tone="quiet"><span>documents · whole files, captured when their content changes</span></RecessedWell>
         </>}
       >
         <BalancedCardGrid>
@@ -665,7 +659,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
             return (
               <BalancedCardGridItem key={r.source}>
                 <DataCard
-                  title={r.source}
+                  title={formatLabel(r.source)}
                   provider={r.source}
                   onInfo={() => onOpenSource('adapterTile', { field: 'source', value: r.source })}
                   onOpen={() => openAdapterDetail(r)}
@@ -689,7 +683,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                     <DataCardReading valueState={servedValueState(r.value_state)}>{pctText}</DataCardReading>
                     <RecessedWell tone="quiet" utilityIcon="coverage"><span>{filesText}</span></RecessedWell>
                   </DataCardReadingRow>
-                  <Meter percent={r.percent_done} valueState={servedValueState(r.value_state)} label={`${r.source} sweep progress`} />
+                  <Meter percent={r.percent_done} valueState={servedValueState(r.value_state)} label={`${formatLabel(r.source)} sweep progress`} />
                 </DataCard>
               </BalancedCardGridItem>
             )
@@ -713,7 +707,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
             return (
               <BalancedCardGridItem key={r.source}>
                 <DataCard
-                  title={r.source}
+                  title={formatLabel(r.source)}
                   provider={r.source}
                   onInfo={() => onOpenSource('legacy', { field: 'source', value: r.source })}
                   onOpen={() => openAdapterDetail(r)}

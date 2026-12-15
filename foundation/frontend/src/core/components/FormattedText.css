@@ -1,0 +1,20 @@
+.cortex-formatted { display: flex; flex-direction: column; gap: var(--cortex-space-sm); min-width: 0; max-width: min(80ch, 100%); color: var(--cortex-ink-prose); font-size: var(--cortex-text-body); line-height: 1.65; overflow-wrap: anywhere; }
+.cortex-formatted[data-collapsed] { max-block-size: 9rem; overflow: hidden; }
+.cortex-formatted[data-collapsed][data-clipped] { -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent); mask-image: linear-gradient(to bottom, #000 65%, transparent); }
+.cortex-formatted__paragraph { display: flex; flex-direction: column; gap: var(--cortex-space-xs); }
+.cortex-formatted__clause { display: flex; flex-direction: column; align-items: flex-start; gap: var(--cortex-space-xs); min-width: 0; padding: var(--cortex-space-xs) var(--cortex-space-sm); border-radius: var(--cortex-radius-sm); background: var(--cortex-control-recess); box-shadow: inset var(--cortex-stripe) 0 0 var(--cortex-threshold-luminous), var(--cortex-panel-well); }
+.cortex-formatted__clause[data-labelled] { box-shadow: inset var(--cortex-stripe) 0 0 var(--cortex-data-frost), var(--cortex-panel-well); }
+.cortex-formatted__clause > .cortex-metric-pill { min-width: 0; max-width: 100%; white-space: normal; }
+.cortex-formatted__value { max-width: 100%; white-space: pre-line; text-wrap: pretty; }
+.cortex-formatted__heading { align-self: flex-start; margin: var(--cortex-space-xs) 0 0; padding: var(--cortex-stripe) var(--cortex-space-sm); border-radius: var(--cortex-radius-sm); background: color-mix(in srgb, var(--cortex-data-frost) 10%, transparent); box-shadow: inset var(--cortex-stripe) 0 0 var(--cortex-data-frost); color: var(--cortex-data-frost); font: var(--cortex-weight-regular) var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); letter-spacing: var(--cortex-tracking-label); text-transform: uppercase; }
+/* The gap between items is wider than the gap inside one, so each item reads as a whole. */
+.cortex-formatted__list { display: flex; flex-direction: column; gap: var(--cortex-space-md); margin: 0; padding-inline-start: var(--cortex-space-lg); }
+ol.cortex-formatted__list { list-style: decimal; }
+ul.cortex-formatted__list { list-style: disc; }
+.cortex-formatted__list > li::marker { color: var(--cortex-data-frost); font-family: var(--cortex-font-mono); }
+.cortex-formatted__list .cortex-formatted__list { gap: var(--cortex-space-sm); }
+.cortex-formatted__list > li > .cortex-formatted__clause + .cortex-formatted__clause,
+.cortex-formatted__list > li > .cortex-formatted__list { margin-block-start: var(--cortex-space-xs); }
+.cortex-formatted__code { padding: 0 var(--cortex-space-xs); border-radius: var(--cortex-radius-sm); background: var(--cortex-control-recess); box-shadow: var(--cortex-panel-well); color: var(--cortex-data-frost); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-data); overflow-wrap: anywhere; }
+.cortex-formatted__block { margin: 0; padding: var(--cortex-space-sm) var(--cortex-space-md); border-radius: var(--cortex-radius-md); background: var(--cortex-control-recess); box-shadow: var(--cortex-panel-well); color: var(--cortex-text-primary); font-family: var(--cortex-font-mono); font-size: var(--cortex-text-data); white-space: pre-wrap; overflow-wrap: anywhere; }
+.cortex-formatted strong { color: var(--cortex-panel-ink); font-weight: var(--cortex-weight-medium); }

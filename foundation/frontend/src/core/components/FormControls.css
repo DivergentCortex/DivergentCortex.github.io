@@ -63,6 +63,9 @@
   border-top: var(--cortex-hairline) solid var(--cortex-cold-slate);
 }
 .cortex-composer__toolbar .cortex-action-toolbar { flex: 1; }
+/* In a toolbar a field sits in the row: the search input takes the spare width, a select keeps its own. */
+.cortex-action-toolbar > .cortex-input { flex: 1 1 calc(var(--cortex-control-compact) * 8); width: auto; min-width: 0; }
+.cortex-action-toolbar > .cortex-select { flex: 0 1 auto; width: auto; }
 .cortex-select { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--cortex-space-sm); text-align: left; cursor: pointer; font: var(--cortex-text-data)/var(--cortex-leading-data) var(--cortex-font-mono); }
 .cortex-field .cortex-select::after { content: ''; position: absolute; inset: auto var(--cortex-space-sm) 0; height: var(--cortex-hairline); background: var(--cortex-threshold-luminous); pointer-events: none; }
 select.cortex-select { appearance: none; width: auto; display: inline-block; flex: none; padding-inline-end: calc(var(--cortex-space-lg) + var(--cortex-space-sm)) !important; background-image: linear-gradient(45deg, transparent 50%, var(--cortex-steel-bright) 50%), linear-gradient(135deg, var(--cortex-steel-bright) 50%, transparent 50%), var(--cortex-control-recess); background-position: right calc(var(--cortex-space-sm) + var(--cortex-space-xs) + var(--cortex-hairline)) center, right var(--cortex-space-sm) center, 0 0; background-size: calc(var(--cortex-space-xs) + var(--cortex-hairline)) calc(var(--cortex-space-xs) + var(--cortex-hairline)), calc(var(--cortex-space-xs) + var(--cortex-hairline)) calc(var(--cortex-space-xs) + var(--cortex-hairline)), 100% 100%; background-repeat: no-repeat; }

@@ -1,0 +1,27 @@
+# pyprocess index
+
+- ../process.py: command execution, process errors and readiness polling.
+- ../process_identity.py: Linux process-instance evidence and OS-derived account-bounded ancestry.
+- ../stdio_peer.py: verified local stdio-client ownership across transparent wrappers.
+- ../tests/test_stdio_peer.py: real pipe/socket and PowerShell attribution, wrapper-depth and refusal tests.
+- ../tests/test_process_identity.py: real-child attribution, lifecycle and refusal evidence.
+- ../detached.py: spawn_detached, a worker launch that outlives its caller.
+- ../procname.py: set_process_name, a service naming itself (kernel comm and ps title).
+- ../tests/test_procname.py: real child processes proving comm, title, truncation, invalid names and failure paths.
+- [managed-process.md](managed-process.md): spawn_managed streamed lifecycle contract (options, handle, result, cleanup).
+- ../managed.py, ../managed_io.py, ../managed_group.py, ../managed_types.py: spawn_managed launch and supervision, pipe delivery, native group scope, and the options/result types.
+- ../tests/test_managed.py, ../tests/test_managed_failures.py: real-process lifecycle, cancellation, TERM-then-KILL, surviving-descendant and fault-injection tests.
+- ../result_text.py: cap_text and to_capped_dict, bounded text for tool responses built from a CommandResult.
+- ../tests/test_process_results.py: duration, succeeded, require_binary, strict stdin, cap_text and to_capped_dict tests.
+- ../session_bus.py: session_bus_environment, D-Bus session address for a child environment.
+- ../tests/test_session_bus.py: shared cases (ts/tsprocess/tests/session_bus_cases.json) and no-environment-write proof.
+- ../inherited.py: run_inherited, synchronous execution with inherited stdio.
+- ../inventory.py: list_tmux_panes, process_tree_snapshot, read_process_argv and read_process_environ, read-only policy-free inventory readers.
+- ../tests/test_inventory.py: pane parsing, absence classification, malformed rows, real ps and /proc reads.
+- ../__init__.py: public API exports.
+- ../tests/test_detached.py: survival past the parent, null stdio, exact env, fixed failure message.
+- ../tests/test_process.py: real process and readiness regression tests.
+- ../tests/test_process_stdin.py: stdin delivery, close-after-write, deadline and no-leak canary tests.
+- [README.md](README.md): API, resource limits and invocation.
+- [ARCHITECTURE.md](ARCHITECTURE.md): lifecycle ownership.
+- [CHANGELOG.md](CHANGELOG.md): implementation history.

@@ -2,54 +2,68 @@ import * as fs from "fs";
 import * as path from "path";
 import { fileURLToPath } from "node:url";
 import { declareTarget, log } from "../../tslogger/dist/index.js";
-export { realPathIfPresent } from "./real-path.js";
+import { followLinks, osJoin, realPathIfPresent, realPath, containedRealPath } from "./real-path.js";
+import { getProjectRoot, resolveProjectRoot, ProjectRootNotFound } from "./project-root.js";
+import { assertText, hasDoubleRoot, normalizeInput, normpath } from "./text.js";
 // The host that opens this target (initLog(path, false, "tspaths.directories")) decides where
 // directory records land; until it does, the records are dropped and no log file is created.
 const DIRECTORY_LOG_TARGET = "tspaths.directories";
 declareTarget(DIRECTORY_LOG_TARGET);
-function assertText(value, label = "Path") {
-    if (value === null || value === undefined) {
-        throw new TypeError(`${label} cannot be empty.`);
-    }
-    const text = String(value);
-    if (!text.trim()) {
-        throw new TypeError(`${label} cannot be empty.`);
-    }
-    return text;
-}
-function normalizeInput(value) {
-    return assertText(value).replace(/[\\/]+/g, path.sep);
-}
 function normalizePath(value) {
-    return path.normalize(normalizeInput(value));
+    return normpath(normalizeInput(value));
 }
+// A later absolute part restarts the path, so joinPath is not a containment check. Mirrors pypaths.join_path.
 function joinPath(...parts) {
     if (!parts.length) {
         throw new TypeError("joinPath requires at least one path part.");
     }
-    return path.normalize(path.join(...parts.map((part) => normalizeInput(part))));
+    return normpath(osJoin(parts.map((part) => normalizeInput(part))));
 }
 function resolvePath(...parts) {
     if (!parts.length) {
         throw new TypeError("resolvePath requires at least one path part.");
     }
-    return path.normalize(path.resolve(...parts.map((part) => normalizeInput(part))));
+    const texts = parts.map((part) => normalizeInput(part));
+    const resolved = path.resolve(...texts);
+    const anchor = [...texts].reverse().find((text) => path.isAbsolute(text));
+    return anchor !== undefined && hasDoubleRoot(anchor) ? `/${resolved}` : resolved;
+}
+// Only text names a file here: a blank or non-string value is false, never the working directory.
+function statOf(target) {
+    if (typeof target !== "string" || target === "")
+        return undefined;
+    try {
+        return fs.statSync(target);
+    }
+    catch {
+        return undefined;
+    }
 }
 function fileExists(target) {
-    try {
-        return fs.existsSync(String(target)) && fs.statSync(String(target)).isFile();
-    }
-    catch {
-        return false;
-    }
+    return statOf(target)?.isFile() ?? false;
 }
 function directoryExists(target) {
-    try {
-        return fs.existsSync(String(target)) && fs.statSync(String(target)).isDirectory();
+    return statOf(target)?.isDirectory() ?? false;
+}
+/**
+ * The native path of an absolute target strictly below an absolute root, relative to it, or
+ * null for a relative argument, the root itself and anything outside it. Lexical only: no
+ * disk access, no symlink resolution, not a containment or authorization check. Mirrors
+ * pypaths.project_relative_path.
+ */
+function projectRelativePath(target, projectRoot) {
+    if (typeof target !== "string" || typeof projectRoot !== "string") {
+        throw new TypeError("Target and project root must be strings.");
     }
-    catch {
-        return false;
+    const normalizedTarget = normpath(target);
+    const normalizedRoot = normpath(projectRoot);
+    if (!path.isAbsolute(normalizedTarget) || !path.isAbsolute(normalizedRoot))
+        return null;
+    const relative = path.relative(normalizedRoot, normalizedTarget);
+    if (relative === "" || relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
+        return null;
     }
+    return relative;
 }
 /**
  * Create the directory and any missing ancestors, and return its resolved path. An existing
@@ -87,14 +101,6 @@ function leafName(value) {
     const rest = value.slice(path.parse(value).root.length);
     const segments = rest.split(path.sep === "\\" ? /[\\/]+/ : /\/+/).filter((part) => part !== "" && part !== ".");
     return segments.length ? segments[segments.length - 1] : "";
-}
-/**
- * True when the path is absolute under native rules, without touching disk. A trailing
- * separator does not change the answer. Empty or whitespace-only input throws TypeError,
- * like the other path functions.
- */
-function isAbsolutePath(value) {
-    return path.isAbsolute(assertText(value));
 }
 /**
  * Canonical form of a relative name that must stay under some root, without touching
@@ -164,59 +170,11 @@ function joinPathList(entries) {
 function getModuleRoot() {
     return normalizePath(path.dirname(fileURLToPath(import.meta.url)));
 }
-function getScriptRoot(scriptPath = process.argv[1]) {
-    if (!scriptPath) {
-        return getModuleRoot();
-    }
-    return normalizePath(path.dirname(resolvePath(scriptPath)));
+/** Directory of the script, symlinks resolved. Defaults to the running script, then this file. */
+function getScriptRoot(scriptPath) {
+    const candidate = scriptPath === undefined || scriptPath === null
+        ? process.argv[1] || fileURLToPath(import.meta.url)
+        : assertText(scriptPath);
+    return normpath(path.dirname(followLinks(candidate)));
 }
-const PROJECT_MARKERS = ["_modules", "package.json", "pyproject.toml", ".git", path.join("docs", "CHANGELOG.md"), "CHANGELOG.md"];
-function hasProjectMarker(directory) {
-    return PROJECT_MARKERS.some((marker) => fs.existsSync(path.join(directory, marker)));
-}
-function searchStartDirectory(candidate) {
-    const resolved = resolvePath(candidate);
-    return directoryExists(resolved) ? resolved : path.dirname(resolved);
-}
-/**
- * Nearest enclosing project root: the closest directory, the starting one and the
- * filesystem root included, holding any existing marker (_modules, package.json,
- * pyproject.toml, .git, docs/CHANGELOG.md or CHANGELOG.md). A nested project wins over
- * its parent, and a dangling symlink does not count as a marker. Mirrors shpaths
- * get_project_root.
- *
- * An existing directory start begins there; any other path begins at its parent.
- * Relative paths resolve against the working directory. With no argument the search
- * starts from process.argv[1] when it exists (its parent for a file), else the working
- * directory. Resolution is lexical: no symlink is resolved, and the search only reads
- * filesystem metadata. Empty or whitespace-only input, or a search that finds no
- * marker, throws an Error naming the failure and the recovery.
- */
-function getProjectRoot(start) {
-    let startDir;
-    if (start !== undefined) {
-        if (start === null || !String(start).trim()) {
-            throw new Error("getProjectRoot: path cannot be empty. Supply a valid, non-empty filesystem path.");
-        }
-        startDir = searchStartDirectory(start);
-    }
-    else if (process.argv[1] && fs.existsSync(process.argv[1])) {
-        startDir = searchStartDirectory(process.argv[1]);
-    }
-    else {
-        startDir = resolvePath(process.cwd());
-    }
-    let current = startDir;
-    for (;;) {
-        if (hasProjectMarker(current)) {
-            return normalizePath(current);
-        }
-        const parent = path.dirname(current);
-        if (parent === current) {
-            break;
-        }
-        current = parent;
-    }
-    throw new Error(`getProjectRoot: failed to locate project root from '${startDir}'. No project markers (${PROJECT_MARKERS.join(", ")}) found. Run from within a project or provide an explicit path.`);
-}
-export { normalizePath, joinPath, resolvePath, fileExists, directoryExists, ensureDirectory, getModuleRoot, getScriptRoot, getProjectRoot, leafName, isAbsolutePath, normalizeRelativeName, joinPathList, };
+export { normalizePath, joinPath, resolvePath, fileExists, directoryExists, ensureDirectory, getModuleRoot, getScriptRoot, getProjectRoot, resolveProjectRoot, ProjectRootNotFound, realPath, containedRealPath, realPathIfPresent, projectRelativePath, leafName, normalizeRelativeName, joinPathList, };
