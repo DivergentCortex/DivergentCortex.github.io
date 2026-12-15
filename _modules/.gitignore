@@ -21,6 +21,8 @@ ts/tslogger/dist/tests/
 !ts/tsconfig/dist/
 !ts/tsdates/dist/
 ts/tsdates/dist/tests/
+!ts/tserrors/dist/
+ts/tserrors/dist/tests/
 !ts/tspaths/dist/
 ts/tspaths/dist/tests/
 !ts/tsvalidate/dist/
