@@ -66,7 +66,7 @@ export function AxonWorkspace() {
           </PageSection>
           {selected && (
             <Dialog title={data.strings.details} description={selected.id} open onClose={() => setSelected(null)}>
-              <SectionHeader title={selected.operation_kind} meta={<RecessedWell tone="ok">{selected.status}</RecessedWell>} />
+              <SectionHeader title={selected.operation_kind} meta={<RecessedWell tone={data.status_tones[selected.status as keyof typeof data.status_tones] as 'ok' | 'sodium'}>{selected.status}</RecessedWell>} />
               <FactStrip size="wide">
                 {detailFields.map(field => <FactWell key={field} label={data.fields[field]}>{selected[field]}</FactWell>)}
               </FactStrip>
