@@ -7,8 +7,8 @@ import { ServedTable } from '@/core/components/ServedTable'
 import { SourceDialog } from '@/core/components/SourceDialog'
 import { FactStrip } from '@/core/layout/FactStrip'
 import { useLiveResponse } from '@/core/runtime/useApiRows'
+import { useLoggedFailure } from '@/core/runtime/useHeldFailures'
 import helpConfig from '../config/help.config.json'
-import { useLoggedFailure } from '../data/useHeldFailures'
 
 const SOCKETS_PATH = '/api/synapse/operator/network-sockets'
 const REFRESH_MS = 5000
@@ -62,7 +62,7 @@ export function NetworkApplications() {
         rowKey={index => applications[index].application} onOpenDetail={setSelected} openLabel="Connections" />}
     </DataCard>
     {selected !== null && <Dialog open title={selected} onClose={() => setSelected(null)} focusPanel>
-      {failure !== undefined ? <ContentState status="unavailable" detail={failure} />
+      {query.isError ? <ContentState status="unavailable" detail={query.error.message} />
         : sockets.length === 0 ? <ContentState status="empty" detail="This application has no visible connections in the latest snapshot." />
           : <ServedTable label={`${selected} live sockets`}
             columns={['PID', 'Protocol', 'State', 'Local endpoint', 'Remote endpoint'].map(label => ({ label }))}

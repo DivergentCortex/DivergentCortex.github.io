@@ -8,7 +8,7 @@ import { SegmentedButtons } from '@/core/components/SegmentedButtons'
 import { SectionHeader } from '@/core/components/SectionHeader'
 import { ServedTable, type ServedTableCell } from '@/core/components/ServedTable'
 import { valueStateInk } from '@/core/components/StateValue'
-import { fieldLabel } from '../format/labels'
+import { fieldLabel, seriesFieldLabel } from '../format/labels'
 import strings from '../config/page-text.json'
 import { BarsChart } from '../controls/BarsChart'
 import { TrendChart } from '../controls/TrendChart'
@@ -66,25 +66,30 @@ export function RowsDialog({ spec, apiData, onClose, onHelp }: { spec: RowsSpec 
   return <DetailDialog key={spec.title} spec={spec} apiData={apiData} onClose={onClose} onHelp={onHelp} />
 }
 
+/** A series' reading name. A process series is named as served; any other name is a column label. */
+const seriesHeading = (row: SeriesRow, fallback: string) =>
+  row.dimension_id ? String(row.metric) : seriesFieldLabel(String(row.metric ?? row.fan_label ?? fallback))
+
 function TrendReadings({ series, title }: { series: readonly SeriesRow[]; title: string }) {
-  const samples = new Map<number | string, { time: string; cells: Map<number, number | null> }>()
-  const heading = (row: SeriesRow) => fieldLabel(String(row.metric ?? row.fan_label ?? title))
+  const samples = new Map<string, Map<number, number | null>>()
+  const heading = (row: SeriesRow) => seriesHeading(row, title)
   series.forEach((row, seriesIndex) => row.sample_clocks.forEach((time, sampleIndex) => {
-    const key = row.sample_timestamps?.[sampleIndex] ?? time
-    const sample = samples.get(key) ?? { time, cells: new Map() }
-    sample.cells.set(seriesIndex, row.values[sampleIndex] ?? null)
-    samples.set(key, sample)
+    const cells = samples.get(time) ?? new Map<number, number | null>()
+    cells.set(seriesIndex, row.values[sampleIndex] ?? null)
+    samples.set(time, cells)
   }))
   if (!samples.size) return null
-  const ordered = [...samples.entries()].sort(([left], [right]) => typeof left === 'number' && typeof right === 'number' ? right - left : 0)
+  // Newest first; a served local date and time sorts as text.
+  const ordered = [...samples.entries()].sort(([left], [right]) => right.localeCompare(left))
   const columns = [{ label: 'Time', align: 'left' as const }, ...series.map(row => ({
     label: row.unit ? `${heading(row)} (${row.unit})` : heading(row), align: 'right' as const,
   }))]
+  // Past six series each column keeps a readable width and the table scrolls sideways.
   return <ServedTable label={`${title} readings`} columns={columns}
-    grid={`repeat(${columns.length}, minmax(0, 1fr))`}
-    rowKey={index => String(ordered[index][0])}
-    rows={ordered.map(([, sample]) => ({ cells: [{ t: sample.time, align: 'left' as const }, ...series.map((row, index) => ({
-      t: text(sample.cells.get(index)), align: 'right' as const, tip: String(row.metric ?? heading(row)),
+    grid={`repeat(${columns.length}, minmax(${series.length > 6 ? '10rem' : '0'}, 1fr))`}
+    rowKey={index => ordered[index][0]}
+    rows={ordered.map(([time, cells]) => ({ cells: [{ t: time, align: 'left' as const }, ...series.map((row, index) => ({
+      t: text(cells.get(index)), align: 'right' as const, tip: String(row.metric ?? heading(row)),
     }))] }))} />
 }
 
@@ -95,7 +100,8 @@ function DetailDialog({ spec, apiData, onClose, onHelp }: { spec: RowsSpec; apiD
     .filter(row => !spec.trendFilter || row[spec.trendFilter.col] === spec.trendFilter.value)
   const trends = [...(trendRoute ? [{ title: spec.title, route: trendRoute }] : []),
     ...(relatedTrend ? [relatedTrend] : []), ...(spec.additionalTrends ?? [])]
-  const trend = trendRoute ? trendRows(trendRoute)[0] : null
+  const headlines = trendRoute ? trendRows(trendRoute) : []
+  const trend = headlines[0]
   const labels: Record<string, string> = (strings as { detail_views: Record<string, string> }).detail_views
   const grouped = Boolean(tables?.length || trends.length)
   const activeTable = tables?.find(table => table.route === view)
@@ -111,10 +117,15 @@ function DetailDialog({ spec, apiData, onClose, onHelp }: { spec: RowsSpec; apiD
       titleAccessory={<HelpButton subject={spec.title} onClick={() => onHelp(spec.helpId, trendRoute ?? route)} />}>
       {toolbar}
       {(!grouped || view === 'history') && <>
-        {trend && (
+        {headlines.length > 1 ? (
+          <DataCardStatsGrid holdHeight>
+            {headlines.map(row => <DataCardStat key={String(row.metric ?? row.fan_label)} label={seriesHeading(row, spec.title)}
+              value={text(row.latest_value, row.unit)} ink={valueStateInk[stateOf(row, 'latest_value_state', 'latest_value')]} />)}
+          </DataCardStatsGrid>
+        ) : trend && (
           <DataCardEvidenceRow>
             {grouped
-              ? <DataCardStat label={trend.metric ? fieldLabel(String(trend.metric)) : 'Latest reading'} value={text(trend.latest_value, trend.unit)}
+              ? <DataCardStat label={trend.metric ? seriesHeading(trend, spec.title) : 'Latest reading'} value={text(trend.latest_value, trend.unit)}
                   ink={valueStateInk[stateOf(trend, 'latest_value_state', 'latest_value')]} />
               : <Figure row={trend} spec={{ col: 'latest_value', unit: trend.unit, state: 'latest_value_state' }} />}
           </DataCardEvidenceRow>

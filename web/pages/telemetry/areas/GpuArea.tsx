@@ -81,6 +81,9 @@ export function GpuArea({ apiData, onHelp, onRows, amd }: { apiData: ApiData; on
               drill={{ helpId: 'pcie', figures: { route: 'gpu', columns: PCIE_FIGURES } }} />
           </>}
         </BalancedCardGrid>
+        {!amd && <BalancedCardGrid>
+          <HistoryCard route="history_vram_mb" panels {...chart} drill={{ helpId: 'vram' }} />
+        </BalancedCardGrid>}
       </PageSection>
     </Page>
   )

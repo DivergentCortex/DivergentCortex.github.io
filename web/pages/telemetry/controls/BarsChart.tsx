@@ -44,7 +44,7 @@ export function BarsChart({ title, units, envelope, category, value, state, upri
     const cats = bars.map(bar => bar.category)
     const colors = rows.map((row, i) => stateColor(tokens, state ? servedValueState(row[state] as string | undefined) : undefined, i))
     return {
-      grid: upright ? { containLabel: true, left: '2%', right: '3%', top: 8, bottom: 4 } : { containLabel: true, left: '1%', right: '4%', top: 4, bottom: 4 },
+      grid: { outerBoundsMode: 'same', outerBoundsContain: 'axisLabel', ...(upright ? { left: '2%', right: '3%', top: 24, bottom: 4 } : { left: '1%', right: '4%', top: 4, bottom: 4 }) },
       tooltip: { trigger: 'axis', confine: true, padding: 0, borderWidth: 0, backgroundColor: 'transparent',
         extraCssText: 'box-shadow:none', formatter: chartTooltip(columns, units) },
       xAxis: upright ? { type: 'category', data: cats } : { type: 'value', max, name: units },
@@ -63,5 +63,5 @@ export function BarsChart({ title, units, envelope, category, value, state, upri
     return <ContentState status="empty" detail={`${title} has no live readings.`} />
   }
 
-  return <ChartCanvas option={option} rows={bars} columns={columns} label={title} sizing="ranked" observationsInDrill />
+  return <ChartCanvas option={option} rows={bars} columns={columns} label={title} sizing="ranked" observationsInDrill holdTooltip />
 }

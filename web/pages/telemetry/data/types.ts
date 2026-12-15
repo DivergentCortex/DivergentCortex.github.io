@@ -35,6 +35,10 @@ export interface SeriesRow extends Row {
   sample_clocks: string[]
   sample_timestamps?: number[]
   values: (number | null)[]
+  /** A process series: its served dimension id. Its metric is a process name and is shown as it is. */
+  dimension_id?: string
+  /** The capacity the series fill, drawn as a reference ceiling. */
+  capacity_mib?: number | null
 }
 
 /** Opens a card's help. A history card names its own read so the help shows that card's served row. */

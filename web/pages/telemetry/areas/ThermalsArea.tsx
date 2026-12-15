@@ -6,6 +6,7 @@ import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCa
 import { FactStrip } from '@/core/layout/FactStrip'
 import { Page, PageSection } from '@/core/layout/Page'
 import strings from '../config/page-text.json'
+import { TemperatureScale } from '../controls/TemperatureScale'
 import { TrendChart } from '../controls/TrendChart'
 import { rowsOf, stateOf, text } from '../data/served'
 import type { AreaId, ApiData, OpenHelp, OpenRows } from '../data/types'
@@ -35,7 +36,9 @@ export function ThermalsArea({ apiData, onHelp, onRows }: { apiData: ApiData; on
                   <DataCardStat key={String(row.sensor_id ?? row.sensor_label)}
                     label={row.sensor_group && row.sensor_group !== 'CPU' ? `${text(row.sensor_group)} · ${text(row.sensor_label)}` : text(row.sensor_label)}
                     value={text(row.temp_c, '°C')}
-                    ink={valueStateInk[stateOf(row, 'temp_value_state', 'temp_c')]} />
+                    ink={valueStateInk[stateOf(row, 'temp_value_state', 'temp_c')]}
+                    note={<TemperatureScale label={text(row.sensor_label)} temperature={row.temp_c} warnsAt={row.green} limit={row.red}
+                      state={stateOf(row, 'temp_value_state', 'temp_c')} unmonitored={row.temp_unmonitored} />} />
                 ))}
               </FactStrip>
             </DataCard>

@@ -6,10 +6,10 @@ import { ServedTable } from '@/core/components/ServedTable'
 import { SourceDialog } from '@/core/components/SourceDialog'
 import { FactStrip } from '@/core/layout/FactStrip'
 import { useLiveResponse } from '@/core/runtime/useApiRows'
+import { useLoggedFailure } from '@/core/runtime/useHeldFailures'
 import helpConfig from '../config/help.config.json'
 import { text } from '../data/served'
 import type { SeriesRow } from '../data/types'
-import { useLoggedFailure } from '../data/useHeldFailures'
 import { TrendChart } from './TrendChart'
 
 interface Destination {
@@ -31,8 +31,8 @@ interface ZeekRead {
 export function ZeekBandwidth({ scope, rangeSeconds }: { scope: 'external' | 'lan'; rangeSeconds: number }) {
   const path = '/api/synapse/operator/zeek-bandwidth?' + new URLSearchParams({ scope, seconds: String(rangeSeconds) })
   const query = useLiveResponse<ZeekRead>(path, 30000)
-  const [showHelp, setShowHelp] = useState(false)
   const failure = useLoggedFailure(path, query, 'ZeekBandwidth read')
+  const [showHelp, setShowHelp] = useState(false)
   const readings = query.isError ? undefined : query.data
   const help = helpConfig.zeek_bandwidth
   return <>

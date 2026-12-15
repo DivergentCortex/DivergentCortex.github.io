@@ -15,6 +15,7 @@ import { SeatReliefDialog } from './SeatRelief'
 import { FleetAgentDetail } from './FleetAgentDetail'
 import { FleetCommandDialog, type FleetCommandId } from './FleetCommandDialog'
 import { CodexModelDialog } from './CodexModelDialog'
+import { uploadAttachments } from '../threads/uploadAttachments'
 import { SectionHeader } from '@/core/components/SectionHeader'
 import type { FleetFilter, FleetScope } from './fleetFilter'
 import { compactSeatName, presentRosterSeat, useRoster } from '../data/rosterViews'
@@ -140,14 +141,19 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
   const modelTargets = selectedRows.filter(item => item.name_provider === 'codex' && item.terminal_watched === true && item.tmux_session)
   const [modelSelection, setModelSelection] = useState<readonly AgentRow[]>([])
   const allSelected = suppliedRows.length > 0 && suppliedRows.length === selectedRows.length
-  async function whisper(body: string) {
+  async function whisper(body: string, files: readonly File[]) {
     const headers = await operatorWriteHeaders()
     const agents = selectedRows
     const outcomes = await Promise.allSettled(agents.map(async agent => {
-      const result = await sendJson<{ ok: boolean; message_id: number }>('/api/synapse/command/send-message', {
-        recipient_id: agent.agent_id, body,
+      if (files.length && !agent.project_path) throw new Error('No project is served for this seat, so the screenshot cannot be stored.')
+      const attachments = files.length && agent.project_path ? await uploadAttachments(agent.project_path, files) : []
+      const result = await sendJson<{ ok: boolean; message_id: number; attachments?: readonly unknown[] }>('/api/synapse/command/send-message', {
+        recipient_id: agent.agent_id, body, ...(attachments.length ? { attachments } : {}),
       }, { headers })
       if (!result.ok || !Number.isInteger(result.message_id)) throw new Error('Delivery was not confirmed.')
+      if (attachments.length && result.attachments?.length !== attachments.length) {
+        throw new Error('Synapse delivered the message without the screenshot. The screenshot route is not live yet.')
+      }
     }))
     const failures = outcomes.flatMap((outcome, index) => outcome.status === 'rejected'
       ? [`${agents[index].agent_id}: ${outcome.reason instanceof Error ? outcome.reason.message : 'Delivery failed'}`] : [])
@@ -213,6 +219,8 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
             remaining: context?.remaining,
             details: contextDetails || undefined,
           }}
+          weekly_left_pct={signals.paneRows.get(item.agent_id)?.weekly_left_pct ?? null}
+          usage_5h_pct={signals.paneRows.get(item.agent_id)?.usage_5h_pct ?? null}
           contextHelp={context ? `${context.source}. ${context.remaining ? 'Context remaining as reported by the provider.' : 'Context used as reported by the provider.'}` : 'No current context reading was reported for this seat.'}
           model={filter !== 'offline' && model ? { label: [model.model, model.effort].filter(Boolean).join(' · '),
             warning: Boolean(model.warning), help: model.warning ?? 'Running model shown in the live terminal.' } : undefined}

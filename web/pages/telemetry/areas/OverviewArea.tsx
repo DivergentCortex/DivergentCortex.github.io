@@ -41,7 +41,7 @@ export function OverviewArea({ apiData, onHelp, onRows, onSelectArea }: {
         <BalancedCardGrid>
           <HistoryCard route="history_cpu_threads" {...chart} drill={{ helpId: 'cpu' }}
             destination={{ title: areas.cpu.title, open: () => onSelectArea('cpu') }} />
-          <HistoryCard route="history_vram_mb" {...chart}
+          <HistoryCard route="history_vram_mb" processPanels {...chart}
             destination={{ title: areas.gpu.title, open: () => onSelectArea('gpu') }} />
         </BalancedCardGrid>
         <BalancedCardGrid>

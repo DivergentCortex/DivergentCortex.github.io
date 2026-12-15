@@ -65,10 +65,9 @@ export function chartTokens(): ChartTokens {
   }
 }
 
-/** The series-1..4 and far-sodium rotation the demo's PAL cycled through, for an item list longer than 4. */
+/** The four series colours in order, repeating for a list longer than four. */
 export function paletteColor(tokens: ChartTokens, index: number): string {
-  const rotation = [...tokens.palette, tokens.sodium]
-  return rotation[index % rotation.length]
+  return tokens.palette[index % tokens.palette.length]
 }
 
 /** A bar's ink by its served value-state band, falling back to the rotating series palette when the row carries no band. */

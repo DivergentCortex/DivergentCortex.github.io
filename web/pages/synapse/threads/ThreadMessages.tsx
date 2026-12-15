@@ -2,7 +2,8 @@ import { useRef, useState } from 'react'
 import { Button } from '@/core/components/Button'
 import { ContentState } from '@/core/components/ContentState'
 import { IdentityLabel } from '@/core/components/IdentityLabel'
-import { Activity, Bot, ChevronDown, ChevronUp, Compass, Dot, Megaphone, MessageCircleReply, MessageSquareReply, Server, UserRound, type LucideIcon } from 'lucide-react'
+import { Thumbnails } from '@/core/components/Thumbnails'
+import { Activity, Bot, ChevronDown, ChevronUp, Compass, Dot, Megaphone, MessageCircleReply, MessageSquareReply, Paperclip, Server, UserRound, type LucideIcon } from 'lucide-react'
 import { RecessedWell, type WellTone } from '@/core/components/RecessedWell'
 import { MessageColumnHeader, MessageRow } from '@/core/components/MessageRow'
 import { SelectBox } from '@/core/components/SelectBox'
@@ -33,6 +34,9 @@ export interface ThreadMessage {
   response_requested: number | boolean | null
   edited_at: string | null
   unread_agent_count: number | null
+  /** Screenshots stored with the message, as Synapse serves them. */
+  attachment_count?: number | null
+  attachments?: readonly { name: string; caption?: string | null }[] | null
 }
 
 export interface ThreadMessageResponse {
@@ -163,6 +167,10 @@ export function ThreadMessages({ view, items, systemHidden, staged, sent = new S
             </>}
             headerEnd={(
               <>
+                <span className="cortex-message__flag">
+                  {!!message.attachment_count && <RecessedWell tone="frost" role="img" iconOnly tooltip="Screenshot attached" tipPos="below"
+                    ariaLabel={`${message.attachment_count} ${message.attachment_count === 1 ? 'screenshot' : 'screenshots'} attached`}><Paperclip size={14} aria-hidden /></RecessedWell>}
+                </span>
                 <span className="cortex-message__flag cortex-tone--sodium">
                   {message.operator_unread && !read.has(message.message_id) && <Tooltip text="Unread"><span role="img" aria-label="Unread"><Dot size={20} aria-hidden /></span></Tooltip>}
                 </span>
@@ -174,7 +182,9 @@ export function ThreadMessages({ view, items, systemHidden, staged, sent = new S
             meta={meta === '' ? undefined : meta}
             title={incident ? undefined : title}
             replaceBody={incident}
-            children={incident && open ? <IncidentBrief /> : undefined}
+            children={incident && open ? <IncidentBrief />
+              : open && message.attachments?.length ? <Thumbnails label={`Screenshots on message ${message.message_id}`}
+                items={message.attachments.map(attachment => ({ id: attachment.name, src: `/api/synapse/attachments/${attachment.name}`, label: attachment.caption || attachment.name }))} /> : undefined}
             /* System announcements are served with the body as their topic; the title already shows it. */
             body={body.trim() === title ? undefined : body}
             actions={open ? <Button variant="quiet" size="small" onClick={event => {

@@ -1,22 +1,25 @@
 import { useRef, useState } from 'react'
 import { Button } from '@/core/components/Button'
+import { AttachmentField } from '@/core/components/AttachmentField'
 import { MessageDialog } from '@/core/components/MessageDialog'
 import { MessageEditor } from '@/core/components/MessageEditor'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { useLiveResponse } from '@/core/runtime/useApiRows'
+import { useAttachments } from '@/core/runtime/useAttachments'
 import { logError } from '@modules/tslogger/browser'
 import { OPERATOR_SESSION_PATH, OperatorSession } from '../boards/OperatorSession'
 
 interface DirectMessageDialogProps {
   title: string
   destination: string
-  onSend: (body: string) => Promise<{ posted: string; failures?: readonly string[] }>
+  onSend: (body: string, files: readonly File[]) => Promise<{ posted: string; failures?: readonly string[] }>
   onClose: (completed: boolean) => void
 }
 
 export function DirectMessageDialog({ title, destination, onSend, onClose }: DirectMessageDialogProps) {
   const session = useLiveResponse<{ authenticated: boolean }>(OPERATOR_SESSION_PATH, 30000)
   const [body, setBody] = useState('')
+  const attachments = useAttachments()
   const [pending, setPending] = useState(false)
   const [result, setResult] = useState<Awaited<ReturnType<typeof onSend>> | null>(null)
   const [error, setError] = useState('')
@@ -29,7 +32,7 @@ export function DirectMessageDialog({ title, destination, onSend, onClose }: Dir
     setPending(true)
     setError('')
     try {
-      setResult(await onSend(body.trim()))
+      setResult(await onSend(body.trim(), attachments.files))
     } catch (failure) {
       const message = failure instanceof Error ? failure.message : 'Synapse did not confirm the message.'
       setError(message)
@@ -53,7 +56,9 @@ export function DirectMessageDialog({ title, destination, onSend, onClose }: Dir
         {result.failures?.length ? <ul>{result.failures.map(failure => <li key={failure}>{failure}</li>)}</ul> : null}
         <div className="cortex-respond__actions"><Button data-tour-whisper-done={completed || undefined} onClick={close}>Done</Button></div>
       </> : <>
-        <MessageEditor aria-label="Message" rows={4} autoFocus value={body} onValueChange={setBody} readOnly={pending} />
+        <AttachmentField attachments={attachments}>
+          <MessageEditor aria-label="Message" rows={4} autoFocus value={body} onValueChange={setBody} readOnly={pending} />
+        </AttachmentField>
         {!authenticated && !session.isPending && <OperatorSession />}
         {error && <RecessedWell tone="critical" role="alert">{error}</RecessedWell>}
         <div className="cortex-respond__actions">

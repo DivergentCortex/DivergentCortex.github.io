@@ -44,6 +44,7 @@ export interface PaneRow {
   context_used_pct: number | null
   context_left_pct: number | null
   weekly_left_pct: number | null
+  usage_5h_pct: number | null
   context_window: string | null
   used: string | null
   reading_age_seconds: number | null

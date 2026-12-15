@@ -88,7 +88,7 @@ export function TelemetryWorkspace() {
           ? <RecessedWell tone="quiet">15 min snapshot</RecessedWell>
           : <SegmentedButtons label="Telemetry history range" options={timeRanges} value={range} onChange={setRange} />)}
       </div>}>
-      <WorkspaceFrame>
+      <WorkspaceFrame shellFill>
         {import.meta.env.VITE_SHOWCASE && <p className="cortex-visitor-intro">{visitorPages.telemetry[area]}</p>}
         {errorText && <RecessedWell tone="warning" role="status">{import.meta.env.VITE_SHOWCASE ? 'Telemetry snapshot unavailable.' : 'Some Netdata readings are unavailable.'} <span title={errorText}>See the affected readings for details.</span></RecessedWell>}
         {area !== 'network' && headerReady && <HeaderReadouts apiData={apiData} />}
