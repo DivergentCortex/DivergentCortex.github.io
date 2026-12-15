@@ -35,9 +35,13 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--cortex-space-md);
-  align-items: start;
+  align-items: stretch;
 }
 .cortex-article-topics > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Cards that share a row share its height; the body takes the slack so every footer button sits on the same line. */
+.cortex-article-pair > .cortex-card > .cortex-card__body,
+.cortex-article-topics > .cortex-card > .cortex-card__body,
+.cortex-balanced-card-grid > * > .cortex-card > .cortex-card__body { flex: 1 1 auto; }
 @media (max-width: 64rem) {
   .cortex-article-pair, .cortex-article-topics { grid-template-columns: minmax(0, 1fr); }
 }
