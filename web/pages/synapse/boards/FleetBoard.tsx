@@ -1,3 +1,4 @@
+import { readPreviewSeats } from '../../myelindrite/data/fleetPreview'
 import { useState } from 'react'
 import { CompactSeatButton } from './CompactSeatButton'
 import '@/core/components/Fleet.css'
@@ -132,8 +133,25 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
   const signals = useSeatSignals(projectPath, rosterSeats, agent === null && filter !== 'offline')
   const modelQuery = filter === 'offline' ? '' : modelSearch.trim().toLowerCase()
   const searchTerms = modelQuery.split(/[\s-]+/).filter(Boolean)
-  const suppliedRows = rosterSeats
-    .filter(item => searchTerms.every(term => seatModelLabel(signals.models.get(item.agent_id)).toLowerCase().includes(term)))
+  const [launched] = useState(readPreviewSeats)
+  const previews = launched.filter(row => (!projectPath || row.project_path === projectPath)
+    && (filter === 'all' || filter === 'active'))
+  const models = new Map(signals.models)
+  const previewRows = previews.map((seat): AgentRow => {
+    models.set(seat.agent_id, { model: seat.model, effort: seat.effort })
+    return {
+      agent_id: seat.agent_id, display_name: seat.name_agent, name_agent: seat.name_agent,
+      name_project: seat.project_path.split('/').at(-1) ?? null, project_path: seat.project_path,
+      name_provider: seat.provider, model_provider: seat.provider, name_instance: 'i1',
+      activity: 'working', activity_group: 'active', status: 'active', role: null,
+      quiet_display: seat.resumed ? 'Resumed in demo' : 'Started in demo',
+      last_seen_display: null, last_activity_tool: null, activity_reason: null,
+      lifecycle: null, runtime_presence: null, running_version: null, surface: null,
+    }
+  })
+  const rows = [...previewRows, ...rosterSeats.filter(row => !previews.some(seat => seat.agent_id === row.agent_id))]
+  const suppliedRows = rows
+    .filter(item => searchTerms.every(term => seatModelLabel(models.get(item.agent_id)).toLowerCase().includes(term)))
     .map(item => withServedSignals(item, signals))
   const [selected, setSelected] = useState<ReadonlyMap<string, AgentRow>>(() => new Map())
   const [command, setCommand] = useState<FleetCommandId | null>(null)
@@ -183,7 +201,7 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
     <div className="cortex-fleet" data-motion={motionPaused ? 'paused' : 'running'}>
       <SectionHeader title={projectPath ? displayName : filter === 'offline' ? 'Offline agents' : 'Online agents'}
         meta={<>{displayedView && <RecessedWell tone="frost" role="status">
-          {modelQuery ? `${suppliedRows.length} agents match` : displayedView.complete ? `${displayedView.returned ?? displayedView.items.length} agents`
+          {modelQuery ? `${suppliedRows.length} agents match` : displayedView.complete || previews.length ? `${rows.length} agents`
             : `${displayedView.returned ?? displayedView.items.length}${displayedView.available === undefined ? '' : ` of ${displayedView.available}`} agents shown`}
         </RecessedWell>}
         {signedIn && filter !== 'offline' && compactionUnavailable &&
@@ -194,7 +212,7 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
       <BalancedCardGrid>
         {suppliedRows.map(item => {
           const context = signals.context.get(item.agent_id)
-          const model = signals.models.get(item.agent_id)
+          const model = models.get(item.agent_id)
           const contextDetails = context && [
             context.used == null ? null : `${context.estimated ? '≈' : ''}${typeof context.used === 'number' ? context.used.toLocaleString() : context.used} used`,
             context.window == null ? null : `${typeof context.window === 'number' ? context.window.toLocaleString() : context.window} window`,
@@ -223,7 +241,7 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
           usage_5h_pct={signals.paneRows.get(item.agent_id)?.usage_5h_pct ?? null}
           contextHelp={context ? `${context.source}. ${context.remaining ? 'Context remaining as reported by the provider.' : 'Context used as reported by the provider.'}` : 'No current context reading was reported for this seat.'}
           model={filter !== 'offline' && model ? { label: [model.model, model.effort].filter(Boolean).join(' · '),
-            warning: Boolean(model.warning), help: model.warning ?? 'Running model shown in the live terminal.' } : undefined}
+            warning: Boolean(model.warning), help: model.warning ?? 'Model and effort for this session.' } : undefined}
           unmonitored={item.terminal_watched === false || (filter !== 'offline' && item.seat_kind === 'marauder' && !item.terminal_watched)
             ? { label: 'Terminal not monitored', tip: 'The Synapse terminal watcher has no session for this seat.' }
             : null}
@@ -237,8 +255,8 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
     </div>
     {roster.pending && <Loader />}
     {roster.error && <RecessedWell tone="warning" statusIcon="attention" role="status">{roster.error}</RecessedWell>}
-    {displayedView?.items.length === 0 && <RecessedWell role="status">No agents for this selection.</RecessedWell>}
-    {modelQuery && displayedView && displayedView.items.length > 0 && suppliedRows.length === 0 &&
+    {displayedView && rows.length === 0 && <RecessedWell role="status">No agents for this selection.</RecessedWell>}
+    {modelQuery && displayedView && rows.length > 0 && suppliedRows.length === 0 &&
       <RecessedWell tone="quiet" role="status">No agents match this model or effort.</RecessedWell>}
     {selectedRows.length > 0 && <div className="cortex-agent-actions" aria-label="Agent controls"><RecessedWell>{selectedRows.length} selected</RecessedWell>
       {commandActions.map(([id, label]) => <Button key={id} data-tour-fleet-command={id} variant="secondary" size="small"
@@ -250,7 +268,7 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
     {command === 'relieve' && reliefTargets.length > 0 && <SeatReliefDialog agent={reliefTargets[0]} agents={reliefTargets}
       onClose={() => setCommand(null)} onRelieved={() => { setSelected(new Map()); setCommand(null) }} />}
     {command === 'whisper' && <DirectMessageDialog title="Whisper"
-      destination={selectedRows.map(item => `${item.display_name ?? item.agent_id} (${seatModelLabel(signals.models.get(item.agent_id))})`).join(', ')}
+      destination={selectedRows.map(item => `${item.display_name ?? item.agent_id} (${seatModelLabel(models.get(item.agent_id))})`).join(', ')}
       onSend={whisper} onClose={completed => { setCommand(null); onTourAction?.(completed ? 'whisper-close' : 'whisper-cancel') }} />}
     {command === 'model' && <CodexModelDialog agents={modelSelection} onClose={() => setCommand(null)} />}
     {(command === 'skill' || command === 'mcp') && <FleetCommandDialog key={command} action={command} agents={selectedRows} models={signals.models} onClose={completed => { setCommand(null); if (command === 'skill') onTourAction?.(completed ? 'skill-close' : 'skill-cancel') }} />}

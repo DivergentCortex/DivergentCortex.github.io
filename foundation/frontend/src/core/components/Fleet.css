@@ -34,3 +34,11 @@
 .cortex-fleet-command__section { display: flex; flex-direction: column; gap: var(--cortex-space-sm); min-width: 0; }
 .cortex-fleet-command__options { --tile-min: 13rem; max-block-size: 22rem; }
 .cortex-fleet-command__result { margin: 0; color: var(--cortex-steel-bright); }
+
+/* Keep both activity signals readable beside the compaction control. */
+.cortex-fleet .cortex-balanced-card-probe {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
+}
+.cortex-fleet .cortex-agent-card__open { gap: var(--cortex-space-xs); }
+.cortex-fleet .cortex-agent-card__head { inline-size: 100%; }
+.cortex-fleet .cortex-agent-card__signal-text { white-space: normal; overflow-wrap: anywhere; }

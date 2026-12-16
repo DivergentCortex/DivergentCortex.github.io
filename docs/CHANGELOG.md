@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned specialist library
+
+MyelinDrite now lists every specialist for every project. Browse by role or search by skill. The online count and launch receipt open Synapse Fleet with preview sessions. Both views share agent cards.
+
 ### Unversioned Pages build repair
 
 Restored the missing edges and scenarios in the MyelinDrite launch chart. Skip automatic publication for pushes limited to repository documentation and generated local entrypoints or discovery files. Pull request validation and manual runs remain available.

@@ -19,19 +19,19 @@ function stepState(chosen: string | null, open: boolean): string {
 
 /** The launch settings: advisor provider tiles or the three numbered steps, then the parameter selects and option switches. */
 export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
-  const { sel, update, dlg, setDlg, running, advisor, provider, plan, launchCount, setMode, refusal } = launcherState
+  const { sel, update, dlg, setDlg, running, advisor, provider, launchCount, setMode, refusal } = launcherState
   const claude = sel.provider === 'claude'
   const { projects, roster, agents } = useLauncherInventory()
   const project = projects.find(row => row.project_path === sel.project)
   const agentValue = !sel.agent ? 'Choose an agent' : sel.agent === 'roster' ? 'All project agents' : launcherState.agentName ?? sel.agent
   const agentMeta = !sel.agent
-    ? (sel.project && plan && 'agent_choices_count' in plan ? FORMAT.count(plan.agent_choices_count, 'choice') : 'choose a project first')
+    ? (launcherState.showcase ? FORMAT.count(launcherState.catalog.length, 'choice') : 'choose a project first')
     : sel.agent === 'roster' ? (launchCount != null ? FORMAT.count(launchCount, 'agent') : 'not reported') : ''
   const currentStep = !sel.project ? '1' : !sel.agent ? '2' : !sel.provider ? '3' : null
   const steps = [
     { n: '1', label: 'Project', value: project?.display_name ?? sel.project ?? 'Choose a project', state: stepState(sel.project, dlg === 'project'), disabled: running,
       meta: project ? 'Synapse project' : 'Synapse project registry', open: () => setDlg('project') },
-    { n: '2', label: 'Agent', value: agentValue, state: stepState(sel.agent, dlg === 'agent'), disabled: running || (!launcherState.showcase && !sel.project), meta: agentMeta, open: () => setDlg(sel.project ? 'agent' : 'project') },
+    { n: '2', label: 'Agent', value: agentValue, state: stepState(sel.agent, dlg === 'agent'), disabled: running || (!launcherState.showcase && !sel.project), meta: agentMeta, open: () => setDlg('agent') },
     { n: '3', label: 'Provider', value: sel.provider || 'Choose a provider', state: stepState(sel.provider, dlg === 'provider'), disabled: running,
       meta: provider ? provider.provider_vendor : launcherState.showcase ? FORMAT.count(launcherState.providers.length, 'provider') : 'Launcher unavailable', open: () => setDlg('provider') },
   ]

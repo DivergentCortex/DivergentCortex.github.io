@@ -8,6 +8,7 @@ export const SESSION_HISTORY_REQUEST = '/upstream/palimpsest/api/agent?view=sess
 
 export interface SessionRecord {
   provider_session_id: string
+  name_agent?: string
   agent_id: string | null
   provider: string | null
   project_path: string | null

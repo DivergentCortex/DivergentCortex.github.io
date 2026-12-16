@@ -133,3 +133,43 @@
     grid-column: 1 / -1;
   }
 }
+
+.launcher-fleet-cards {
+  max-block-size: 21rem;
+  overflow-y: auto;
+  padding: var(--cortex-space-xs);
+}
+.launcher-fleet-cards .cortex-agent-card__open { gap: var(--cortex-space-xs); }
+.launcher-fleet-cards .cortex-agent-card__head { inline-size: 100%; }
+
+.launcher-catalog {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: var(--cortex-space-lg);
+  min-block-size: 0;
+  block-size: min(60dvh, 39rem);
+}
+
+.launcher-catalog__roles {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  gap: var(--cortex-space-xs);
+  padding: var(--cortex-space-xs);
+}
+
+.launcher-catalog__roles .cortex-button {
+  flex: none;
+}
+
+.launcher-catalog__roles [aria-pressed="true"] {
+  outline: var(--cortex-stripe) solid var(--cortex-threshold-luminous);
+}
+
+.launcher-catalog .cortex-choice-group { flex: none; }
+.launcher-catalog .cortex-choice-tile__name { overflow-wrap: anywhere; }
+
+@media (max-width: 48rem) {
+  .launcher-catalog { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .launcher-catalog__roles { flex-direction: row; }
+}

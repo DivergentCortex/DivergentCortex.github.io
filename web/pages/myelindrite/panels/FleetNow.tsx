@@ -2,7 +2,10 @@ import { Button } from '@/core/components/Button'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import { FORMAT } from '../format/format'
-import { ProviderName } from '@/core/components/ProviderName'
+import { AgentCard } from '@/core/components/AgentCard'
+import { statusIconKey } from '../../synapse/format/stateTone'
+import { useSeatSignals, withServedSignals } from '../../synapse/data/seatSignals'
+import { fleetHref, rememberPreviewSeats } from '../data/fleetPreview'
 import { useLauncherInventory } from '../data/liveInventory'
 import type { Launcher } from '../launcher/useLauncher'
 import type { CardId } from '../data/types'
@@ -16,6 +19,7 @@ export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
   const { sessions, catalog, showcase } = launcherState
   const active = sessions.filter((session, index) => sessions.findIndex(item => item.agent_id === session.agent_id) === index)
   const agents = online.filter(agent => !active.some(item => item.agent_id === agent.agent_id))
+  const signals = useSeatSignals(null, online, Boolean(showcase))
   const advisors = online.filter(agent => agent.role === 'advisor')
   const advisor = advisors[0]
   const { running, launchAdvisor } = launcherState
@@ -24,8 +28,11 @@ export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
       <div className="cortex-launcher-section__head">
         <h2 className="cortex-section-label">Fleet now</h2>
         <div className="cortex-launcher-section__tags">
-          <RecessedWell tone="ok">{roster.data?.available == null ? (roster.pending ? 'Loading fleet…' : 'Fleet unavailable') : `${FORMAT.count(showcase ? agents.length + active.length : roster.data.available, 'agent')} online`}</RecessedWell>
-          {showcase && <Button variant="secondary" size="small" onClick={() => launcherState.setDlg('project')}>Browse {catalog.length} agents</Button>}
+          {showcase ? <Button href={fleetHref} size="small" accent="verdant" title="Open Fleet in Synapse"
+            onClick={() => rememberPreviewSeats(active)}>
+            {FORMAT.count(agents.length + active.length, 'agent')} online
+          </Button> : <RecessedWell tone="ok">{roster.data?.available == null ? (roster.pending ? 'Loading fleet...' : 'Fleet unavailable') : `${FORMAT.count(roster.data.available, 'agent')} online`}</RecessedWell>}
+          {showcase && <Button variant="secondary" size="small" onClick={() => launcherState.setDlg('agent')}>Browse {catalog.length} agents</Button>}
           <CardHelpButton card="fleet" onOpen={onHelp} />
         </div>
       </div>
@@ -40,29 +47,43 @@ export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
           {!advisor && <Button variant="consequential" size="small" disabled={running} onClick={launchAdvisor}>Launch the advisor</Button>}
         </div>
       </div>
-      <BalancedCardGrid>
-        {active.map(session => (
-          <BalancedCardGridItem key={session.agent_id} size="compact">
-            <div className="cortex-agent-tile" data-status="working" data-preview-seat={session.agent_id}>
-              <span className="cortex-agent-tile__name"><ProviderName provider={session.provider}>{session.name}</ProviderName></span>
-              <RecessedWell tone="ok">{session.resumed ? 'Resumed' : 'Started'} in demo</RecessedWell>
-              <span className="cortex-agent-tile__meta">{session.selection.model} · {session.selection.mode}</span>
-            </div>
-          </BalancedCardGridItem>
-        ))}
-        {agents.map(agent => (
-          <BalancedCardGridItem key={agent.agent_id} size="compact">
-          <div className="cortex-agent-tile" data-status={agent.activity} title={agent.agent_id}>
-            <span className="cortex-agent-tile__name"><ProviderName provider={agent.model_provider}>{agent.name_agent ?? agent.agent_id}</ProviderName></span>
-            <span className="cortex-agent-tile__status"><span className="cortex-agent-tile__light" />{agent.activity}</span>
-            <div className="cortex-agent-tile__meta cortex-launcher-fleet__tile-meta">
-              <span>{agent.model_provider}</span>
-              <span>{agent.status} · {agent.last_seen_display ?? 'not reported'}</span>
-            </div>
-          </div>
-          </BalancedCardGridItem>
-        ))}
-      </BalancedCardGrid>
+      <div className="launcher-fleet-cards">
+        <BalancedCardGrid>
+          {active.map(session => (
+            <BalancedCardGridItem key={session.agent_id} data-preview-seat={session.agent_id}>
+              <AgentCard name={{ agent_id: session.agent_id, name_agent: session.name_agent, name_instance: 'i1',
+                name_provider: session.provider, name_project: session.project_path?.split('/').at(-1) ?? null }}
+                role={catalog.find(item => item.name_agent === session.name_agent)?.role ?? null}
+                activity="working" provider={session.provider} status={statusIconKey('working')} statusTip="Resume this demo session"
+                quiet={{ display: session.resumed ? 'Resumed in demo' : 'Started in demo' }}
+                model={{ label: [session.selection.model, session.selection.mode].join(' · '), help: 'Launch settings' }}
+                context={null} contextHelp="Preview sessions have no measured usage." tokensRate={null} tokensTotal={null}
+                task={null} terminal={null} tools={null} selected={launcherState.sel.resume === session.provider_session_id}
+                onOpen={() => launcherState.resumeSession(session)} />
+            </BalancedCardGridItem>
+          ))}
+          {agents.map(row => {
+            const agent = withServedSignals(row, signals)
+            const context = signals.context.get(agent.agent_id)
+            const pane = signals.paneRows.get(agent.agent_id)
+            const model = signals.models.get(agent.agent_id)
+            const task = agent.activity_reason?.task_id
+            return <BalancedCardGridItem key={agent.agent_id}>
+              <AgentCard name={agent} provider={agent.model_provider} role={agent.role} activity={agent.activity}
+                status={statusIconKey(agent.activity) ?? statusIconKey(agent.status)} statusTip={agent.activity_reason?.summary ?? agent.status ?? ''}
+                quiet={{ display: agent.activity ?? 'Unavailable' }}
+                task={task == null ? null : { id: task, status: agent.task_status ?? null, reviews: agent.task_review_attempts ?? null }}
+                model={model && { label: [model.model, model.effort].filter(Boolean).join(' · '), help: 'Recorded model' }}
+                context={context ? { percent: context.percent, remaining: context.remaining,
+                  display: `${Math.round(context.percent)}% ${context.remaining ? 'left' : 'used'}` } : null}
+                contextHelp={context?.source ?? 'No context reading'} weekly_left_pct={pane?.weekly_left_pct} usage_5h_pct={pane?.usage_5h_pct}
+                tokensRate={agent.tokens_per_minute_display ?? null} tokensTotal={agent.tokens_total_display ?? null}
+                terminal={null} tools={null} selected={false}
+                onOpen={() => { rememberPreviewSeats(active); window.location.assign(fleetHref) }} />
+            </BalancedCardGridItem>
+          })}
+        </BalancedCardGrid>
+      </div>
     </section>
   )
 }

@@ -42,7 +42,7 @@ function LauncherWorkspace({ restart }: { restart: () => void }) {
           <header className="cortex-launcher__header">
             <h1 className="cortex-launcher__title">MyelinDrite</h1>
             <span className="cortex-field-label">agent launcher</span>
-            {import.meta.env.VITE_SHOWCASE && <p>Choose a team and preview an agent launch in your browser.</p>}
+            {import.meta.env.VITE_SHOWCASE && <p>Choose any specialist and project to preview a launch in your browser.</p>}
             {launcherState.showcase && <Button variant="primary" size="small" onClick={restart}>Guided tour</Button>}
           </header>
           <FleetNow launcherState={launcherState} onHelp={setHelp} />

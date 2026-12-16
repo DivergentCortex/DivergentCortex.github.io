@@ -7,22 +7,28 @@
   {
     "selector": "[aria-label=\"Fleet now\"] .cortex-launcher-section__head",
     "title": "Who is available?",
-    "before": "Fleet Now counts online agents. Browse agents opens the full project catalog, including specialists who are offline. We will use Project below."
+    "before": "Select the online count to inspect running agents in Synapse Fleet. Browse agents searches the full catalog. You can choose an agent or a project first."
   },
   {
     "selector": ".cortex-steps .cortex-step",
     "act": true,
     "title": "Start with a project",
-    "before": "Open Project to see the Synapse registry. The project determines which specialists we can choose."
+    "before": "Open Project to see the Synapse registry. The project sets where the agent will work."
   },
   {
     "selector": "[data-project-choice=\"threat-analysis\"]",
     "act": true,
     "title": "Threat analysis",
-    "before": "Choose threat-analysis to open its team roster."
+    "before": "Choose threat-analysis as the destination for this launch."
   },
   {
-    "selector": "[data-agent=\"threat-analysis-security-engineer-i1-gemini\"]",
+    "selector": "[data-category=\"security\"]",
+    "act": true,
+    "title": "Filter by role",
+    "before": "Choose Security to see specialists for this assignment. Use the search field to find a particular skill across the catalog."
+  },
+  {
+    "selector": "[data-agent=\"security-engineer\"]",
     "act": true,
     "title": "Choose the security engineer",
     "before": "Choose security-engineer to map trust boundaries and rank project risks. Each tile shows the assignment that goes into the launch instructions."
@@ -51,7 +57,7 @@
   {
     "selector": "[aria-label=\"Ready to launch\"] .cortex-readiness",
     "title": "Check the plan",
-    "before": "Check the project and agent ID against the provider and instructions before starting a session."
+    "before": "Check the project and specialist against the provider and instructions before starting a session."
   },
   {
     "selector": "[data-launch-preview]",

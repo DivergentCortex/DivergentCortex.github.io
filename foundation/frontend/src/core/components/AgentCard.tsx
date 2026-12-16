@@ -63,7 +63,7 @@ export interface AgentCardProps {
   /** Marks the absence of terminal monitoring independently of tool and context telemetry. */
   unmonitored?: { label: string; tip: string } | null
   selected: boolean
-  onToggle: () => void
+  onToggle?: () => void
   onOpen: () => void
   actions?: ReactNode
 }
@@ -101,7 +101,7 @@ export function AgentCard({ name, provider, role, activity, status, statusTip, q
     tools && signalLabel('Tools', tools), context && tokenHelp].filter(Boolean).join('. ')
   return (
     <article className="cortex-agent-card" data-selected={selected} data-activity={activity ?? undefined} data-unmonitored={unmonitored ? true : undefined}>
-      <SelectBox state={selected ? 'staged' : 'empty'} onToggle={onToggle} labels={{ empty: selectLabel, staged: selectLabel, done: selectLabel }} />
+      {onToggle && <SelectBox state={selected ? 'staged' : 'empty'} onToggle={onToggle} labels={{ empty: selectLabel, staged: selectLabel, done: selectLabel }} />}
       <Pressable className="cortex-agent-card__open" onClick={onOpen} aria-label={`${name.agent_id}, ${unmonitored ? unmonitored.label : activity ?? 'activity not reported'}`}
         aria-description={description || undefined}>
         <span className="cortex-agent-card__head">

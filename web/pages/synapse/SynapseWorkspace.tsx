@@ -126,9 +126,12 @@ export function SynapseWorkspace() {
     else if (healthRead.data?.ok === false) logError(new Error('Synapse health read failed'), { source: 'SynapseWorkspace health' })
   }, [healthRead.error, healthRead.data])
   const health = healthRead.isError || !healthRead.data?.ok ? null : healthRead.data.health_status?.overall ?? null
-  // Every entry into the public demonstration starts the walkthrough, regardless of its link.
-  const tourRequested = Boolean(import.meta.env.VITE_SHOWCASE)
+  // The launcher hands visitors directly to Fleet.
+  const fleetEntry = Boolean(import.meta.env.VITE_SHOWCASE) && initialModal() === 'fleet'
+    && new URLSearchParams(window.location.search).get('from') === 'myelindrite'
+  const tourRequested = Boolean(import.meta.env.VITE_SHOWCASE) && !fleetEntry
   const [overview, setOverview] = useState<OverviewEntry[]>(() => {
+    if (fleetEntry) return [{ page: 'fleet' }]
     if (tourRequested) return []
     const saved = readModalView(overviewHistoryKey)
     if (Array.isArray(saved) && saved.length > 0 && saved.every(id => id !== 'watch' && pages.some(page => page.id === id))) {
@@ -371,8 +374,9 @@ export function SynapseWorkspace() {
   useEffect(() => {
     if (modal !== null) return
     function clearClosedOverviewLink() {
-      if (window.location.pathname !== '/synapse' || !initialModal()) return
+      if (window.location.pathname.replace(/\/$/, '') !== '/synapse' || !initialModal()) return
       const url = new URL(window.location.href)
+      if (url.searchParams.get('from') === 'myelindrite') url.searchParams.delete('from')
       url.searchParams.delete('open')
       url.searchParams.delete('p')
       window.history.replaceState(window.history.state, '', url)

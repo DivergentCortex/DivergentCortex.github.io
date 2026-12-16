@@ -4,6 +4,7 @@
     {
       "provider_session_id": "demo-threat-analysis-security-engineer-i1-gemini-21",
       "agent_id": "threat-analysis-security-engineer-i1-gemini",
+      "name_agent": "security-engineer",
       "provider": "gemini",
       "project_path": "/srv/fleet/it-ops/threat-analysis",
       "started_at_local": "2026-12-03 04:14:30",
@@ -13,6 +14,7 @@
     {
       "provider_session_id": "demo-threat-analysis-security-engineer-i1-gemini-18",
       "agent_id": "threat-analysis-security-engineer-i1-gemini",
+      "name_agent": "security-engineer",
       "provider": "gemini",
       "project_path": "/srv/fleet/it-ops/threat-analysis",
       "started_at_local": "2026-12-02 17:21:40",
@@ -22,6 +24,7 @@
     {
       "provider_session_id": "demo-axon-axon-maestro-i1-claude-14",
       "agent_id": "axon-axon-maestro-i1-claude",
+      "name_agent": "axon-maestro",
       "provider": "claude",
       "project_path": "/srv/fleet/cortex-mcp/axon",
       "started_at_local": "2026-12-02 13:41:05",
@@ -31,6 +34,7 @@
     {
       "provider_session_id": "demo-axon-mcp-developer-i1-codex-15",
       "agent_id": "axon-mcp-developer-i1-codex",
+      "name_agent": "mcp-developer",
       "provider": "codex",
       "project_path": "/srv/fleet/cortex-mcp/axon",
       "started_at_local": "2026-12-01 12:15:33",
@@ -40,6 +44,7 @@
     {
       "provider_session_id": "demo-office-2026-sccm-engineer-i1-codex-16",
       "agent_id": "office-2026-sccm-engineer-i1-codex",
+      "name_agent": "sccm-engineer",
       "provider": "codex",
       "project_path": "/srv/fleet/it-ops/office-2026",
       "started_at_local": "2026-12-01 09:48:20",
@@ -49,6 +54,7 @@
     {
       "provider_session_id": "demo-office-2026-powershell-7-expert-i1-gemini-17",
       "agent_id": "office-2026-powershell-7-expert-i1-gemini",
+      "name_agent": "powershell-7-expert",
       "provider": "gemini",
       "project_path": "/srv/fleet/it-ops/office-2026",
       "started_at_local": "2026-12-01 09:31:55",
@@ -58,6 +64,7 @@
     {
       "provider_session_id": "demo-myelindrite-synapse-advisor-i1-claude-12",
       "agent_id": "myelindrite-synapse-advisor-i1-claude",
+      "name_agent": "synapse-advisor",
       "provider": "claude",
       "project_path": "/srv/fleet/cortex-plugins/myelindrite",
       "started_at_local": "2026-12-01 09:04:31",

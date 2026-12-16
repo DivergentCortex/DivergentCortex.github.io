@@ -8,8 +8,10 @@ import {
 import type { DialogStep, LaunchPlan, LaunchRun, Selection } from '../data/types'
 
 interface PreviewSession extends SessionRecord {
+  agent_id: string
+  project_path: string
   selection: Selection
-  name: string
+  name_agent: string
   resumed: boolean
 }
 
@@ -32,14 +34,16 @@ export function useLauncher() {
     const timer = window.setTimeout(() => {
       const next = finishPreviewStage(run)
       setRun(next)
-      if (next.launch_state !== 'complete' || !sel.agent) return
+      if (next.launch_state !== 'complete' || !sel.agent || !sel.project) return
       const sessionId = sel.resume || crypto.randomUUID()
       const started = new Date().toLocaleString()
-      const name = showcaseAgents.find(agent => agent.agent_id === sel.agent)?.name_agent ?? sel.agent
+      const name_agent = sel.agent
+      const project_path = sel.project
+      const seatId = [sel.project.split('/').at(-1), name_agent, 'i1', sel.provider].join('-')
       setSessions(previous => [{
-        provider_session_id: sessionId, agent_id: sel.agent, project_path: sel.project,
+        provider_session_id: sessionId, agent_id: seatId, project_path,
         provider: sel.provider, started_at_local: started, ended_at_local: null,
-        attribution_state: 'demo', selection: sel, name, resumed: Boolean(sel.resume || sel.cont),
+        attribution_state: 'demo', selection: sel, name_agent, resumed: Boolean(sel.resume || sel.cont),
       }, ...previous.filter(item => item.provider_session_id !== sessionId)])
     }, stageMilliseconds)
     return () => window.clearTimeout(timer)
@@ -49,10 +53,10 @@ export function useLauncher() {
   const advisor = sel.launchMode === 'advisor'
   const advisorSeat = agents.find(seat => seat.role === 'advisor')
   const provider = isShowcaseLauncher ? showcaseProviders.find(row => row.provider_name === sel.provider) ?? null : null
-  const projectAgents = showcaseAgents.filter(seat => isShowcaseLauncher && seat.project_path === sel.project)
-  const chosenAgent = projectAgents.find(seat => seat.agent_id === sel.agent)
+  const catalog = isShowcaseLauncher ? showcaseAgents : []
+  const chosenAgent = catalog.find(agent => agent.name_agent === sel.agent)
   const launchCount = isShowcaseLauncher
-    ? advisor ? (advisorSeat ? 0 : 1) : sel.agent === 'roster' ? projectAgents.length : chosenAgent ? 1 : null
+    ? advisor ? (advisorSeat ? 0 : 1) : sel.project && chosenAgent ? 1 : null
     : null
   const projectName = advisor ? 'MyelinDrite' : nameProject(sel.project)
   const agentName = advisor ? 'Fleet advisor' : chosenAgent?.name_agent
@@ -61,9 +65,9 @@ export function useLauncher() {
     ...showcaseInstructions(chosenAgent?.brief),
     launch_stages: showcaseStages,
     agent_choices: [],
-    agent_choices_count: projectAgents.length,
+    agent_choices_count: catalog.length,
     agent_choice_groups: [],
-    project_roster_count: projectAgents.length,
+    project_roster_count: agents.filter(seat => seat.project_path === sel.project).length,
   } : null
   const refusal = isShowcaseLauncher
     ? advisor && advisorSeat ? 'The demo fleet already has an advisor.' : ready ? '' : 'Choose the launch settings to preview the plan.'
@@ -85,13 +89,13 @@ export function useLauncher() {
   }
 
   function pickProject(project: string) {
-    update({ project, agent: null, resume: '' })
-    setDlg('agent')
+    update({ project, resume: '' })
+    setDlg(!sel.agent ? 'agent' : !sel.provider ? 'provider' : null)
   }
 
   function pickAgent(agent: string) {
     update({ agent, resume: '' })
-    setDlg('provider')
+    setDlg(sel.project ? 'provider' : 'project')
   }
 
   function pickProvider(name: string) {
@@ -107,7 +111,8 @@ export function useLauncher() {
 
   function canResume(session: SessionRecord) {
     return Boolean(isShowcaseLauncher && showcaseProviders.some(row => row.provider_name === session.provider)
-      && showcaseAgents.some(item => item.agent_id === session.agent_id && item.project_path === session.project_path))
+      && catalog.some(item => item.name_agent === session.name_agent)
+      && projects.some(project => project.project_path === session.project_path))
   }
 
   function resumeSession(session: SessionRecord) {
@@ -119,8 +124,8 @@ export function useLauncher() {
       return
     }
     setSel({
-      ...INITIAL, project: session.project_path, agent: session.agent_id, provider: row.provider_name,
-      model: showcaseAgents.find(agent => agent.agent_id === session.agent_id)?.role === 'advisor' ? row.advisor_default_model : row.agent_default_model, effort: row.effort_supported ? showcaseDefaultEffort : '',
+      ...INITIAL, project: session.project_path, agent: session.name_agent ?? null, provider: row.provider_name,
+      model: catalog.find(agent => agent.name_agent === session.name_agent)?.role === 'advisor' ? row.advisor_default_model : row.agent_default_model, effort: row.effort_supported ? showcaseDefaultEffort : '',
       mode: showcaseModes[0], resume: session.provider_session_id,
     })
   }
@@ -146,8 +151,8 @@ export function useLauncher() {
 
   return {
     sel, update, dlg, setDlg, fromCard, setFromCard, runOpen, setRunOpen, setMode, launchAdvisor,
-    projectName, agentName, projectAgents, projects,
-    catalog: showcaseAgents, sessions, running, run, provider, plan, launchCount, advisor, ready, refusal,
+    projectName, agentName, projects,
+    catalog, sessions, running, run, provider, plan, launchCount, advisor, ready, refusal,
     showcase: isShowcaseLauncher,
     providers: isShowcaseLauncher ? showcaseProviders : [],
     efforts: isShowcaseLauncher ? showcaseEfforts : [],

@@ -1,3 +1,4 @@
+import { fleetHref, rememberPreviewSeats } from '../data/fleetPreview'
 import { Button } from '@/core/components/Button'
 import { RecessedWell } from '@/core/components/RecessedWell'
 import { termState, termTone } from '../launcher/runView'
@@ -17,7 +18,7 @@ export function RunDialog({ launcherState: l, onClose }: RunDialogProps) {
   const failed = !!run && run.launch_state === 'failed'
   const title = run ? run.launch_title : 'Launch'
   const kicker = kind === 'advisor' ? 'fleet advisor · myelindrite' : (run ? run.launch_project_slug : sel.project ?? '') + ' · ' + (run ? run.launch_provider_name : sel.provider ?? '')
-  const goLabel = kind === 'advisor' ? 'Go to the fleet in Synapse' : 'Go to ' + (run?.launch_project_slug ?? 'the project') + ' in Synapse'
+  const goLabel = "Open Synapse Fleet"
   return <Dialog open layout="custom" title={title} className="cortex-launcher-dialog cortex-launcher-dialog--run"
     onClose={() => { if (!l.running) onClose() }} dismissOnBackdrop={!l.running} dismissOnEscape={!l.running}>
       <div className="cortex-dialog-heading">
@@ -31,7 +32,7 @@ export function RunDialog({ launcherState: l, onClose }: RunDialogProps) {
       <LaunchLog run={run} height="14rem" label="Launch log" />
       <div className="cortex-launcher-actions cortex-launcher-actions--end">
         {(done || !run) && <Button variant="quiet" size="small" onClick={() => l.setRunOpen(false)}>Close · log stays on the page</Button>}
-        {ok && <a className="cortex-button" data-slot="button" data-variant="primary" data-size="large" href="../synapse/"><span className="cortex-button__face">{goLabel}</span></a>}
+        {ok && <a className="cortex-button" data-slot="button" data-variant="primary" data-size="large" href={fleetHref} onClick={() => rememberPreviewSeats(l.sessions)}><span className="cortex-button__face">{goLabel}</span></a>}
         {failed && <Button variant="consequential" size="small" onClick={() => l.setRunOpen(false)}>Back to settings</Button>}
       </div>
   </Dialog>
