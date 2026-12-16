@@ -39,5 +39,4 @@ DivergentCortex.github.io.backup.zip
 *.previous/
 # Generated Library entrypoints and search discovery files (source lives in web/pages/library)
 /library/
-/sitemap.xml
 /robots.txt
