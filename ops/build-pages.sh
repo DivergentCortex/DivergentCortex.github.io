@@ -90,11 +90,14 @@ done
 install -D -m 0644 "$mindmap/mind-storm/mind-storm.html" "$output/library/mind-storm/demo/mind-storm.html"
 install -D -m 0644 "$mindmap/mind-storm/mind-storm.schema.json" "$output/library/mind-storm/files/mind-storm.schema.json"
 install -D -m 0644 "$mindmap/mind-storm/examples/myelindrite-v2.json" "$output/library/mind-storm/files/myelindrite-v2.json"
+# Publish the operator-maintained sitemap and verify it survives processing unchanged.
+install -m 0644 sitemap.xml "$output/sitemap.xml"
 python3 ops/scrub-pages.py "$output"
 # Install the Cloudflare and Google Analytics tags on generated and copied pages.
 python3 ops/install-analytics.py "$output"
 # Search engine ownership files go out byte for byte, after the beacon step, at the site root.
 for file in google*.html; do [[ -f "$file" ]] && install -m 0644 "$file" "$output/$file"; done
+cmp sitemap.xml "$output/sitemap.xml"
 touch "$output/.nojekyll"
 python3 ops/audit-pages.py "$output"
 printf 'Public website built and audited at %s\n' "$output"

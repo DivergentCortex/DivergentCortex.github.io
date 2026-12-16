@@ -16,7 +16,6 @@ on:
       - 'telemetry/index.html'
       - 'library/**/index.html'
       - 'robots.txt'
-      - 'sitemap.xml'
   pull_request:
     branches: [main]
   workflow_dispatch:

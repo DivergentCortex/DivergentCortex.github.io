@@ -12,7 +12,7 @@ The Library is the public engineering knowledge area of the existing showcase. I
 - `PublicationArticle.tsx`: technology pages (Mindmap, Flow Storm, Mind Storm) and engineering articles, built from `library.json` `publications[]` by `ops/library-publication.mjs`.
 - `mindmap/`: copy of the Mindmap docs and pages those technology pages read; refresh with `ops/sync-mindmap.sh <mindmap checkout>`.
 
-The portal doorway opens `/library/`. Articles use `/library/<id>/`. The showcase entrypoint installer (`ops/install-showcase-entrypoints.mjs`, with the Library renderer in `ops/install-library-entrypoints.mjs`) writes static content for those routes, plus sitemap.xml and robots.txt, during the existing local and release-candidate builds. See [Architecture](../../../docs/ARCHITECTURE.md#library).
+The portal doorway opens `/library/`. Articles use `/library/<id>/`. The showcase entrypoint installer (`ops/install-showcase-entrypoints.mjs`, with the Library renderer in `ops/install-library-entrypoints.mjs`) writes static content for those routes, plus robots.txt, during the existing local and release-candidate builds. See [Architecture](../../../docs/ARCHITECTURE.md#library).
 
 The initial articles need source-backed editorial expansion. Explain what the systems do, why they exist, how they work and their current scope. Use approved sanitized screenshots and diagrams; distinguish implemented, experimental and planned capabilities. Do not publish private captures or internal documentation wholesale.
 

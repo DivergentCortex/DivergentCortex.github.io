@@ -12,7 +12,7 @@ Build the local bundle from the repository root:
 ./ops/build-showcase.sh
 ```
 
-The build command also installs the generated entry pages with the titles, descriptions, and canonical URLs in `web/config/showcase-metadata.json`, plus the [Library](ARCHITECTURE.md#library) article pages, `sitemap.xml` and `robots.txt`. The bundle goes to the ignored `.runtime/showcase/site`. For the public build, run `npm --prefix foundation/frontend ci` followed by `./ops/build-pages.sh`. The generated `.runtime/pages-site/` is ignored by Git and can be served with `python3 -m http.server 8000 --directory .runtime/pages-site`. The same command is used by GitHub Actions.
+The build command also installs the generated entry pages with the titles, descriptions, and canonical URLs in `web/config/showcase-metadata.json`, plus the [Library](ARCHITECTURE.md#library) article pages and `robots.txt`. Edit the root `sitemap.xml` directly. Pages publishes that file unchanged. The bundle goes to the ignored `.runtime/showcase/site`. For the public build, run `npm --prefix foundation/frontend ci` followed by `./ops/build-pages.sh`. The generated `.runtime/pages-site/` is ignored by Git and can be served with `python3 -m http.server 8000 --directory .runtime/pages-site`. The same command is used by GitHub Actions.
 
 ## Local hostname
 

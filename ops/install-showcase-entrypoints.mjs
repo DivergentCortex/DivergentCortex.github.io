@@ -91,6 +91,6 @@ for (const [route, page] of Object.entries(pages)) {
   if (!html) throw new Error('Missing static content for ' + route)
   writeFileSync(new URL('index.html', dir), document.replace('<div id="root"></div>', () => `<div id="root">${html}</div>`))
 }
-for (const [name, contents] of Object.entries(discoveryFiles(Object.keys(pages), metadata.public_origin))) {
+for (const [name, contents] of Object.entries(discoveryFiles(metadata.public_origin))) {
   writeFileSync(new URL(name, output), contents)
 }

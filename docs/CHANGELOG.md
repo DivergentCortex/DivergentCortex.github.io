@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned operator-maintained sitemap
+
+Pages publishes the tracked root sitemap unchanged, including on sitemap-only pushes. Local builds leave it untouched.
+
 ### Unversioned task ledger
 
 Synapse task cards distinguish revisions, work, handoffs, verdicts and rework by color and label. Open an entry for its full text, artifacts and test evidence.
