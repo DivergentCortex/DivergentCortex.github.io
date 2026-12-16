@@ -28,7 +28,7 @@ It uses Foundation `Button`, `BrandMark`, `Backdrop`, `Card`, `RecessedWell` and
 - A door with an empty `href` is shown and cannot be entered; its button is disabled.
 - Entering adds `?portal=<light>` to the door's link. Foundation's `ArrivalVeil` (`core/layout/ArrivalVeil.tsx`, mounted by `AppShell`) opens the destination in that light, fades, and removes the parameter. It rides the URL, so it works on any site that uses this Foundation.
 
-Overview moves to `/overview` (`web/site.config.ts`). The Almendra display face is self-hosted in Foundation (`core/theme/fonts/Almendra-Regular.woff2`).
+The Almendra display face is self-hosted in Foundation (`core/theme/fonts/Almendra-Regular.woff2`).
 
 ## Known gaps
 

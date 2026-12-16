@@ -26,10 +26,6 @@
       "route": "",
       "entry": "index.html"
     },
-    "overview": {
-      "route": "overview/",
-      "entry": "overview/index.html"
-    },
     "library": {
       "route": "library/",
       "entry": "library/index.html",

@@ -1,6 +1,7 @@
 // Repack the last retired Telemetry captures as public response envelopes.
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
+import aliases from '../config/process-aliases.json' with { type: 'json' }
 
 const revision = 'eb2a7405bcbed73028e44e63b095fa07c82c6b2f'
 const groups = ['overview', 'cpu', 'gpu', 'thermals', 'processes', 'lab']
@@ -16,7 +17,13 @@ const processNames = new Map()
 
 function processName(name) {
   if (name === 'other processes' || name === 'Other processes') return 'Other processes'
-  if (!processNames.has(name)) processNames.set(name, `Application ${processNames.size + 1}`)
+  if (!processNames.has(name)) {
+    const alias = aliases[processNames.size]
+    if (!alias || processNames.has(alias) || [...processNames.values()].includes(alias)) {
+      throw new Error('Provide a unique fictional name for each captured process in process-aliases.json')
+    }
+    processNames.set(name, alias)
+  }
   return processNames.get(name)
 }
 

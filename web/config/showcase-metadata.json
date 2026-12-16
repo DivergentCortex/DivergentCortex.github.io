@@ -9,10 +9,6 @@
       "title": "Axon | Governed AI Agent Execution and Authorization",
       "description": "Explore policy enforcement, agent file operation authorization and auditable execution evidence in the Divergent Cortex demonstration."
     },
-    "/overview/": {
-      "title": "Divergent Cortex | Fleet Overview",
-      "description": "See the services that coordinate agent work, launcher seats, usage, and operational telemetry."
-    },
     "/synapse/": {
       "title": "Synapse | Multi-agent AI Coordination and Engineering Governance",
       "description": "Explore cross-provider AI agent coordination, task revisions, independent reviews and human oversight through an interactive engineering demonstration."

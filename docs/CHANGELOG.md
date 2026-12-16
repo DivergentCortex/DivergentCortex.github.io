@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Telemetry application names and site navigation
+
+Telemetry uses consistent fictional process names across charts and tables. The legacy standalone overview route is retired. The portal and Telemetry Overview remain available.
+
 ### Unversioned operator-maintained sitemap
 
 Pages publishes the tracked root sitemap unchanged, including on sitemap-only pushes. Local builds leave it untouched.

@@ -1,6 +1,6 @@
 # Web index
 
-This directory is the unified DivergentCortex web environment: global entry/configuration, the Portal front page at `/`, the Overview page at `/overview` and complete project application areas. It consumes the canonical Foundation and template contracts. All areas share its frontend and FastAPI runtime; domain backends retain independent services and data stores.
+This directory is the unified DivergentCortex web environment: global entry/configuration, the Portal front page at `/` and complete project application areas. It consumes the canonical Foundation and template contracts. All areas share its frontend and FastAPI runtime; domain backends retain independent services and data stores.
 
 Application areas are registered under `areas` in `config/site.json`. An area's pages live in `pages/<area id>/` and any endpoints in `api/endpoints/<area id>/`; the [Library](pages/library/README.md) is a static area with none. This directory is also the explicit `create-site` input for justified standalone sites. Generated sites own their copied application source and consume shared Foundation. The reusable template's eventual physical location is not decided by this index.
 
@@ -91,10 +91,6 @@ Imports react and foundation components only. The website Vite entry supplies it
 - No calculation in a page. Counts, totals, filters and status bands come from a view through the API.
 - A new page: add `pages/<name>/<Name>Page.tsx` with a default export, then add `{ path, title, component: lazy(() => import(...)) }` to `pages` in `site.config.ts`.
 
-### Example
-
-`pages/overview/OverviewPage.tsx` reads `GET /api/status/cards` (not served until `pypostgres` is adopted, so the page shows its error notice) through the foundation `useApiRows` hook, shows the foundation `Loader` while it loads, and renders one `StatusCard` per row. Below the cards it lists each registered area with its summary.
-
 ### Cinematic chart example
 
 The chart and component example pages (`/examples`, `/examples/charts`) are not part of this site; they were removed with `web/pages/examples/`. The [Foundation registry](../foundation/frontend/index.md#shared-component-registry) owns component contracts; its [cinematic verification section](../foundation/frontend/index.md#cinematic-depth-verification-and-activation) owns the runner, evidence and log inventory.
@@ -113,5 +109,3 @@ npm run dev -- --config $VISAGE_SITES/web/vite.config.ts
 ```
 
 The website Vite entry reads `config/site.json` through canonical tsconfig, resolves against its own directory through tspaths, initializes `cfg.frontend.log` in the configured site-root logs directory and supplies resolved paths to Foundation's `createViteConfig.ts`. That TypeScript factory validates absolute paths through tsvalidate, invokes `siteTypecheck.ts` to generate and check `<paths.runtime>/tsconfig.site.json` against the selected Foundation and site profiles, and returns Vite configuration. Changing `foundation.dir` alone relocates both build and compiler inheritance; the site's `tsconfig.json` contains no separate Foundation location.
-
-Once `pypostgres` is adopted and the route returns, `http://127.0.0.1/overview` shows one status card per row of `GET /api/status/cards`.

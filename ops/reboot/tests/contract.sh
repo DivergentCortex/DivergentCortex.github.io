@@ -109,7 +109,7 @@ served_digest() {
     cd "$repo"
     {
       find "${showcase_dir#"$repo/"}" -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum
-      sha256sum index.html overview/index.html palimpsest/index.html synapse/index.html myelindrite/index.html axon/index.html telemetry/index.html
+      sha256sum index.html palimpsest/index.html synapse/index.html myelindrite/index.html axon/index.html telemetry/index.html
     } | sha256sum
   )
 }

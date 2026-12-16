@@ -71,7 +71,7 @@ Public engineering articles at `/library/` and `/library/<id>/`; the [area guide
 
 | File | What it does | Entry point | Callers |
 | --- | --- | --- | --- |
-| [`registration.tsx`](../web/pages/library/registration.tsx) | Area registration, one route for the index and one per entry, and the `/overview/` summary. | `registerLibrary` | `web/area_registry.ts` |
+| [`registration.tsx`](../web/pages/library/registration.tsx) | Area registration, one route for the index and one per entry, and the area summary. | `registerLibrary` | `web/area_registry.ts` |
 | [`LibraryPage.tsx`](../web/pages/library/LibraryPage.tsx) | Index and article reader; sets the document title. | Default export | `registration.tsx` |
 | [`EcosystemDiagram.tsx`](../web/pages/library/EcosystemDiagram.tsx) | Rail of system cards from the operator down, each with its statement; peers share one titled card. | `EcosystemDiagram` | `LibraryPage.tsx` |
 | [`doorIdentity.tsx`](../web/pages/library/doorIdentity.tsx) | A product card's title mark and accent in its portal door light. | `doorIdentity` | `LibraryPage.tsx`, `EcosystemDiagram.tsx` |
@@ -163,7 +163,7 @@ The tour exists only in the showcase build (`import.meta.env.VITE_SHOWCASE`). Th
 
 ## Application areas
 
-`web/area_registry.ts` calls each area's registration for the areas listed in `web/config/site.json`; `/overview/` renders each area's summary.
+`web/area_registry.ts` calls each area's registration for the areas listed in `web/config/site.json`.
 
 | Area (`web/pages/<id>/`) | What it does | Entry point |
 | --- | --- | --- |
@@ -182,7 +182,7 @@ Paths are under `web/pages/telemetry/`. [Architecture](ARCHITECTURE.md#telemetry
 | --- | --- | --- | --- |
 | `registration.ts` | Area registration and its one route. | `registerTelemetry` | `web/area_registry.ts` |
 | `TelemetryWorkspace.tsx` | Shell, area and range selection, area loader, failure notice and dialogs. | `TelemetryWorkspace` | `registration.ts` |
-| `TelemetrySummary.tsx` | GPU temperature and VRAM table on `/overview/`. | `TelemetrySummary` | `registration.ts` |
+| `TelemetrySummary.tsx` | GPU temperature and VRAM summary table. | `TelemetrySummary` | `registration.ts` |
 | `pages.ts` | Sidebar entry per area. | `telemetryPages` | `TelemetryWorkspace.tsx` |
 | `areas/OverviewArea.tsx` | CPU, VRAM, RAM, disk and network history cards. | `OverviewArea` | `TelemetryWorkspace.tsx` |
 | `areas/CpuArea.tsx` | Utilization, per-core bars, load, scheduler and idle states. | `CpuArea` | `TelemetryWorkspace.tsx` |

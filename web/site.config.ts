@@ -24,12 +24,6 @@ const siteConfig = {
     { path: '/portal', title: 'Portal', redirect: '/' },
     // bare keeps this second spelling out of the shell sidebar, which lists one Portal link.
     { path: '/portal/', title: 'Portal', redirect: '/', bare: true },
-    {
-      path: '/overview',
-      title: 'Overview',
-      group: 'Site',
-      component: lazy(() => import('./pages/overview/OverviewPage')),
-    },
     ...areas.flatMap((area) => area.pages),
   ],
 } satisfies SiteConfig

@@ -8,7 +8,6 @@ on:
       - '*.md'
       - 'docs/**/*.md'
       - 'index.html'
-      - 'overview/index.html'
       - 'axon/index.html'
       - 'myelindrite/index.html'
       - 'palimpsest/index.html'

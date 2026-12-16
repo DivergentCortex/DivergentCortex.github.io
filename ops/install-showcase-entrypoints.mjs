@@ -36,7 +36,6 @@ for (const product of library.products) {
   pages[route] = { ...pages[route], author: library.author.name, html: `<main><h1>${escape(product.name)}: ${escape(product.subtitle)}</h1><p>${escape(product.intro)}</p><h2>Engineering capabilities</h2>${highlights(product).map(({ title, html }) => `<section><h3>${escape(title)}</h3>${html}</section>`).join('')}<p>${link('/library/' + product.id + '/', 'Read the ' + product.name + ' engineering article')}</p><p>${link('/library/', 'Engineering Library')} · ${link('/', 'Divergent Cortex portal')}</p></main>` }
 }
 pages['/'] = { ...pages['/'], html: overviewHtml, author: library.author.name }
-pages['/overview/'] = { ...pages['/overview/'], html: `<main><h1>Divergent Cortex fleet overview</h1><p>${escape(pages['/overview/'].description)}</p><ul>${library.products.map(product => `<li>${link('/' + product.id + '/', product.name)}: ${escape(product.intro)} — ${link('/library/' + product.id + '/', 'Engineering article')}</li>`).join('')}</ul><p>${link('/library/', 'Engineering Library')} · ${link('/', 'Return to portal')}</p></main>`, author: library.author.name }
 /* Structured data for each route: the site, the trail back to it, and what the page is. */
 const person = { '@type': 'Person', name: library.author.name }
 const website = { '@type': 'WebSite', name: 'Divergent Cortex', url: new URL('/', metadata.public_origin).href, author: person }
@@ -44,7 +43,6 @@ for (const product of library.products) {
   const route = '/' + product.id + '/'
   pages[route] = { ...pages[route], schema: { type: 'WebPage', name: `${product.name}: ${product.subtitle}`, about: product.intro }, breadcrumbs: [{ name: 'Divergent Cortex', route: '/' }, { name: product.name, route }] }
 }
-pages['/overview/'] = { ...pages['/overview/'], schema: { type: 'WebPage', name: 'Fleet overview' }, breadcrumbs: [{ name: 'Divergent Cortex', route: '/' }, { name: 'Fleet overview', route: '/overview/' }] }
 function structuredData(route, url, { title, description, schema, breadcrumbs }) {
   if (route === '/') return [website]
   const graph = []

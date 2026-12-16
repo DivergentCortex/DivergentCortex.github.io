@@ -263,22 +263,22 @@
     "ok": true,
     "rows": [
       {
-        "process_name": "Application 1",
+        "process_name": "Ember Render",
         "vram_mb": 5120,
         "vram_share_percent": 63.2
       },
       {
-        "process_name": "Application 2",
+        "process_name": "Prism Studio",
         "vram_mb": 1150,
         "vram_share_percent": 14.2
       },
       {
-        "process_name": "Application 3",
+        "process_name": "Drift Browser",
         "vram_mb": 830,
         "vram_share_percent": 10.2
       },
       {
-        "process_name": "Application 4",
+        "process_name": "Luma Player",
         "vram_mb": 82,
         "vram_share_percent": 1
       },
@@ -321,53 +321,53 @@
     "ok": true,
     "rows": [
       {
-        "process_name": "Application 5",
+        "process_name": "Forge Editor",
         "rss_mb": 3968,
         "rss_relative_percent": 100,
         "rss_value_state": "warning",
-        "Cmd": "Application 5",
+        "Cmd": "Forge Editor",
         "PID": null,
-        "chartLabel": "Application 5",
+        "chartLabel": "Forge Editor",
         "Resident": 3968
       },
       {
-        "process_name": "Application 6",
+        "process_name": "Atlas Search",
         "rss_mb": 3288,
         "rss_relative_percent": 82.9,
         "rss_value_state": "good",
-        "Cmd": "Application 6",
+        "Cmd": "Atlas Search",
         "PID": null,
-        "chartLabel": "Application 6",
+        "chartLabel": "Atlas Search",
         "Resident": 3288
       },
       {
-        "process_name": "Application 7",
+        "process_name": "Slate Notes",
         "rss_mb": 3052,
         "rss_relative_percent": 76.9,
         "rss_value_state": "good",
-        "Cmd": "Application 7",
+        "Cmd": "Slate Notes",
         "PID": null,
-        "chartLabel": "Application 7",
+        "chartLabel": "Slate Notes",
         "Resident": 3052
       },
       {
-        "process_name": "Application 8",
+        "process_name": "Fable Chat",
         "rss_mb": 2854,
         "rss_relative_percent": 71.9,
         "rss_value_state": "good",
-        "Cmd": "Application 8",
+        "Cmd": "Fable Chat",
         "PID": null,
-        "chartLabel": "Application 8",
+        "chartLabel": "Fable Chat",
         "Resident": 2854
       },
       {
-        "process_name": "Application 9",
+        "process_name": "Nimbus Sync",
         "rss_mb": 2030,
         "rss_relative_percent": 51.2,
         "rss_value_state": "good",
-        "Cmd": "Application 9",
+        "Cmd": "Nimbus Sync",
         "PID": null,
-        "chartLabel": "Application 9",
+        "chartLabel": "Nimbus Sync",
         "Resident": 2030
       }
     ],
@@ -473,7 +473,7 @@
         "latest_value_state": "good"
       },
       {
-        "metric": "Application 1",
+        "metric": "Ember Render",
         "unit": "MB",
         "sample_clocks": [
           "23:15:00",
@@ -543,7 +543,7 @@
         "latest_value_state": "good"
       },
       {
-        "metric": "Application 2",
+        "metric": "Prism Studio",
         "unit": "MB",
         "sample_clocks": [
           "23:15:00",
@@ -613,7 +613,7 @@
         "latest_value_state": "good"
       },
       {
-        "metric": "Application 3",
+        "metric": "Drift Browser",
         "unit": "MB",
         "sample_clocks": [
           "23:15:00",
@@ -683,7 +683,7 @@
         "latest_value_state": "good"
       },
       {
-        "metric": "Application 4",
+        "metric": "Luma Player",
         "unit": "MB",
         "sample_clocks": [
           "23:15:00",
@@ -2823,7 +2823,7 @@
         "latest_value_state": "good"
       },
       {
-        "metric": "Application 5",
+        "metric": "Forge Editor",
         "unit": "MB",
         "sample_clocks": [
           "23:15:00",
@@ -2893,7 +2893,7 @@
         "latest_value_state": "warning"
       },
       {
-        "metric": "Application 6",
+        "metric": "Atlas Search",
         "unit": "MB",
         "sample_clocks": [
           "23:15:00",
@@ -2963,7 +2963,7 @@
         "latest_value_state": "good"
       },
       {
-        "metric": "Application 7",
+        "metric": "Slate Notes",
         "unit": "MB",
         "sample_clocks": [
           "23:15:00",
@@ -3033,7 +3033,7 @@
         "latest_value_state": "good"
       },
       {
-        "metric": "Application 8",
+        "metric": "Fable Chat",
         "unit": "MB",
         "sample_clocks": [
           "23:15:00",
@@ -3103,7 +3103,7 @@
         "latest_value_state": "good"
       },
       {
-        "metric": "Application 9",
+        "metric": "Nimbus Sync",
         "unit": "MB",
         "sample_clocks": [
           "23:15:00",
@@ -11095,158 +11095,158 @@
     "rows": [
       {
         "pid": null,
-        "process_name": "Application 10",
+        "process_name": "Kiln Build",
         "cpu_percent": 100.1,
         "cpu_value_state": "warning",
         "mem_percent": 0.5,
         "mem_value_state": "good",
         "gpu_mb": null,
-        "Cmd": "Application 10",
+        "Cmd": "Kiln Build",
         "PID": null,
-        "chartLabel": "Application 10",
+        "chartLabel": "Kiln Build",
         "CPU": 100.1
       },
       {
         "pid": null,
-        "process_name": "Application 11",
+        "process_name": "Echo Worker",
         "cpu_percent": 62.4,
         "cpu_value_state": "good",
         "mem_percent": 0.1,
         "mem_value_state": "good",
         "gpu_mb": null,
-        "Cmd": "Application 11",
+        "Cmd": "Echo Worker",
         "PID": null,
-        "chartLabel": "Application 11",
+        "chartLabel": "Echo Worker",
         "CPU": 62.4
       },
       {
         "pid": null,
-        "process_name": "Application 9",
+        "process_name": "Nimbus Sync",
         "cpu_percent": 60.2,
         "cpu_value_state": "good",
         "mem_percent": 1.6,
         "mem_value_state": "good",
         "gpu_mb": null,
-        "Cmd": "Application 9",
+        "Cmd": "Nimbus Sync",
         "PID": null,
-        "chartLabel": "Application 9",
+        "chartLabel": "Nimbus Sync",
         "CPU": 60.2
       },
       {
         "pid": null,
-        "process_name": "Application 11",
+        "process_name": "Echo Worker",
         "cpu_percent": 52.9,
         "cpu_value_state": "good",
         "mem_percent": 0.1,
         "mem_value_state": "good",
         "gpu_mb": null,
-        "Cmd": "Application 11",
+        "Cmd": "Echo Worker",
         "PID": null,
-        "chartLabel": "Application 11",
+        "chartLabel": "Echo Worker",
         "CPU": 52.9
       },
       {
         "pid": null,
-        "process_name": "Application 9",
+        "process_name": "Nimbus Sync",
         "cpu_percent": 50.3,
         "cpu_value_state": "good",
         "mem_percent": 0.7,
         "mem_value_state": "good",
         "gpu_mb": null,
-        "Cmd": "Application 9",
+        "Cmd": "Nimbus Sync",
         "PID": null,
-        "chartLabel": "Application 9",
+        "chartLabel": "Nimbus Sync",
         "CPU": 50.3
       },
       {
         "pid": null,
-        "process_name": "Application 9",
+        "process_name": "Nimbus Sync",
         "cpu_percent": 46.3,
         "cpu_value_state": "good",
         "mem_percent": 0.2,
         "mem_value_state": "good",
         "gpu_mb": null,
-        "Cmd": "Application 9",
+        "Cmd": "Nimbus Sync",
         "PID": null,
-        "chartLabel": "Application 9",
+        "chartLabel": "Nimbus Sync",
         "CPU": 46.3
       },
       {
         "pid": null,
-        "process_name": "Application 12",
+        "process_name": "Orbit Mail",
         "cpu_percent": 37,
         "cpu_value_state": "good",
         "mem_percent": 0.3,
         "mem_value_state": "good",
         "gpu_mb": null,
-        "Cmd": "Application 12",
+        "Cmd": "Orbit Mail",
         "PID": null,
-        "chartLabel": "Application 12",
+        "chartLabel": "Orbit Mail",
         "CPU": 37
       },
       {
         "pid": null,
-        "process_name": "Application 3",
+        "process_name": "Drift Browser",
         "cpu_percent": 19.2,
         "cpu_value_state": "good",
         "mem_percent": 0.3,
         "mem_value_state": "good",
         "gpu_mb": 830,
-        "Cmd": "Application 3",
+        "Cmd": "Drift Browser",
         "PID": null,
-        "chartLabel": "Application 3",
+        "chartLabel": "Drift Browser",
         "CPU": 19.2
       },
       {
         "pid": null,
-        "process_name": "Application 4",
+        "process_name": "Luma Player",
         "cpu_percent": 16.5,
         "cpu_value_state": "good",
         "mem_percent": 0.5,
         "mem_value_state": "good",
         "gpu_mb": 82,
-        "Cmd": "Application 4",
+        "Cmd": "Luma Player",
         "PID": null,
-        "chartLabel": "Application 4",
+        "chartLabel": "Luma Player",
         "CPU": 16.5
       },
       {
         "pid": null,
-        "process_name": "Application 6",
+        "process_name": "Atlas Search",
         "cpu_percent": 15.2,
         "cpu_value_state": "good",
         "mem_percent": 0.2,
         "mem_value_state": "good",
         "gpu_mb": null,
-        "Cmd": "Application 6",
+        "Cmd": "Atlas Search",
         "PID": null,
-        "chartLabel": "Application 6",
+        "chartLabel": "Atlas Search",
         "CPU": 15.2
       },
       {
         "pid": null,
-        "process_name": "Application 13",
+        "process_name": "Fern Files",
         "cpu_percent": 13.9,
         "cpu_value_state": "good",
         "mem_percent": 0.1,
         "mem_value_state": "good",
         "gpu_mb": null,
-        "Cmd": "Application 13",
+        "Cmd": "Fern Files",
         "PID": null,
-        "chartLabel": "Application 13",
+        "chartLabel": "Fern Files",
         "CPU": 13.9
       },
       {
         "pid": null,
-        "process_name": "Application 14",
+        "process_name": "Harbor DB",
         "cpu_percent": 13.9,
         "cpu_value_state": "good",
         "mem_percent": 0,
         "mem_value_state": "good",
         "gpu_mb": null,
-        "Cmd": "Application 14",
+        "Cmd": "Harbor DB",
         "PID": null,
-        "chartLabel": "Application 14",
+        "chartLabel": "Harbor DB",
         "CPU": 13.9
       }
     ],
@@ -11261,61 +11261,61 @@
     "rows": [
       {
         "pid": null,
-        "process_name": "Application 1",
+        "process_name": "Ember Render",
         "vram_mb": 5120,
         "vram_relative_percent": 100
       },
       {
         "pid": null,
-        "process_name": "Application 2",
+        "process_name": "Prism Studio",
         "vram_mb": 1150,
         "vram_relative_percent": 22.5
       },
       {
         "pid": null,
-        "process_name": "Application 3",
+        "process_name": "Drift Browser",
         "vram_mb": 830,
         "vram_relative_percent": 16.2
       },
       {
         "pid": null,
-        "process_name": "Application 4",
+        "process_name": "Luma Player",
         "vram_mb": 82,
         "vram_relative_percent": 1.6
       },
       {
         "pid": null,
-        "process_name": "Application 15",
+        "process_name": "Vela Audio",
         "vram_mb": 72,
         "vram_relative_percent": 1.4
       },
       {
         "pid": null,
-        "process_name": "Application 9",
+        "process_name": "Nimbus Sync",
         "vram_mb": 51,
         "vram_relative_percent": 1
       },
       {
         "pid": null,
-        "process_name": "Application 16",
+        "process_name": "Quill Docs",
         "vram_mb": 42,
         "vram_relative_percent": 0.8
       },
       {
         "pid": null,
-        "process_name": "Application 17",
+        "process_name": "Halo Shell",
         "vram_mb": 41,
         "vram_relative_percent": 0.8
       },
       {
         "pid": null,
-        "process_name": "Application 18",
+        "process_name": "Tide Backup",
         "vram_mb": 30,
         "vram_relative_percent": 0.6
       },
       {
         "pid": null,
-        "process_name": "Application 19",
+        "process_name": "Beacon Logs",
         "vram_mb": 22,
         "vram_relative_percent": 0.4
       }

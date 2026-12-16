@@ -29,7 +29,6 @@
       ],
       "installed_outputs": [
         "index.html",
-        "overview/index.html",
         "palimpsest/index.html",
         "synapse/index.html",
         "myelindrite/index.html",
@@ -71,13 +70,6 @@
       "path_ref": "pages.portal.route",
       "expect": "file",
       "file_ref": "pages.portal.entry",
-      "endpoint": "site"
-    },
-    {
-      "label": "overview_page",
-      "path_ref": "pages.overview.route",
-      "expect": "file",
-      "file_ref": "pages.overview.entry",
       "endpoint": "site"
     },
     {
