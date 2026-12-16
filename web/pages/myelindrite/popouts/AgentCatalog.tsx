@@ -8,19 +8,19 @@ export function AgentCatalog({ launcher }: { launcher: Launcher }) {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
   const terms = search.toLowerCase().trim().split(/\s+/)
-  const roles = [...new Set(launcher.catalog.map(agent => agent.authority_role))].sort()
+  const roles = [...new Set(launcher.catalog.map(agent => agent.category))].sort()
   const matches = launcher.catalog.filter(agent => {
-    const text = [agent.name_agent, agent.authority_role, agent.role, agent.brief].join(' ').toLowerCase()
+    const text = [agent.name_agent, agent.category, agent.authority_role, agent.role, agent.brief].join(' ').toLowerCase()
     return terms.every(term => text.includes(term))
   })
-  const selected = category === 'all' ? matches : matches.filter(agent => agent.authority_role === category)
+  const selected = category === 'all' ? matches : matches.filter(agent => agent.category === category)
   return <>
     <Input type="search" aria-label="Search agents" placeholder="Search by name, specialty or assignment"
       value={search} onChange={event => setSearch(event.target.value)} />
     <div className="launcher-catalog">
-      <div className="launcher-catalog__roles" role="group" aria-label="Filter by role">
+      <div className="launcher-catalog__roles" role="group" aria-label="Filter by category">
         {['all', ...roles].map(role => {
-          const count = role === 'all' ? matches.length : matches.filter(agent => agent.authority_role === role).length
+          const count = role === 'all' ? matches.length : matches.filter(agent => agent.category === role).length
           return <Button key={role} size="small" variant={category === role ? 'primary' : 'secondary'}
             data-category={role} aria-pressed={category === role} onClick={() => setCategory(role)}>
             {role === 'all' ? 'All agents' : role[0].toUpperCase() + role.slice(1)} ({count})
@@ -32,7 +32,7 @@ export function AgentCatalog({ launcher }: { launcher: Launcher }) {
           {selected.map(agent => <ChoiceTile key={agent.name_agent} data-agent={agent.name_agent}
             label={agent.name_agent} meta={agent.role} metaTone="frost" detail={agent.brief}
             selected={launcher.sel.agent === agent.name_agent} onClick={() => launcher.pickAgent(agent.name_agent)} />)}
-        </ChoiceTileGroup> : <p role="status">No matching agents. Try another role or search term.</p>}
+        </ChoiceTileGroup> : <p role="status">No matching agents. Try another category or search term.</p>}
       </ChoiceTileSections>
     </div>
   </>
