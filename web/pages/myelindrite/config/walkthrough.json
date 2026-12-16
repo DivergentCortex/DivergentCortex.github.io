@@ -24,7 +24,7 @@
   {
     "selector": "[data-category=\"security\"]",
     "act": true,
-    "title": "Filter by role",
+    "title": "Filter by category",
     "before": "Choose Security to see specialists for this assignment. Use the search field to find a particular skill across the catalog."
   },
   {
