@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned Pages build repair
+
+Restored the missing edges and scenarios in the MyelinDrite launch chart. Skip automatic publication for pushes limited to repository documentation and generated local entrypoints or discovery files. Pull request validation and manual runs remain available.
+
 ### Unversioned MyelinDrite guided launch
 
 The showcase opens a guided launch and resume walkthrough. Project pickers use 36 demo seats across four teams. The launch log shows the assignment for the selected specialist. Completed previews update Fleet Now and Session History. Provider settings, simulated stages and the browser log follow the selected configuration. No process starts.

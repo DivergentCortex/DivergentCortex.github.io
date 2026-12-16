@@ -354,7 +354,7 @@
       "label": "seat started",
       "detail": {
         "title": "seat started",
-        "body": "A successful launch leaves three separate records: a session manifest entry, the seat's presence in Fleet and its lines in the project log. None of them is the identity authority."
+        "body": "A successful launch is recorded in the session manifest, appears in Fleet now and writes to the project log."
       }
     },
     {
@@ -453,7 +453,7 @@
       "icon": "circle-stop",
       "detail": {
         "meta": "Conduxon",
-        "body": "Closing a window is an advisor-gated Conduxon call. Dead-host closure and stale reclamation verify generation proof before they release a reservation."
+        "body": "Closing a window is an advisor-gated Conduxon call. When a binding closes, an immediate pg_notify revocation is pushed."
       }
     },
     {
@@ -501,3 +501,279 @@
       }
     }
   ],
+  "edges": [
+    {
+      "from": "choose",
+      "to": "enabled"
+    },
+    {
+      "from": "enabled",
+      "to": "reserve",
+      "kind": "yes",
+      "label": "enabled"
+    },
+    {
+      "from": "enabled",
+      "to": "notAuthorized",
+      "kind": "no",
+      "label": "not in roster",
+      "side": "right"
+    },
+    {
+      "from": "reserve",
+      "to": "bind"
+    },
+    {
+      "from": "bind",
+      "to": "layers",
+      "label": "before launch"
+    },
+    {
+      "from": "layers",
+      "to": "cadence"
+    },
+    {
+      "from": "cadence",
+      "to": "composed"
+    },
+    {
+      "from": "composed",
+      "to": "start",
+      "label": "ready to launch"
+    },
+    {
+      "from": "start",
+      "to": "provider"
+    },
+    {
+      "from": "provider",
+      "to": "spawn"
+    },
+    {
+      "from": "spawn",
+      "to": "live",
+      "label": "seat starts"
+    },
+    {
+      "from": "live",
+      "to": "manifest",
+      "kind": "parallel"
+    },
+    {
+      "from": "live",
+      "to": "fleet",
+      "kind": "parallel"
+    },
+    {
+      "from": "live",
+      "to": "logs",
+      "kind": "parallel"
+    },
+    {
+      "from": "manifest",
+      "to": "tracked",
+      "kind": "parallel"
+    },
+    {
+      "from": "fleet",
+      "to": "tracked",
+      "kind": "parallel"
+    },
+    {
+      "from": "logs",
+      "to": "tracked",
+      "kind": "parallel"
+    },
+    {
+      "from": "tracked",
+      "to": "running"
+    },
+    {
+      "from": "running",
+      "to": "resume",
+      "label": "resume"
+    },
+    {
+      "from": "running",
+      "to": "compact",
+      "label": "compact"
+    },
+    {
+      "from": "running",
+      "to": "close",
+      "label": "close"
+    },
+    {
+      "from": "resume",
+      "to": "choose",
+      "label": "loads launch settings",
+      "back": true
+    },
+    {
+      "from": "manifest",
+      "to": "resume",
+      "kind": "reference",
+      "label": "exact resume lookup"
+    },
+    {
+      "from": "spawn",
+      "to": "adopt",
+      "kind": "handoff",
+      "label": "client starts"
+    },
+    {
+      "from": "adopt",
+      "to": "verify"
+    },
+    {
+      "from": "verify",
+      "to": "attributed",
+      "kind": "yes",
+      "label": "bound"
+    },
+    {
+      "from": "verify",
+      "to": "revoked",
+      "kind": "no",
+      "label": "binding lost",
+      "side": "right"
+    },
+    {
+      "from": "revoked",
+      "to": "verify",
+      "kind": "wait",
+      "label": "reconnect to open binding",
+      "back": true
+    },
+    {
+      "from": "revoked",
+      "to": "logs",
+      "kind": "telemetry",
+      "label": "reason code logged"
+    },
+    {
+      "from": "reloadReq",
+      "to": "fullSystem"
+    },
+    {
+      "from": "fullSystem",
+      "to": "quorum",
+      "kind": "yes",
+      "label": "full system"
+    },
+    {
+      "from": "fullSystem",
+      "to": "peerVote",
+      "kind": "no",
+      "label": "registered service",
+      "side": "right"
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "launching a specialist",
+      "description": "The path from the roster to a tracked, running seat.",
+      "narrative": "A project, specialist and provider are chosen from the roster and the specialist is confirmed as an enabled entry. Identity is reserved and the host process bound before the client starts, then Get-ComposedPrompt assembles the instructions. Start-AgentSession hands off to a provider runner script and Invoke-AgentProcess spawns the seat, which then shows in Fleet now.",
+      "steps": [
+        {
+          "node": "choose",
+          "caption": "A project, a specialist and a provider are chosen from the roster."
+        },
+        {
+          "node": "enabled",
+          "caption": "The specialist is an enabled roster entry."
+        },
+        {
+          "node": "reserve",
+          "caption": "Identity is reserved under a PostgreSQL lease."
+        },
+        {
+          "node": "bind",
+          "caption": "The host process is bound before the client starts."
+        },
+        {
+          "node": "layers",
+          "caption": "Get-ComposedPrompt layers the baseline, modules and project append."
+        },
+        {
+          "node": "cadence",
+          "caption": "The identity context and cadence block are added."
+        },
+        {
+          "node": "composed",
+          "caption": "The composed prompt can be inspected before launch."
+        },
+        {
+          "node": "start",
+          "caption": "Start-AgentSession takes over."
+        },
+        {
+          "node": "provider",
+          "caption": "A provider runner script absorbs the provider's CLI differences."
+        },
+        {
+          "node": "spawn",
+          "caption": "Invoke-AgentProcess spawns the seat."
+        },
+        {
+          "node": "fleet",
+          "caption": "The seat appears in Fleet now."
+        },
+        {
+          "node": "running",
+          "caption": "The seat runs under its recorded identity."
+        }
+      ]
+    },
+    {
+      "label": "fail-closed admission and revocation",
+      "description": "How a started client is admitted, attributed and refused when its binding is lost.",
+      "narrative": "Once the client starts, each fleet MCP server adopts the recorded binding and admits once. Each protected call is checked against that binding. When the binding is lost the connection is revoked and stays refused until a fresh server process reconnects to a still-open binding.",
+      "steps": [
+        {
+          "node": "spawn",
+          "caption": "The seat has been spawned."
+        },
+        {
+          "node": "adopt",
+          "caption": "The MCP servers adopt the recorded host and admit once."
+        },
+        {
+          "node": "verify",
+          "caption": "A protected call checks the binding."
+        },
+        {
+          "node": "revoked",
+          "caption": "The binding is lost, so the connection is revoked and fails closed."
+        },
+        {
+          "node": "verify",
+          "caption": "A fresh server process reconnects to the still-open binding and the next call is checked again."
+        },
+        {
+          "node": "attributed",
+          "caption": "The call is attributed to the verified seat."
+        }
+      ]
+    },
+    {
+      "label": "governed service reload",
+      "description": "Agents never restart fleet services on their own authority.",
+      "narrative": "A reload is requested through request_service_reload. A full-system reload needs quiescence and quorum, while a registered service needs one distinct online peer to confirm.",
+      "steps": [
+        {
+          "node": "reloadReq",
+          "caption": "A service reload is requested."
+        },
+        {
+          "node": "fullSystem",
+          "caption": "The reload is full-system."
+        },
+        {
+          "node": "quorum",
+          "caption": "Quiescence and quorum gate the reload."
+        }
+      ]
+    }
+  ]
+}

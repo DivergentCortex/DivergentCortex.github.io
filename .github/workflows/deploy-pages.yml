@@ -3,6 +3,20 @@ name: Build and publish public website
 on:
   push:
     branches: [main]
+    # Pages generates these local entrypoints from source during the build.
+    paths-ignore:
+      - '*.md'
+      - 'docs/**/*.md'
+      - 'index.html'
+      - 'overview/index.html'
+      - 'axon/index.html'
+      - 'myelindrite/index.html'
+      - 'palimpsest/index.html'
+      - 'synapse/index.html'
+      - 'telemetry/index.html'
+      - 'library/**/index.html'
+      - 'robots.txt'
+      - 'sitemap.xml'
   pull_request:
     branches: [main]
   workflow_dispatch:

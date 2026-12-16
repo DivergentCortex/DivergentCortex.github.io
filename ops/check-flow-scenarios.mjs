@@ -10,7 +10,15 @@ const BARS = new Set(['fork', 'join'])
 let failures = 0
 
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
-  const config = JSON.parse(readFileSync(join(dir, file), 'utf8'))
+  const path = join(dir, file)
+  let config
+  try {
+    config = JSON.parse(readFileSync(path, 'utf8'))
+  } catch (error) {
+    console.error(path, error.message)
+    failures += 1
+    continue
+  }
   const nodes = new Map((config.nodes || []).map((n) => [n.id, n]))
   const outs = new Map()
   for (const e of config.edges || []) {
@@ -47,7 +55,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
 }
 
 if (failures) {
-  console.error(`Flow Storm scenarios: ${failures} step(s) do not follow the chart`)
+  console.error(`Flow Storm scenarios: ${failures} chart validation error(s)`)
   process.exit(1)
 }
 console.log('Flow Storm scenarios: every step follows an edge')
