@@ -84,11 +84,11 @@
       "kind": "start",
       "group": "admit",
       "label": "work requested",
-      "sub": "operator or advisor",
+      "sub": "operator or specialist",
       "icon": "inbox",
       "detail": {
         "meta": "entry",
-        "body": "Work reaches Synapse as a task. A fleet-scope advisor can create, assign and hand off tasks in any project, and the operator keeps the final decision."
+        "body": "Specialists can open and claim tasks directly. When ownership conflicts or work stalls, the System Advisor can help arrange a handoff within its permissions. The operator retains reserved decisions."
       }
     },
     {

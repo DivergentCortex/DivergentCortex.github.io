@@ -34,7 +34,7 @@
     {"name_agent": "session-engineer", "role": "continuity", "brief": "Verify handoffs and session restoration.", "authority_role": "platform", "category": "platform & operations"},
     {"name_agent": "sharepoint-engineer", "role": "collaboration", "brief": "Verify site permissions and document migrations.", "authority_role": "infrastructure", "category": "infrastructure"},
     {"name_agent": "supply-chain-security-engineer", "role": "software supply chain", "brief": "Verify package origins and the evidence attached to each release.", "authority_role": "security", "category": "security"},
-    {"name_agent": "synapse-advisor", "role": "advisor", "brief": "Coordinate work across projects and report to the operator.", "authority_role": "advisor", "category": "leadership & quality"},
+    {"name_agent": "synapse-advisor", "role": "advisor", "brief": "Resolve cross-project conflicts, unblock specialists and flag decisions for the operator.", "authority_role": "advisor", "category": "leadership & quality"},
     {"name_agent": "test-harness-engineer", "role": "verification", "brief": "Exercise approval, refusal and timeout cases in an isolated test harness.", "authority_role": "quality", "category": "leadership & quality"}
   ],
   "options": [

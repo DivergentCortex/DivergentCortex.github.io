@@ -41,6 +41,7 @@
   },
   {
     "selector": ".cortex-launcher-form .cortex-fact-strip",
+    "centerOnEntry": true,
     "title": "Check the defaults",
     "before": "The model is gemini and execution mode is Auto. This provider has no effort setting. You can try another provider after the tour."
   },

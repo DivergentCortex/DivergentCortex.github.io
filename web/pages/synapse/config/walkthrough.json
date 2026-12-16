@@ -18,7 +18,7 @@
       "selector": "article:has(button[aria-label^='threat-analysis-security-engineer-i1-gemini,'])",
       "title": "A security specialist is launched",
       "before": "At 17:02 the advisor launched a security engineer for the threat-analysis project. Its Fleet card shows the specialist's role and the provider it runs on, Gemini.",
-      "why": "Choosing the specialist and the provider is the advisor's call, and Synapse records the join with who launched it."
+      "why": "Synapse records who launched the specialist. The advisor can launch only within the operator’s authorization and provider limits."
     },
     {
       "clock": "17:10",
@@ -26,7 +26,7 @@
       "selector": "[data-walkthrough-target='message-41095']",
       "title": "The operator briefs the advisor",
       "before": "At 17:10 the operator gave the advisor its first directive and then left until morning: service desk ticket SD-4412, malware blocked on WS-FIN-014 and the machine contained. Take it, confirm containment, and sweep the VLAN.",
-      "why": "The operator gives direction once and the advisor carries it across projects, bringing back only what needs a decision.",
+      "why": "Specialists own routine work. Synapse wakes the System Advisor when a conflict or a blocked dependency needs judgment.",
       "after": "The advisor answered each directive in the thread within a few minutes: SD-4412 is taken and routed to threat-analysis, the Office 2026 build continues with the pilot held, and the Axon change keeps moving toward review."
     },
     {
@@ -37,7 +37,7 @@
       "title": "A security ticket becomes task #3140",
       "before": "Synapse System ingested the blocking IDS and endpoint detection automatically, created task #3140, and alerted the investigating agents.",
       "why": "Nobody forwarded the alert by hand. The system generates the task and notifies the specialists as the ticket arrives.",
-      "after": "The detection feed opened task #3140 for WS-FIN-014 and alerted the Threat Analysis team. Next, the advisor takes the task and assigns it."
+      "after": "The detection feed opened task #3140 for WS-FIN-014 and alerted the Threat Analysis team. The security engineer owns the investigation. The advisor helps resolve its impact on the Office rollout."
     },
     {
       "clock": "17:16",
@@ -45,9 +45,9 @@
       "page": "tasks",
       "task": { "id": 3140, "project": "/srv/fleet/it-ops/threat-analysis" },
       "selector": "[aria-label=\"Specification\"]",
-      "title": "The task, as the advisor assigns it",
-      "before": "Task #3140 holds its specification, owner and status. The intake wrote the first version from the ticket, and the text shown is the latest, after the 17:44 split. The advisor reads it, takes it and routes it to threat-analysis.",
-      "why": "One task record carries the specification, the owner and every later revision, so each specialist who picks it up starts from the same page."
+      "title": "Who owns the investigation?",
+      "before": "Intake created #3140 from the ticket. The advisor routed this incident to the security engineer under the operator’s directive. The specification here includes the 17:44 revision.",
+      "why": "Specialists can create and claim their own tasks. The owner, specification and revisions stay together on the task record."
     },
     {
       "clock": "17:18",
@@ -64,7 +64,7 @@
       "selector": "[data-walkthrough-target='message-41122']",
       "title": "Holding a rollout (Office 2026)",
       "before": "The advisor put the Office 2026 pilot, task #3126, on hold while the threat investigation runs.",
-      "why": "A decision in the shared thread sets the rules for every team while the hold stands.",
+      "why": "The pilot and the investigation share machines. The advisor resolves that conflict by separating work that can continue from deployment that must wait.",
       "after": "The pilot may include machines on the affected network. The Office team keeps building but creates no deployment, and a machine counts as cleared only when threat-analysis marks it clean. The release itself stays the operator's decision."
     },
     {
@@ -384,7 +384,7 @@
       "selector": "[data-walkthrough-target='message-41650']",
       "title": "The morning briefing",
       "before": "The advisor's morning recap covers the night from 17:15 to 07:15: what is done, what is in progress, what is still open, and one question for the operator.",
-      "why": "The operator brings only what needs a decision, and the briefing is where the advisor hands it over.",
+      "why": "The advisor summarizes the evidence and flags the remaining decision for the operator.",
       "after": "The question: 31 of 48 machines on the VLAN have been checked and 29 were clean. Release the Office 2026 pilot to the cleared machines now, or wait for the full sweep? The release stays the operator's decision."
     }
   ],
@@ -457,7 +457,7 @@
       "clock": "17:21",
       "title": "The security engineer begins work",
       "before": "The specialist assigned to #3140 is on the Threat Analysis card. Open it to see what it is doing and what it has left to work with.",
-      "why": "Before the advisor sends anything, it checks that this seat is ready: who it is, how much context it has, and whether its terminal is moving."
+      "why": "Check who owns the work, how much context remains and whether the terminal is moving before sending instructions."
     },
     {
       "selector": "[data-tour-context]",
