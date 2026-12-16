@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned catalog categories
+
+Browse 36 specialists in six categories. Aggregation groups database architecture and performance across storage models.
+
 ### Unversioned specialist library
 
 MyelinDrite now lists every specialist for every project. Browse by role or search by skill. The online count and launch receipt open Synapse Fleet with preview sessions. Both views share agent cards.
