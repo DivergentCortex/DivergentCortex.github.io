@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned product descriptions and artwork
+
+The portal, engineering articles and social previews describe each system’s role in software delivery. Five public PNGs carry descriptive filenames, source URLs and embedded creator credits. The portal includes the doorway preview in its initial HTML and structured data.
+
 ### Unversioned public HTML and search previews
 
 Editable HTML templates now supply React entry documents. Public pages and standalone Library tools share social previews and structured data. The build checks canonical URLs, unique titles and descriptions, and rejects the retired standalone overview directory.

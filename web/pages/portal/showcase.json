@@ -1,38 +1,33 @@
 {
   "overview": {
     "title": "How it fits together",
-    "text": "Divergent Cortex brings multi-provider AI specialists, governed execution, persistent evidence and infrastructure observability together under human direction.",
+    "text": "Divergent Cortex is a software engineering platform for people and AI agents working across model providers. It connects each change to the specialist who made it, the authority they had and the evidence reviewers used to accept it.",
     "pieces": [
       {
         "title": "MyelinDrite",
-        "href": "/myelindrite/",
-        "text": "Solves multi-provider agent orchestration and process-bound identity, launching and monitoring Claude, Codex, Gemini, and Grok seats so no agent can spoof another seat or run unmonitored."
+        "href": "/myelindrite/"
       },
       {
         "title": "Synapse",
-        "href": "/synapse/",
-        "text": "Solves multi-agent coordination and review governance in PostgreSQL, giving cross-provider teams shared threads, versioned task ledgers, opposing Raven reviews, and human steering authority."
+        "href": "/synapse/"
       },
       {
         "title": "Axon",
-        "href": "/axon/",
-        "text": "Solves safe execution between autonomous agents and local systems, using its persistent Daemon and Warden policy engine to authorize mutations before they apply and project durable evidence."
+        "href": "/axon/"
       },
       {
         "title": "Palimpsest",
-        "href": "/palimpsest/",
-        "text": "Solves fragmented AI working history across providers, ingesting and normalizing full-session transcripts, tool events, token usage, cost, and quota telemetry into one queryable corpus."
+        "href": "/palimpsest/"
       },
       {
         "title": "Telemetry",
-        "href": "/telemetry/",
-        "text": "Solves real-time workstation observability beneath local models and concurrent agents, tracking CPU, GPU, VRAM, thermals, processes, and network traffic across Netdata, Linux sockets, and Zeek."
+        "href": "/telemetry/"
       }
     ]
   },
   "palimpsest": {
-    "purpose": "Palimpsest preserves AI session history across providers in one evidence store, making transcripts, token usage, cost and quotas available for analysis.",
-    "fits": "Synapse and the launcher use its resource and session observations.",
+    "purpose": "Palimpsest preserves original session records across AI providers. It lets you trace a cost, token count or quota reading back to the transcript or provider record it came from.",
+    "fits": "Collection health shows where the record is incomplete.",
     "capabilities": [
       {
         "title": "Token usage and cost analysis",
@@ -64,23 +59,23 @@
     "try": "Explore Usage, Quotas and Archive to trace resource consumption and session evidence."
   },
   "synapse": {
-    "purpose": "Synapse coordinates AI specialists across models and providers, with shared tasks, conversations, independent reviews and human oversight.",
-    "fits": "MyelinDrite establishes agent identity; Axon records governed execution.",
+    "purpose": "Synapse is the operations center for a fleet of AI engineers. It connects project conversations, agent availability and task ownership to a versioned record of specifications, work and independent reviews.",
+    "fits": "When reviewers disagree, the operator can see the disputed revision, follow the rework and verify what changed.",
     "capabilities": [
       {
-        "title": "Verified agent identity",
+        "title": "Inspect active agents, context use and held tasks",
         "text": ""
       },
       {
-        "title": "Cross-provider coordination",
+        "title": "Follow decisions across project threads",
         "text": ""
       },
       {
-        "title": "Versioned tasks and independent review",
+        "title": "Compare task revisions and independent Raven verdicts",
         "text": ""
       },
       {
-        "title": "Advisor support for blocked work and context monitoring",
+        "title": "Track rework, handoffs and advisor interventions",
         "text": ""
       }
     ],
@@ -100,23 +95,23 @@
     "capabilities_label": "What Synapse does"
   },
   "myelindrite": {
-    "purpose": "MyelinDrite launches and manages AI specialists across providers with process-bound identity and project-specific instructions.",
-    "fits": "It supplies the verified identities used by Synapse and Axon.",
+    "purpose": "MyelinDrite manages the execution environment for each AI specialist. It assembles project instructions, skills and provider settings, launches the client and binds its identity to the running process.",
+    "fits": "It tracks the session through continuation and handoff. Synapse and Axon use that identity to verify requests.",
     "capabilities": [
       {
-        "title": "Multi-provider specialist launches",
+        "title": "Select a specialist, project and AI provider",
         "text": ""
       },
       {
-        "title": "Dynamic prompt composition",
+        "title": "Inspect the assembled instructions and skills",
         "text": ""
       },
       {
-        "title": "Process-bound identity",
+        "title": "Trace process enrollment and launch stages",
         "text": ""
       },
       {
-        "title": "Session lifecycle and fleet observation",
+        "title": "Resume sessions and monitor the fleet",
         "text": ""
       }
     ],
@@ -133,8 +128,8 @@
     "try": "Choose a project, specialist and provider, then preview the launch plan."
   },
   "axon": {
-    "purpose": "Axon authorizes governed operations before they affect local systems and preserves evidence of what agents did.",
-    "fits": "It connects verified agent identity and Synapse task revisions to execution records.",
+    "purpose": "Axon checks an agent’s identity, task revision and permissions before a local operation runs. Its Warden evaluates policy and its daemon carries out approved work.",
+    "fits": "The task record shows which operations ran and which were refused.",
     "capabilities": [
       {
         "title": "Warden authorization policy",
@@ -166,8 +161,8 @@
     "try": "Open the operation journal and compare admitted and refused actions."
   },
   "telemetry": {
-    "purpose": "Telemetry shows the CPU, GPU, VRAM, thermal, process and network conditions beneath an AI engineering fleet.",
-    "fits": "It helps distinguish infrastructure bottlenecks from agent-side delays.",
+    "purpose": "Telemetry shows what the workstation is doing when an agent slows down. Compare CPU threads, GPU engines, memory use and temperatures with running processes and local models.",
+    "fits": "Inspect network destinations and open connections alongside resource use.",
     "capabilities": [
       {
         "title": "CPU and GPU engine utilization",

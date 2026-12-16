@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Palimpsest | AI Session Memory, Token Usage and Cost</title>
-    <meta name="description" content="Explore AI session transcripts, evidence preservation, token usage, cost and provider quota analysis across multiple AI providers.">
+    <title>Palimpsest | AI Session Archive, Token Costs and Provider Quotas</title>
+    <meta name="description" content="Trace token counts, costs and quota readings to original session records across Claude, Codex, Gemini and Grok. Inspect gaps in the collected evidence.">
     <link rel="canonical" href="https://divergentcortex.github.io/palimpsest/">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#06060c">
@@ -12,39 +12,39 @@
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Divergent Cortex">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Palimpsest | AI Session Memory, Token Usage and Cost">
-    <meta property="og:description" content="Explore AI session transcripts, evidence preservation, token usage, cost and provider quota analysis across multiple AI providers.">
+    <meta property="og:title" content="Palimpsest | AI Session Archive, Token Costs and Provider Quotas">
+    <meta property="og:description" content="Trace token counts, costs and quota readings to original session records across Claude, Codex, Gemini and Grok. Inspect gaps in the collected evidence.">
     <meta property="og:url" content="https://divergentcortex.github.io/palimpsest/">
-    <meta property="og:image" content="https://divergentcortex.github.io/brand-media/brand_artwork/dc_social_preview_1280x640.png">
+    <meta property="og:image" content="https://divergentcortex.github.io/brand-media/brand_artwork/divergent-cortex-portal-preview.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
-    <meta property="og:image:alt" content="Illuminated Divergent Cortex doorway">
+    <meta property="og:image:alt" content="Divergent Cortex violet doorway reflected on a dark floor">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Palimpsest | AI Session Memory, Token Usage and Cost">
-    <meta name="twitter:description" content="Explore AI session transcripts, evidence preservation, token usage, cost and provider quota analysis across multiple AI providers.">
-    <meta name="twitter:image" content="https://divergentcortex.github.io/brand-media/brand_artwork/dc_social_preview_1280x640.png">
-    <meta name="twitter:image:alt" content="Illuminated Divergent Cortex doorway">
+    <meta name="twitter:title" content="Palimpsest | AI Session Archive, Token Costs and Provider Quotas">
+    <meta name="twitter:description" content="Trace token counts, costs and quota readings to original session records across Claude, Codex, Gemini and Grok. Inspect gaps in the collected evidence.">
+    <meta name="twitter:image" content="https://divergentcortex.github.io/brand-media/brand_artwork/divergent-cortex-portal-preview.png">
+    <meta name="twitter:image:alt" content="Divergent Cortex violet doorway reflected on a dark floor">
     <meta name="author" content="Curtis Leggett">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Palimpsest: AI evidence and usage intelligence","description":"Explore AI session transcripts, evidence preservation, token usage, cost and provider quota analysis across multiple AI providers.","url":"https://divergentcortex.github.io/palimpsest/","image":"https://divergentcortex.github.io/brand-media/brand_artwork/dc_social_preview_1280x640.png","author":{"@type":"Person","name":"Curtis Leggett"},"isPartOf":{"@type":"WebSite","name":"Divergent Cortex","url":"https://divergentcortex.github.io/"},"inLanguage":"en","about":"Palimpsest addresses fragmented AI working history by preserving source evidence across providers and normalizing it for analysis."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Divergent Cortex","item":"https://divergentcortex.github.io/"},{"@type":"ListItem","position":2,"name":"Palimpsest","item":"https://divergentcortex.github.io/palimpsest/"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Palimpsest: Session history and usage accounting","description":"Trace token counts, costs and quota readings to original session records across Claude, Codex, Gemini and Grok. Inspect gaps in the collected evidence.","url":"https://divergentcortex.github.io/palimpsest/","image":"https://divergentcortex.github.io/brand-media/brand_artwork/divergent-cortex-portal-preview.png","author":{"@type":"Person","name":"Curtis Leggett"},"isPartOf":{"@type":"WebSite","name":"Divergent Cortex","url":"https://divergentcortex.github.io/"},"inLanguage":"en","about":"Palimpsest preserves original session records across AI providers. It lets you trace a cost, token count or quota reading back to the transcript or provider record it came from. Collection health shows where the record is incomplete."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Divergent Cortex","item":"https://divergentcortex.github.io/"},{"@type":"ListItem","position":2,"name":"Palimpsest","item":"https://divergentcortex.github.io/palimpsest/"}]}]}</script>
     <!-- Dark from the first frame, before any stylesheet loads, so a page loading after a portal crossing is never white or lit. -->
     <style>html,body{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#06060c;margin:0}</style>
-    <script type="module" crossorigin src="/.runtime/showcase/site/assets/index-C5H9uv8r.js"></script>
-    <link rel="modulepreload" crossorigin href="/.runtime/showcase/site/assets/BrandMark-Hxguud5Y.js">
-    <link rel="modulepreload" crossorigin href="/.runtime/showcase/site/assets/Tooltip-CbVr6QFm.js">
-    <link rel="modulepreload" crossorigin href="/.runtime/showcase/site/assets/AppShell-Bu5y0WME.js">
-    <link rel="modulepreload" crossorigin href="/.runtime/showcase/site/assets/Backdrop-DI6EnAwC.js">
+    <script type="module" crossorigin src="/.runtime/showcase/site/assets/index-BJZ5NuhO.js"></script>
+    <link rel="modulepreload" crossorigin href="/.runtime/showcase/site/assets/BrandMark-rTqJPzBR.js">
+    <link rel="modulepreload" crossorigin href="/.runtime/showcase/site/assets/Tooltip-DtUrY1PQ.js">
+    <link rel="modulepreload" crossorigin href="/.runtime/showcase/site/assets/AppShell-BbmKbWVC.js">
+    <link rel="modulepreload" crossorigin href="/.runtime/showcase/site/assets/Backdrop-SnJivUBB.js">
     <link rel="stylesheet" crossorigin href="/.runtime/showcase/site/assets/BrandMark-DhDenhMo.css">
     <link rel="stylesheet" crossorigin href="/.runtime/showcase/site/assets/Tooltip-UjRNwLQm.css">
-    <link rel="stylesheet" crossorigin href="/.runtime/showcase/site/assets/AppShell-DoM6XQt6.css">
+    <link rel="stylesheet" crossorigin href="/.runtime/showcase/site/assets/AppShell-CEWf4eMc.css">
     <link rel="stylesheet" crossorigin href="/.runtime/showcase/site/assets/Backdrop-BCvC0RTk.css">
     <link rel="stylesheet" crossorigin href="/.runtime/showcase/site/assets/index-CnnPCWj2.css">
   </head>
   <body>
     <div id="root">
       <main>
-        <h1>Palimpsest · AI evidence and usage intelligence</h1>
-        <p>Palimpsest addresses fragmented AI working history by preserving source evidence across providers and normalizing it for analysis.</p>
+        <h1>Palimpsest · Session history and usage accounting</h1>
+        <p>Palimpsest preserves original session records across AI providers. It lets you trace a cost, token count or quota reading back to the transcript or provider record it came from. Collection health shows where the record is incomplete.</p>
         <h2>Engineering capabilities</h2>
         <section><h3>Collection</h3><p>Provider-specific adapters collect transcripts, usage and quota observations without rewriting provider source files.</p></section><section><h3>Evidence preservation</h3><p>The PostgreSQL collection architecture retains original records alongside normalized fields, allowing measurements to be traced to their sources.</p></section><section><h3>Usage intelligence</h3><p>Token accounting, model pricing, cache categories and quota observations help explain resource consumption.</p></section><section><h3>Collection integrity</h3><p>Adapter health, recovery and capture gaps are recorded so missing evidence is not mistaken for zero activity.</p></section>
         <nav aria-label="Related pages">

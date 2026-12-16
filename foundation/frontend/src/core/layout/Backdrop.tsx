@@ -3,11 +3,11 @@ import './Backdrop.css'
 import { useBackdropFilm } from './useBackdropFilm'
 
 /** The master artwork every Backdrop layer is cut from, for a page that composes its own marks from the same scene. */
-export const backdropArtwork = '/brand-media/brand_artwork/divergent-cortex-master-00.png'
+export const backdropArtwork = '/brand-media/brand_artwork/divergent-cortex-nested-doorways.png'
 
 /** The film behind every main-site page, and the still shown in its place. */
 export const backdropFilm = '/brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4'
-export const backdropFilmPoster = '/brand-media/beyond-the-portal-assets/beyond-the-portal-poster.png'
+export const backdropFilmPoster = '/brand-media/beyond-the-portal-assets/divergent-cortex-beyond-the-portal.png'
 
 interface BackdropProps {
   /** Tints the haze: threshold (default), frost, verdant or sodium. */

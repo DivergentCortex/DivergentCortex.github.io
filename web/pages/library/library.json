@@ -3,9 +3,9 @@
     {
       "id": "synapse",
       "name": "Synapse",
-      "statement": "Coordinates specialists and reviews.",
-      "subtitle": "Multi-agent engineering coordination",
-      "intro": "Synapse is a multi-agent engineering orchestration and coordination system for AI coding agents across model providers and projects. It combines persistent task management, agent communication, independent code review, revision tracking, context management and human oversight, preserving engineering evidence from assignment to verified delivery.",
+      "statement": "Tracks ownership, revisions and independent review.",
+      "subtitle": "Fleet operations and independent review",
+      "intro": "Synapse gives operators a persistent record of engineering work across projects, providers and agent sessions. Project threads carry decisions, a task ledger links each specification revision to its owner and evidence, and independent Raven reviewers record their verdicts. The advisor monitors blocked work and context limits so another specialist can take over with the decision history intact.",
       "workspace": {
         "config": "synapse-operations.json",
         "demo": {
@@ -70,9 +70,9 @@
     {
       "id": "myelindrite",
       "name": "MyelinDrite",
-      "statement": "Launches agents with managed identity.",
-      "subtitle": "Agent execution and identity",
-      "intro": "MyelinDrite assembles specialist execution environments across AI providers and manages agents as identifiable participants in an engineering fleet.",
+      "statement": "Builds specialist environments and verifies process identity.",
+      "subtitle": "Specialist runtime and process identity",
+      "intro": "MyelinDrite manages the lifecycle of AI specialists across model providers. It assembles the project brief, role instructions, skills and client settings, then enrolls a process identity that Synapse and Axon can verify. Operators can monitor the running fleet, continue a session or hand work to a replacement specialist.",
       "workspace": {
         "config": "myelindrite-launch.json",
         "placement": "article",
@@ -271,8 +271,8 @@
       "id": "axon",
       "name": "Axon",
       "statement": "Authorizes actions and records evidence.",
-      "subtitle": "Governed execution infrastructure",
-      "intro": "Axon places an authorization and evidence boundary between autonomous agents and the systems they operate on.",
+      "subtitle": "Operation authorization and execution evidence",
+      "intro": "Axon checks an agent’s identity, task revision and permissions before a local operation runs. Its Warden evaluates policy and its daemon carries out approved work. The task record shows which operations ran and which were refused.",
       "workspace": {
         "config": "axon-governance.json",
         "placement": "article",
@@ -457,8 +457,8 @@
       "id": "palimpsest",
       "name": "Palimpsest",
       "statement": "Preserves AI working history.",
-      "subtitle": "AI evidence and usage intelligence",
-      "intro": "Palimpsest addresses fragmented AI working history by preserving source evidence across providers and normalizing it for analysis.",
+      "subtitle": "Session history and usage accounting",
+      "intro": "Palimpsest preserves original session records across AI providers. It lets you trace a cost, token count or quota reading back to the transcript or provider record it came from. Collection health shows where the record is incomplete.",
       "workspace": {
         "config": "palimpsest-evidence.json",
         "placement": "article",
@@ -634,8 +634,8 @@
       "id": "telemetry",
       "name": "Telemetry",
       "statement": "Shows the hardware beneath the fleet.",
-      "subtitle": "Infrastructure observability",
-      "intro": "Telemetry makes the hardware conditions beneath an engineering fleet visible alongside agent activity.",
+      "subtitle": "Workstation and model monitoring",
+      "intro": "Telemetry shows what the workstation is doing when an agent slows down. Compare CPU threads, GPU engines, memory use and temperatures with running processes and local models. Inspect network destinations and open connections alongside resource use.",
       "workspace": {
         "config": "telemetry-observability.json",
         "placement": "article",

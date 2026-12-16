@@ -28,11 +28,11 @@ done
 for asset in \
   web/pages/synapse/config/showcase-models.json \
   brand-media/portal-revolver-fog.mp4 \
-  brand-media/brand_artwork/dc_social_preview_1280x640.png \
-  brand-media/backdrop.png \
-  brand-media/brand_artwork/divergent-cortex-master-00.png \
+  brand-media/brand_artwork/divergent-cortex-portal-preview.png \
+  brand-media/divergent-cortex-doorway-backdrop.png \
+  brand-media/brand_artwork/divergent-cortex-nested-doorways.png \
   brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4 \
-  brand-media/beyond-the-portal-assets/beyond-the-portal-poster.png
+  brand-media/beyond-the-portal-assets/divergent-cortex-beyond-the-portal.png
 do
   install -D -m 0644 "$asset" "$output/$asset"
 done

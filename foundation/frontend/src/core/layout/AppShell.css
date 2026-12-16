@@ -15,7 +15,7 @@
 .app-shell__door[data-light='verdant'] { --door-light: var(--cortex-door-light-verdant); --door-hue: var(--cortex-door-hue-verdant); }
 .app-shell__door[data-light='sodium'] { --door-light: var(--cortex-door-light-sodium); --door-hue: var(--cortex-door-hue-sodium); }
 .app-shell__door[data-light='nebula'] { --door-light: var(--cortex-door-light-nebula); --door-hue: var(--cortex-door-hue-nebula); }
-.app-shell__door::before { content: ''; flex: none; width: 28px; aspect-ratio: 420 / 740; background: url('/brand-media/backdrop.png') 53.6% 31.1% / 166.7% auto no-repeat; filter: hue-rotate(var(--door-hue)) brightness(0.72) saturate(0.8); transition: filter var(--cortex-motion-meter) var(--cortex-ease-out), transform var(--cortex-motion-meter) var(--cortex-ease-out); }
+.app-shell__door::before { content: ''; flex: none; width: 28px; aspect-ratio: 420 / 740; background: url('/brand-media/divergent-cortex-doorway-backdrop.png') 53.6% 31.1% / 166.7% auto no-repeat; filter: hue-rotate(var(--door-hue)) brightness(0.72) saturate(0.8); transition: filter var(--cortex-motion-meter) var(--cortex-ease-out), transform var(--cortex-motion-meter) var(--cortex-ease-out); }
 .app-shell__door-name { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width var(--cortex-motion-meter) var(--cortex-ease-out), margin var(--cortex-motion-meter) var(--cortex-ease-out), opacity var(--cortex-motion-control) var(--cortex-ease-out); }
 .app-shell__door:is(:hover, :focus-visible, [aria-current]) .app-shell__door-name { max-width: 14ch; margin-inline: var(--cortex-space-sm) var(--cortex-space-xs); opacity: 1; }
 .app-shell__door:is(:hover, :focus-visible)::before { filter: hue-rotate(var(--door-hue)) brightness(1.1) drop-shadow(0 0 6px color-mix(in srgb, var(--door-light) 60%, transparent)); transform: translateY(-1px); }
@@ -95,7 +95,7 @@ button.app-shell__link { width: 100%; border: 0; background: transparent; text-a
    always visible; the current project's door is raised and lit. */
 .app-shell__doors { gap: 2px; padding: 2px; border-radius: var(--cortex-radius-sm, 3px); background: var(--cortex-portal-plate); box-shadow: inset 0 2px 8px var(--cortex-control-shadow); }
 .app-shell__door { gap: var(--cortex-space-sm); padding: var(--cortex-space-xs) var(--cortex-space-md) var(--cortex-space-xs) var(--cortex-space-xs); border-radius: var(--cortex-radius-sm, 3px); font-family: var(--cortex-font-display); font-size: var(--cortex-text-body); letter-spacing: 0.03em; color: var(--cortex-steel-bright); transition: color var(--cortex-motion-control) var(--cortex-ease-out), background var(--cortex-motion-control) var(--cortex-ease-out); }
-.app-shell__door::before { width: 26px; aspect-ratio: auto; height: 26px; margin-block: -5px; background: url('../components/brand-mark.png') center / contain no-repeat; filter: hue-rotate(var(--door-hue)) saturate(0.75) brightness(0.8); }
+.app-shell__door::before { width: 26px; aspect-ratio: auto; height: 26px; margin-block: -5px; background: url('../components/divergent-cortex-doorway-logo.png') center / contain no-repeat; filter: hue-rotate(var(--door-hue)) saturate(0.75) brightness(0.8); }
 .app-shell__door-name { max-width: none; opacity: 1; margin: 0; transition: none; }
 .app-shell__door:is(:hover, :focus-visible) { color: var(--cortex-text-primary); background: var(--cortex-portal-stone); }
 .app-shell__door:is(:hover, :focus-visible) .app-shell__door-name, .app-shell__door[aria-current] .app-shell__door-name { max-width: none; margin: 0; }

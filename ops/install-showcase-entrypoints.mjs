@@ -11,7 +11,7 @@ if (!source.includes('<title></title>')) throw new Error('Build entry HTML has n
 if (!source.includes('<div id="root"></div>')) throw new Error('Build entry HTML has no root element.')
 
 const metadata = JSON.parse(readFileSync(new URL('web/config/showcase-metadata.json', root), 'utf8'))
-const { overview } = JSON.parse(readFileSync(new URL('web/pages/portal/showcase.json', root), 'utf8'))
+const { overview, ...products } = JSON.parse(readFileSync(new URL('web/pages/portal/showcase.json', root), 'utf8'))
 const library = JSON.parse(readFileSync(new URL('web/pages/library/library.json', root), 'utf8'))
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
@@ -20,12 +20,19 @@ const assets = source.match(/<head>([\s\S]*?)<\/head>/)?.[1]
   .replace(/<meta (?:charset|name="viewport")[^>]*>|<title><\/title>|<link rel="icon"[^>]*>/g, '').trim()
 if (!assets?.includes('type="module"')) throw new Error('Missing Vite application entry')
 
+const previewPath = '/brand-media/brand_artwork/divergent-cortex-portal-preview.png'
+const previewAlt = 'Divergent Cortex violet doorway reflected on a dark floor'
 const pages = { ...metadata.pages, ...libraryPages() }
 const author = escape(library.author.name)
 const templates = {
   '/': { file: 'portal/index.html', values: {
-    intro: escape(overview.text), author,
-    products: overview.pieces.map(piece => `<li><a href="${escape(piece.href)}">${escape(piece.title)}</a>: ${escape(piece.text)}</li>`).join(''),
+    intro: escape(overview.text), author, image: previewPath, alt: previewAlt,
+    products: overview.pieces.map(({ title, href }) => {
+      const product = products[href.split('/')[1]]
+      return `<section><h2><a href="${escape(href)}">${escape(title)}</a></h2>
+        <p>${escape(product.purpose)} ${escape(product.fits)}</p>
+        <a href="/library${escape(href)}">Read about ${escape(title)}</a></section>`
+    }).join('\n'),
   } },
 }
 /* Structured data for each route: the site, the trail back to it, and what the page is. */
@@ -41,7 +48,7 @@ for (const product of library.products) {
   pages[route] = { ...pages[route], schema: { type: 'WebPage', name: `${product.name}: ${product.subtitle}`, about: product.intro }, breadcrumbs: [{ name: 'Divergent Cortex', route: '/' }, { name: product.name, route }] }
 }
 function structuredData(route, url, { title, description, schema, breadcrumbs }) {
-  if (route === '/') return [{ ...website, description, image: socialImage, inLanguage: 'en' }]
+  if (route === '/') return [{ ...website, description, image: { '@type': 'ImageObject', contentUrl: socialImage, width: 1280, height: 640, caption: previewAlt, creditText: 'Divergent Cortex', creator: person }, inLanguage: 'en' }]
   const graph = []
   if (schema) {
     const node = { '@type': schema.type, name: schema.name ?? title, headline: schema.name ?? title, description, url: url.href, image: socialImage, author: person, isPartOf: { '@type': 'WebSite', name: website.name, url: website.url }, inLanguage: 'en' }
@@ -55,13 +62,13 @@ function structuredData(route, url, { title, description, schema, breadcrumbs })
   return graph
 }
 const jsonLd = graph => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>`
-const socialImage = new URL('/brand-media/brand_artwork/dc_social_preview_1280x640.png', metadata.public_origin).href
+const socialImage = new URL(previewPath, metadata.public_origin).href
 
 function pageMetadata(route, page) {
   const { title, schema } = page
   const description = metadata.descriptions[route] ?? page.description
   const url = new URL(route, metadata.public_origin)
-  const alt = 'Illuminated Divergent Cortex doorway'
+  const alt = previewAlt
   const tags = [
     `<title>${escape(title)}</title>`,
     `<meta name="description" content="${escape(description)}">`,
