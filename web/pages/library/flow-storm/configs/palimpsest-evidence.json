@@ -1,0 +1,39 @@
+{
+  "$schema": "../flow-storm.schema.json",
+  "title": "Palimpsest evidence pipeline",
+  "ariaLabel": "Palimpsest collection, preservation and serving workflow",
+  "lead": "Provider records remain traceable from source file to the views that serve them.",
+  "overview": { "title": "From source to evidence", "body": "The current collector and PostgreSQL store are operational. Existing full-text search still uses the first-generation system; evidence-linked memory and context retrieval are planned." },
+  "domains": {
+    "collect": { "label": "Collection", "tone": "frost" },
+    "preserve": { "label": "Preservation", "tone": "verdant" },
+    "serve": { "label": "Serving", "tone": "threshold" }
+  },
+  "groups": [
+    { "id": "sources", "label": "Provider sources", "domain": "collect" },
+    { "id": "storage", "label": "PostgreSQL evidence", "domain": "preserve" },
+    { "id": "delivery", "label": "Read interfaces", "domain": "serve" }
+  ],
+  "nodes": [
+    { "id": "record", "kind": "start", "group": "sources", "label": "provider record arrives", "detail": { "body": "The provider writes a transcript, usage report or export. Palimpsest does not write back to the source." } },
+    { "id": "checkpoint", "kind": "step", "group": "sources", "label": "read from saved position", "detail": { "body": "The collector reads new records from the previous position in the source file generation." } },
+    { "id": "normalize", "kind": "step", "group": "storage", "label": "preserve and normalize", "detail": { "body": "Retain the original record beside typed columns. File generation and line identity trace the normalized record back to its source." } },
+    { "id": "transaction", "kind": "store", "group": "storage", "label": "commit rows and position", "detail": { "body": "The new rows and the source checkpoint commit together. A failed transaction must not advance the checkpoint." } },
+    { "id": "views", "kind": "step", "group": "delivery", "label": "read SQL views", "detail": { "body": "The API schema computes usage figures. Estimates are not provider invoices." } },
+    { "id": "http", "kind": "end", "group": "delivery", "label": "serve HTTP response", "detail": { "body": "Synapse reads served results. The public Library demonstration uses a captured response rather than live provider records." } },
+    { "id": "mcp", "kind": "end", "group": "delivery", "label": "serve read-only MCP", "detail": { "body": "Agents can read context, usage, operations and corpus views through the MCP server." } }
+  ],
+  "edges": [
+    { "from": "record", "to": "checkpoint" },
+    { "from": "checkpoint", "to": "normalize" },
+    { "from": "normalize", "to": "transaction" },
+    { "from": "transaction", "to": "checkpoint", "kind": "rework", "label": "rollback: checkpoint unchanged" },
+    { "from": "transaction", "to": "views", "label": "committed facts" },
+    { "from": "views", "to": "http", "kind": "delivery" },
+    { "from": "views", "to": "mcp", "kind": "delivery" }
+  ],
+  "scenarios": [
+    { "label": "Usage evidence reaches HTTP", "steps": ["record", "checkpoint", "normalize", "transaction", "views", "http"] },
+    { "label": "Resume after rollback", "steps": ["checkpoint", "normalize", "transaction", "checkpoint", "normalize", "transaction", "views", "mcp"] }
+  ]
+}

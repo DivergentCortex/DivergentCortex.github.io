@@ -1,0 +1,41 @@
+{
+  "$schema": "../flow-storm.schema.json",
+  "title": "Telemetry observation paths",
+  "ariaLabel": "Live Telemetry collection and public capture boundaries",
+  "lead": "Live observations and the public snapshot take separate paths to the dashboard.",
+  "overview": { "title": "Measure first, then present", "body": "Live coverage depends on installed hardware and network instrumentation. Public Telemetry uses a scrubbed 15-minute capture and has no access to the host." },
+  "domains": {
+    "host": { "label": "Host measurement", "tone": "frost" },
+    "network": { "label": "Network accounting", "tone": "verdant" },
+    "presentation": { "label": "Live and showcase presentation", "tone": "nebula" }
+  },
+  "groups": [
+    { "id": "inventory", "label": "Netdata", "domain": "host" },
+    { "id": "flows", "label": "Managed Zeek", "domain": "network" },
+    { "id": "boards", "label": "Telemetry boards", "domain": "presentation" }
+  ],
+  "nodes": [
+    { "id": "inventory", "kind": "start", "group": "inventory", "label": "discover chart inventory", "detail": { "body": "The Netdata catalog determines which sensors, devices and interfaces the host can report." } },
+    { "id": "poll", "kind": "step", "group": "inventory", "label": "read current and historical series", "detail": { "body": "Visage reads live values and aligned history windows for compute, temperature and network throughput." } },
+    { "id": "logs", "kind": "start", "group": "flows", "label": "read managed flow records", "detail": { "body": "The operator-gated live destination view reads completed Zeek connection records." } },
+    { "id": "window", "kind": "gate", "group": "flows", "label": "flow within window?", "detail": { "body": "A completed flow contributes to selected-window totals only when it lies within the accounting window. Open-flow rate uses separate snapshots." } },
+    { "id": "omit", "kind": "end", "group": "flows", "label": "omit from window totals" },
+    { "id": "live", "kind": "end", "group": "boards", "label": "render live observation", "detail": { "body": "Host graphs and operator-gated diagnostics keep different scopes. Interface throughput is not destination accounting." } },
+    { "id": "capture", "kind": "store", "group": "boards", "label": "scrubbed public capture", "detail": { "body": "The captured envelope fixes the time window, anonymizes application names and removes PIDs and identifying device labels." } },
+    { "id": "public", "kind": "end", "group": "boards", "label": "render snapshot", "detail": { "body": "The showcase presents captured CPU, GPU, thermal, process and network measurements without live host calls or operator-gated panels." } }
+  ],
+  "edges": [
+    { "from": "inventory", "to": "poll" },
+    { "from": "poll", "to": "live", "kind": "telemetry" },
+    { "from": "poll", "to": "capture", "kind": "evidence", "label": "offline capture" },
+    { "from": "capture", "to": "public", "kind": "delivery" },
+    { "from": "logs", "to": "window" },
+    { "from": "window", "to": "live", "kind": "yes", "label": "count in window" },
+    { "from": "window", "to": "omit", "kind": "no", "label": "crosses boundary" }
+  ],
+  "scenarios": [
+    { "label": "Public snapshot", "steps": ["inventory", "poll", "capture", "public"] },
+    { "label": "Completed flow crosses boundary", "steps": ["logs", "window", "omit"] },
+    { "label": "Completed flow contributes to live totals", "steps": ["logs", "window", "live"] }
+  ]
+}
