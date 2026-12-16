@@ -192,7 +192,7 @@ export function PalimpsestWorkspace() {
   const [modalChain, setModalChain] = useState<ChartOrModalSpec[]>([])
 
   useEffect(() => {
-    document.title = (strings as { page_title?: string }).page_title || 'Palimpsest'
+    if (!import.meta.env.VITE_SHOWCASE) document.title = (strings as { page_title?: string }).page_title || 'Palimpsest'
   }, [])
 
   useEffect(() => {

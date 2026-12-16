@@ -81,7 +81,7 @@ Public engineering articles at `/library/` and `/library/<id>/`; the [area guide
 | [`ops/library-publication.mjs`](../ops/library-publication.mjs) | Resolves `library.json` `publications[]` from their sources (Mindmap docs, Flow Storm configs, product details, schemas) to HTML sections; markdown renderer. | `publicationPages`, `publicationHtml`, `renderMarkdown`, `docSection` | `ops/install-library-entrypoints.mjs` |
 | [`ops/sync-mindmap.sh`](../ops/sync-mindmap.sh) | Copies the Mindmap docs, Flow Storm builder and Mind Storm files into `web/pages/library/mindmap/`. | Script | Run by hand after a Mindmap change |
 | [`mindmap/`](../web/pages/library/mindmap/) | Copy of the Mindmap docs and pages the technology pages are built from. | Files | `ops/library-publication.mjs`, `ops/build-pages.sh` |
-| [`ops/install-showcase-entrypoints.mjs`](../ops/install-showcase-entrypoints.mjs) | Writes each route's `index.html` from the built entry, then the discovery files. Takes an optional source entry and destination. | Script | `ops/build-showcase.sh`, `ops/build-pages.sh`, `reboot.json` `post_swap` |
+| [`ops/install-showcase-entrypoints.mjs`](../ops/install-showcase-entrypoints.mjs) | Combines web/pages templates with Vite assets and metadata. The --tools option also updates staged Library tools. Takes an optional source entry and destination. | Script | `ops/build-showcase.sh`, `ops/build-pages.sh`, `reboot.json` `post_swap` |
 
 ## Synapse Watch and Fleet code
 

@@ -2,7 +2,8 @@
 import json
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -18,6 +19,8 @@ home = str(Path.home())
 counts = Counter(dict.fromkeys(terms, 0))
 restricted = re.compile(r"career[-_ ]vulture|\blivery[-_]|curts[_ -]?resumes|\bb&r\b|job hunt|synapse-advisor|/home/[^/]+/|https?://127\.0\.0\.1:", re.I)
 errors = []
+if (root / "overview").exists():
+    errors.append(("overview/", "retired standalone page in public output"))
 for route in ("index.html", "palimpsest/index.html", "synapse/index.html", "myelindrite/index.html", "axon/index.html", "telemetry/index.html", "library/index.html", "sitemap.xml", "robots.txt", "showcase/version.json"):
     if not (root / route).is_file():
         errors.append((route, "missing required public file"))
@@ -48,18 +51,58 @@ class References(HTMLParser):
         self.links = []
         self.headings = 0
         self.paragraphs = 0
-        self.canonical = 0
-        self.description = 0
+        self.canonical = []
+        self.meta = defaultdict(list)
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
         if tag == 'h1': self.headings += 1
         if tag == 'p': self.paragraphs += 1
-        if tag == 'link' and attrs.get('rel') == 'canonical': self.canonical += 1
-        if tag == 'meta' and attrs.get('name') == 'description' and attrs.get('content'): self.description += 1
+        if tag == 'link' and attrs.get('rel') == 'canonical': self.canonical.append(attrs.get('href'))
+        if tag == 'meta':
+            self.meta[attrs.get('name') or attrs.get('property')].append(attrs.get('content', ''))
         for key, value in attributes:
             if key in ("href", "src") and value:
                 self.links.append(value)
+
+titles = set()
+descriptions = set()
+
+
+def audit_document(route, document, parser):
+    url = origin + '/' + route.as_posix().removesuffix('index.html')
+    if parser.headings != 1 or not parser.paragraphs or parser.canonical != [url]:
+        errors.append((route, 'invalid static content or canonical URL'))
+    if route.name == 'index.html' and ('id="root"' not in document or 'type="module"' not in document):
+        errors.append((route, 'missing React entry'))
+    meta = parser.meta
+    for key in ('description', 'author', 'robots', 'og:type', 'og:image', 'og:image:alt',
+                'og:image:width', 'og:image:height', 'twitter:card'):
+        if len(meta[key]) != 1 or not meta[key][0].strip():
+            errors.append((route, f'missing or duplicate {key}'))
+    title = [unescape(value) for value in re.findall(r'<title>([^<]+)</title>', document.split('</head>')[0])]
+    if len(title) != 1 or title[0] in titles or descriptions.intersection(meta['description']):
+        errors.append((route, 'missing or duplicate title or description'))
+    titles.update(title)
+    descriptions.update(meta['description'])
+    if meta['og:url'] != [url]:
+        errors.append((route, 'incorrect social URL'))
+    for prefix in ('og:', 'twitter:'):
+        if meta[prefix + 'title'] != title or meta[prefix + 'description'] != meta['description']:
+            errors.append((route, 'inconsistent social metadata'))
+    if meta['twitter:image'] != meta['og:image'] or meta['twitter:image:alt'] != meta['og:image:alt']:
+        errors.append((route, 'inconsistent social preview'))
+    for image in meta['og:image']:
+        if not image.startswith(origin + '/') or not (root / image[len(origin)+1:]).is_file():
+            errors.append((route, 'missing social image'))
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', document, re.S)
+    graph = json.loads(blocks[0])['@graph'] if len(blocks) == 1 else []
+    if not any(node.get('url') == url for node in graph):
+        errors.append((route, 'missing or inconsistent structured data'))
+    if url != origin + '/' and not any(node['@type'] == 'BreadcrumbList' and
+                                       node['itemListElement'][-1]['item'] == url for node in graph):
+        errors.append((route, 'missing or inconsistent breadcrumb'))
+
 
 for path in files:
     if path.is_symlink():
@@ -88,14 +131,8 @@ for path in files:
             errors.append((path.relative_to(root), 'missing or duplicate analytics beacon'))
         if not text.startswith("google-site-verification:") and (text.count(google) != 1 or text.count("<!-- Google Analytics -->") != 1 or text.count("G-XESQFB13ZW") != 2):
             errors.append((path.relative_to(root), 'missing or duplicate Google Analytics tag'))
-        if path.name == 'index.html' and (parser.headings != 1 or not parser.paragraphs or parser.canonical != 1 or parser.description != 1):
-            errors.append((path.relative_to(root), 'missing or duplicate static SEO content'))
-        if path.name == 'index.html':
-            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
-            if len(blocks) != 1:
-                errors.append((path.relative_to(root), 'missing structured data'))
-            for block in blocks:
-                json.loads(block)
+        if not text.startswith("google-site-verification:"):
+            audit_document(path.relative_to(root), text, parser)
         for ref in parser.links:
             url = urlsplit(ref)
             if not url.path or url.scheme or url.netloc:
@@ -107,6 +144,7 @@ for path in files:
             if not target.is_file():
                 errors.append((path.relative_to(root), ref))
 
+print(f"Unique SEO titles checked: {len(titles)}")
 print(f"Public files scanned: {len(files)}")
 for term in terms:
     print(f"{term}: {counts[term]}")

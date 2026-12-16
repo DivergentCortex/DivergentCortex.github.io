@@ -47,7 +47,7 @@ export function TelemetryWorkspace() {
   const [rowsSpec, setRowsSpec] = useState<RowsSpec | null>(null)
 
   useEffect(() => {
-    document.title = (strings as { page_title?: string }).page_title || 'Telemetry'
+    if (!import.meta.env.VITE_SHOWCASE) document.title = (strings as { page_title?: string }).page_title || 'Telemetry'
   }, [])
 
   useEffect(() => {

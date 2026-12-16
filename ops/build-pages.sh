@@ -13,8 +13,6 @@ foundation/frontend/node_modules/.bin/vite build \
   --config web/vite.showcase.config.mts \
   --base /showcase/ \
   --outDir "$output/showcase"
-node ops/install-showcase-entrypoints.mjs "$output/showcase/index.html" "$output"
-rm "$output/showcase/index.html"
 
 for area in synapse palimpsest myelindrite telemetry axon; do
   fixtures="$(jq -r --arg area "$area" '.pages[$area].post_api' config/paths.json)"
@@ -30,6 +28,7 @@ done
 for asset in \
   web/pages/synapse/config/showcase-models.json \
   brand-media/portal-revolver-fog.mp4 \
+  brand-media/brand_artwork/dc_social_preview_1280x640.png \
   brand-media/backdrop.png \
   brand-media/brand_artwork/divergent-cortex-master-00.png \
   brand-media/beyond-the-portal-assets/beyond-the-portal-1440p.mp4 \
@@ -38,6 +37,7 @@ do
   install -D -m 0644 "$asset" "$output/$asset"
 done
 # Browsers ask for /favicon.ico on pages that name no icon: the brand mark, squared.
+install -D -m 0644 brand-media/site/favicon.ico "$output/brand-media/site/favicon.ico"
 install -D -m 0644 brand-media/site/favicon.ico "$output/favicon.ico"
 install -D -m 0644 web/pages/library/synapse-flow.html "$output/library/synapse/flow.html"
 install -D -m 0644 foundation/frontend/src/core/theme/tokens.css "$output/library/synapse/flow-tokens.css"
@@ -90,6 +90,8 @@ done
 install -D -m 0644 "$mindmap/mind-storm/mind-storm.html" "$output/library/mind-storm/demo/mind-storm.html"
 install -D -m 0644 "$mindmap/mind-storm/mind-storm.schema.json" "$output/library/mind-storm/files/mind-storm.schema.json"
 install -D -m 0644 "$mindmap/mind-storm/examples/myelindrite-v2.json" "$output/library/mind-storm/files/myelindrite-v2.json"
+node ops/install-showcase-entrypoints.mjs "$output/showcase/index.html" "$output" --tools
+rm "$output/showcase/index.html"
 # Publish the operator-maintained sitemap and verify it survives processing unchanged.
 install -m 0644 sitemap.xml "$output/sitemap.xml"
 python3 ops/scrub-pages.py "$output"

@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned public HTML and search previews
+
+Editable HTML templates now supply React entry documents. Public pages and standalone Library tools share social previews and structured data. The build checks canonical URLs, unique titles and descriptions, and rejects the retired standalone overview directory.
+
 ### Unversioned Telemetry application names and site navigation
 
 Telemetry uses consistent fictional process names across charts and tables. The legacy standalone overview route is retired. The portal and Telemetry Overview remain available.

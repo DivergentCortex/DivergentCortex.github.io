@@ -3,7 +3,7 @@
   "pages": {
     "/": {
       "title": "Divergent Cortex | Coordinate Teams of AI Agents",
-      "description": "Divergent Cortex lets teams of AI agents and the people directing them work together on real jobs, such as a security investigation or a software deployment. Open a doorway to try Synapse, MyelinDrite, Axon, Palimpsest, Telemetry or the Library."
+      "description": "Explore how teams of AI agents coordinate engineering work, verify changes and monitor infrastructure in interactive Divergent Cortex demonstrations."
     },
     "/axon/": {
       "title": "Axon | Governed AI Agent Execution and Authorization",
@@ -24,6 +24,27 @@
     "/telemetry/": {
       "title": "AI Infrastructure Monitoring, GPU and Network Telemetry | Divergent Cortex",
       "description": "Explore CPU scheduling, GPU and VRAM utilization, thermal sensors, processes and network observability for a multi-agent AI engineering fleet."
+    }
+  },
+  "descriptions": {
+    "/library/synapse/": "Follow a task through Synapse, from specialist assignment and independent reviews to handoffs, governance and verified delivery.",
+    "/library/flow-storm/": "Learn how Flow Storm renders engineering workflows from JSON, including decision points, parallel steps, rework and interactive scenarios."
+  },
+  "tools": {
+    "/library/synapse/flow.html": {
+      "title": "Synapse operational workflow | Interactive flowchart",
+      "description": "Trace task ownership, independent reviews, handoffs and deployment through the Synapse operational workflow.",
+      "parent": "/library/synapse/"
+    },
+    "/library/flow-storm/builder/flow-storm.html": {
+      "title": "Flow Storm | Interactive engineering flowchart builder",
+      "description": "Edit a JSON workflow and see the deployment pipeline, decisions and parallel steps update in the Flow Storm builder.",
+      "parent": "/library/flow-storm/"
+    },
+    "/library/mind-storm/demo/mind-storm.html": {
+      "title": "MyelinDrite v2 | Interactive Mind Storm map",
+      "description": "Explore the MyelinDrite feature map in Mind Storm. Follow branches for agent identity, provider configuration and the launch lifecycle.",
+      "parent": "/library/mind-storm/"
     }
   }
 }
