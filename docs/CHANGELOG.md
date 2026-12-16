@@ -171,6 +171,31 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.15.1541] - Document grouped Palimpsest fixture input
+Document grouped Palimpsest fixture input
+
+The fixture configuration guide distinguishes incoming provider.json captures from the existing published provider-usage.json fixture.
+
+## [2026.12.15.1540] - Use grouped Palimpsest reads in the showcase
+Use grouped Palimpsest reads in the showcase
+
+Agent activity and provider quota reads use grouped HTTP selectors in the page and source dialogs. The static reader resolves the grouped provider selector to the unchanged approved fixture. The public fixture projector consumes grouped provider captures without renaming the published fixture or updating the checked-in data.
+
+## [2026.12.15.1539] - Relay grouped Palimpsest reads
+Relay grouped Palimpsest reads
+
+Use the operations, CLI and agent selectors for status, session context and daily usage. The relay tests exercise the backend areas without loading static pages.
+
+## [2026.12.15.1538] - Verify Library article and workflow content parity
+Verify Library article and workflow content parity
+
+The four workflow articles retain their existing chapters and include the Flow Storm technology link in both React and the generated entrypoint. The article renderer checks for chapter data before rendering it.
+
+## [2026.12.15.1537] - Add engineering workflows to four Library articles
+Add engineering workflows to four Library articles
+
+The MyelinDrite, Axon, Palimpsest and Telemetry articles use the existing Flow Storm workspace for launch, governed execution, evidence collection and infrastructure observation. Their original chapters and links remain available in React and the generated HTML. The workflows distinguish public captures from live behavior, and the Synapse workspace is unchanged.
+
 ## [2026.12.07.1536] - Telemetry network captures and rebuilt showcase entry points
 ### Telemetry network captures and rebuilt showcase entry points
 
