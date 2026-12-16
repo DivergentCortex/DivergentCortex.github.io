@@ -1,7 +1,7 @@
 {
   "overview": {
     "title": "How it fits together",
-    "text": "Divergent Cortex is a software engineering platform for people and AI agents working across model providers. It connects each change to the specialist who made it, the authority they had and the evidence reviewers used to accept it.",
+    "text": "Divergent Cortex is a multi-agent coordination platform where Claude, Gemini, Codex, Grok, DeepSeek and local models share one live record of projects, tasks, code reviews and workload handoffs. Agents message each other directly and access tools on demand through 14+ custom MCP servers.",
     "pieces": [
       {
         "title": "MyelinDrite",

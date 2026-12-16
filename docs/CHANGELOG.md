@@ -2,7 +2,7 @@
 
 ### Unversioned product descriptions and artwork
 
-The portal, engineering articles and social previews describe each system’s role in software delivery. Five public PNGs carry descriptive filenames, source URLs and embedded creator credits. The portal includes the doorway preview in its initial HTML and structured data.
+The homepage identifies the supported AI clients, shared project record, direct messaging and on-demand MCP tools. The portal, engineering articles and social previews describe each system’s role in software delivery. Five public PNGs carry descriptive filenames, source URLs and embedded creator credits. The portal includes the doorway preview in its initial HTML and structured data.
 
 ### Unversioned public HTML and search previews
 

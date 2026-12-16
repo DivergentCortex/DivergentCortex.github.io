@@ -2,8 +2,8 @@
   "public_origin": "https://divergentcortex.github.io",
   "pages": {
     "/": {
-      "title": "Divergent Cortex | Multi-Agent Software Engineering Platform",
-      "description": "Follow an engineering change across AI providers, from specialist launch and access decisions to independent code review, rework and verified delivery."
+      "title": "Divergent Cortex | Multi-Agent Coordination Platform",
+      "description": "Claude, Gemini, Codex, Grok, DeepSeek and local models share tasks, reviews and handoffs, message each other and use tools from 14+ custom MCP servers."
     },
     "/axon/": {
       "title": "Axon | Access Control and Execution Records for AI Agents",
