@@ -1,8 +1,16 @@
 # Changelog
 
+### Unversioned task ledger
+
+Synapse task cards distinguish revisions, work, handoffs, verdicts and rework by color and label. Open an entry for its full text, artifacts and test evidence.
+
+### Unversioned Synapse tour entry and advisor role
+
+The Guided tour button in Plexus pulses while the tour is idle. Reduced motion keeps a steady highlight. The walkthrough and Library explain specialist ownership, advisor intervention on blocked work and operator authority.
+
 ### Unversioned catalog categories
 
-Browse 36 specialists in six categories. Aggregation groups database architecture and performance across storage models.
+Browse 36 specialists in six categories. Aggregation groups database architecture and performance across storage models. After Gemini selection the tour centers the model settings.
 
 ### Unversioned specialist library
 
