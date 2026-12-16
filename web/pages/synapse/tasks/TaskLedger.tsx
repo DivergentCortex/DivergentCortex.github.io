@@ -10,40 +10,53 @@ import { SectionHeader } from '@/core/components/SectionHeader'
 
 const typeNames = new Map(ledgerTypes)
 
-function entryTitle(entry: LedgerEntry): string {
-  return entry.title ?? [typeNames.get(entry.type) ?? entry.type, entry.verdict, entry.against_revision].filter(Boolean).join(' · ')
-}
-
 function LedgerRecord({ entry, expanded, onToggle }: { entry: LedgerEntry; expanded: boolean; onToggle: () => void }) {
-  const [clamped, setClamped] = useState(false)
-  return <div className="cortex-task-view__ledger-entry" data-type={entry.type}>
-    <div className="cortex-task-view__ledger-gutter"><span className="cortex-task-view__ledger-code">{entry.label}</span><span className="cortex-task-view__ledger-rail" /></div>
-    <div className="cortex-task-view__ledger-body">
-      <Pressable className="cortex-task-view__ledger-head" data-clamped={clamped ? '' : undefined} aria-expanded={clamped ? expanded : undefined}
-        title={clamped ? (expanded ? 'Click to collapse' : 'Click to read all') : undefined} onClick={onToggle}>
-        <span className="cortex-task-view__ledger-title">{entryTitle(entry)}</span>
-        {clamped && <RecessedWell tone="violet">{expanded ? 'Collapse' : 'Read full text'}</RecessedWell>}
-        <RecessedWell title="Recorded at"><time dateTime={entry.created_at}>{entry.created_at}</time></RecessedWell>
-      </Pressable>
-      <div className="cortex-task-view__ledger-chips">
-        <RecessedWell tone="quiet" title="Author">by {entry.author_id ?? entry.reviewer_id ?? 'not reported'}</RecessedWell>
+  const kind = entry.type === 'R' ? 'Revision' : entry.type === 'V' ? 'Review' : typeNames.get(entry.type) ?? entry.type
+  const code = /^\d+$/.test(entry.label) ? entry.type + entry.label : entry.label
+  const author = entry.reviewer_id ?? entry.author_id ?? 'Author unavailable'
+  const preview = entry.title || (entry.type !== 'V' && (entry.summary || entry.test_evidence))
+  const hasDetails = Boolean(entry.title || entry.summary || entry.test_evidence || entry.artifact_path || entry.candidate_sha || entry.change_kind)
+  const heading = <>
+    <span className="cortex-task-view__ledger-line">
+      <span className="cortex-task-view__ledger-code">{code}</span>
+      <span className="cortex-task-view__ledger-title">{kind}</span>
+      {entry.verdict && <strong className="cortex-task-view__ledger-outcome">{entry.verdict}</strong>}
+      {entry.against_revision && <span className="cortex-task-view__ledger-ref">{entry.against_revision}</span>}
+      {hasDetails && <span aria-hidden="true" className="cortex-task-view__ledger-arrow">{expanded ? '−' : '+'}</span>}
+    </span>
+    <span className="cortex-task-view__ledger-line">
+      <span className="cortex-task-view__ledger-by" title={author}>{author}</span>
+      <time className="cortex-task-view__ledger-time" dateTime={entry.created_at}>{entry.created_at}</time>
+    </span>
+    {!expanded && preview && <span className="cortex-task-view__ledger-text">{preview}</span>}
+  </>
+  return <div className="cortex-task-view__ledger-entry" data-type={entry.type} data-verdict={entry.verdict?.toUpperCase()}>
+    {hasDetails
+      ? <Pressable className="cortex-task-view__ledger-head" aria-expanded={expanded}
+          aria-label={[code, kind, entry.verdict, entry.against_revision, author, entry.created_at].filter(Boolean).join(' ')}
+          onClick={onToggle}>{heading}</Pressable>
+      : <div className="cortex-task-view__ledger-head">{heading}</div>}
+    {expanded && hasDetails && <div className="cortex-task-view__ledger-body">
+      {entry.title && <strong>{entry.title}</strong>}
+      {(entry.change_kind || entry.candidate_sha || entry.artifact_path) && <div className="cortex-task-view__ledger-chips">
         {entry.change_kind && <RecessedWell tone="violet" title="Change kind">{entry.change_kind}</RecessedWell>}
         {entry.candidate_sha && <RecessedWell tone="frost" title="Candidate commit">candidate {entry.candidate_sha}</RecessedWell>}
         {entry.artifact_path && <RecessedWell tone="frost" title="Artifact">{entry.artifact_path}</RecessedWell>}
-      </div>
-      {entry.summary && <FormattedText text={entry.summary} collapsed={!expanded} onClamped={setClamped} />}
+      </div>}
+      {entry.summary && <FormattedText text={entry.summary} />}
       {entry.test_evidence && <div className="cortex-task-view__ledger-evidence">
         <RecessedWell tone="ok">Evidence</RecessedWell>
-        <FormattedText text={entry.test_evidence} collapsed={!expanded} onClamped={setClamped} />
+        <FormattedText text={entry.test_evidence} />
       </div>}
-    </div>
+    </div>}
   </div>
 }
 
 function ReviewRecord({ review }: { review: TaskReview }) {
+  const verdict = review.verdict?.toUpperCase()
   return <details className="cortex-task-board__fact">
     <summary className="cortex-task-view__review-head">
-      <RecessedWell tone="frost">{review.verdict ?? 'no verdict'}</RecessedWell>
+      <RecessedWell tone={verdict === 'PASS' ? 'ok' : verdict === 'REWORK' ? 'critical' : 'frost'}>{review.verdict ?? 'no verdict'}</RecessedWell>
       <RecessedWell tone="quiet">{review.reviewer_id ?? 'not reported'}</RecessedWell>
       <RecessedWell><time dateTime={review.created_at}>{review.created_at}</time></RecessedWell>
       {review.in_current_cycle && <RecessedWell>current cycle</RecessedWell>}

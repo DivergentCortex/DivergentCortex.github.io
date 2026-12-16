@@ -108,7 +108,10 @@ export function useTourAnchors(cue: TourCue, id: string, inDialog: boolean, acti
         hole.setAttribute('data-walkthrough-highlight', '')
         if (isClickableTarget(hole)) hole.setAttribute('data-tour-actionable', '')
       }
-      nextLead.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      nextLead.scrollIntoView({
+        block: cue.centerOnEntry ? 'center' : 'nearest', inline: 'nearest',
+        behavior: cue.centerOnEntry && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto',
+      })
       return true
     }
 

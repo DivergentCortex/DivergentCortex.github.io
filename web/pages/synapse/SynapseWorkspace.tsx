@@ -429,7 +429,10 @@ export function SynapseWorkspace() {
     <Button variant="secondary" size="small" aria-label="Steer" onClick={event => dialog.steer(project_path, event.currentTarget)}>Steer</Button>
     {view === 'lanes' && <Button variant="primary" size="small" onClick={event => dialog.compose(project_path, event.currentTarget)}>New message</Button>}
     {view === 'lanes' && <SystemMessagesButton show={showSystemMessages} onToggle={toggleSystemMessages} />}
-    {import.meta.env.VITE_SHOWCASE && <Action onClick={restartTour}>Guided tour</Action>}
+    {import.meta.env.VITE_SHOWCASE && <Button size="small" variant="primary" accent="frost" aria-label="Guided tour"
+      pulse={!welcomeOpen && !touring && !modal} onClick={restartTour}>
+      <span aria-hidden="true">▶</span> Guided tour
+    </Button>}
     <Action onClick={() => openPage('tasks')}>Tasks</Action>
     <Action onClick={() => openPage('advisor')} indicator>Advisor</Action>
     {import.meta.env.VITE_SHOWCASE

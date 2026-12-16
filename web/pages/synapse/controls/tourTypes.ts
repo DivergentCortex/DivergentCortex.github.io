@@ -7,6 +7,8 @@ export interface TourLegendEntry {
 
 /** A tour step as `config/walkthrough.json` describes it. */
 export interface TourCue {
+  /** Recenter the view when a dialog hands focus back to the workspace. */
+  centerOnEntry?: boolean
   selector: string
   /** A navigation control to activate before presenting the scenario. */
   navigation?: boolean
