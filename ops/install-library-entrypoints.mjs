@@ -13,7 +13,7 @@ const productConfig = item => JSON.parse(readFileSync(new URL(`../web/pages/libr
 
 /** A product's highlights: its at-a-glance sections, or for a workspace product its domain introductions. */
 export function highlights(item) {
-  if (!item.workspace) return item.sections.map(([title, body]) => ({ title, html: `<p>${escape(body)}</p>` }))
+  if (!item.workspace || item.workspace.placement === 'article') return item.sections.map(([title, body]) => ({ title, html: `<p>${escape(body)}</p>` }))
   const byTitle = new Map()
   for (const domain of Object.values(productConfig(item).domains)) {
     if (!domain.detail?.body) continue
@@ -65,7 +65,7 @@ export function libraryPages() {
     },
   }
   for (const item of entries) {
-    if (item.workspace) {
+    if (item.workspace && item.workspace.placement !== 'article') {
       pages[articleRoute(item)] = {
         title: `${item.name} | ${item.subtitle} | Divergent Cortex`,
         description: item.intro,
@@ -78,10 +78,11 @@ export function libraryPages() {
     }
     const sections = item.sections.map(([title, body]) => `<section><h2>${escape(title)}</h2><p>${escape(body)}</p></section>`).join('')
     const demo = library.products.includes(item) ? `<p>${link('/' + item.id + '/', 'Explore demonstration')}</p>` : ''
+    const workflows = item.workspace ? workspaceHtml(item) + (item.workspace.technology ? `<p>${link(item.workspace.technology.href, item.workspace.technology.label)}</p>` : '') : ''
     pages[articleRoute(item)] = {
       title: `${item.name} | ${item.subtitle} | Divergent Cortex`,
       description: item.intro,
-      html: `<main>${breadcrumbHtml(trail({ name: item.name, route: articleRoute(item) }))}<h1>${escape(item.name)}</h1><p>${escape(item.subtitle)}</p><p>${escape(item.intro)}</p>${sections}${detailHtml(item.detail)}<h2>Current scope</h2><p>${escape(item.status)}</p>${demo}${author()}<p>${link('/library/', 'Library home')}</p></main>`,
+      html: `<main>${breadcrumbHtml(trail({ name: item.name, route: articleRoute(item) }))}<h1>${escape(item.name)}</h1><p>${escape(item.subtitle)}</p><p>${escape(item.intro)}</p>${workflows}${sections}${detailHtml(item.detail)}<h2>Current scope</h2><p>${escape(item.status)}</p>${demo}${author()}<p>${link('/library/', 'Library home')}</p></main>`,
       author: library.author.name,
       schema: { type: 'TechArticle', name: item.name, about: item.subtitle },
       breadcrumbs: trail({ name: item.name, route: articleRoute(item) }),
