@@ -8,7 +8,7 @@ interface HelpDialogProps { card: CardId; onClose: () => void }
 
 /** The shared source dialog shows fields from the same live provider as the card. */
 export function HelpDialog({ card, onClose }: HelpDialogProps) {
-  const entry = cardHelp[card]
+  const entry = cardHelp(card)
   const { roster } = useLauncherInventory()
   const history = useSessionHistory()
   const route = card === 'fleet' ? '/upstream/synapse/api/synapse/agents?view=roster&only_online=true&page_size=100' : card === 'history' ? SESSION_HISTORY_REQUEST : undefined
@@ -17,10 +17,10 @@ export function HelpDialog({ card, onClose }: HelpDialogProps) {
   return (
     <SourceDialog
       title={entry.title}
-      tag={{ label: route ? 'Live provider' : 'Provider unavailable', tone: (route ? 'ok' : 'warning') as SourceTone }}
+      tag={import.meta.env.VITE_SHOWCASE ? { label: entry.tag.label, tone: 'frost' } : { label: route ? 'Live provider' : 'Provider unavailable', tone: (route ? 'ok' : 'warning') as SourceTone }}
       shows={entry.shows}
       read={entry.read}
-      request={route}
+      request={import.meta.env.VITE_SHOWCASE ? undefined : route}
       sqlView={null}
       fields={entry.fields.map(field => ({ ...field, value: row?.[field.name] }))}
       served={Boolean(row)}

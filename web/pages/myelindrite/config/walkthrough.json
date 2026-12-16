@@ -1,0 +1,100 @@
+[
+  {
+    "selector": ".cortex-launcher__title",
+    "title": "Welcome to MyelinDrite",
+    "before": "We'll start in Launch and prepare the security engineer from the Synapse demo. Pause to look around or exit to try your own setup."
+  },
+  {
+    "selector": "[aria-label=\"Fleet now\"] .cortex-launcher-section__head",
+    "title": "Who is available?",
+    "before": "Fleet Now counts online agents. Browse agents opens the full project catalog, including specialists who are offline. We will use Project below."
+  },
+  {
+    "selector": ".cortex-steps .cortex-step",
+    "act": true,
+    "title": "Start with a project",
+    "before": "Open Project to see the Synapse registry. The project determines which specialists we can choose."
+  },
+  {
+    "selector": "[data-project-choice=\"threat-analysis\"]",
+    "act": true,
+    "title": "Threat analysis",
+    "before": "Choose threat-analysis to open its team roster."
+  },
+  {
+    "selector": "[data-agent=\"threat-analysis-security-engineer-i1-gemini\"]",
+    "act": true,
+    "title": "Choose the security engineer",
+    "before": "Choose security-engineer to map trust boundaries and rank project risks. Each tile shows the assignment that goes into the launch instructions."
+  },
+  {
+    "selector": "[data-provider-choice=\"gemini\"]",
+    "act": true,
+    "title": "Choose Gemini",
+    "before": "Use Gemini to match the recorded session. The launcher will fill in its default model and execution mode."
+  },
+  {
+    "selector": ".cortex-launcher-form .cortex-fact-strip",
+    "title": "Check the defaults",
+    "before": "The model is gemini and execution mode is Auto. This provider has no effort setting. You can try another provider after the tour."
+  },
+  {
+    "selector": ".cortex-launcher-form > .cortex-launcher-field",
+    "title": "Launch options",
+    "before": "Continue requests prior work. Agent Teams enables monitoring. Kitty exposes terminal controls, Synapse collab enables coordination and WSL targets Windows. Leave them off for this run."
+  },
+  {
+    "selector": "[aria-label=\"Composed instructions\"]",
+    "title": "What the agent receives",
+    "before": "The project brief sets scope. Seat instructions describe the job. The fleet handoff tells the engineer how to report back. The bar shows their sizes in bytes."
+  },
+  {
+    "selector": "[aria-label=\"Ready to launch\"] .cortex-readiness",
+    "title": "Check the plan",
+    "before": "Check the project and agent ID against the provider and instructions before starting a session."
+  },
+  {
+    "selector": "[data-launch-preview]",
+    "act": true,
+    "title": "Preview the launch",
+    "before": "Open the receipt to see the launch stages. This preview runs in your browser and starts no agent."
+  },
+  {
+    "selector": ".cortex-launcher-dialog--run .cortex-readiness",
+    "title": "Read the receipt",
+    "before": "Watch the checks light up. The preview composes instructions, simulates binding a process to the seat, then records the session in the log."
+  },
+  {
+    "selector": ".cortex-launcher-dialog--run .cortex-launcher-actions button",
+    "act": true,
+    "title": "Keep the evidence",
+    "before": "Close the receipt to see the same launch log on the page."
+  },
+  {
+    "selector": "[aria-label=\"Launch log on the page\"] .cortex-terminal__body",
+    "title": "New session",
+    "before": "The log records the specialist, model, mode and assignment. Now find the same specialist in Fleet Now."
+  },
+  {
+    "selector": "[data-preview-seat]",
+    "title": "Find the running seat",
+    "before": "Started in demo marks the updated seat. Its model and execution mode match the receipt. Next, find its session in the history table."
+  },
+  {
+    "selector": "[data-preview-session] button",
+    "act": true,
+    "title": "Return to earlier work",
+    "before": "Resume reloads the session we just created, including the model and execution mode. The earlier examples remain below it."
+  },
+  {
+    "selector": "[data-launch-preview]",
+    "act": true,
+    "title": "Preview resume",
+    "before": "The button now offers to resume the selected session. Open the receipt again to compare it with the new launch."
+  },
+  {
+    "selector": ".cortex-launcher-dialog--run .cortex-terminal__line",
+    "title": "Resume session",
+    "before": "The log now says Resume session. Close the receipt to explore, choose Start new instead to clear the session, or use Guided tour to replay."
+  }
+]

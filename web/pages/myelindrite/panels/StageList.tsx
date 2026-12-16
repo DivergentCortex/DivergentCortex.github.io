@@ -10,7 +10,7 @@ export function StageList({ stages, provider, live = false }: StageListProps) {
         <li key={stage.stage_name} className="cortex-readiness__step" data-state={stage.stage_state}>
           <span className="cortex-readiness__mark" />
           <span className="cortex-readiness__name">{stage.stage_name}</span>
-          <span className="cortex-readiness__value">{stage.stage_value || (stage.stage_name === 'Provider started' ? provider ?? '' : '')}</span>
+          <span className="cortex-readiness__value">{stage.stage_state === 'pending' ? 'Waiting' : stage.stage_state === 'active' ? 'In progress...' : stage.stage_value || (stage.stage_name === 'Provider started' ? provider ?? '' : '')}</span>
         </li>
       ))}
     </ol>

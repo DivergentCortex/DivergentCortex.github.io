@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Button } from '@/core/components/Button'
 import type { CardId } from '../data/types'
 import type { Launcher } from '../launcher/useLauncher'
@@ -7,7 +8,8 @@ interface ReadyPanelProps { launcherState: Launcher; onHelp: (card: CardId) => v
 
 function launchLabel(l: Launcher): string {
   if (l.running) return 'Launching...'
-  if (!l.ready) return 'Launch'
+  if (!l.ready) return l.showcase ? 'Complete setup' : 'Launch'
+  if (l.showcase) return l.sel.resume ? 'Preview resume' : 'Preview launch'
   if (l.advisor) return 'Launch the fleet advisor'
   if (l.sel.resume) return 'Resume session'
   if (l.launchCount == null || l.launchCount < 1) return 'Launch'
@@ -17,8 +19,12 @@ function launchLabel(l: Launcher): string {
 /** Ready to launch: the four readiness steps and the one launch control. */
 export function ReadyPanel({ launcherState: l, onHelp }: ReadyPanelProps) {
   const { sel, provider, plan, refusal, ready, running, run } = l
+  const actions = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (sel.resume) actions.current?.scrollIntoView({ block: 'center' })
+  }, [sel.resume])
   const checks = [
-    { label: 'Project', value: sel.project || 'not chosen', state: sel.project ? 'done' : 'pending' },
+    { label: 'Project', value: l.projectName || 'not chosen', state: sel.project ? 'done' : 'pending' },
     { label: 'Agent', value: !sel.agent ? 'not chosen' : sel.agent === 'roster' ? `all project agents · ${l.launchCount != null ? l.launchCount : 'not reported'}` : sel.agent, state: sel.agent ? 'done' : 'pending' },
     { label: 'Provider', value: !sel.provider ? 'not chosen' : sel.provider + ' · ' + sel.model + (provider && provider.effort_supported ? ' · ' + sel.effort : ''), state: !sel.provider ? 'pending' : refusal ? 'blocked' : 'done' },
     { label: 'Instructions', value: !ready || !plan ? refusal || 'after the choices above' : plan.prompt_total_size + (plan.prompt_over_warning ? ' · over ' + plan.prompt_warning_label : ''), state: !ready || !plan ? 'pending' : plan.prompt_over_warning ? 'warning' : 'done' },
@@ -38,8 +44,8 @@ export function ReadyPanel({ launcherState: l, onHelp }: ReadyPanelProps) {
           </li>
         ))}
       </ol>
-      <div className="cortex-launcher-actions">
-        <Button variant="primary" size="large" pulse={ready && !refusal && !running && !run} disabled={!ready || running || !!refusal} onClick={l.launch}>{launchLabel(l)}</Button>
+      <div ref={actions} className="cortex-launcher-actions">
+        <Button variant="primary" size="large" data-launch-preview data-ready={ready} pulse={ready && !refusal && !running && !run} disabled={running || (!l.showcase && (!ready || !!refusal))} onClick={l.launch}>{launchLabel(l)}</Button>
         {sel.resume && <Button variant="quiet" size="small" onClick={() => l.update({ resume: '' })}>Start new instead</Button>}
       </div>
     </section>

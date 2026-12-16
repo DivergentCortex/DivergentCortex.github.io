@@ -2,6 +2,8 @@
 
 The browser launcher runs at `/myelindrite` through `MyelinDriteWorkspace.tsx` and `registration.ts`. It reads the roster and projects from Synapse and session history from Palimpsest. Launch execution requires a reachable browser-facing launcher service. See the [live configuration](config/README.md).
 
+In the public showcase, [the walkthrough](config/walkthrough.json) drives the same selection controls as visitors. Launch and resume play timed examples locally.
+
 The run dialog stays open while a launch is in progress. After it settles, Close, Escape and the backdrop dismiss it.
 
 ## Historical launcher specification

@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Button } from '@/core/components/Button'
+import { LauncherTour } from './launcher/LauncherTour'
 import { SiteShell } from '@/core/layout/SiteShell'
 import { WorkspaceFrame } from '@/core/layout/WorkspaceFrame'
 import '@/core/components/Launcher.css'
@@ -24,7 +26,13 @@ const doors = site.portal.doors
 
 /** The MyelinDrite launch page: composition only. Choices, plans and runs come from the launcher hook and the served data. */
 export function MyelinDriteWorkspace() {
+  const [tour, setTour] = useState(0)
+  return <LauncherWorkspace key={tour} restart={() => setTour(value => value + 1)} />
+}
+
+function LauncherWorkspace({ restart }: { restart: () => void }) {
   const launcherState = useLauncher()
+  const [guided, setGuided] = useState(Boolean(launcherState.showcase))
   const [help, setHelp] = useState<CardId | null>(null)
   const { dlg, setDlg, runOpen, setRunOpen } = launcherState
   return (
@@ -34,7 +42,8 @@ export function MyelinDriteWorkspace() {
           <header className="cortex-launcher__header">
             <h1 className="cortex-launcher__title">MyelinDrite</h1>
             <span className="cortex-field-label">agent launcher</span>
-            {import.meta.env.VITE_SHOWCASE && <p>Set up an AI agent for a project. Choose a project, agent, and provider, then preview the launch.</p>}
+            {import.meta.env.VITE_SHOWCASE && <p>Choose a team and preview an agent launch in your browser.</p>}
+            {launcherState.showcase && <Button variant="primary" size="small" onClick={restart}>Guided tour</Button>}
           </header>
           <FleetNow launcherState={launcherState} onHelp={setHelp} />
           <div className="cortex-launcher-columns">
@@ -50,8 +59,9 @@ export function MyelinDriteWorkspace() {
           </div>
           <SessionHistory launcherState={launcherState} onHelp={setHelp} />
         </div>
-        {dlg && <ChoiceDialog step={dlg} launcherState={launcherState} onClose={() => setDlg(null)} />}
-        {runOpen && <RunDialog launcherState={launcherState} onClose={() => setRunOpen(false)} />}
+        {guided && <LauncherTour launcher={launcherState} exit={() => setGuided(false)} />}
+        {dlg && <ChoiceDialog step={dlg} launcherState={launcherState} onClose={() => { setDlg(null); setGuided(false) }} />}
+        {runOpen && <RunDialog launcherState={launcherState} onClose={() => { setRunOpen(false); setGuided(false) }} />}
         {help && <HelpDialog card={help} onClose={() => setHelp(null)} />}
       </WorkspaceFrame>
     </SiteShell>

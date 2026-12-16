@@ -53,7 +53,7 @@ export interface AgentChoiceGroup extends ChoiceGroup { group_choices: string[] 
 export interface AgentCatalogEntry { agent_label: string; agent_name?: string; agent_plugin?: string; agent_provider?: string | null; agent_description: string }
 
 export interface StageRow { stage_name: string; stage_value: string; stage_state: string }
-export interface PromptPart { part_name: string; part_bytes: number; part_slot: number; part_size: string }
+export interface PromptPart { content?: string; part_name: string; part_bytes: number; part_slot: number; part_size: string }
 export interface LogLine { log_time: string; log_severity: string; log_message: string }
 
 export interface AgentChoice {
@@ -167,6 +167,7 @@ export interface Selection {
   model: string
   effort: string
   mode: string
+  wsl: boolean
   cont: boolean
   runtime: boolean
   monitor: boolean

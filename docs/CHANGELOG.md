@@ -1,5 +1,9 @@
 # Changelog
 
+### Unversioned MyelinDrite guided launch
+
+The showcase opens a guided launch and resume walkthrough. Project pickers use 36 demo seats across four teams. The launch log shows the assignment for the selected specialist. Completed previews update Fleet Now and Session History. Provider settings, simulated stages and the browser log follow the selected configuration. No process starts.
+
 ### Unversioned GitHub traffic collection moved to its own private repository
 
 The daily GitHub traffic collector added earlier today (`.github/workflows/github-traffic.yml`, `ops/github-traffic/`) is removed from this repository. It now runs from the private DivergentCortex/github-traffic repository, which owns its schedule, its code and its history, writes only to itself with its own workflow token, and reads traffic with two read-only tokens. This public repository and its publishing pipeline hold no traffic credentials.

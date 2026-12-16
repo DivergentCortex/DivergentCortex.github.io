@@ -17,11 +17,24 @@ function titleFor(step: Step, advisor: boolean): string {
 
 function Groups({ step, l }: { step: Step; l: Launcher }) {
   const { projects, registry } = useLauncherInventory()
+  if (l.showcase && step === 'agent') {
+    if (!l.projectAgents.length) return <p role="status">No demo specialists for this project. Close and choose another project.</p>
+    return <ChoiceTileGroup label={l.projectName ?? "Project agents"} count={l.projectAgents.length}>
+      {l.projectAgents.map(agent => <ChoiceTile key={agent.agent_id} data-agent={agent.agent_id}
+        project={l.projectName ?? undefined} label={agent.name_agent} meta={agent.role} metaTone="frost" detail={agent.brief} tooltip={agent.agent_id}
+        selected={l.sel.agent === agent.agent_id} onClick={() => l.pickAgent(agent.agent_id)} />)}
+    </ChoiceTileGroup>
+  }
+  if (l.showcase && step === 'provider') return <ChoiceTileGroup label="Providers" count={l.providers.length}>
+    {l.providers.map(provider => <ChoiceTile key={provider.provider_name} data-provider-choice={provider.provider_name}
+      provider={provider.provider_name} label={provider.provider_name} detail={provider.provider_vendor}
+      selected={l.sel.provider === provider.provider_name} onClick={() => l.pickProvider(provider.provider_name)} />)}
+  </ChoiceTileGroup>
   if (step !== 'project') return <p role="status">{l.refusal}</p>
   if (registry.error) return <p role="status">{registry.error}</p>
   return <ChoiceTileGroup label="Synapse projects" count={projects.length}>
     {projects.map(project => (
-      <ChoiceTile key={project.project_path} label={project.display_name ?? project.project_path}
+      <ChoiceTile meta={l.showcase ? l.catalog.filter(agent => agent.project_path === project.project_path).length + " agents" : undefined} key={project.project_path} project={project.display_name ?? undefined} data-project-choice={project.display_name} label={project.display_name ?? project.project_path}
         selected={l.sel.project === project.project_path} onClick={() => l.pickProject(project.project_path)} />
     ))}
   </ChoiceTileGroup>
@@ -35,6 +48,6 @@ export function ChoiceDialog({ step, launcherState: l, onClose }: ChoiceDialogPr
   const close = () => { l.setFromCard(false); onClose() }
   return <Dialog open layout="custom" title={title} className="cortex-launcher-dialog cortex-launcher-dialog--choice" onClose={onClose}>
       <DialogHeading eyebrow={`step ${stepNo} of ${stepOf}`} title={title} onClose={close} />
-      <ChoiceTileSections label={title}><Groups step={step} l={l} /></ChoiceTileSections>
+      <ChoiceTileSections key={step} label={title}><Groups step={step} l={l} /></ChoiceTileSections>
   </Dialog>
 }

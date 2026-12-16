@@ -30,6 +30,8 @@ The spotlight dims surrounding content lightly. When a thread message opens, it 
 
 ## MyelinDrite and Axon
 
+The MyelinDrite showcase starts automatically. Follow the threat-analysis security engineer through Gemini selection, instruction composition and a simulated launch. Watch the seat update in Fleet Now and resume the same session from Session history. Pause, change speed, step back or exit to explore. **Guided tour** restarts with a clean form. Selecting a different project or provider leaves the guided path. The demo never starts or resumes a real process.
+
 | Page | What it shows and why | First control and visible result |
 | --- | --- | --- |
 | MyelinDrite · Launch | How an agent is assigned to a project and configured for a provider. | Use **Choose a project**, **Choose an agent**, and **Choose a provider**, then **Preview launch**. Show the resulting launch plan. |

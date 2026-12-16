@@ -28,7 +28,7 @@ export function TourTransport({ edge, step, total, playing, speed, onBack, advan
       <div className="synapse-tour-transport__row">
         <Button variant="secondary" size="small" data-tour-not-action disabled={!onBack} onClick={onBack}>Back</Button>
         <Button variant="primary" size="small" data-tour-playback-control aria-pressed={playing} onClick={onPlayback}>{playing ? 'Pause' : 'Play'}</Button>
-        <Button variant="secondary" size="small" disabled={!advance.ready} onClick={advance.onClick}>{advance.label}</Button>
+        <Button variant="secondary" size="small" data-tour-advance disabled={!advance.ready} onClick={advance.onClick}>{advance.label}</Button>
         <span className="synapse-tour-transport__speed" data-tour-playback-control>
           <Button variant="quiet" size="small" disabled={speed <= SLOWEST} onClick={() => onSpeed(speed - SPEED_STEP)}>Slower</Button>
           <output aria-label="Playback speed">{speed}×</output>

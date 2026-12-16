@@ -12,7 +12,8 @@ interface SessionHistoryProps { launcherState: Launcher; onHelp: (card: CardId) 
 export function SessionHistory({ launcherState: l, onHelp }: SessionHistoryProps) {
   const history = useSessionHistory()
   const { nameProject } = useLauncherInventory()
-  const rows = history.isError || !history.data?.ok ? [] : history.data.rows
+  const recorded = history.isError || !history.data?.ok ? [] : history.data.rows
+  const rows = [...l.sessions, ...recorded.filter(row => !l.sessions.some(item => item.provider_session_id === row.provider_session_id))]
   return (
     <section aria-label="Session history" className="cortex-launcher-section">
       <div className="cortex-launcher-section__head">
@@ -24,13 +25,13 @@ export function SessionHistory({ launcherState: l, onHelp }: SessionHistoryProps
           <thead><tr><th>agent</th><th>provider</th><th>project</th><th>started</th><th>ended</th><th /></tr></thead>
           <tbody>
             {rows.map(row => (
-              <tr key={`${row.provider}:${row.provider_session_id}`}>
+              <tr data-preview-session={row === l.sessions[0] || undefined} key={`${row.provider}:${row.provider_session_id}`}>
                 <td className="cortex-ink-primary"><ProviderName provider={row.provider}>{row.agent_id ?? 'Unattributed'}</ProviderName></td>
                 <td><ProviderName provider={row.provider} /></td>
                 <td>{nameProject(row.project_path) ?? 'not reported'}</td>
                 <td className="cortex-nowrap">{row.started_at_local ?? 'not reported'}</td>
-                <td><RecessedWell>{row.ended_at_local ?? 'not reported'}</RecessedWell></td>
-                <td className="cortex-align-end"><Button variant="secondary" size="small" disabled title={l.refusal}>Resume</Button></td>
+                <td><RecessedWell>{l.sessions.some(item => item.provider_session_id === row.provider_session_id) ? 'Demo active' : row.ended_at_local ?? 'not reported'}</RecessedWell></td>
+                <td className="cortex-align-end"><Button variant="secondary" size="small" data-session={row.provider_session_id} disabled={!l.canResume(row)} onClick={() => l.resumeSession(row)}>Resume</Button></td>
               </tr>
             ))}
             {!rows.length && <tr><td colSpan={6}>{history.error?.message ?? (history.isPending ? 'Loading sessions…' : 'No sessions returned')}</td></tr>}

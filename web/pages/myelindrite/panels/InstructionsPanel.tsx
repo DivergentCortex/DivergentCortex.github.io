@@ -31,7 +31,10 @@ export function InstructionsPanel({ launcherState: { plan }, onHelp }: Instructi
             </span>
           ))}
         </div>
-      </div> : <p>{LAUNCHER_UNAVAILABLE}</p>}
+        {parts.map(part => part.content && <details key={part.part_slot}>
+          <summary>{part.part_name}</summary>{part.content}
+        </details>)}
+      </div> : <p>{import.meta.env.VITE_SHOWCASE ? 'Choose a project to inspect the example instructions.' : LAUNCHER_UNAVAILABLE}</p>}
     </section>
   )
 }

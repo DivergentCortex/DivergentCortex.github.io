@@ -7,7 +7,7 @@ interface CardHelpButtonProps { card: CardId; onOpen: (card: CardId) => void }
 
 /** The card's provider label and source control. */
 export function CardHelpButton({ card, onOpen }: CardHelpButtonProps) {
-  const entry = cardHelp[card]
+  const entry = cardHelp(card)
   return <>
     <RecessedWell tone={entry.tag.tone} title={entry.status}>{entry.tag.label}</RecessedWell>
     <Button variant="quiet" size="small" compact aria-haspopup="dialog" aria-label={'Where the numbers in ' + entry.title + ' come from'} onClick={() => onOpen(card)}>?</Button>
