@@ -73,6 +73,41 @@
       "statement": "Launches agents with managed identity.",
       "subtitle": "Agent execution and identity",
       "intro": "MyelinDrite assembles specialist execution environments across AI providers and manages agents as identifiable participants in an engineering fleet.",
+      "workspace": {
+        "config": "myelindrite-launch.json",
+        "placement": "article",
+        "demo": {
+          "label": "Explore demonstration",
+          "href": "/myelindrite/"
+        },
+        "workflows": [
+          {
+            "id": "map",
+            "label": "Operational map"
+          },
+          {
+            "id": "launch",
+            "label": "Launch and admission",
+            "domains": [
+              "roster",
+              "identity",
+              "prompt",
+              "launch"
+            ]
+          },
+          {
+            "id": "lifecycle",
+            "label": "Seat lifecycle",
+            "domains": [
+              "lifecycle"
+            ]
+          }
+        ],
+        "technology": {
+          "label": "Drawn with Flow Storm",
+          "href": "/library/flow-storm/"
+        }
+      },
       "sections": [
         [
           "Process-bound identity",
@@ -238,6 +273,40 @@
       "statement": "Authorizes actions and records evidence.",
       "subtitle": "Governed execution infrastructure",
       "intro": "Axon places an authorization and evidence boundary between autonomous agents and the systems they operate on.",
+      "workspace": {
+        "config": "axon-governance.json",
+        "placement": "article",
+        "demo": {
+          "label": "Explore demonstration",
+          "href": "/axon/"
+        },
+        "workflows": [
+          {
+            "id": "map",
+            "label": "Operational map"
+          },
+          {
+            "id": "admission",
+            "label": "Admission and execution",
+            "domains": [
+              "admission",
+              "execution"
+            ]
+          },
+          {
+            "id": "evidence",
+            "label": "Execution and evidence",
+            "domains": [
+              "execution",
+              "evidence"
+            ]
+          }
+        ],
+        "technology": {
+          "label": "Drawn with Flow Storm",
+          "href": "/library/flow-storm/"
+        }
+      },
       "sections": [
         [
           "Warden",
@@ -390,6 +459,40 @@
       "statement": "Preserves AI working history.",
       "subtitle": "AI evidence and usage intelligence",
       "intro": "Palimpsest addresses fragmented AI working history by preserving source evidence across providers and normalizing it for analysis.",
+      "workspace": {
+        "config": "palimpsest-evidence.json",
+        "placement": "article",
+        "demo": {
+          "label": "Explore demonstration",
+          "href": "/palimpsest/"
+        },
+        "workflows": [
+          {
+            "id": "map",
+            "label": "Operational map"
+          },
+          {
+            "id": "collection",
+            "label": "Collection and preservation",
+            "domains": [
+              "collect",
+              "preserve"
+            ]
+          },
+          {
+            "id": "delivery",
+            "label": "Evidence delivery",
+            "domains": [
+              "preserve",
+              "serve"
+            ]
+          }
+        ],
+        "technology": {
+          "label": "Drawn with Flow Storm",
+          "href": "/library/flow-storm/"
+        }
+      },
       "sections": [
         [
           "Collection",
@@ -533,6 +636,40 @@
       "statement": "Shows the hardware beneath the fleet.",
       "subtitle": "Infrastructure observability",
       "intro": "Telemetry makes the hardware conditions beneath an engineering fleet visible alongside agent activity.",
+      "workspace": {
+        "config": "telemetry-observability.json",
+        "placement": "article",
+        "demo": {
+          "label": "Explore demonstration",
+          "href": "/telemetry/"
+        },
+        "workflows": [
+          {
+            "id": "map",
+            "label": "Operational map"
+          },
+          {
+            "id": "snapshot",
+            "label": "Host and snapshot",
+            "domains": [
+              "host",
+              "presentation"
+            ]
+          },
+          {
+            "id": "network",
+            "label": "Network accounting",
+            "domains": [
+              "network",
+              "presentation"
+            ]
+          }
+        ],
+        "technology": {
+          "label": "Drawn with Flow Storm",
+          "href": "/library/flow-storm/"
+        }
+      },
       "sections": [
         [
           "Compute",

@@ -106,7 +106,10 @@ function WorkspaceArticle({ entry, workspace }: { entry: Entry; workspace: Works
 }
 
 function Article({ entry }: { entry: Entry }) {
-  if ('workspace' in entry && entry.workspace) return <WorkspaceArticle entry={entry} workspace={entry.workspace} />
+  const workspace = 'workspace' in entry ? entry.workspace : undefined
+  if (workspace && !('placement' in workspace && workspace.placement === 'article')) {
+    return <WorkspaceArticle entry={entry} workspace={workspace} />
+  }
   const product = library.products.some(item => item.id === entry.id)
   const accent = doorIdentity(entry.id, entry.name).accent
   return (
@@ -120,8 +123,13 @@ function Article({ entry }: { entry: Entry }) {
           </ControlRow>
         }><p>{entry.intro}</p></Card>
       </PageSection>
-      <ArticleTopics title="Engineering at a glance" topics={entry.sections.map(([title, text]) => ({ title, text }))} accent={accent} />
-      {'detail' in entry && <ProductDetails detail={entry.detail} accent={accent} />}
+      {workspace && <PageSection title="Engineering workflows">
+        <LibraryWorkspace spec={workspace} label={entry.name} />
+        <LibraryReference spec={workspace} />
+        {workspace.technology && <Button href={workspace.technology.href} variant="secondary">{workspace.technology.label}</Button>}
+      </PageSection>}
+      {entry.sections && <ArticleTopics title="Engineering at a glance" topics={entry.sections.map(([title, text]) => ({ title, text }))} accent={accent} />}
+      {'detail' in entry && entry.detail && <ProductDetails detail={entry.detail} accent={accent} />}
       <PageSection title="Current scope and authorship">
         <div className="cortex-article-pair">
           <Card title="Current scope" accent={accent}><p>{entry.status}</p></Card>
