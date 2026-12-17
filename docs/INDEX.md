@@ -17,10 +17,10 @@
 
 - [Card information](CARD_INFO.md): the card-help contract retained for review.
 - [Foundation conformance report](FOUNDATION_CONFORMANCE_REPORT.md): the current census of which cards, wells, tables, dialogs, buttons and charts come from Foundation and which the page builds, recorded at `cc37619`. It is evidence of current state. Under the operator's rule that Foundation is formed around the working Palimpsest and Synapse pages, its findings and the harness mapping's are inputs to harness work, not orders to rewrite those pages.
-- [Foundation harness mapping](FOUNDATION_HARNESS_MAPPING.md): each page element matched to the Foundation harness that fits it, the gap list and build order, and the file comparison against Visage Foundation. Its #3667 counts predate the conformance report, which is the later reading.
+- [Foundation harness mapping](FOUNDATION_HARNESS_MAPPING.md): historical migration assessment, including the per-element harness mapping, gap list and source comparison. Use [Architecture](ARCHITECTURE.md) for current ownership.
 - The #3667 Foundation drift map was retired into `.archive/` after the conformance report superseded its census; it remains in Git history.
 
-Visage receives the working pages directly: [Architecture](ARCHITECTURE.md) carries the promotion instruction, and [Card information](CARD_INFO.md) carries the maintained card-help direction.
+[Architecture](ARCHITECTURE.md) defines Visage as upstream and this showcase as downstream. [Card information](CARD_INFO.md) carries the maintained card-help direction.
 
 Synapse status values come from the source data, and formula wording lives in page help configuration; the rules are in [Design](DESIGN.md) and [Configuration](CONFIGURATION.md).
 

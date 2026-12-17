@@ -1,6 +1,6 @@
 # Foundation index
 
-The permanent shared platform of every Visage website. This directory is the canonical source, changed only in Visage and consumed read-only by websites. It is never copied or forked into a website.
+Visage owns the shared platform. This repository contains a downstream snapshot for the public showcase. Develop and verify shared changes in Visage before synchronizing them into this copy.
 
 
 [ARCHITECTURE.md](../../docs/ARCHITECTURE.md#independent-backends-monitoring-and-commands) establishes Foundation and templates as the primary product; the central portal is a deployment of them. The base-site template contract is distinct from the deployed `web/` environment. Shared components supply complete canonical visual defaults without application CSS. The [application-area target contract](../../docs/ARCHITECTURE.md#application-areas) specifies how project areas will compose within one frontend and FastAPI runtime; it does not claim that integration is built. Standalone scaffolding below remains supported.

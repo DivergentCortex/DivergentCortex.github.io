@@ -15,7 +15,7 @@ DivergentCortex.github.io is the published engineering showcase for the Divergen
 
 **Future public domain:** `divergentcortex.com`
 
-The website is already operational and publicly deployed. This project is now focused on improving, completing, demonstrating and promoting the existing engineering work.
+The website is already operational and publicly deployed. Maintain it as a downstream showcase. Develop shared Foundation, components, visual standards and live page changes in Visage first. Synchronize verified, public-safe changes into this repository and preserve its public content, sanitized fixtures, walkthroughs and simulated interactions. See [Showcase architecture](docs/ARCHITECTURE.md) for ownership.
 
 It is not a greenfield development project. Agents must understand what already exists before modifying it. Working functionality, approved design, authored content and existing interactions are the foundation upon which subsequent improvements are made.
 

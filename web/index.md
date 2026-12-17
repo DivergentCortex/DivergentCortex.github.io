@@ -85,7 +85,7 @@ Imports react and foundation components only. The website Vite entry supplies it
 
 ### Rules
 
-- A change that is reusable across sites is made in this repository's `foundation/frontend/`; nothing is copied from Visage ([Architecture](../docs/ARCHITECTURE.md#pages-and-data)).
+- Make reusable changes in Visage Foundation, then synchronize verified public-safe changes into this repository's `foundation/frontend/` copy ([Architecture](../docs/ARCHITECTURE.md#pages-and-data)).
 - One loader: show `@/core/loading/Loader` for every loading state.
 - Rule 0: a page spreads an API row straight into the props of a foundation component, and the keys are the SQL column names (`status_card_label`, `status_card_value`, `status_card_state`, `status_card_detail`). No renaming and no mapping function.
 - No calculation in a page. Counts, totals, filters and status bands come from a view through the API.
