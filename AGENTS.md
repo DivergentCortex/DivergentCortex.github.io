@@ -94,7 +94,7 @@ The website uses the existing Divergent Cortex visual identity and Foundation de
 
 Preserve the approved dark environment, cinematic backgrounds, doorway artwork, product-specific lighting, typography, beveled controls and atmospheric visual treatments.
 
-Use the existing Foundation components, tokens and layout primitives. Extend shared components when genuinely reusable functionality is missing.
+Use the existing Foundation components, tokens and layout primitives. Extend shared components in Visage Foundation when genuinely reusable functionality is missing.
 
 The website must not look like a generic AI-generated dashboard or template.
 

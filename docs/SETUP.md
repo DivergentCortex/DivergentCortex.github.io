@@ -2,9 +2,9 @@
 
 The checkout includes React, TypeScript and Vite pages alongside earlier static implementations. GitHub Actions builds and publishes the website source on pushes to main. Local operational captures require sanitization and publication review. See [Architecture](ARCHITECTURE.md) for the Foundation snapshot and its relationship to Visage.
 
-## Local Visage showcase
+## Local showcase bundle
 
-The portal and product routes load one Visage bundle built from this repository's `web/` and `foundation/` source. Synapse reads its route files from `web/pages/synapse/config/`. The static server on port 8000 serves both.
+The portal and product routes load one showcase bundle built from this repository's `web/` source and its synchronized `foundation/` snapshot. Synapse reads its route files from `web/pages/synapse/config/`. The static server on port 8000 serves both.
 
 Build the local bundle from the repository root:
 
