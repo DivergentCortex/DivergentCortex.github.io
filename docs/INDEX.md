@@ -27,7 +27,6 @@ Synapse status values come from the source data, and formula wording lives in pa
 ## Value states
 
 [Design](DESIGN.md#ledger-and-value-states) describes how the showcase applies the Visage Foundation value-state treatments.
-- [Backend needs](contracts/ledger/backend-needs.csv): what the views must serve before a consumer moves.
 
 ## Repository, release and CI files
 
