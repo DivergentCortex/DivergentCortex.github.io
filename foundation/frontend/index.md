@@ -3,7 +3,7 @@
 The foundation frontend: the one Vite, React and TypeScript package for every site. It renders what the API serves. SQL calculates, the API transports, this package renders.
 
 
-Foundation supplies complete canonical appearance, layout, states, accessibility and interactions through component defaults; ordinary applications provide content, data and supported options without local CSS. Missing reusable capabilities are extended here from first use. The [application-area target contract](../../../docs/ARCHITECTURE.md#application-areas) requires one central website to compose project page registrations into this shared runtime. The current site page contract is not a built application-area registry; the inventory below describes existing code.
+Foundation supplies complete canonical appearance, layout, states, accessibility and interactions through component defaults; ordinary applications provide content, data and supported options without local CSS. Extend reusable capabilities in Visage Foundation and synchronize verified public-safe changes into this snapshot. The [application-area target contract](../../../docs/ARCHITECTURE.md#application-areas) requires one central website to compose project page registrations into this shared runtime. The current site page contract is not a built application-area registry; the inventory below describes existing code.
 
 ## What this directory owns
 

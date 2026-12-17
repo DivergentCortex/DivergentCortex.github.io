@@ -16,7 +16,7 @@
 ## Visage and Foundation handoff
 
 - [Card information](CARD_INFO.md): the card-help contract retained for review.
-- [Foundation conformance report](FOUNDATION_CONFORMANCE_REPORT.md): the current census of which cards, wells, tables, dialogs, buttons and charts come from Foundation and which the page builds, recorded at `cc37619`. It is evidence of current state. Under the operator's rule that Foundation is formed around the working Palimpsest and Synapse pages, its findings and the harness mapping's are inputs to harness work, not orders to rewrite those pages.
+- [Foundation conformance report](FOUNDATION_CONFORMANCE_REPORT.md): the current census of which cards, wells, tables, dialogs, buttons and charts come from Foundation and which the page builds, recorded at `cc37619`. It is evidence of current state. Its findings describe the showcase at that revision. Route reusable gaps to Visage Foundation under [Architecture](ARCHITECTURE.md).
 - [Foundation harness mapping](FOUNDATION_HARNESS_MAPPING.md): historical migration assessment, including the per-element harness mapping, gap list and source comparison. Use [Architecture](ARCHITECTURE.md) for current ownership.
 - The #3667 Foundation drift map was retired into `.archive/` after the conformance report superseded its census; it remains in Git history.
 

@@ -22,7 +22,7 @@ tests/
   run_backend_tests.sh   Explicit backend/module-path suite launcher
 ```
 
-Reusable API infrastructure belongs here. Website SQL and endpoints belong in the website; general-purpose utilities belong in Cortex Modules. No database connector is built: canonical `pypostgres` is cleared for service adoption (#2705) and this backend has not adopted it. SQL calculates, API keys transport view columns unchanged, and the frontend renders.
+Visage Foundation owns reusable API infrastructure. This index describes the downstream copy. Website SQL and endpoints belong in the website; general-purpose utilities belong in Cortex Modules. No database connector is built: canonical `pypostgres` is cleared for service adoption (#2705) and this backend has not adopted it. SQL calculates, API keys transport view columns unchanged, and the frontend renders.
 
 ## Public assembly contract
 
