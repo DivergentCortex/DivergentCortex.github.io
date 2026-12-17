@@ -453,7 +453,7 @@ A page may use inline style for one thing: geometry that comes from a served val
 
 ### Ledger and value states
 
-The normative ledger contract is in [value states](contracts/ledger/value-states.csv), [column roles](contracts/ledger/column-roles.csv), [interface](contracts/ledger/interface.csv), [ownership](contracts/ledger/ownership.csv), [build order](contracts/ledger/build-order.csv) and [backend needs](contracts/ledger/backend-needs.csv). The view owns direction and threshold decisions; the API transports them and the page passes them through without comparisons or fallback classifications. Foundation renders NULL as missing without page-side classification. `MetricTile` and card headlines pass states through. The card's `?` dialog shows the served state and threshold. `RecessedWell` retains its non-value `tone` contract (see RecessedWell under Components for both modes side by side). Existing pages do not adopt value states until their views serve the columns and migration is authorized.
+Use matching Visage Foundation components for value states. SQL determines direction and thresholds, the API carries the served fields unchanged, and the showcase passes them through. Foundation renders missing values as **not reported**, distinct from a served zero. Follow `cortex-toolbox:frontend-standards` and the upstream Visage design guidance for the shared behavior.
 
 ## Colors
 
