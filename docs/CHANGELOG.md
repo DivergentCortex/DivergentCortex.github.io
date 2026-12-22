@@ -199,6 +199,51 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1559] - Synchronize backdropFilm lifecycle options with Visage
+### Synchronize backdropFilm lifecycle options with Visage
+
+Updated `backdropFilm.d.ts` and `backdropFilm.js` to support `onPlaying` and single-shot `mediaFailed` notifications required by `useIntroLoop`.
+
+## [2026.12.22.1558] - Synchronize AreaTrendDrillChart, CartesianChart, CalendarHeatmap, Streamgraph and Sankey harnesses
+### Synchronize AreaTrendDrillChart, CartesianChart, CalendarHeatmap, Streamgraph and Sankey harnesses
+
+Updated top-level chart harnesses in `foundation/frontend/src/core/charts/` to match Visage (`AreaTrendDrillChart` via `plot="trend"`, `CartesianChart`, `CalendarHeatmap`, `Streamgraph`, `Sankey`, and `StackedBarDrillProps`) while retaining Showcase `nodeColor` and `linkColor` props on `Sankey`.
+
+## [2026.12.22.1557] - Synchronize ChartData, ChartPlot, TrendPlot, ChartCanvas and drill session infrastructure
+### Synchronize ChartData, ChartPlot, TrendPlot, ChartCanvas and drill session infrastructure
+
+Added `ChartData`, `ChartPlot`, and `TrendPlot` and updated `ChartCanvas`, `ChartPanel`, `ChartDrill`, `ChartDrillModal`, `DrillModal`, `chartOptions` and `useDrill` to match Visage's unified chart and trend harness while preserving `stackedArea` builder support.
+
+## [2026.12.22.1556] - Synchronize chart builders, theme ink, tooltips and trend helpers
+### Synchronize chart builders, theme ink, tooltips and trend helpers
+
+Updated shared chart infrastructure in `foundation/frontend/src/core/charts/` to match Visage (`chartTypes.ts`, `chartLabels.ts`, `valueSiblings.ts`, `chartLines.ts`, `chartTheme.ts`, `tooltip.ts`, `chartPresentation.ts`, `seriesIdentity.ts`, `builders/*`, and `charts/index.md`) while keeping Showcase `rowMultiples`, `rowsHeight`, `stackedArea` and `hideOverlappingValues` contracts intact.
+
+## [2026.12.22.1555] - Synchronize AppShell, Backdrop, ArrivalVeil and balancedColumns with Visage
+### Synchronize AppShell, Backdrop, ArrivalVeil and balancedColumns with Visage
+
+Updated `AppShell.tsx`, `AppShell.css`, `Backdrop.tsx`, `ArrivalVeil.tsx`, `balancedColumns.ts` and `OverviewModal.tsx` to carry Visage's `seamless`, `scene`, `homePath`, `operatorBar`, `spansFor` row-packing and hydration-safe veil and backdrop loading while retaining Showcase doorway icons, trailing-slash links and `/brand-media/` asset paths.
+
+## [2026.12.22.1554] - Synchronize Foundation core components and layout primitives with Visage
+### Synchronize Foundation core components and layout primitives with Visage
+
+Updated shared Foundation components and layout modules in `foundation/frontend/src/core/` to align with Visage Foundation while preserving Showcase shell behavior: added structured chart tooltip support (`Tooltip.tsx`, `Tooltip.css`), setting groups (`SettingCell.tsx`, `SettingCell.css`), value-state meters on `LimitGauge` and `OverviewModal` `FactWell`, accessible alert semantics on `AttentionStrip` and `CheckboxFilterMenu`, `Hero` support in `Workspace`, stacked/growing `PageToolbar` fields, non-landmark `Page` container, and updated ESLint class whitelists.
+
+## [2026.12.22.1553] - Synchronize Hero, IntroLoopVideo and DataSurfaces table cell styles
+Synchronize Hero, IntroLoopVideo and DataSurfaces table cell styles
+
+Add Hero and IntroLoopVideo Foundation components and update DataSurfaces styles with table footers, sticky last-column support, readout/tag/clipped/prose cells and info value-state styling.
+
+## [2026.12.22.1552] - Synchronize VerdictCard, DataSurfaces, FigureCard, ServedTable, Meter and Dialog core updates
+Synchronize VerdictCard, DataSurfaces, FigureCard, ServedTable, Meter and Dialog core updates
+
+Add VerdictCard (using Foundation Button instead of TextAction), value-state styling on FigureCard and DataSurfaces table cell primitives, contained mode on ServedTable while preserving fill, multi-mark Meter ticks, browser-back hook in Dialog and ESLint class whitelist updates.
+
+## [2026.12.22.1551] - Synchronize Foundation tokens, unit formatting, reduced-motion hook and API request catalog
+Synchronize Foundation tokens, unit formatting, reduced-motion hook and API request catalog
+
+Add Foundation series-5/6, hero and contained-table tokens, display-unit conversion helpers, the reduced-motion media query hook, virtual:cortex-api request catalog support and updated runtime hooks while preserving showcase SEO titles and transport behavior.
+
 ## [2026.12.22.1550] - Reconcile site configuration and directory-link documentation with the published site
 Reconcile site configuration and directory-link documentation with the published site
 

@@ -8,6 +8,13 @@
 }
 .cortex-page-toolbar__field { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); min-width: 0; max-width: 100%; }
 .cortex-page-toolbar__field .cortex-select { inline-size: min(20rem, 100%); min-inline-size: 0; }
+/* A free-text field takes the row's spare width, with its text input on a line of its own under the caption. */
+.cortex-page-toolbar__field[data-grow] { flex: 1 1 16rem; }
+.cortex-page-toolbar__field[data-grow] > .cortex-input { flex: 1 1 100%; }
+/* A stacked field puts its caption on a line above the control, so every field in the bar shares one baseline and reads as one instrument. */
+.cortex-page-toolbar__field[data-stacked] { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: var(--cortex-space-xs); }
+.cortex-page-toolbar__field[data-stacked] > :is(label, span):first-child { color: var(--cortex-steel-bright); text-transform: uppercase; letter-spacing: var(--cortex-tracking-label); font-size: var(--cortex-text-caption); }
+.cortex-page-toolbar__field[data-stacked][data-grow] > .cortex-input { flex: 0 0 auto; }
 .cortex-page-toolbar__spacer { flex: 1; }
 /* A wrapped toolbar on a narrow screen is too tall to pin: it would cover the content it filters. */
 @media (max-width: 48rem) {

@@ -22,11 +22,11 @@ export function useHeldFailures() {
   }
 }
 
-/** One polled read's held failure, logged under `source` each time its message changes. */
+/** One polled read's held failure, logged with its `key`, the request path, under `source` each time it changes. */
 export function useLoggedFailure(key: string, read: PolledRead, source: string): string | undefined {
   const failure = useHeldFailures()(key, read)
   useEffect(() => {
-    if (failure !== undefined) logError(new Error(failure), { source })
-  }, [failure, source])
+    if (failure !== undefined) logError(new Error(`${key}: ${failure}`), { source })
+  }, [failure, key, source])
   return failure
 }

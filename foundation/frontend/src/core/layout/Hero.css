@@ -1,0 +1,32 @@
+/* A page's opening scene. It bleeds through the shell gutter so the media meets the bar, the sidebar and the far edge, and answers to its own width.
+   Its foot dissolves into the shared backdrop, so the scene's floor runs on under the panels below. */
+.cortex-hero { --hero-foot: linear-gradient(to top, transparent, black calc(var(--cortex-space-xxl) * 1.5)); position: relative; isolation: isolate; container-type: inline-size; margin: calc(-1 * var(--shell-gutter, 0px)) calc(-1 * var(--shell-gutter, 0px)) 0; }
+.cortex-hero::before { content: ''; position: absolute; z-index: -2; inset: 0; background: var(--cortex-void); mask-image: var(--hero-foot); }
+.cortex-hero__stage { position: relative; display: grid; }
+.cortex-hero__media { --cortex-media-anchor: 70% 50%; position: relative; z-index: -1; block-size: var(--cortex-hero-media-height); overflow: hidden; pointer-events: none; }
+/* Narrow: the picture stands above the words and sinks into the void where they begin. */
+.cortex-hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--cortex-void), transparent 32%); }
+.cortex-hero__words { display: grid; justify-items: start; gap: var(--cortex-space-md); margin-block-start: calc(-1 * var(--cortex-space-xl)); padding: 0 var(--cortex-space-md) var(--cortex-space-xxl); }
+.cortex-workspace .cortex-hero h1 { font-size: var(--cortex-text-hero); line-height: 1; text-wrap: balance; }
+.cortex-hero p { max-inline-size: 44ch; font-size: var(--cortex-text-heading); color: var(--cortex-ink-quiet); text-wrap: pretty; }
+/* With lead paragraphs the title sets the measure: the column is as wide as the title and the paragraphs fill it without widening it. */
+.cortex-hero[data-lead] .cortex-hero__words { grid-template-columns: fit-content(100%); }
+.cortex-hero[data-lead] p { justify-self: stretch; inline-size: 0; min-inline-size: 100%; max-inline-size: none; }
+.cortex-hero .cortex-control-row { gap: var(--cortex-space-md); margin-block-start: var(--cortex-space-sm); }
+
+/* Wide: the picture fills the stage and the words take its dark left side. */
+@container (min-width: 768px) {
+  .cortex-hero__stage { min-block-size: var(--cortex-hero-height); align-items: center; }
+  .cortex-hero__media { --cortex-media-anchor: 100% 50%; position: absolute; inset: 0; block-size: auto; mask-image: var(--hero-foot); }
+  .cortex-hero__media::after { background: linear-gradient(to right, color-mix(in srgb, var(--cortex-void) 88%, transparent), color-mix(in srgb, var(--cortex-void) 70%, transparent) 38%, transparent 58%); }
+  .cortex-hero__words { inline-size: 54%; gap: var(--cortex-space-lg); margin: 0; padding: var(--cortex-space-xl) 0 var(--cortex-space-xl) clamp(var(--cortex-space-xl), 6cqi, calc(var(--cortex-space-xxl) * 2)); }
+}
+
+/* Over the shell's own scene the hero paints no void of its own: the words alone stand on the picture behind the shell. */
+.cortex-hero[data-shell-scene]::before { content: none; }
+.cortex-hero[data-shell-scene] .cortex-hero__words { margin: 0; padding-block-start: var(--cortex-space-xl); }
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .cortex-hero__media { display: none; }
+  .cortex-hero__words { margin: 0; padding-block-start: var(--cortex-space-xl); }
+}

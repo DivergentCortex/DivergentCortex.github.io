@@ -1,6 +1,8 @@
 import { useEffect, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
 import { Dialog as Primitive } from 'radix-ui'
+import { Meter } from './Meter'
 import { SelectBox } from './SelectBox'
+import type { ValueState } from './StateValue'
 import { dismissTopModal, useModalHistory, type ModalView } from '../runtime/modalHistory'
 import './OverviewModal.css'
 
@@ -188,17 +190,28 @@ interface FactWellProps {
   label: string
   /** Colours the value and the well's edge when the fact is a state worth a look. */
   tone?: 'plain' | 'ok' | 'warning' | 'critical'
+  /** The served state of a reading, used in place of `tone`. Every reading carries an edge, so tiles weigh the same;
+   *  a state colours the edge, the value and the bar, and warning and critical also tint the tile. */
+  valueState?: ValueState
+  /** The served reading as a bar under the value: a percentage, or a reading in the unit of `max`. `max` is the bar's
+   *  scale and never a limit; each of `marks` is a served limit. */
+  meter?: { percent: number | null; max?: number; marks?: readonly { label: string; value: number }[] }
   /** A meter or a short qualifier under the value. */
   note?: ReactNode
   children: ReactNode
 }
 
+const factStateTone: Record<ValueState, NonNullable<FactWellProps['tone']>> = {
+  info: 'plain', ready: 'ok', good: 'ok', warning: 'warning', critical: 'critical', missing: 'plain',
+}
+
 /** One labelled value in a recessed well: the value large, anything that qualifies it small beneath. */
-export function FactWell({ label, tone = 'plain', note, children }: FactWellProps) {
+export function FactWell({ label, tone = 'plain', valueState, meter, note, children }: FactWellProps) {
   return (
-    <div className="cortex-fact" data-tone={tone}>
+    <div className="cortex-fact" data-tone={valueState ? factStateTone[valueState] : tone} data-value-state={valueState}>
       <span className="cortex-fact__label">{label}</span>
       <span className="cortex-fact__value">{children}</span>
+      {meter && <Meter {...meter} label={label} valueState={valueState === 'info' ? undefined : valueState} />}
       {note !== undefined && <span className="cortex-fact__note">{note}</span>}
     </div>
   )

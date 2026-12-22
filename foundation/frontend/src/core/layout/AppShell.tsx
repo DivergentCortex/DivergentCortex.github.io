@@ -17,7 +17,12 @@ export function ShellStrip({ children }: { children: ReactNode }) {
   const strip = useContext(StripContext)
   return strip ? createPortal(children, strip) : null
 }
-export interface AppShellDoor { id: string; name: string; href: string; light: string }
+export interface AppShellDoor { id: string; name: string; href: string; light: string; icon?: string }
+
+/** The project's door picture in the bar. The name beside it labels the link, so the picture carries no text of its own. */
+export function DoorIcon({ src }: { src?: string }) {
+  return src ? <img className="app-shell__door-icon" src={src} width="26" height="26" alt="" decoding="async" /> : null
+}
 
 interface AppShellProps {
   siteName: string
@@ -29,8 +34,22 @@ interface AppShellProps {
   children: ReactNode
   context?: ReactNode
   systemTray?: ReactNode
+  /** Empty keeps the shared poster visible without loading motion media. */
+  backgroundVideo?: string
+  /** Adds the scrolling workspace to the keyboard order for long-form pages. */
+  focusableWorkspace?: boolean
   /** Omits the header and tab ribbon and removes workspace padding, for a page that is itself the navigation. */
   bare?: boolean
+  /** Shows the doorway mark beside the site name. */
+  brandMark?: boolean
+  /** Draws the bar and sidebar with no surface or dividing line, so one scene runs unbroken behind the whole shell. */
+  seamless?: boolean
+  /** A picture or film that stands behind the whole shell in place of the shared backdrop and fades into the void at its foot. */
+  scene?: ReactNode
+  /** Where the site name links. Omitted, it links to the first bare page. */
+  homePath?: string
+  /** Shows the project doorways and the context label in the bar. Turned off, the bar carries only the site name and the tray. */
+  operatorBar?: boolean
 }
 
 const PRIMARY_BUTTON = 0
@@ -61,12 +80,12 @@ function groupPages(pages: readonly AppShellPage[], fallback?: string): SidebarS
   return sections
 }
 
-export function AppShell({ siteName, pages, doors = NO_DOORS, activePath, onNavigate, children, context, systemTray, bare = false }: AppShellProps) {
+export function AppShell({ siteName, pages, doors = NO_DOORS, activePath, onNavigate, children, context, systemTray, backgroundVideo, focusableWorkspace = false, bare = false, brandMark = true, seamless = false, scene, homePath: homeOverride, operatorBar = true }: AppShellProps) {
   const currentDoor = doors.find((door) => isWithin(activePath, door))
   const immersive = pages.find((page) => page.path === activePath)?.immersive === true
   const [strip, setStrip] = useState<HTMLElement | null>(null)
-  const homePath = pages.find((page) => page.bare)?.path
-  const listed = pages.filter((page) => !page.bare)
+  const homePath = homeOverride ?? pages.find((page) => page.bare)?.path
+  const listed = pages.filter((page) => !page.bare && !page.unlisted)
   // The sidebar lists the current project's pages first, then the pages that belong to no project. Other projects are reached by their door.
   const sections = [
     ...groupPages(currentDoor ? listed.filter((page) => isWithin(page.path, currentDoor)) : [], currentDoor?.name),
@@ -77,6 +96,7 @@ export function AppShell({ siteName, pages, doors = NO_DOORS, activePath, onNavi
     event.preventDefault()
     onNavigate(path)
   }
+  const mark = brandMark && <span className="app-shell__mark"><BrandMark /></span>
   const navigation = useRef<HTMLElement>(null)
   useEffect(() => {
     const element = navigation.current
@@ -96,20 +116,23 @@ export function AppShell({ siteName, pages, doors = NO_DOORS, activePath, onNavi
     )
   }
   return (
-    <div className="app-shell" data-light={currentDoor?.light}>
-      <Backdrop dim light={currentDoor?.light} />
+    <div className="app-shell" data-light={currentDoor?.light} data-seamless={seamless || undefined}>
+      {scene
+        ? <div className="app-shell__scene" aria-hidden="true">{scene}</div>
+        : <Backdrop dim light={currentDoor?.light} backgroundVideo={backgroundVideo} />}
       <a className="app-shell__skip" href="#workspace">Skip to workspace</a>
       <header className="app-shell__header">
         {homePath === undefined
-          ? <span className="app-shell__brand"><span className="app-shell__mark"><BrandMark /></span>{siteName}</span>
-          : <a className="app-shell__brand" href={directoryHref(homePath)} onClick={follow(homePath)}><span className="app-shell__mark"><BrandMark /></span>{siteName}</a>}
-        {context && <div className="app-shell__context">{context}</div>}
-        {doors.length > 0 && (
+          ? <span className="app-shell__brand">{mark}{siteName}</span>
+          : <a className="app-shell__brand" href={directoryHref(homePath)} onClick={follow(homePath)}>{mark}{siteName}</a>}
+        {operatorBar && context && <div className="app-shell__context">{context}</div>}
+        {operatorBar && doors.length > 0 && (
           <nav className="app-shell__doors" aria-label="Projects">
             {doors.map((door) => (
               <a key={door.id} className="app-shell__door" data-light={door.light}
                 href={door === currentDoor ? directoryHref(door.href) : `${directoryHref(door.href)}?portal=${door.light}`}
                 aria-current={door === currentDoor ? 'location' : undefined}>
+                <DoorIcon src={door.icon} />
                 <span className="app-shell__door-name">{door.name}</span>
               </a>
             ))}
@@ -135,7 +158,7 @@ export function AppShell({ siteName, pages, doors = NO_DOORS, activePath, onNavi
             ))}
           </nav>
         )}
-        <main id="workspace" tabIndex={-1} className="app-shell__main">
+        <main id="workspace" tabIndex={focusableWorkspace ? 0 : -1} className="app-shell__main">
           <StripContext.Provider value={strip}>{children}</StripContext.Provider>
         </main>
       </div>

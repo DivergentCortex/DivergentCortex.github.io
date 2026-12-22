@@ -13,11 +13,86 @@
   white-space: normal;
   z-index: var(--cortex-layer-tooltip);
 }
+/* Chart readings: one heading, then a colour key, a name and an aligned value per row. */
+.cortex-tooltip__heading:not(:last-child) {
+  margin-bottom: var(--cortex-space-xs);
+  padding-bottom: var(--cortex-space-xs);
+  border-bottom: var(--cortex-hairline) solid var(--cortex-blue-ash);
+}
+.cortex-tooltip__row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--cortex-space-sm);
+  min-width: 0;
+}
+/* The mark's own colour arrives as this element's text colour. */
+.cortex-tooltip__swatch {
+  flex: none;
+  align-self: center;
+  width: var(--cortex-space-sm);
+  height: var(--cortex-space-sm);
+  border: var(--cortex-hairline) solid currentcolor;
+  border-radius: var(--cortex-radius-sm);
+  background: currentcolor;
+  forced-color-adjust: none;
+}
+.cortex-tooltip__name {
+  min-width: 0;
+  margin-inline-end: var(--cortex-space-sm);
+  color: var(--cortex-steel-bright);
+}
+.cortex-tooltip__reading {
+  display: flex;
+  gap: var(--cortex-space-sm);
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+.cortex-tooltip__value {
+  font-weight: var(--cortex-weight-medium);
+}
+.cortex-tooltip__unit {
+  color: var(--cortex-steel-bright);
+}
+/* A served state colours its value; info reads as an ordinary value. */
+.cortex-tooltip__row:is([data-value-state='good'], [data-value-state='ready']) .cortex-tooltip__value { color: var(--cortex-status-ok); }
+.cortex-tooltip__row[data-value-state='warning'] .cortex-tooltip__value { color: var(--cortex-status-warning); }
+.cortex-tooltip__row[data-value-state='critical'] .cortex-tooltip__value { color: var(--cortex-status-critical-bright); }
+.cortex-tooltip__row[data-missing] :is(.cortex-tooltip__name, .cortex-tooltip__value) {
+  color: var(--cortex-steel);
+  font-weight: var(--cortex-weight-regular);
+}
+.cortex-tooltip__row[data-missing] .cortex-tooltip__swatch {
+  background: none;
+}
+/* A chart tooltip takes the width its names need. The canvas places it, and keeps it inside the window. */
+.cortex-tooltip[data-surface='chart'] {
+  width: max-content;
+}
+/* A long list fills one column, then the next. A column holds 14 rows, or as many as a short window has room
+   for, and names are cut before the columns pass the window's width. */
 .cortex-tooltip[data-wrap='columns'] {
+  max-width: 90dvw;
+}
+.cortex-tooltip[data-wrap='columns'] .cortex-tooltip__rows {
   display: grid;
   grid-auto-flow: column;
-  grid-template-rows: repeat(14, auto);
-  column-gap: var(--cortex-space-md);
-  max-width: 90dvw;
+  grid-auto-columns: minmax(0, auto);
+  grid-template-rows: repeat(auto-fit, 1lh);
+  max-height: min(14lh, calc(90dvh - 4lh));
+  column-gap: var(--cortex-space-lg);
+}
+.cortex-tooltip[data-wrap='columns'] .cortex-tooltip__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* A narrow window has room for fewer columns, so its type is smaller and its one column runs longer. */
+@media (max-width: 639px) {
+  .cortex-tooltip[data-wrap='columns'] {
+    font-size: var(--cortex-text-caption);
+    line-height: var(--cortex-leading-label);
+  }
+  .cortex-tooltip[data-wrap='columns'] .cortex-tooltip__rows {
+    max-height: calc(90dvh - 4lh);
+  }
 }

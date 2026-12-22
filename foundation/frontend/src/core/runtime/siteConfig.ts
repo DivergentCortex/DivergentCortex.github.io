@@ -14,14 +14,37 @@ export interface SitePage {
   immersive?: boolean
   /** Visiting `path` sends the visitor straight to this path instead, with no page of its own. For a URL a visitor might reasonably guess - a renamed route, a source folder name mistaken for a route - that should land them somewhere real instead of "Page not found". */
   redirect?: string
+  /** Leaves the page out of the sidebar. It is still reached by its address and by links from other pages: an article under a listed page. */
+  unlisted?: boolean
+  /** The browser tab title while this page is open. Omitted, the built route keeps its document title (falling back to the site name). */
+  documentTitle?: string
+  /** How the shell is drawn around this page. Omitted, the shell is the standard one. */
+  shell?: SitePageShell
 }
 
-/** A project doorway in the shell bar: a lit miniature door that crosses into that project. `light` is threshold, frost, verdant or sodium. */
+/** Shell options for a long-form page that opens over a scene of its own. */
+export interface SitePageShell {
+  /** Draws the bar and sidebar with no surface or dividing line, so one scene runs unbroken behind the whole shell. */
+  seamless?: boolean
+  /** Shows the doorway mark beside the site name. */
+  brandMark?: boolean
+  /** Adds the scrolling workspace to the keyboard order, for a page of reading. */
+  focusableWorkspace?: boolean
+  /** The picture or film that stands behind the whole shell in place of the shared backdrop. */
+  scene?: LazyExoticComponent<ComponentType>
+  /** Where the site name in the bar links. Omitted, it links to the site's first bare page. */
+  homePath?: string
+  /** Shows the project doorways and the site's context label in the bar. Shown when omitted; a page for visitors who have no way into the projects turns it off. */
+  operatorBar?: boolean
+}
+
+/** A project doorway in the shell bar: a lit miniature door that crosses into that project. `light` is threshold, frost, verdant, sodium or nebula. */
 export interface SiteDoor {
   id: string
   name: string
   href: string
   light: string
+  icon?: string
 }
 
 export interface SiteConfig {

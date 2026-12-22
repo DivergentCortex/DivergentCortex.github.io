@@ -96,9 +96,10 @@ export async function sendForm<Payload>(path: string, form: FormData, options: P
 
 /**
  * An object response refetched on an interval, for pages that follow a live source.
- * While `enabled` is false nothing is fetched, for a read that needs a session the page does not hold yet.
+ * An interval of false reads once. While `enabled` is false nothing is fetched, for a read that needs a
+ * session the page does not hold yet.
  */
-export function useLiveResponse<Payload>(path: string, refetchIntervalMs: number, enabled = true) {
+export function useLiveResponse<Payload>(path: string, refetchIntervalMs: number | false, enabled = true) {
   return useQuery<Payload, Error>({
     queryKey: ['api-response', path],
     queryFn: ({ signal }) => fetchResponse<Payload>(path, signal),

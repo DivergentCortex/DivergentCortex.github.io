@@ -7,11 +7,15 @@ import { log } from '../../_modules/ts/tslogger/dist/index.js'
 import { typecheckSite } from './siteTypecheck.ts'
 
 const SITE_MODULE_ID = 'virtual:cortex-site'
+const API_MODULE_ID = 'virtual:cortex-api'
+const EMPTY_API_MODULE_ID = '\0virtual:cortex-api-empty'
 const DEDUPED_PACKAGES = ['react', 'react-dom', '@tanstack/react-query', 'lucide-react', 'echarts']
 
 interface CortexViteSettings {
   siteConfigFile: string
   siteTsconfigFile: string
+  /** The site's named request and proxy route catalog. */
+  apiConfigFile?: string
   runtimeDir: string
   allowedDirs: string[]
   modulesDir: string
@@ -36,11 +40,26 @@ function siteModulePlugin(siteConfigFile: string): Plugin {
   }
 }
 
+function apiModulePlugin(apiConfigFile?: string): Plugin {
+  return {
+    name: 'cortex-api-module',
+    enforce: 'pre',
+    resolveId(id) {
+      if (id !== API_MODULE_ID) return null
+      return apiConfigFile ?? EMPTY_API_MODULE_ID
+    },
+    load(id) {
+      return id === EMPTY_API_MODULE_ID ? 'export default { routes: {}, requests: {} }' : null
+    },
+  }
+}
+
 export default async function foundationConfig(environment: CortexConfigEnv): Promise<UserConfig> {
   const settings = environment.cortex
   const frontendDir = getScriptRoot(import.meta.filename)
   log(`Foundation configuration requested: frontend=${frontendDir}`, 'info')
   requireAbsolutePath(settings.siteConfigFile, 'siteConfigFile')
+  if (settings.apiConfigFile) requireAbsolutePath(settings.apiConfigFile, 'apiConfigFile')
   requireAbsolutePath(settings.siteTsconfigFile, 'siteTsconfigFile')
   requireAbsolutePath(settings.runtimeDir, 'runtimeDir')
   requireAbsolutePaths(settings.allowedDirs, 'allowedDirs')
@@ -53,7 +72,7 @@ export default async function foundationConfig(environment: CortexConfigEnv): Pr
     root: frontendDir,
     publicDir: settings.publicDir,
     cacheDir: joinPath(settings.runtimeDir, 'vite'),
-    plugins: [siteModulePlugin(settings.siteConfigFile), react(), tailwindcss()],
+    plugins: [siteModulePlugin(settings.siteConfigFile), apiModulePlugin(settings.apiConfigFile), react(), tailwindcss()],
     resolve: {
       alias: { '@modules': settings.modulesDir, '@': joinPath(frontendDir, 'src') },
       dedupe: DEDUPED_PACKAGES,

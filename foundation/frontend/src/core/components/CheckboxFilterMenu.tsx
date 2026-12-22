@@ -59,7 +59,8 @@ export function CheckboxFilterMenu({
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <Button variant="secondary" size="small" disabled={disabled} aria-label={label}>
+        {/* The accessible name carries the visible summary, so voice control can speak what is printed. */}
+        <Button variant="secondary" size="small" disabled={disabled} aria-label={`${label}: ${summary}`}>
           <span>{summary}</span>
           <ChevronDown size={12} aria-hidden />
         </Button>

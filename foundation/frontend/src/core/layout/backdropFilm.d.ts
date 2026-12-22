@@ -8,6 +8,8 @@ export interface BackdropFilmFailure {
 export interface BackdropFilmOptions {
   mediaQuery?: string
   onState?: (state: BackdropFilmState) => void
+  /** The film is running: called each time play() succeeds, so again after a hidden tab returns. */
+  onPlaying?: () => void
   onFailure?: (failure: BackdropFilmFailure) => void
 }
 

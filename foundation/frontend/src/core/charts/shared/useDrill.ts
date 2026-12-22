@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import type { Coordinate } from './chartTypes'
 
-export function selectCoordinates<Row>(row: Row, keys: readonly (keyof Row)[]): Coordinate {
+/** The served keys a selection carries. Where a row holds aligned arrays, `index` picks the sample clicked. */
+export function selectCoordinates<Row>(row: Row, keys: readonly (keyof Row)[], index = 0): Coordinate {
   const selected: Record<string, string | number | boolean | null> = {}
   for (const key of keys) {
-    const value = row[key]
+    const served: unknown = row[key]
+    const value: unknown = Array.isArray(served) ? served[index] : served
     if (value === null || ['string', 'number', 'boolean'].includes(typeof value)) {
       selected[String(key)] = value as string | number | boolean | null
     }

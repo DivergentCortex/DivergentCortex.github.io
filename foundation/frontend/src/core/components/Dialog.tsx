@@ -60,14 +60,16 @@ export interface DialogProps {
   closeLabel?: string
   /** Number of logical modal levels, for drilldowns shown in the same dialog. */
   historyDepth?: number
+  /** Browser Back from a drilled level, which steps up one level; Close, Escape and the backdrop still call onClose. */
+  onHistoryBack?: () => void
   historyView?: ModalView
   children: ReactNode
 }
 
-export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissOnEscape = true, onEscapeDismiss, wrapFromPanel = false, overlayClassName, contentInOverlay = false, open, onClose, title, titleAccessory, description, returnFocus, focusPanel = false, className, closeLabel = 'Close', historyDepth = 1, historyView, children }: DialogProps) {
+export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissOnEscape = true, onEscapeDismiss, wrapFromPanel = false, overlayClassName, contentInOverlay = false, open, onClose, title, titleAccessory, description, returnFocus, focusPanel = false, className, closeLabel = 'Close', historyDepth = 1, onHistoryBack, historyView, children }: DialogProps) {
   const opener = useRef<HTMLElement | null>(null)
   const panel = useRef<HTMLDivElement>(null)
-  useModalHistory(open ? historyDepth : 0, onClose, historyView)
+  useModalHistory(open ? historyDepth : 0, onHistoryBack ?? onClose, historyView)
   if (layout === 'custom') {
     const content = (
       <Primitive.Content ref={panel} className={['cortex-dialog', className].filter(Boolean).join(' ')}

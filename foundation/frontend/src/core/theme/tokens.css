@@ -46,6 +46,9 @@
   --cortex-series-2: #9b6bff;
   --cortex-series-3: #7fd9a8;
   --cortex-series-4: #a8a5c4;
+  /* A stack of more than four named bands. 6 is never drawn next to 2. */
+  --cortex-series-5: #e07bd0;
+  --cortex-series-6: #5b86f0;
 
   /* Operational state */
   --cortex-status-ok: #3dffb0;
@@ -178,6 +181,7 @@
   --cortex-portal-ink-muted: #a1a1aa;
   --cortex-portal-ink-lit: #ffffff;
   --cortex-text-display: 2rem;
+  --cortex-text-hero: clamp(2.5rem, 5.5cqi, 5.5rem);
   --cortex-text-metric: 1.75rem;
   --cortex-text-heading: 1.0625rem;
   --cortex-text-body: 0.9375rem;
@@ -277,7 +281,11 @@
   --cortex-chart-compact-height: clamp(calc(var(--cortex-space-xxl) + var(--cortex-space-lg)), 22cqi, calc(var(--cortex-gauge-height) - var(--cortex-space-xl)));
   --cortex-card-loading-height: 180px;
   --cortex-shell-header-height: 64px;
+  /* Opening scene: the film's own 16:9 shape while the panels below still show at the foot of the screen; narrow, the picture alone. */
+  --cortex-hero-height: clamp(26rem, 56cqi, calc(100dvh - var(--cortex-shell-header-height) * 3));
+  --cortex-hero-media-height: clamp(17rem, 92cqi, 48dvh);
   --cortex-textarea-height: 128px;
+  --cortex-table-contained-height: 26rem;
   --cortex-motion-fast: 160ms;
   --cortex-motion-control: 260ms;
   --cortex-motion-meter: 400ms;
@@ -320,6 +328,8 @@
     --cortex-series-2: LinkText;
     --cortex-series-3: Highlight;
     --cortex-series-4: GrayText;
+    --cortex-series-5: VisitedText;
+    --cortex-series-6: color-mix(in srgb, LinkText 60%, Canvas);
   }
 }
 

@@ -41,8 +41,33 @@ export function columnsFor(items: Element[], capacity: number): number {
 }
 
 /**
+ * The tracks each item spans once its row is packed. A wide item takes two; the last item
+ * of a row that leaves tracks free takes them too, so no row ends in an empty slot.
+ */
+export function spansFor(items: Element[], columns: number): number[] {
+  const spans = items.map(item => (columns >= 2 && item.getAttribute('data-size') === 'wide' ? 2 : 1))
+  if (columns < 2) return spans
+  let occupied = 0
+  let lastInRow = -1
+  const closeRow = () => {
+    if (lastInRow >= 0 && occupied < columns) spans[lastInRow] += columns - occupied
+  }
+  spans.forEach((span, index) => {
+    if (occupied + span > columns) {
+      closeRow()
+      occupied = 0
+    }
+    occupied += span
+    lastInRow = index
+  })
+  closeRow()
+  return spans
+}
+
+/**
  * Wires a frame, a hidden probe and a grid. The probe's auto-fill track count is the
- * capacity; the grid receives --balanced-columns and data-wide-enabled from columnsFor.
+ * capacity; the grid receives --balanced-columns and data-wide-enabled from columnsFor,
+ * and each item its column span from spansFor.
  */
 export function useBalancedColumns(deps: DependencyList) {
   const frame = useRef<HTMLDivElement>(null)
@@ -56,9 +81,15 @@ export function useBalancedColumns(deps: DependencyList) {
     if (!container || !surface || !measure) return
     const update = () => {
       const tracks = getComputedStyle(measure).gridTemplateColumns.trim().split(/\s+/).length
-      const columns = columnsFor(Array.from(surface.children), tracks)
+      const items = Array.from(surface.children)
+      const columns = columnsFor(items, tracks)
       surface.style.setProperty('--balanced-columns', String(columns))
       surface.dataset.wideEnabled = columns >= 2 ? 'true' : 'false'
+      const spans = spansFor(items, columns)
+      items.forEach((item, index) => {
+        const { style } = item as HTMLElement
+        style.gridColumn = spans[index] > 1 ? `span ${spans[index]}` : ''
+      })
     }
     const observer = new ResizeObserver(update)
     observer.observe(container)

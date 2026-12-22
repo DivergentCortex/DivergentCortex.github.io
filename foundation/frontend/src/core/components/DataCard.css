@@ -61,6 +61,8 @@
   padding: var(--cortex-space-sm) var(--cortex-space-md);
   gap: var(--cortex-space-xs);
 }
+/* A row of notices or controls above a table stands clear of the table's caption. */
+[data-card-treatment='data'] > .cortex-card__body > :is(.cortex-control-row, :has(> .cortex-control-row)) + .cortex-table-scroll { margin-block-start: var(--cortex-space-sm); }
 [data-card-treatment='data'][data-density='compact'] > .cortex-card__head,
 [data-card-treatment='data'][data-density='compact'] > .cortex-card__body {
   padding: var(--cortex-space-xs) var(--cortex-space-sm);

@@ -68,9 +68,10 @@
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--cortex-space-md);
+  --shell-gutter: var(--cortex-space-md);
+  padding: var(--shell-gutter);
 }
-.app-shell[data-bare] .app-shell__main { padding: 0; overflow-x: hidden; overflow-y: auto; }
+.app-shell[data-bare] .app-shell__main { --shell-gutter: 0px; padding: 0; overflow-x: hidden; overflow-y: auto; }
 .app-shell__main[data-workspace-scroll='panel'] { display: flex; flex-direction: column; overflow: clip; }
 @media (min-width: 1280px) {
   .app-shell__main[data-workspace-scroll='desktop-panel'] { display: flex; flex-direction: column; overflow: clip; padding: var(--cortex-space-sm) var(--cortex-space-md); }
@@ -79,7 +80,7 @@
 .app-shell__skip:focus { transform: none; }
 @media (min-width: 768px) {
   .app-shell__header, .app-shell__strip { padding-inline: var(--cortex-space-lg); }
-  .app-shell__main { padding: var(--cortex-space-lg); }
+  .app-shell__main { --shell-gutter: var(--cortex-space-lg); }
 }
 
 /* Sidebar links are controls: at rest a faint edge marks each as pressable; on hover the link rises onto the shared control face
@@ -132,4 +133,30 @@ button.app-shell__brand[aria-expanded='true'] .app-shell__brand-caret { transfor
   .app-shell__door::before,
   .app-shell__door-name,
   .app-shell__brand-caret { transition-duration: 1ms; }
+}
+
+.app-shell__door-icon { display: block; flex: none; width: 26px; height: 26px; margin-block: -5px; filter: brightness(0.8) saturate(0.85); transition: filter var(--cortex-motion-meter) var(--cortex-ease-out), transform var(--cortex-motion-meter) var(--cortex-ease-out); }
+
+/* Seamless: the bar and sidebar are words over the scene, with no surface and no dividing line, so one picture runs behind the whole shell. */
+.app-shell[data-seamless] .app-shell__header { border-bottom: 0; }
+.app-shell[data-seamless] .app-shell__sidebar { border: 0; background: none; }
+/* A page's own scene stands behind the bar, the sidebar and the workspace as one layer. It holds still while the workspace scrolls
+   and dissolves into the void where the opening scene ends, so the panels below sit on the dark floor with no cut. */
+.app-shell__scene {
+  --scene-foot: calc(var(--cortex-shell-header-height) + var(--cortex-hero-height));
+  --cortex-media-anchor: 75% 50%;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black calc(var(--scene-foot) * 0.55), transparent var(--scene-foot));
+}
+.app-shell__scene::after { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--cortex-void) 62%, transparent); }
+@media (min-width: 768px) {
+  .app-shell__scene { --cortex-media-anchor: 100% 50%; }
+  .app-shell__scene::after { background: linear-gradient(to right, color-mix(in srgb, var(--cortex-void) 88%, transparent), color-mix(in srgb, var(--cortex-void) 70%, transparent) 38%, transparent 58%); }
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .app-shell__scene { display: none; }
 }

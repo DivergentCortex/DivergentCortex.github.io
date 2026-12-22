@@ -46,6 +46,10 @@ button.cortex-overview-card__body { cursor: pointer; }
 .cortex-fact[data-tone='warning'] { --fact-tone: var(--cortex-status-warning); }
 .cortex-fact[data-tone='critical'] { --fact-tone: var(--cortex-status-critical-bright); }
 .cortex-fact:not([data-tone='plain']) { box-shadow: inset var(--cortex-stripe) 0 0 var(--fact-tone), var(--cortex-panel-well); }
+.cortex-fact[data-value-state][data-tone='plain'] { box-shadow: inset var(--cortex-stripe) 0 0 var(--cortex-steel), var(--cortex-panel-well); }
+.cortex-fact[data-value-state='missing'] { --fact-tone: var(--cortex-steel-bright); }
+.cortex-fact[data-value-state='warning'], .cortex-fact[data-value-state='critical'] { background: linear-gradient(90deg, color-mix(in srgb, var(--fact-tone) 24%, var(--cortex-control-recess)), color-mix(in srgb, var(--fact-tone) 8%, var(--cortex-control-recess))); box-shadow: inset var(--cortex-space-xs) 0 0 var(--fact-tone), var(--cortex-panel-well); }
+.cortex-fact > .cortex-meter { margin-block: var(--cortex-space-xs) var(--cortex-stripe); }
 
 @media (width < 48rem) {
   .cortex-overview { --overview-gutter: var(--cortex-space-sm); }

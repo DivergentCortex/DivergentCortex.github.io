@@ -1,0 +1,39 @@
+.verdict-card__answer .cortex-state-value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cortex-space-xs);
+  font: var(--cortex-weight-regular) var(--cortex-text-panel-title) / var(--cortex-leading-heading) var(--cortex-font-display);
+}
+
+.verdict-card__measure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cortex-hairline);
+  min-width: 0;
+}
+
+.verdict-card__value-action .cortex-button__face {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cortex-hairline);
+  white-space: normal;
+  text-align: left;
+}
+
+.verdict-card__value {
+  font: var(--cortex-weight-regular) var(--cortex-text-panel-metric) / 1 var(--cortex-font-display, var(--cortex-font-mono));
+  font-variant-numeric: tabular-nums;
+}
+
+.verdict-card__value-label {
+  color: var(--cortex-steel-bright);
+  font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono);
+}
+
+.verdict-card__summary {
+  margin: 0;
+  color: var(--cortex-steel-bright);
+  font: var(--cortex-text-data) var(--cortex-font-sans);
+}

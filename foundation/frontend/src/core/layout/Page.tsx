@@ -2,9 +2,12 @@ import type { ComponentProps, ReactNode } from 'react'
 import { SectionHeader } from '../components/SectionHeader'
 import './Page.css'
 
-/** A page's main column: one inset and one gap between its header, strips and sections, on every page. */
-export function Page({ className, ...props }: ComponentProps<'main'>) {
-  return <main {...props} className={className ? `cortex-page ${className}` : 'cortex-page'} />
+/**
+ * A page's main column: one inset and one gap between its header, strips and sections, on every page.
+ * It sits inside the shell's main landmark, so it is not a landmark of its own.
+ */
+export function Page({ className, ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={className ? `cortex-page ${className}` : 'cortex-page'} />
 }
 
 interface PageSectionProps extends Omit<ComponentProps<'section'>, 'title'> {

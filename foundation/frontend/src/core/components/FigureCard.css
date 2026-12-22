@@ -26,6 +26,20 @@
   color: var(--tone);
 }
 
+/* A served state marks the figure panel and its number: green when fine, amber when attention is needed, red when critical. */
+article.figure-card[data-value-state='good'],
+article.figure-card[data-value-state='ready'] { box-shadow: var(--cortex-panel-depth), inset 0 var(--cortex-stripe) 0 var(--cortex-status-ok), 0 0 14px color-mix(in srgb, var(--cortex-status-ok) 24%, transparent); }
+article.figure-card[data-value-state='good'] .figure-card__value,
+article.figure-card[data-value-state='ready'] .figure-card__value { color: var(--cortex-status-ok); }
+article.figure-card[data-value-state='warning'] { box-shadow: var(--cortex-panel-depth), inset var(--cortex-stripe) 0 0 var(--cortex-status-warning), 0 0 18px color-mix(in srgb, var(--cortex-status-warning) 40%, transparent); animation: figure-card-warning 2.4s ease-in-out infinite; }
+article.figure-card[data-value-state='warning'] .figure-card__value { color: var(--cortex-status-warning); }
+article.figure-card[data-value-state='critical'] { box-shadow: var(--cortex-panel-depth), inset 0 0 0 var(--cortex-stripe) var(--cortex-status-critical), 0 0 22px color-mix(in srgb, var(--cortex-status-critical) 50%, transparent); }
+article.figure-card[data-value-state='critical'] .figure-card__value { color: var(--cortex-status-critical-bright); }
+article.figure-card[data-value-state='missing'] { outline: var(--cortex-hairline) dashed var(--cortex-steel-bright); outline-offset: calc(-1 * var(--cortex-hairline)); }
+article.figure-card[data-value-state='missing'] .figure-card__value { color: var(--cortex-steel-bright); }
+@keyframes figure-card-warning { 50% { box-shadow: var(--cortex-panel-depth), inset var(--cortex-stripe) 0 0 var(--cortex-status-warning), 0 0 6px color-mix(in srgb, var(--cortex-status-warning) 18%, transparent); } }
+@media (prefers-reduced-motion: reduce) { article.figure-card[data-value-state] { animation: none; } }
+
 .figure-card-grid > .figure-card.figure-card--hero { flex-basis: 100%; }
 .figure-card--hero .figure-card__value { font-size: calc(var(--cortex-text-panel-metric) * 2); }
 
@@ -47,6 +61,13 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(5.75rem, 1fr));
   gap: var(--cortex-space-xs);
+}
+/* On a tablet the auto columns clip labels and strand a lone card; three columns keep every label whole and fill the rows, two on a phone. */
+@media (max-width: 64rem) {
+  .figure-card-grid[data-density='compact'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 30rem) {
+  .figure-card-grid[data-density='compact'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .figure-card-grid[data-density='compact'] > .figure-card {
   padding: var(--cortex-space-sm) var(--cortex-space-md);

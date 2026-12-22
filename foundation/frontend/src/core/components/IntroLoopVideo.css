@@ -1,0 +1,52 @@
+/* Three layers share one box: the intro at the bottom, the loop over it, the still on top. A browser can paint a newly shown video one frame late, so the loop appears over the intro's held last frame and the intro is never hidden. */
+.cortex-intro-loop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--cortex-void);
+}
+.cortex-intro-loop__film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--cortex-media-anchor, center);
+}
+
+/* Contain: the whole frame sits at the anchor and its four edges fall off into the void. The frame is 16:9, so the mask is sized to the largest 16:9 box that fits and placed
+   at the same anchor as the picture; the soft edge therefore follows the picture's edge, not the box's. Where the box is wider or taller than the frame, the void shows. */
+.cortex-intro-loop[data-fit='contain'] { container-type: size; --intro-loop-fade: 8%; --intro-loop-frame-width: min(100%, 100cqh * 16 / 9); --intro-loop-frame-height: min(100%, 100cqw * 9 / 16); }
+.cortex-intro-loop[data-fit='contain'] .cortex-intro-loop__film {
+  object-fit: contain;
+  mask-image:
+    linear-gradient(to right, transparent, black var(--intro-loop-fade), black calc(100% - var(--intro-loop-fade)), transparent),
+    linear-gradient(to bottom, transparent, black var(--intro-loop-fade), black calc(100% - var(--intro-loop-fade)), transparent);
+  mask-size: var(--intro-loop-frame-width) var(--intro-loop-frame-height);
+  mask-position: var(--cortex-media-anchor, center);
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+}
+
+/* The scene opens dark, as the intro does. The still comes up only when no film has started after one second, and fades once one does. */
+.cortex-intro-loop__poster {
+  opacity: 0;
+  transition: opacity var(--cortex-motion-meter) var(--cortex-ease-out);
+}
+.cortex-intro-loop[data-phase='poster'] .cortex-intro-loop__poster {
+  opacity: 1;
+  transition-delay: 1s;
+}
+@starting-style {
+  .cortex-intro-loop[data-phase='poster'] .cortex-intro-loop__poster { opacity: 0; }
+}
+/* The loop continues the intro's last frame, so it appears at once. It waits at zero opacity: WebKitGTK never advances a film that loaded under visibility: hidden. */
+.cortex-intro-loop:not([data-phase='loop']) .cortex-intro-loop__repeat { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cortex-intro-loop__poster { transition: none; }
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .cortex-intro-loop > * { display: none; }
+}

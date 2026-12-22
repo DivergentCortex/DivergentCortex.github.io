@@ -9,12 +9,18 @@
 .cortex-workspace__section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--cortex-space-md); }
 .cortex-workspace__section-titles { display: grid; min-width: 0; gap: var(--cortex-hairline); }
 .cortex-workspace__section-caption { color: var(--cortex-steel); font: var(--cortex-text-label)/var(--cortex-leading-label) var(--cortex-font-mono); }
+/* A section's caption is an indicator: it sits in a readout well and wraps its words inside it. */
+.cortex-workspace__section-caption .cortex-metric-pill { max-inline-size: 100%; white-space: normal; }
+/* A segmented control keeps the width of its options inside a section instead of stretching across it. */
+.cortex-workspace__section > .cortex-radio-group[data-segmented] { align-self: flex-start; }
 .cortex-workspace__section-actions { display: flex; align-items: center; flex: none; gap: var(--cortex-space-xs); }
 .cortex-workspace__section > button { align-self: start; }
 .cortex-workspace__section--atmospheric { border-radius: 0; background: var(--cortex-surface-atmospheric); box-shadow: none; }
 .cortex-workspace__section > form { display: grid; min-width: 0; gap: var(--cortex-space-md); }
 .cortex-workspace__section--wide { grid-column: 1 / -1; }
 .cortex-workspace__section > .cortex-workspace__section { align-self: stretch; }
+/* Sections side by side in a band share one height, so a band reads as a single row of equal panels. */
+.cortex-workspace-band > .cortex-workspace__section { align-self: stretch; }
 .cortex-control-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cortex-space-sm); }
 .cortex-field { display: grid; min-width: 0; gap: var(--cortex-space-sm); }
 .cortex-field > label { color: var(--cortex-steel-bright); font: var(--cortex-text-label)/var(--cortex-leading-label) var(--cortex-font-mono); text-transform: uppercase; letter-spacing: var(--cortex-tracking-label); }
@@ -33,6 +39,7 @@
 .cortex-workspace--dashboard .cortex-workspace__section-titles { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--cortex-space-xs) var(--cortex-space-sm); }
 .cortex-workspace--dashboard .cortex-workspace__section h2 { font-size: var(--cortex-text-heading); line-height: 1.15; }
 .cortex-workspace--dashboard .cortex-workspace__section-caption { font-size: var(--cortex-text-caption); line-height: 1.15; }
+.cortex-workspace--dashboard .cortex-workspace__section-caption .cortex-metric-pill { font-size: var(--cortex-text-caption); line-height: 1.15; }
 .cortex-workspace--dashboard .cortex-workspace__section > form { gap: var(--cortex-space-xs); }
 .cortex-workspace-band { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cortex-space-sm); min-block-size: 0; align-items: stretch; }
 .cortex-workspace-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cortex-space-sm); min-block-size: 0; align-items: stretch; }

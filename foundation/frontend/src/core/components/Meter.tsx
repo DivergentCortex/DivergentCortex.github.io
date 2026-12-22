@@ -12,6 +12,8 @@ interface MeterProps {
   fillColor?: string
   /** A second served value drawn as a tick on the track, e.g. the highest the value has been or a warning level. */
   mark?: number | null
+  /** Several served limits, each a tick on the track. */
+  marks?: readonly { label: string; value: number }[]
   /** What the meter measures and its supplied state, for assistive technology. */
   label: string
   /** A supplied warning state; the meter does not choose a threshold. */
@@ -21,7 +23,7 @@ interface MeterProps {
 }
 
 /** A served value as a filled track. The track only draws the number; it sets no thresholds of its own. */
-export function Meter({ percent = null, max = null, mark = null, label, tone, fillColor, valueState }: MeterProps) {
+export function Meter({ percent = null, max = null, mark = null, marks = [], label, tone, fillColor, valueState }: MeterProps) {
   const numeric = typeof percent === 'string' && percent.trim() !== '' ? Number(percent) : percent
   const reading = typeof numeric === 'number' && Number.isFinite(numeric) ? numeric : null
   const place = (value: number) => max === null ? `${value}%` : `calc(${value} * 100% / ${max})`
@@ -30,6 +32,7 @@ export function Meter({ percent = null, max = null, mark = null, label, tone, fi
       <span className="cortex-meter__fill" data-tone={tone} data-value-state={valueState}
         style={{ '--meter': place(reading ?? 0), background: valueState ? valueStateInk[valueState] : fillColor } as CSSProperties} />
       {mark !== null && <span className="cortex-meter__mark" style={{ '--meter': place(mark) } as CSSProperties} />}
+      {marks.map(limit => <span key={limit.label} className="cortex-meter__mark" style={{ '--meter': place(limit.value) } as CSSProperties} />)}
     </span>
   )
 }

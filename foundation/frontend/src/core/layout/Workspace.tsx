@@ -1,9 +1,13 @@
 import type { ReactNode } from 'react'
+import { RecessedWell } from '../components/RecessedWell'
+import { Hero, type HeroProps } from './Hero'
 import './Workspace.css'
 
-export function Workspace({ title, description, children, dataDense = false, density, singleColumn = false }: {
+export function Workspace({ title, description, hero, children, dataDense = false, density, singleColumn = false }: {
   title: string
   description?: string
+  /** Opens the page with its title and description over full-bleed media instead of the plain heading. */
+  hero?: Pick<HeroProps, 'media' | 'actions' | 'lead'>
   children: ReactNode
   dataDense?: boolean
   density?: 'dashboard'
@@ -16,7 +20,9 @@ export function Workspace({ title, description, children, dataDense = false, den
     density === 'dashboard' ? 'cortex-workspace--dashboard' : '',
   ].filter(Boolean).join(' ')
   return <div className={classes} data-single-column={singleColumn || undefined}>
-    <header className="cortex-workspace__heading"><h1>{title}</h1>{description && <p>{description}</p>}</header>
+    {hero
+      ? <Hero title={title} description={description} {...hero} />
+      : <header className="cortex-workspace__heading"><h1>{title}</h1>{description && <p>{description}</p>}</header>}
     {children}
   </div>
 }
@@ -52,7 +58,7 @@ export function WorkspaceSection({ title, caption, actions, children, wide = fal
       <div className="cortex-workspace__section-head">
         <div className="cortex-workspace__section-titles">
           <h2>{title}</h2>
-          {caption && <span className="cortex-workspace__section-caption">{caption}</span>}
+          {caption && <span className="cortex-workspace__section-caption">{typeof caption === 'string' ? <RecessedWell>{caption}</RecessedWell> : caption}</span>}
         </div>
         {actions && <div className="cortex-workspace__section-actions">{actions}</div>}
       </div>

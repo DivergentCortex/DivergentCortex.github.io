@@ -7,8 +7,7 @@ export function areaLine<Row extends object>({ rows, columns, units, sizing }: P
   return {
     grid: { outerBoundsMode: 'same', outerBoundsContain: 'axisLabel', left: '2%', right: '6%', top: compact ? 18 : '24%', bottom: compact ? 4 : '8%' },
     dataset: { source: rows as Record<string, unknown>[] },
-    tooltip: { trigger: 'axis', confine: true, padding: 0, borderWidth: 0, backgroundColor: 'transparent',
-      extraCssText: 'box-shadow:none', formatter: chartTooltip(columns, units) },
+    tooltip: { trigger: 'axis', formatter: chartTooltip(columns, units) },
     xAxis: { type: 'category', boundaryGap: false, axisLabel: { hideOverlap: true } },
     yAxis: { type: 'value', name: units, nameGap: compact ? 5 : 8, nameTextStyle: { align: 'left' }, splitNumber: compact ? 2 : 3, axisLabel: { hideOverlap: true } },
     series: [{

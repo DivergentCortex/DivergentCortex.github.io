@@ -1,52 +1,31 @@
 import type { ReactNode } from 'react'
-import type { EChartsOption } from 'echarts'
+import { ChartData } from './ChartData'
 import { ChartMetrics, type MetricField } from './ChartMetrics'
-import { ApiResponseError, useApiResponse } from '../../runtime/useApiRows'
-import { ContentState } from '../../components/ContentState'
-import { ChartCanvas } from './ChartCanvas'
-import type { ChartColumns, ChartRows, ChartSizing } from './chartTypes'
+import { ChartPlot, type ChartPlotProps } from './ChartPlot'
+import type { ChartInput, ChartRows } from './chartTypes'
 
-export function ChartPanel<Row extends object>({ source, title, units, summary, sizing, renderOverlay, ...view }: {
-  source: string
+/**
+ * A chart with its data: the rows or their route, the states around them, and the plot or the page's own
+ * reading of the rows. A chart on a `face` carries no units line, since its card or dialog already has one.
+ */
+export function ChartPanel<Row extends object>({ source, refreshMs, rows, error, title, units, summary, renderOverlay, ...view }: ChartInput<Row> & {
   title: string
   units: string
-  sizing?: ChartSizing
   summary?: readonly MetricField<ChartRows<Row>>[]
   renderOverlay?: (rows: Row[], error: Error | null) => ReactNode
-} & ({ renderRows: (rows: Row[]) => ReactNode } | {
-  columns: ChartColumns<Row>
-  options: (rows: Row[]) => EChartsOption
-  onSelect?: (row: Row, origin: HTMLElement) => void
-})) {
-  const query = useApiResponse<ChartRows<Row>>(source)
-  if (query.isPending) return <ContentState status="loading" />
-  if (query.error && !query.data) {
-    const unavailable = query.error instanceof ApiResponseError &&
-      ['not_found', 'backend_unavailable', 'service_unavailable'].includes(query.error.code ?? '')
-    return <ContentState status={unavailable ? 'unavailable' : 'error'}
-      detail={query.error instanceof ApiResponseError && query.error.code ? query.error.code + ': ' + query.error.message : query.error.message}
-      onRetry={() => { void query.refetch() }} />
-  }
-  if (!query.data) return <ContentState status="unknown" />
-  let content: ReactNode
-  try {
-    content = query.data.rows.length === 0 ? <ContentState status="empty" /> :
-      'renderRows' in view ? view.renderRows(query.data.rows) :
-        <ChartCanvas option={view.options(query.data.rows)} rows={query.data.rows} columns={view.columns} sizing={sizing}
-          label={title + '. ' + units + '. Categories and missing observations as supplied.'} onSelect={view.onSelect} />
-  } catch (error) {
-    content = <ContentState status="error" detail={'Chart configuration failed: ' +
-      (error instanceof Error ? error.message : String(error))} />
-  }
+} & ({ renderRows: (rows: Row[]) => ReactNode } | Omit<ChartPlotProps<Row>, 'title' | 'units' | 'rows'>)) {
+  const plot = 'plot' in view ? view : undefined
   return <div>
-    {query.error && <ContentState status="stale" detail={query.error.message} onRetry={() => { void query.refetch() }} />}
-    {!query.data.complete && <ContentState status="unknown" detail="Partial observations. This is not the full selection." />}
-    <p>Units: {units}. Returned: {query.data.returned}.
-      {query.data.available !== undefined && <> Available: {query.data.available}.</>}
-      {query.data.offset !== undefined && <> Offset: {query.data.offset}.</>}
-    </p>
-    {summary && <ChartMetrics row={query.data} fields={summary} caption={title + ' summary'} />}
-    {content}
-    {renderOverlay?.(query.data.rows, query.error)}
+    <ChartData<Row> source={source} refreshMs={refreshMs} rows={rows} error={error} title={title} columns={plot?.columns}
+      lead={plot?.face ? undefined : response => <>
+        <p>Units: {units}. Returned: {response.returned}.
+          {response.available !== undefined && <> Available: {response.available}.</>}
+          {response.offset !== undefined && <> Offset: {response.offset}.</>}
+        </p>
+        {summary && <ChartMetrics row={response} fields={summary} caption={title + ' summary'} />}
+      </>}
+      beside={renderOverlay}>
+      {drawn => 'renderRows' in view ? view.renderRows(drawn) : <ChartPlot<Row> {...view} title={title} units={units} rows={drawn} />}
+    </ChartData>
   </div>
 }

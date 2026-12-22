@@ -1,17 +1,19 @@
 /**
- * One background-film lifecycle shared by the portal and the Foundation backdrop.
- * It keeps the film muted and looping over its poster, pauses it while the tab is hidden,
- * falls back to the still under reduced motion or a media failure, and releases every
- * listener on stop. Each state change and each failure goes to the caller; the caller owns
- * the log record and the visual fallback.
+ * One background-film lifecycle, shared by the Foundation backdrop and each film of the
+ * intro-then-loop pair. It keeps the film muted, pauses it while the tab is hidden, falls back
+ * to the still under reduced motion or a media failure, and releases every listener on stop.
+ * Each state change, each time the film is really running, and each failure goes to the caller;
+ * the caller owns the log record and the visual fallback.
  */
 export function createBackdropFilm(video, options = {}) {
   if (!video) throw new Error('createBackdropFilm needs a video element')
   const motion = window.matchMedia(options.mediaQuery ?? '(prefers-reduced-motion: reduce)')
   const onState = options.onState ?? (() => {})
+  const onPlaying = options.onPlaying ?? (() => {})
   const onFailure = options.onFailure ?? (() => {})
   let state = ''
   let stopped = false
+  let mediaFailed = false
 
   const setState = next => {
     if (state === next) return
@@ -33,20 +35,27 @@ export function createBackdropFilm(video, options = {}) {
       return
     }
     setState('film')
-    const attempt = video.play()
-    if (attempt && typeof attempt.catch === 'function') {
-      attempt.catch(error => {
-        if (stopped) return
-        setState('still')
-        onFailure({ kind: 'playback', error })
-      })
-    }
+    video.play()?.then(() => {
+      if (!stopped) onPlaying()
+    }, error => {
+      // A pause interrupts play() by design.
+      if (stopped || error?.name === 'AbortError') return
+      if (video.error) {
+        onMediaError()
+        return
+      }
+      setState('still')
+      onFailure({ kind: 'playback', error })
+    })
   }
 
-  const onMediaError = event => {
+  // Failed media rejects play() and fires an error event, so the caller hears of it once.
+  const onMediaError = () => {
     if (stopped) return
     setState('still')
-    onFailure({ kind: 'media', error: event?.currentTarget?.error ?? new Error('Background film media error') })
+    if (mediaFailed) return
+    mediaFailed = true
+    onFailure({ kind: 'media', error: video.error ?? new Error('Background film media error') })
   }
 
   const onVisibility = () => sync()

@@ -1,8 +1,14 @@
 import type { ReactNode } from 'react'
+import type { SurfaceTone } from './DataSurfaces'
 import type { ValueState } from './RecessedWell'
 import './StateValue.css'
 
 export type { ValueState }
+
+/** The SurfaceTone each served state takes on surfaces that accept a tone rather than a value state. */
+export const valueStateTone: Record<ValueState, SurfaceTone> = {
+  info: 'quiet', ready: 'ok', good: 'ok', warning: 'warning', critical: 'critical', missing: 'quiet',
+}
 
 const VALUE_STATES: readonly ValueState[] = ['info', 'ready', 'good', 'warning', 'critical', 'missing']
 

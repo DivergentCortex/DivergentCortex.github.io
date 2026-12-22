@@ -24,8 +24,7 @@ export function Streamgraph<Row extends object>({ rows, label, onSelect, drill }
   const option = useMemo<EChartsOption>(() => ({
     singleAxis: { type: 'time', top: '12%', bottom: '20%', left: '4%', right: '4%' },
     legend: { bottom: 0 },
-    tooltip: { trigger: 'item', confine: true, padding: 0, borderWidth: 0, backgroundColor: 'transparent',
-      extraCssText: 'box-shadow:none', formatter: chartTooltip<StreamPoint>(columns, 'tokens') },
+    tooltip: { trigger: 'item', formatter: chartTooltip<StreamPoint>(columns, 'tokens') },
     series: [{ type: 'themeRiver', data: rows, label: { show: true },
       emphasis: { focus: 'self' }, selectedMode: 'single' }],
   }), [rows])

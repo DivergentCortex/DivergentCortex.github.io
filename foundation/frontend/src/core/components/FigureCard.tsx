@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { SurfaceTone } from './DataSurfaces'
+import type { ValueState } from './StateValue'
 import './DataSurfaces.css'
 import './FigureCard.css'
 
@@ -10,13 +11,15 @@ export interface FigureCardProps {
   /** Names what the figure counts; `hero` makes it the first thing the eye lands on. */
   detail?: ReactNode
   tone?: SurfaceTone
+  /** The served state of the figure: ready or good marks green, warning amber with gentle motion, critical red. */
+  valueState?: ValueState | null
   hero?: boolean
 }
 
 /** One headline figure on its own contained panel: a mono label, the figure in the display face, a quiet detail line. */
-export function FigureCard({ label, value, detail, tone = 'frost', hero = false }: FigureCardProps) {
+export function FigureCard({ label, value, detail, tone = 'frost', valueState, hero = false }: FigureCardProps) {
   return (
-    <article className={`figure-card cortex-tone--${tone}${hero ? ' figure-card--hero' : ''}`}>
+    <article className={`figure-card cortex-tone--${tone}${hero ? ' figure-card--hero' : ''}`} data-value-state={valueState ?? undefined}>
       <span className="figure-card__label">{label}</span>
       <span className="figure-card__value">{value}</span>
       {detail && <span className="figure-card__detail">{detail}</span>}

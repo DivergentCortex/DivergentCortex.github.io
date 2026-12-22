@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import './ArrivalVeil.css'
 
 /**
@@ -15,9 +15,20 @@ function arrivalLight(): string | null {
   return new URL(window.location.href).searchParams.get(PARAM)
 }
 
+/**
+ * The first render draws no veil, as a prerendered document has no address and no crossing, so a
+ * hydrating page matches its document whatever the query holds. The crossing is read before the first paint.
+ */
 export function ArrivalVeil() {
-  const [light] = useState(arrivalLight)
-  const [phase, setPhase] = useState<'held' | 'fading' | 'gone'>(light ? 'held' : 'gone')
+  const [light, setLight] = useState<string | null>(null)
+  const [phase, setPhase] = useState<'held' | 'fading' | 'gone'>('gone')
+
+  useLayoutEffect(() => {
+    const arrived = arrivalLight()
+    if (!arrived) return
+    setLight(arrived)
+    setPhase('held')
+  }, [])
 
   useEffect(() => {
     if (!light) return

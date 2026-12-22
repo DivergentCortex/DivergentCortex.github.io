@@ -4,7 +4,6 @@ import { ChartPanel } from './ChartPanel'
 import { DrillModal } from './DrillModal'
 import { drillSource, selectCoordinates } from './useDrill'
 import type { Coordinate, DrillLevel } from './chartTypes'
-import { chartOptions, chartSizing } from './chartOptions'
 import { ChartMetrics } from './ChartMetrics'
 import type { ChartDrillProps } from './chartTypes'
 
@@ -37,11 +36,9 @@ export function ChartDrillModal<Row extends object>({ levels, units, frames, adv
   const levelUnits = level.units ?? units
   return <DrillModal title={level.title} frames={frames} help={level.help}
     onClose={close} onBack={back} returnFocus={returnFocus}>
-    {source ? <ChartPanel<Row> key={source} source={source} columns={level.columns} title={level.title} units={levelUnits}
-      sizing={level.sizing ?? chartSizing[level.plot]}
-      options={rows => chartOptions(level.plot, { rows, columns: level.columns, units: levelUnits,
-        series: level.series, gaugeSlots: level.gaugeSlots })}
-      onSelect={frames.length < levels.length ? row => advance(selectCoordinates(row, level.selectionKeys)) : undefined} /> :
+    {source ? <ChartPanel<Row> key={source} source={source} plot={level.plot} columns={level.columns} series={level.series}
+      title={level.title} units={levelUnits} parts={level} sizing={level.sizing} gaugeSlots={level.gaugeSlots}
+      onSelect={frames.length < levels.length ? ({ row, index }) => advance(selectCoordinates(row, level.selectionKeys, index)) : undefined} /> :
       <ContentState status="unavailable" detail="The selection lacks a required source key. No unfiltered request was sent." />}
   </DrillModal>
 }

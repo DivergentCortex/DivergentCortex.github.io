@@ -16,8 +16,13 @@ export function Runtime() {
   const activePage = siteConfig.pages.find((page) => page.path === path)
   const redirectTarget = activePage?.redirect
   const ActivePage = activePage?.component
-  // Each route's built HTML carries its own title; the site name is only the fallback for a page without one.
-  useEffect(() => { if (!document.title.trim()) document.title = siteConfig.name }, [])
+  const Scene = activePage?.shell?.scene
+  const pageTitle = activePage?.documentTitle
+  // Each route's built HTML carries its own title; the site name is only the fallback unless the route sets documentTitle.
+  useEffect(() => {
+    if (pageTitle) document.title = pageTitle
+    else if (!document.title.trim()) document.title = siteConfig.name
+  }, [pageTitle])
   useEffect(() => { if (redirectTarget) replace(redirectTarget) }, [redirectTarget])
 
   if (redirectTarget) {
@@ -34,7 +39,11 @@ export function Runtime() {
     <QueryClientProvider client={queryClient}>
       <SiteConfigContext.Provider value={siteConfig}>
         <AppShell siteName={siteConfig.name} pages={siteConfig.pages} activePath={path} onNavigate={navigate}
-          context={siteConfig.context} systemTray={siteConfig.systemTray} doors={siteConfig.doors} bare={activePage?.bare}>
+          context={siteConfig.context} systemTray={siteConfig.systemTray} doors={siteConfig.doors} bare={activePage?.bare}
+          seamless={activePage?.shell?.seamless} brandMark={activePage?.shell?.brandMark}
+          focusableWorkspace={activePage?.shell?.focusableWorkspace} homePath={activePage?.shell?.homePath}
+          operatorBar={activePage?.shell?.operatorBar}
+          scene={Scene && <Suspense fallback={null}><Scene /></Suspense>}>
           {ActivePage ? (
             <Suspense fallback={<Loader />}>
               <ActivePage />

@@ -37,6 +37,7 @@
   outline-color: var(--cortex-status-critical-bright);
 }
 .cortex-input[data-compact], .cortex-select[data-compact] { min-height: var(--cortex-control-compact); padding: var(--cortex-space-xs) var(--cortex-space-sm); }
+.cortex-input[data-compact][type='date'], .cortex-input[data-compact][type='time'] { width: auto; }
 .cortex-composer { display: flex; flex-direction: column; min-width: 0; }
 .cortex-textarea {
   display: block;

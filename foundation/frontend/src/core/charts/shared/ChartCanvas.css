@@ -14,7 +14,8 @@
   font-size: var(--cortex-text-data);
 }
 .cortex-chart-region[data-sizing='compactTrend'] > .cortex-chart { height: var(--cortex-chart-gauge-row-height); }
-.cortex-chart-region[data-framed] { height: var(--cortex-chart-trend-height); overflow-y: auto; }
+/* A framed ranking ends on a whole row; --cortex-chart-row is the height its builder gives one row. */
+.cortex-chart-region[data-framed] { height: round(down, var(--cortex-chart-trend-height), var(--cortex-chart-row, 1px)); overflow-y: auto; }
 /* The chart takes the room above the table toggle, and scrolls only when its own rows need more. */
 .cortex-chart-region[data-framed] > .cortex-chart { flex: 1 0 0; }
 /* The table toggle stays in view on its own footer band, so scrolled rows end above it instead of running under the button. */

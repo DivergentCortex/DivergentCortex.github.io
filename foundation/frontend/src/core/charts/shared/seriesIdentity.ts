@@ -1,6 +1,8 @@
 import type { EChartsOption } from 'echarts'
 import * as echarts from 'echarts/core'
 import { LabelLayout } from 'echarts/features'
+import { observationReading } from './chartLabels'
+import type { wash } from './chartTheme'
 
 /**
  * Series identity past four colours (DESIGN.md, Data Series): a name at the end of each line, or one
@@ -12,8 +14,6 @@ import { LabelLayout } from 'echarts/features'
 echarts.use([LabelLayout])
 
 const LABEL_GAP = 6
-/** How far, in pixels, a two-line clock under a narrow panel starts left of its plot. */
-const STACKED_CLOCK_SHIFT = 16
 /** The longest a name may run beside the plot before it is cut short. */
 const LABEL_MAX = 200
 
@@ -58,8 +58,11 @@ export function directLabels(names: readonly string[]) {
   }
 }
 
-/** The room a legend entry's line and symbol take before its name. */
+/** The room a legend entry's line and symbol take before its name, and the line's own length and height. */
 const LEGEND_ICON = 44
+const LINE_KEY = { itemWidth: 25, itemHeight: 14 }
+/** A row legend names lines by colour alone, so its key is a short bar of that colour. */
+const COLOUR_KEY = { icon: 'roundRect', itemWidth: 16, itemHeight: 4, itemStyle: { borderWidth: 0 } }
 /** The room one legend name takes down its column. */
 const LEGEND_ROW = 16
 /** The unit line above a stacked plot, the plot with its clock, and the gap under it. */
@@ -83,19 +86,70 @@ export function columnLegend(names: readonly string[], width: number) {
   return {
     height: top + rows * LEGEND_ROW + PLOT_GAP,
     grid: { top: PLOT_TOP, height: PLOT_HEIGHT },
-    legend: columns.map((data, index) => ({ type: 'plain' as const, orient: 'vertical' as const, top, itemGap: 2,
+    legend: columns.map((data, index) => ({ type: 'plain' as const, orient: 'vertical' as const, top, itemGap: 2, ...LINE_KEY,
       left: index * columnWidth, data })),
   }
 }
 
+/**
+ * Every name above the plot, in as many lines as `width` needs and none behind a pager. `left` is the room the
+ * first line leaves for the unit when one line holds every name; `extra` is what the further lines add above the plot.
+ */
+export function rowLegend(names: readonly string[], width: number, left: number) {
+  const lines: string[][] = [[]]
+  let used = left
+  for (const name of names) {
+    const entry = widestName([name]) + LEGEND_ICON
+    const line = lines[lines.length - 1]
+    if (used + entry > width && line.length > 0) {
+      lines.push([name])
+      used = entry
+      continue
+    }
+    line.push(name)
+    used += entry
+  }
+  const inset = lines.length > 1 ? 0 : left
+  // A name longer than the room it was measured in is cut to that room, and the legend's tooltip reads the whole name.
+  const room = Math.max(0, Math.min(LABEL_MAX, width - inset - LEGEND_ICON) - LABEL_GAP)
+  const legendItem = (name: string) => widestName([name]) - LABEL_GAP < room ? name
+    : { name, textStyle: { width: room, overflow: 'truncate' as const } }
+  return {
+    extra: (lines.length - 1) * LEGEND_ROW,
+    legend: lines.map((data, index) => ({ type: 'plain' as const, top: index * LEGEND_ROW, left: inset, ...COLOUR_KEY,
+      tooltip: { show: true }, data: data.map(legendItem) })),
+  }
+}
+
+/** A panel at least this wide takes the tall row; a narrower one takes the short row, which keeps its shape. */
+const PANEL_WIDE = 220
+const PANEL_ROW = 52
+const PANEL_SHORT_ROW = 30
+/** The unit line above the panels and the clock below them. */
+const PANELS_FRAME = 60
+/** How many panels stand side by side, and the height of each row of them. */
+export interface PanelGrid {
+  columns: number
+  row: number
+}
+/** Up to four panels side by side: the most at which the longest name still fits its panel. */
+export function panelGrid(names: readonly string[], chartWidth?: number): PanelGrid {
+  if (!chartWidth) return { columns: COLUMNS, row: PANEL_ROW }
+  const name = widestName(names)
+  const columns = [COLUMNS, 3, 2].find(across => name * 100 <= chartWidth * (100 / across - gutterShare(chartWidth))) ?? 1
+  return { columns, row: PANEL_WIDE * columns <= chartWidth ? PANEL_ROW : PANEL_SHORT_ROW }
+}
 /** The height at which every panel of `smallMultiples` keeps its title clear of its plot. */
-export const panelsHeight = (series: number) => covering(series, COLUMNS) * 52 + 60
+export const panelsHeight = (series: number, { columns, row }: PanelGrid = { columns: COLUMNS, row: PANEL_ROW }) =>
+  covering(series, columns) * row + PANELS_FRAME
 /** The height at which every row of `rowMultiples` keeps its name clear of the next. */
 export const rowsHeight = (series: number) => covering(series, 2) * 16 + 56
 
 export interface MultiplePanel {
   name: string
   values: (number | null)[]
+  /** The falloff under the panel's line, in the line's own colour. */
+  fill?: ReturnType<typeof wash>
 }
 
 const COLUMNS = 4
@@ -104,8 +158,13 @@ const HEAD = 9
 const FOOT = 8
 /** Share of the chart's height, in percent, added below for a second clock line. */
 const FOOT_LINE = 6
-/** Share of a panel's width, in percent, kept for its value labels. */
-const GUTTER = 7
+/** Shares of the chart's width, in percent, a panel may keep for its value labels, and the room they need. */
+const GUTTERS = [7, 10]
+const GUTTER_NARROW = 14
+const VALUE_ROOM = 48
+/** The smallest share that holds the value labels, so they never reach under the panel's name. */
+const gutterShare = (chartWidth?: number) =>
+  chartWidth ? GUTTERS.find(share => chartWidth * share >= VALUE_ROOM * 100) ?? GUTTER_NARROW : 7
 
 /**
  * One titled panel per series over a shared clock, each reading its own labelled scale, so a small
@@ -114,34 +173,32 @@ const GUTTER = 7
  */
 export function smallMultiples(panels: readonly MultiplePanel[], categories: readonly string[], unit: string,
   capacity?: number, chartWidth?: number): Pick<EChartsOption, 'grid' | 'title' | 'xAxis' | 'yAxis' | 'series'> {
-  // Under a plot narrower than its two end clocks they stand one above the other, in one label, since the
-  // axis drops a second label that would touch the first.
-  const stacked = chartWidth !== undefined &&
-    chartWidth * (100 / COLUMNS - GUTTER - 1) < widestName(categories.slice(0, 1)) * 2 * 100
-  // A stacked clock starts a little left of its plot, in the value gutter, so a dated one stays on the chart.
-  const clocks = stacked ? { showMaxLabel: false, margin: 2, padding: [0, 0, 0, -STACKED_CLOCK_SHIFT],
-    formatter: (clock: string) => `${clock}\n${categories.at(-1) ?? ''}` } : { showMaxLabel: true, hideOverlap: true }
+  const { columns } = panelGrid(panels.map(panel => panel.name), chartWidth)
+  // Every panel shares one clock, so its start and end stand once, at the two ends of the chart's foot. A
+  // chart too narrow for both side by side stands them one above the other.
+  const start = categories[0] ?? ''
+  const end = categories.at(-1) ?? ''
+  const stacked = chartWidth !== undefined && chartWidth < widestName([start]) + widestName([end])
   // A percent never passes 100, so a sample resting on 100 keeps the panel's scale there.
   const max = unit === '%' ? 100 : undefined
-  const filled = panels.length + COLUMNS - 1
-  const lines = (filled - filled % COLUMNS) / COLUMNS
-  const width = 100 / COLUMNS
+  const lines = covering(panels.length, columns)
+  const width = 100 / columns
   const height = (100 - HEAD - FOOT - (stacked ? FOOT_LINE : 0)) / lines
-  const left = (index: number) => `${(index % COLUMNS) * width + GUTTER}%`
-  const top = (index: number) => HEAD + ((index - index % COLUMNS) / COLUMNS) * height
+  const gutter = gutterShare(chartWidth)
+  const left = (index: number) => `${(index % columns) * width + gutter}%`
+  const top = (index: number) => HEAD + fitting(index, columns) * height
   const title = { padding: 0, textStyle: { fontWeight: 'normal' as const } }
   return {
-    grid: panels.map((_, index) => ({ left: left(index), width: `${width - GUTTER - 1}%`,
+    grid: panels.map((_, index) => ({ left: left(index), width: `${width - gutter - 1}%`,
       top: `${top(index) + height * 0.42}%`, height: `${height * 0.5}%` })),
-    title: [{ ...title, text: capacity === undefined ? unit : `${unit}, usable ${capacity} ${unit}`, left: 0, top: 0 },
+    title: [{ ...title, text: capacity === undefined ? unit : `${unit}, usable ${observationReading(capacity)} ${unit}`, left: 0, top: 0 },
       ...panels.map((panel, index) => ({ ...title, text: panel.name, left: left(index), top: `${top(index)}%` })),
       ...panels.flatMap((panel, index) => unsampled(panel) ? [{ ...title, text: NO_SAMPLES, left: left(index),
-        top: `${top(index) + height * 0.55}%` }] : [])],
+        top: `${top(index) + height * 0.55}%` }] : []),
+      { ...title, text: stacked ? `${start}\n${end}` : start, left: 0, bottom: 0 },
+      ...(stacked || end === start ? [] : [{ ...title, text: end, right: 0, bottom: 0 }])],
     xAxis: panels.map((_, index) => ({ type: 'category' as const, gridIndex: index, boundaryGap: false, data: [...categories],
-      axisTick: { show: false },
-      // Stacked clocks are wide, so they stand under every other panel and two neighbours never touch.
-      axisLabel: { show: index >= panels.length - COLUMNS && (!stacked || index % 2 === 0), interval: Math.max(categories.length - 2, 0),
-        showMinLabel: true, ...clocks, alignMinLabel: 'left' as const, alignMaxLabel: 'right' as const } })),
+      axisTick: { show: false }, axisLabel: { show: false } })),
     // The baseline is zero, so each panel labels only the top of its own scale.
     yAxis: panels.map((_, index) => ({ type: 'value' as const, gridIndex: index, splitNumber: 1, min: 0,
       axisLabel: { showMinLabel: false }, ...(max === undefined ? {} : { max }) })),
@@ -161,7 +218,7 @@ const panelSeries = (panels: readonly MultiplePanel[]) => panels.map((panel, ind
   name: panel.name, data: panel.values, xAxisIndex: index, yAxisIndex: index, connectNulls: false,
   showSymbol: panel.values.some((_, at) => isolated(panel.values, at)), showAllSymbol: true, symbolSize: 4,
   symbol: (_value: unknown, point: { dataIndex: number }) => isolated(panel.values, point.dataIndex) ? 'circle' : 'none',
-  lineStyle: { width: 1.5 }, areaStyle: { opacity: 0.2 } }))
+  lineStyle: { width: 1.5 }, areaStyle: panel.fill ? { color: panel.fill } : { opacity: 0.2 } }))
 
 /** Shares of a row column's width, in percent: the name, then the plot. The top of its scale follows, with
  * the room left over as the gutter before the next column's name. */
@@ -177,14 +234,11 @@ const ROW_STACKED_HEAD = 14
  */
 export function rowMultiples(panels: readonly MultiplePanel[], categories: readonly string[], unit: string,
   capacity?: number, chartWidth?: number): Pick<EChartsOption, 'grid' | 'title' | 'xAxis' | 'yAxis' | 'series'> {
-  // A clock wider than the room beside the plot, such as a dated one, cannot run outward past the column,
-  // so the two ends stand one above the other, ending where the plot ends.
   const stacked = chartWidth !== undefined &&
     chartWidth * (50 - (ROW_NAME + ROW_PLOT) / 2) < widestName(categories.slice(0, 1)) * 100
   const clocks = stacked
     ? { showMinLabel: false, showMaxLabel: true, alignMaxLabel: 'right' as const,
         formatter: (clock: string) => `${categories[0] ?? ''}\n${clock}` }
-    // The plot is narrower than two clocks, so each end's clock runs outward from its end.
     : { showMinLabel: true, showMaxLabel: true, alignMinLabel: 'right' as const, alignMaxLabel: 'left' as const }
   const head = stacked ? ROW_STACKED_HEAD : HEAD
   const rows = (panels.length + panels.length % 2) / 2

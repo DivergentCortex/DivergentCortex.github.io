@@ -13,6 +13,16 @@ export function displayLabel(labels: LabelMap, raw: string | null | undefined): 
   return labels[raw] ?? raw.replace(/_/g, ' ')
 }
 
+/**
+ * The short screen label for a served slash-separated name: the text after its last `/`, so a project path reads as
+ * its folder and `anthropic/claude` reads as `claude`. The served value is unchanged; help shows it whole.
+ */
+export function lastSegmentLabel(raw: string | null | undefined): string {
+  if (raw == null || raw === '') return NOT_REPORTED
+  const trimmed = raw.replace(/\/+$/, '')
+  return trimmed.slice(trimmed.lastIndexOf('/') + 1) || raw
+}
+
 /** The served name behind a mapped label, for a tooltip or help line; nothing when the value has no label. */
 export function rawNameTip(labels: LabelMap, raw: string | null | undefined): string | undefined {
   if (raw == null || raw === '' || !labels[raw]) return undefined

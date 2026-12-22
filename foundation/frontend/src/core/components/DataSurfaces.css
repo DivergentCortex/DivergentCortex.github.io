@@ -6,7 +6,7 @@
 .cortex-tone--warning { --tone: var(--cortex-status-warning); --tone-deep: var(--cortex-status-warning-deep); }
 .cortex-tone--critical { --tone: var(--cortex-status-critical-bright); --tone-deep: var(--cortex-status-critical-deep); }
 .cortex-badge { display: inline-flex; align-items: center; gap: var(--cortex-space-xs); padding: var(--cortex-space-xs) var(--cortex-space-sm); border-radius: var(--cortex-radius-pill); color: var(--tone); background: var(--tone-deep); font: var(--cortex-text-label) var(--cortex-font-mono); font-variant-numeric: tabular-nums; }
-.cortex-badge svg { width: var(--cortex-space-md); height: var(--cortex-space-md); }
+.cortex-badge svg { flex-shrink: 0; width: var(--cortex-space-md); height: var(--cortex-space-md); }
 /* Canonical recessed well (the Efficiency-row well, shared across all pages). */
 .cortex-metric-pill {
   position: relative;
@@ -30,7 +30,9 @@
   box-shadow: var(--cortex-panel-well), inset 0 0 var(--cortex-space-sm) color-mix(in srgb, var(--tone) 14%, transparent);
 }
 .cortex-value-state-label { position: absolute; width: var(--cortex-hairline); height: var(--cortex-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.cortex-metric-pill[data-value-state] { color: var(--cortex-steel-bright); background: linear-gradient(180deg, var(--cortex-void), var(--cortex-cold-slate)); box-shadow: var(--cortex-panel-well); }
+.cortex-metric-pill[data-value-state]:not([data-value-state='info']) { color: var(--cortex-steel-bright); background: linear-gradient(180deg, var(--cortex-void), var(--cortex-cold-slate)); box-shadow: var(--cortex-panel-well); }
+/* A readout served as plain information keeps the tone of what it measures. */
+.cortex-metric-pill[data-value-state='info'] { color: var(--tone, var(--cortex-steel-bright)); }
 .cortex-metric-pill[data-value-state='good'] { box-shadow: var(--cortex-panel-well), inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-ok); }
 .cortex-metric-pill[data-value-state='warning'] { background: var(--cortex-surface-elevated); box-shadow: var(--cortex-control-depth-hover), inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-warning); }
 .cortex-metric-pill[data-value-state='critical'] { background: var(--cortex-surface-elevated); box-shadow: var(--cortex-control-depth-hover), inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-critical); }
@@ -82,9 +84,17 @@ button.cortex-metric-pill[data-has-tip] { cursor: pointer; }
   .cortex-metric-pill { border: var(--cortex-hairline) solid CanvasText; box-shadow: none; background: var(--cortex-void); }
 }
 .cortex-table-scroll { overflow-x: auto; min-width: 0; }
+/* The footer closes the table it follows: the shown range left, the paging keys right, on the header's tonal step. */
+.cortex-table-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cortex-space-sm) var(--cortex-space-md); padding: var(--cortex-space-sm) var(--cortex-space-md); background: var(--cortex-surface-elevated); border-block-start: var(--cortex-hairline) solid var(--cortex-blue-ash); }
+.cortex-table-footer__summary, .cortex-table-footer__actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); min-width: 0; }
 /* A bounded table keeps a fixed height and scrolls its rows inside it, with the column headers held at the top. */
 .cortex-table-scroll[data-bounded] { max-height: calc(var(--cortex-control-compact) * 12); overflow-y: auto; scrollbar-width: thin; }
 .cortex-table-scroll[data-bounded] .cortex-table thead th { position: sticky; inset-block-start: 0; z-index: 1; }
+/* A pinned last column stays at the right edge over the cells that scroll beneath it. A narrow screen has no room to give it. */
+@media (min-width: 64rem) {
+  .cortex-table-scroll[data-pin-last] .cortex-table tr > :last-child { position: sticky; inset-inline-end: 0; z-index: 1; box-shadow: inset var(--cortex-hairline) 0 0 var(--cortex-blue-ash); }
+  .cortex-table-scroll[data-pin-last] .cortex-table tbody tr > :last-child { background: var(--cortex-surface); }
+}
 .cortex-workspace--dashboard .cortex-table caption { padding-bottom: var(--cortex-space-xs); color: var(--cortex-steel-bright); font: var(--cortex-weight-medium) var(--cortex-text-caption) / var(--cortex-leading-label) var(--cortex-font-mono); text-transform: uppercase; letter-spacing: var(--cortex-tracking-label); }
 .cortex-workspace--dashboard .cortex-table th, .cortex-workspace--dashboard .cortex-table td { padding: var(--cortex-space-xs) var(--cortex-space-xs); font-size: var(--cortex-text-caption); line-height: 1.25; }
 .cortex-workspace--dashboard .cortex-workspace-band--grow .cortex-table th,
@@ -115,6 +125,21 @@ button.cortex-metric-pill[data-has-tip] { cursor: pointer; }
 .cortex-table td > .cortex-button .cortex-button__face { white-space: normal; overflow-wrap: anywhere; text-align: start; }
 .cortex-table td[data-tone] { border-left: var(--cortex-stripe) solid var(--tone); }
 .cortex-table td.cortex-table__value { color: var(--tone); }
+/* Readout and tag cells hold an indicator, never bare text: the readout keeps one line, a tag wraps inside its cell. */
+.cortex-table td.cortex-table__readout { white-space: nowrap; vertical-align: middle; }
+.cortex-table td.cortex-table__tag { vertical-align: middle; }
+.cortex-table td.cortex-table__prose { min-inline-size: 24ch; }
+.cortex-table__tags { display: flex; flex-wrap: wrap; gap: var(--cortex-space-xs); }
+/* break-word keeps a whole word as the column's minimum width, so a crowded table never stacks a tag's letters. */
+.cortex-table td.cortex-table__tag .cortex-badge { max-inline-size: 100%; overflow-wrap: break-word; }
+.cortex-table td.cortex-table__tag[data-one-line] .cortex-badge { white-space: nowrap; }
+/* Small text under a tag, for what tells two rows with the same name apart. */
+.cortex-table__detail { display: block; margin-block-start: var(--cortex-space-xs); color: var(--cortex-steel-bright); font: var(--cortex-text-label) / var(--cortex-leading-label) var(--cortex-font-mono); }
+/* One line of a long text; the tooltip holds the rest. */
+.cortex-table__clip { display: inline-flex; max-inline-size: clamp(18ch, 22vw - 24ch, 36ch); cursor: help; }
+.cortex-table__clip > .cortex-metric-pill > span:last-child { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cortex-table__clip:focus-visible { outline: var(--cortex-stripe) solid var(--cortex-threshold-luminous); outline-offset: var(--cortex-stripe); }
+.cortex-metric-pill > svg { flex: none; inline-size: var(--cortex-space-md); block-size: var(--cortex-space-md); }
 /* A value served as warning or critical is marked by ground, stripe and weight, and its row by a leading stripe. Critical follows warning so it wins. */
 .cortex-table td.cortex-table__value:is(.cortex-tone--warning, .cortex-tone--critical) { background: var(--tone-deep); box-shadow: inset var(--cortex-metric-tile-edge) 0 0 var(--tone); font-weight: var(--cortex-weight-medium); }
 .cortex-table tbody tr:has(> .cortex-tone--warning, .cortex-state-mark[data-value-state='warning']) > :first-child { box-shadow: inset var(--cortex-metric-tile-edge) 0 0 var(--cortex-status-warning); }
