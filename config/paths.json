@@ -232,6 +232,54 @@
           "forensics",
           "quota-capture-gaps"
         ],
+        "quota-accounting-findings": [
+          "forensics",
+          "quota-accounting-findings"
+        ],
+        "quota-step-usage-state": [
+          "forensics",
+          "quota-step-usage-state"
+        ],
+        "quota-accounting-changes": [
+          "forensics",
+          "quota-accounting-changes"
+        ],
+        "quota-cycles": [
+          "forensics",
+          "quota-cycles"
+        ],
+        "quota-cycle-models": [
+          "forensics",
+          "quota-cycle-models"
+        ],
+        "quota-falls": [
+          "forensics",
+          "quota-falls"
+        ],
+        "quota-fall-tiers": [
+          "forensics",
+          "quota-fall-tiers"
+        ],
+        "token-check-findings": [
+          "forensics",
+          "token-check-findings"
+        ],
+        "token-check-weekly": [
+          "forensics",
+          "token-check-weekly"
+        ],
+        "frozen-price-weights": [
+          "forensics",
+          "frozen-price-weights"
+        ],
+        "account-observations": [
+          "forensics",
+          "account-observations"
+        ],
+        "account-entitlements": [
+          "forensics",
+          "account-entitlements"
+        ],
         "claude-usage-latest": [
           "cli",
           "usage-latest",

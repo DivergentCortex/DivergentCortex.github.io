@@ -56,6 +56,7 @@
   "pages": [
     { "door": "palimpsest", "id": "usage", "title": "Usage", "href": "/palimpsest/?area=usage" },
     { "door": "palimpsest", "id": "quotas", "title": "Quotas", "href": "/palimpsest/?area=quotas" },
+    { "door": "palimpsest", "id": "forensics", "title": "Forensics", "href": "/palimpsest/?area=forensics" },
     { "door": "palimpsest", "id": "archive", "title": "Archive", "href": "/palimpsest/?area=archive" },
     { "door": "palimpsest", "id": "pipeline", "title": "Pipeline", "href": "/palimpsest/?area=pipeline" },
     { "door": "palimpsest", "id": "system", "title": "System", "href": "/palimpsest/?area=system" },
