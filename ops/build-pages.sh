@@ -4,6 +4,8 @@ set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd -- "$root"
 node ops/check-flow-scenarios.mjs
+# A demo page whose data lost its names never reaches the build.
+python3 ops/check-demo-data.py
 output="$root/.runtime/pages-site"
 mkdir -p "$root/.runtime"
 [[ ! -L "$root/.runtime" && ! -L "$output" ]]

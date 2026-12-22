@@ -1,0 +1,300 @@
+{
+  "about": "What ops/check-demo-data.py checks. Every page's names are checked. Empty columns are checked only in the areas whose data is projected from a capture. 'records' is the exact number of records allowed to have no value.",
+  "areas": [
+    "palimpsest",
+    "synapse",
+    "myelindrite",
+    "axon",
+    "telemetry"
+  ],
+  "empty_columns_in": [
+    "palimpsest"
+  ],
+  "absent_readings": {
+    "history_cpu_idle": "The CPU page draws this only when the machine reports idle states.",
+    "history_gpu_gtt": "Only an AMD GPU has this reading, and the demo machine has an NVIDIA GPU.",
+    "sensor_voltages": "The Thermals page leaves voltages out when there are none."
+  },
+  "name_fields": [
+    "provider",
+    "source",
+    "collector",
+    "component",
+    "kind",
+    "title",
+    "name",
+    "agent_id",
+    "agent_label",
+    "exact_model",
+    "last_model",
+    "last_provider",
+    "bucket_key",
+    "bucket_display_name",
+    "state",
+    "value_state",
+    "project",
+    "project_name",
+    "project_path",
+    "cwd",
+    "alert_kind",
+    "severity",
+    "reason_kind",
+    "reason_pattern",
+    "command",
+    "command_state",
+    "collector_state",
+    "adapter_state",
+    "lifecycle_state",
+    "freshness",
+    "week_state",
+    "window_state",
+    "coverage_state",
+    "comparison_direction",
+    "usage_lane",
+    "block_type",
+    "member",
+    "member_name",
+    "behavior_code",
+    "window_label"
+  ],
+  "known": [
+    {
+      "file": "web/pages/palimpsest/config/provider-usage.json",
+      "view": "latest",
+      "fields": [
+        "cache_read_tokens",
+        "output_tokens",
+        "provider_input_tokens",
+        "reasoning_tokens",
+        "total_tokens"
+      ],
+      "reason": "Quota readings carry no token counts or model."
+    },
+    {
+      "file": "web/pages/palimpsest/config/provider-usage.json",
+      "view": "latest",
+      "fields": [
+        "exact_model"
+      ],
+      "records": 1,
+      "reason": "A quota reading names no model."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "summary",
+      "fields": [
+        "catalog_effective_from_date"
+      ],
+      "reason": "Flat prices have no catalog date."
+    },
+    {
+      "file": "web/pages/palimpsest/config/operations.json",
+      "view": "audit-session-agent-binding",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/operations.json",
+      "view": "audit-title-coverage",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/operations.json",
+      "view": "ingest-failures-summary",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/operations.json",
+      "view": "sweeps-summary",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/operations.json",
+      "view": "collector-status",
+      "fields": [
+        "last_note"
+      ],
+      "reason": "No collector left a note."
+    },
+    {
+      "file": "web/pages/palimpsest/config/operations.json",
+      "view": "engine-commands",
+      "fields": [
+        "requeued_from_command_id"
+      ],
+      "reason": "No command was queued again."
+    },
+    {
+      "file": "web/pages/palimpsest/config/operations.json",
+      "view": "ingest-failures",
+      "fields": [
+        "file_generation_id"
+      ],
+      "reason": "These files were never indexed, so they have no generation."
+    },
+    {
+      "file": "web/pages/palimpsest/config/operations.json",
+      "view": "ingest-file-state",
+      "fields": [
+        "compression"
+      ],
+      "reason": "None of the files kept in the demo is compressed."
+    },
+    {
+      "file": "web/pages/palimpsest/config/operations.json",
+      "view": "sweeps",
+      "fields": [
+        "command_id",
+        "error_message"
+      ],
+      "reason": "These sweeps ran on a schedule and none failed."
+    },
+    {
+      "file": "web/pages/palimpsest/config/agent.json",
+      "view": "sessions",
+      "fields": [
+        "ended_at",
+        "ended_at_local"
+      ],
+      "reason": "The capture has no end time for these sessions."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "calendar",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "daily-by-lane",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "daily-by-lane-series",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "day-models",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "day-models-by-date",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "flow",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "flow-nodes",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "model-prices",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "cost-by-provider",
+      "fields": [
+        "catalog_effective_from_date",
+        "view_version"
+      ],
+      "reason": "The API does not set view_version, and flat prices have no catalog date."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "cost-by-provider-series",
+      "fields": [
+        "catalog_effective_from_date",
+        "view_version"
+      ],
+      "reason": "The API does not set view_version, and flat prices have no catalog date."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "models",
+      "fields": [
+        "catalog_effective_from_date",
+        "view_version"
+      ],
+      "reason": "The API does not set view_version, and flat prices have no catalog date."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "projects",
+      "fields": [
+        "catalog_effective_from_date",
+        "view_version"
+      ],
+      "reason": "The API does not set view_version, and flat prices have no catalog date."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "summary",
+      "fields": [
+        "exact_model"
+      ],
+      "records": 1,
+      "reason": "One usage group has no model name in its transcripts; its price state says so."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "projects",
+      "fields": [
+        "project"
+      ],
+      "records": 1,
+      "reason": "The Unattributed row has no project."
+    },
+    {
+      "file": "web/pages/palimpsest/config/usage.json",
+      "view": "project-daily-by-scope",
+      "fields": [
+        "project"
+      ],
+      "records": 30,
+      "reason": "The 30 days of the Unattributed row have no project."
+    }
+  ]
+}

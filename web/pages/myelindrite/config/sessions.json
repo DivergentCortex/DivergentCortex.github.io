@@ -8,7 +8,7 @@
       "provider": "gemini",
       "project_path": "/srv/fleet/it-ops/threat-analysis",
       "started_at_local": "2026-12-03 04:14:30",
-      "ended_at_local": null,
+      "ended_at_local": "2026-12-03 05:04:20",
       "attribution_state": "demo"
     },
     {
@@ -28,7 +28,7 @@
       "provider": "claude",
       "project_path": "/srv/fleet/cortex-mcp/axon",
       "started_at_local": "2026-12-02 13:41:05",
-      "ended_at_local": null,
+      "ended_at_local": "2026-12-03 06:55:20",
       "attribution_state": "demo"
     },
     {
@@ -58,7 +58,7 @@
       "provider": "gemini",
       "project_path": "/srv/fleet/it-ops/office-2026",
       "started_at_local": "2026-12-01 09:31:55",
-      "ended_at_local": null,
+      "ended_at_local": "2026-12-03 04:08:14",
       "attribution_state": "demo"
     },
     {

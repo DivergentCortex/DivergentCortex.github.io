@@ -135,6 +135,31 @@ async function taskList(params: Record<string, string>) {
   return listPage(source, items, params)
 }
 
+/** Axon's operation ledger as its service answers it: search and filters first, then the requested page. */
+async function axonLedger(params: Record<string, string>) {
+  const source = await primary<Row & { rows: Row[] }>('axon', 'ledger', {})
+  const limit = Number(params.limit ?? 25)
+  const offset = Number(params.offset ?? 0)
+  if (!Number.isSafeInteger(limit) || limit < 1 || !Number.isSafeInteger(offset) || offset < 0) throw new Error('Invalid demo page.')
+  const term = params.search?.trim().toLowerCase()
+  const matching = source.rows.filter(row =>
+    (!params.tool_name || row.tool_name === params.tool_name) &&
+    (!params.provider_family || row.provider_family === params.provider_family) &&
+    (!params.status || row.status === params.status) &&
+    (!term || [row.tool_name, row.status, row.operation_kind, row.provider_family].some(value => String(value ?? '').toLowerCase().includes(term))))
+  const rows = matching.slice(offset, offset + limit)
+  const complete = offset + rows.length >= matching.length
+  return { ...source, rows, returned: rows.length, available: matching.length, complete, next_offset: complete ? null : offset + rows.length }
+}
+
+/** One ledger record, for the drilldown behind Open. */
+async function axonOperation(params: Record<string, string>) {
+  const source = await primary<Row & { rows: Row[] }>('axon', 'ledger', {})
+  const row = source.rows.find(item => String(item.operation_id) === params.operation_id)
+  if (!row) throw new Error('This operation has no demo record.')
+  return { ok: true, view: source.view, row }
+}
+
 async function primary<T>(route: string, view: string, params: Record<string, string>) {
   const file = await captures(route).loadRoute(route)
   const seed = file.views?.[view] as { query?: Record<string, string> } | undefined
@@ -184,6 +209,8 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
   const route = match[1]
   url.searchParams.delete('view')
   const params = Object.fromEntries(url.searchParams)
+  if (route === 'axon' && view === 'ledger') return axonLedger(params)
+  if (route === 'axon' && view === 'operation') return axonOperation(params)
   if (route === 'thread' && view === 'messages') return threadMessages(params)
   if (route === 'tasks' && view === 'list' && params.project_path) return taskList(params)
   if (route === 'tasks' && (view === 'detail' || view === 'ledger' || view === 'status-history' || view === 'accountability' || view === 'reviews')) {

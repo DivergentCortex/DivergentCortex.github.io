@@ -4,6 +4,9 @@
     "run": "synapse-demo",
     "api": "/api/synapse"
   },
+  "illustrative": {
+    "terminal-panes": "Gemini and Grok quota readings are stand-ins; the capture held none for those seats. Grok has no 5-hour limit, so that field stays empty."
+  },
   "views": {
     "services": {
       "query": {
@@ -1859,8 +1862,8 @@
                 "generation_hash": "demo-office-2026-powershell-7-expert-i1-gemini",
                 "context_used_pct": 40,
                 "context_left_pct": null,
-                "weekly_left_pct": null,
-                "usage_5h_pct": null,
+                "weekly_left_pct": 72,
+                "usage_5h_pct": 18,
                 "context_window": "600k",
                 "used": "242k",
                 "last_seen_at": "2026-12-03 04:08:14"
@@ -1895,8 +1898,8 @@
                 "generation_hash": "demo-threat-analysis-security-engineer-i1-gemini",
                 "context_used_pct": 74,
                 "context_left_pct": null,
-                "weekly_left_pct": null,
-                "usage_5h_pct": null,
+                "weekly_left_pct": 66,
+                "usage_5h_pct": 29,
                 "context_window": "600k",
                 "used": "443k",
                 "last_seen_at": "2026-12-03 07:03:19"
@@ -1916,7 +1919,7 @@
                 "generation_hash": "demo-threat-analysis-api-engineer-i1-grok",
                 "context_used_pct": 66,
                 "context_left_pct": null,
-                "weekly_left_pct": null,
+                "weekly_left_pct": 62,
                 "usage_5h_pct": null,
                 "context_window": "600k",
                 "used": "393k",
@@ -2034,8 +2037,8 @@
               "generation_hash": "demo-office-2026-powershell-7-expert-i1-gemini",
               "context_used_pct": 40,
               "context_left_pct": null,
-              "weekly_left_pct": null,
-              "usage_5h_pct": null,
+              "weekly_left_pct": 72,
+              "usage_5h_pct": 18,
               "context_window": "600k",
               "used": "242k",
               "last_seen_at": "2026-12-03 04:08:14"
@@ -2055,8 +2058,8 @@
               "generation_hash": "demo-threat-analysis-security-engineer-i1-gemini",
               "context_used_pct": 74,
               "context_left_pct": null,
-              "weekly_left_pct": null,
-              "usage_5h_pct": null,
+              "weekly_left_pct": 66,
+              "usage_5h_pct": 29,
               "context_window": "600k",
               "used": "443k",
               "last_seen_at": "2026-12-03 07:03:19"
@@ -2076,7 +2079,7 @@
               "generation_hash": "demo-threat-analysis-api-engineer-i1-grok",
               "context_used_pct": 66,
               "context_left_pct": null,
-              "weekly_left_pct": null,
+              "weekly_left_pct": 62,
               "usage_5h_pct": null,
               "context_window": "600k",
               "used": "393k",

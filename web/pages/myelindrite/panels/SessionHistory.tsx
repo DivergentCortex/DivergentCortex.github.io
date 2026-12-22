@@ -30,7 +30,7 @@ export function SessionHistory({ launcherState: l, onHelp }: SessionHistoryProps
                 <td><ProviderName provider={row.provider} /></td>
                 <td>{nameProject(row.project_path) ?? 'not reported'}</td>
                 <td className="cortex-nowrap">{row.started_at_local ?? 'not reported'}</td>
-                <td><RecessedWell>{l.sessions.some(item => item.provider_session_id === row.provider_session_id) ? 'Demo active' : row.ended_at_local ?? 'not reported'}</RecessedWell></td>
+                <td><RecessedWell>{l.sessions.some(item => item.provider_session_id === row.provider_session_id) ? 'Demo active' : row.ended_at_local ?? (l.showcase ? 'still running' : 'not reported')}</RecessedWell></td>
                 <td className="cortex-align-end"><Button variant="secondary" size="small" data-session={row.provider_session_id} disabled={!l.canResume(row)} onClick={() => l.resumeSession(row)}>Resume</Button></td>
               </tr>
             ))}

@@ -24,12 +24,12 @@ function member(value: unknown, key: string | null): unknown {
 const rangeTotals = new Set(['summary', 'projects', 'models', 'flow', 'flow-nodes', 'day-models',
   'daily-by-lane', 'daily-by-lane-series', 'cost-by-provider', 'cost-by-provider-series'])
 
-/** The provider's `limit` on an operations read: that many rows, in an envelope that says more exist.
+/** The rows a request's limit asks for, in the envelope the API sends: how many came back and where the next ones start.
  *  A new object, so the captured response other reads share stays whole. */
-function withProviderLimit(response: unknown, limit: number): unknown {
-  const rows = member(response, 'rows')
-  if (!limit || !Array.isArray(rows) || rows.length <= limit) return response
-  return { ...(response as object), rows: rows.slice(0, limit), returned: limit, complete: false, next_offset: limit }
+function page(response: unknown, limit: number): unknown {
+  if (!response || typeof response !== 'object' || !('rows' in response) || !Array.isArray(response.rows)) return response
+  if (!limit || response.rows.length <= limit) return response
+  return { ...response, rows: response.rows.slice(0, limit), returned: limit, complete: false, next_offset: limit }
 }
 
 export async function readPalimpsestShowcase(url: URL): Promise<unknown> {
@@ -65,5 +65,5 @@ export async function readPalimpsestShowcase(url: URL): Promise<unknown> {
     throw new Error('This demo has fleet-wide agent activity only.')
   }
   if (response === undefined) throw new Error('This Palimpsest request has no demo response.')
-  return family === 'operations' ? withProviderLimit(response, Number(url.searchParams.get('limit'))) : response
+  return page(response, Number(url.searchParams.get('limit')))
 }
