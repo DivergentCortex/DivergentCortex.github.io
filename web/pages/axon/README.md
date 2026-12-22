@@ -48,6 +48,8 @@ The Open button on a row mounts `panels/OperationDetail.tsx`, a Foundation `Dial
 
 `FigureCard` and `FigureCardGrid` are Foundation components (`core/components/FigureCard.tsx`); the design contract is in `docs/DESIGN.md`. Percentages print as `${value}%` from the served `refusal_rate_percent` and `operations_share_percent`; counts print through `Intl.NumberFormat('en-US')` digit grouping. The by-tool and daily refusal series are a table column and a second chart because Foundation's `CartesianChart` takes one series.
 
+On the public site `core/runtime/showcaseTransport.ts` answers both requests from the `ledger` rows in `config/axon.json`, applying the same search, filters and paging as the service. `view_version` on those rows is a stand-in, noted under `illustrative`.
+
 ## Registration
 
 `registration.ts` exports `registerAxon`, which `area_registry.ts` maps to the `axon` area: one immersive, bare page at `/axon` and `AxonSummary` for the Overview card (operations and agents from `headline`, with a loading state and an error state with Retry). `pages.ts` declares the single shell page `operations`.

@@ -4,6 +4,8 @@
 
 Palimpsest Quotas, Archive, Pipeline, System and Usage show their provider, source, collector, adapter, bucket, model and state names again. The script that makes the demo data safe to publish used to blank every name missing from a short list. It now keeps reviewed names, gives private values readable demo names and stops on anything it does not know. Archived sessions have made-up titles, and gaps in the capture have marked stand-in values. The demo reader honors a request's limit, so Pipeline and Quotas cards list four rows and open for the rest. The public build stops when demo data has lost a name.
 
+The Axon operation ledger loads, searches, filters, pages and opens a record; it had failed because the page asked for a page size the capture did not hold. Fleet cards show Gemini and Grok quota, and MyelinDrite session history shows end times for finished sessions and "still running" for the rest.
+
 ### Unversioned product descriptions and artwork
 
 The homepage identifies the supported AI clients, shared project record, direct messaging and on-demand MCP tools. The portal, engineering articles and social previews describe each system’s role in software delivery. Five public PNGs carry descriptive filenames, source URLs and embedded creator credits. The portal includes the doorway preview in its initial HTML and structured data.
