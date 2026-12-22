@@ -1,5 +1,6 @@
 import paths from '../../../../../config/paths.json'
 import demoSkills from '../../../../../web/pages/synapse/config/demo-skills.json'
+import { readEngramShowcase, sendEngramShowcase } from '../../../../../web/pages/engram/data/showcase.ts'
 import { readPalimpsestShowcase } from '../../../../../web/pages/palimpsest/data/showcase.ts'
 import { createCaptureReader, readViewFromFile, viewAnswers, type ViewParams } from '../data/captureSource.ts'
 import { rememberMessageTimes, replayCursor, replayTime, statusAsOf, type StatusChange, type TimedMessage } from './showcaseReplay'
@@ -148,6 +149,7 @@ async function primary<T>(route: string, view: string, params: Record<string, st
 export async function readShowcaseResponse(path: string): Promise<unknown> {
   const url = new URL(path, window.location.origin)
   if (url.pathname.startsWith('/upstream/palimpsest/')) return readPalimpsestShowcase(url)
+  if (url.pathname.startsWith('/api/engram/')) return readEngramShowcase(url)
   if (url.pathname === '/api/synapse/mcp-servers') return { servers: demoMcpServers, complete: true }
   if (url.pathname === '/api/synapse/skills') return { skills: demoSkills, complete: true }
   if (url.pathname === '/api/synapse/skills/recent-usage') return {
@@ -316,7 +318,8 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
   throw new Error('This view has no matching demo response.')
 }
 
-export async function writeShowcaseResponse(path: string, payload: object, method: 'POST' | 'PATCH'): Promise<unknown> {
+export async function writeShowcaseResponse(path: string, payload: object, method: 'POST' | 'PATCH' | 'PUT'): Promise<unknown> {
+  if (path.startsWith('/api/engram/')) return sendEngramShowcase(path, method, payload)
   if (path === operatorSession + '/refresh' && method === 'POST') return { csrf_token: 'local-showcase' }
   const body = payload as Row
   const relief = /^\/api\/synapse\/agents\/([^/]+)\/relieve$/.exec(path)

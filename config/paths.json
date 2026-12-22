@@ -640,6 +640,19 @@
       "data": {
         "axon": "web/pages/axon/config/axon.json"
       }
+    },
+    "engram": {
+      "route": "engram/",
+      "entry": "engram/index.html",
+      "dir": "web/pages/engram/",
+      "post_api": "web/pages/engram/config/",
+      "fixture": "web/pages/engram/config/engram.json",
+      "served": [
+        "engram.json"
+      ],
+      "data": {
+        "engram": "web/pages/engram/config/engram.json"
+      }
     }
   }
 }

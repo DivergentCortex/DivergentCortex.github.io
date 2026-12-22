@@ -4,6 +4,7 @@ import { registerPalimpsest } from './pages/palimpsest/registration'
 import { registerTelemetry } from './pages/telemetry/registration'
 import { registerAxon } from './pages/axon/registration'
 import { registerMyelinDrite } from './pages/myelindrite/registration'
+import { registerEngram } from './pages/engram/registration'
 import { registerLibrary } from './pages/library/registration'
 import type { AreaRegistration } from './features/areas/registration'
 
@@ -16,6 +17,7 @@ export const areas: readonly AreaRegistration[] = (settings.areas ?? []).flatMap
   if (area.id === 'telemetry') return [registerTelemetry(area)]
   if (area.id === 'axon') return [registerAxon(area)]
   if (area.id === 'myelindrite') return [registerMyelinDrite(area)]
+  if (area.id === 'engram') return [registerEngram(area)]
   if (area.id === 'library') return [registerLibrary(area)]
   throw new Error(`No frontend registration for area ${area.id}`)
 })

@@ -21,7 +21,7 @@ restricted = re.compile(r"career[-_ ]vulture|\blivery[-_]|curts[_ -]?resumes|\bb
 errors = []
 if (root / "overview").exists():
     errors.append(("overview/", "retired standalone page in public output"))
-for route in ("index.html", "palimpsest/index.html", "synapse/index.html", "myelindrite/index.html", "axon/index.html", "telemetry/index.html", "library/index.html", "sitemap.xml", "robots.txt", "showcase/version.json"):
+for route in ("index.html", "palimpsest/index.html", "synapse/index.html", "myelindrite/index.html", "axon/index.html", "telemetry/index.html", "engram/index.html", "library/index.html", "sitemap.xml", "robots.txt", "showcase/version.json"):
     if not (root / route).is_file():
         errors.append((route, "missing required public file"))
 # The operator chooses which pages to list. Report coverage without changing that selection.

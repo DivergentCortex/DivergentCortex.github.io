@@ -47,6 +47,19 @@ for (const product of library.products) {
   } }
   pages[route] = { ...pages[route], schema: { type: 'WebPage', name: `${product.name}: ${product.subtitle}`, about: product.intro }, breadcrumbs: [{ name: 'Divergent Cortex', route: '/' }, { name: product.name, route }] }
 }
+const siteConfig = JSON.parse(readFileSync(new URL('web/config/site.json', root), 'utf8'))
+const engramProduct = library.products.find(product => product.id === 'engram')
+if (engramProduct) {
+  for (const sub of siteConfig.pages.filter(item => item.door === 'engram' && item.href !== '/engram/')) {
+    const subRoute = sub.href
+    if (!pages[subRoute]) throw new Error('Missing subpage metadata: ' + subRoute)
+    templates[subRoute] = { file: 'engram/index.html', values: {
+      name: escape(`${engramProduct.name} · ${sub.title}`), subtitle: escape(engramProduct.subtitle), intro: escape(pages[subRoute].description), author,
+      highlights: highlights(engramProduct).map(({ title, html }) => `<section><h3>${escape(title)}</h3>${html}</section>`).join(''),
+    } }
+    pages[subRoute] = { ...pages[subRoute], schema: { type: 'WebPage', name: `${engramProduct.name}: ${sub.title}`, about: pages[subRoute].description }, breadcrumbs: [{ name: 'Divergent Cortex', route: '/' }, { name: engramProduct.name, route: '/engram/' }, { name: sub.title, route: subRoute }] }
+  }
+}
 function structuredData(route, url, { title, description, schema, breadcrumbs }) {
   if (route === '/') return [{ ...website, description, image: { '@type': 'ImageObject', contentUrl: socialImage, width: 1280, height: 640, caption: previewAlt, creditText: 'Divergent Cortex', creator: person }, inLanguage: 'en' }]
   const graph = []

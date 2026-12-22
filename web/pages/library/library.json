@@ -798,6 +798,109 @@
           }
         ]
       }
+    },
+    {
+      "id": "engram",
+      "name": "Engram",
+      "statement": "Turns source passages into entity knowledge.",
+      "subtitle": "Evidence-linked knowledge and memory",
+      "intro": "Engram indexes corpus documents into searchable passages, extracts source assertions with verified quotes, and integrates canonical entities, relationships and epistemic standing.",
+      "sections": [
+        [
+          "Passage and claim separation",
+          "Engram keeps verbatim source passages distinct from extracted model discoveries and integrated knowledge items, so claims can be audited against exact text."
+        ],
+        [
+          "Temporal standing and contestation",
+          "Items record current, superseded, historical and contested standing across effective dates rather than silently overwriting earlier facts."
+        ],
+        [
+          "Processing and quality telemetry",
+          "Dedicated pipeline views expose stage backlogs, provider rate-limit cooldowns, retries, attribution checks and retrieval problem queues."
+        ]
+      ],
+      "status": "The interactive Engram workspace runs against sanitized API-shaped demonstration fixtures covering Overview, Library, Knowledge, Relationships, Processing, Knowledge Audit, Search and Settings.",
+      "detail": {
+        "purpose": "Engram converts indexed source files into structured, provenance-backed knowledge. Agents and operators can explore canonical entities, run temporal Ask queries, inspect observed versus inferred relationships and audit unresolved mentions.",
+        "fits": "Works alongside Palimpsest and Synapse: Palimpsest holds the session transcript archive while Engram turns documents and architectural records into queryable entities, claims and lifecycle history.",
+        "capabilities": [
+          {
+            "title": "Knowledge Overview and Audit",
+            "text": "Monitor extraction coverage, unresolved mentions, uncertain quote attribution, pipeline progress and open retrieval answer problems at a glance."
+          },
+          {
+            "title": "Library and Processing Pipeline",
+            "text": "Browse collections and index runs, open document passages and run diagnostics, and inspect per-stage queues, provider cooldowns and failures."
+          },
+          {
+            "title": "Entities, Temporal Ask and Relationships",
+            "text": "Inspect canonical entity profiles, query what was current or believed on a chosen date, and trace observed and inferred knowledge links."
+          },
+          {
+            "title": "Search and Judge Settings",
+            "text": "Run passage searches with citation popups and configure extraction models, weighted integration judges, weekly quota ceilings and prompts."
+          }
+        ],
+        "scenarios": [
+          {
+            "title": "Investigating contested or unverified claims",
+            "text": "Use Knowledge and Knowledge Audit to locate contested standing, inspect conflicting evidence side by side and trace quotes back to the source passage."
+          },
+          {
+            "title": "Diagnosing stalled extraction work",
+            "text": "Open Processing to spot a provider in cooldown, inspect retry backoff timers and view timeout diagnostics on failed documents."
+          }
+        ],
+        "try": "Start on Overview, check Answer problems to review or Processing for active retries and provider cooldowns, then open Knowledge or Relationships.",
+        "problem": "Raw document corpora and raw transcripts answer keyword lookups well enough, yet degrade quickly when specifications supersede one another, models disagree about component scope, or an assertion loses touch with its source quote.",
+        "architecture": [
+          {
+            "title": "Indexed corpora and reindex runs",
+            "text": "Collections track registered sources, active document versions, chunked passages with heading context and versioned index runs.",
+            "points": [
+              "Failed document imports and embedding token usage remain linked to each index run for inspection.",
+              "Each semantic run saves assertions and preserves rejected passages with exact error codes."
+            ]
+          },
+          {
+            "title": "Knowledge integration and standing",
+            "text": "Judges reconcile new discoveries against existing slot items rather than blindly appending duplicates.",
+            "points": [
+              "Every item records support counts, independent origin counts, integration decision rationale and contested or superseded links.",
+              "Canonical entity profiles consolidate aliases, merged objects, roles, origins and connected items."
+            ]
+          }
+        ],
+        "engineering": [
+          {
+            "title": "Evidence before synthesis",
+            "text": "Verbatim passage provenance stays attached to every item, relationship and source assertion so no model summary outranks the underlying text.",
+            "points": [
+              "Quote-span checks separate exact verified quotations from unverified extractions in Knowledge Audit.",
+              "Open retrieval problems capture agent-reported issues and persist operator approve or dismiss decisions."
+            ]
+          }
+        ],
+        "differs": "Conventional vector RAG systems return flat top-k text chunks without tracking entity identity, supersession, contestation or extraction failures. Engram separates evidence from inference and keeps every claim traceable.",
+        "status": "Demonstrated through Engram's eight React workspace pages over sanitized JSON fixtures matching the HTTP service envelope.",
+        "explore": [
+          {
+            "title": "Knowledge Overview",
+            "href": "/engram/",
+            "text": "See coverage, answer quality, pipeline progress, entity rankings and open retrieval problems."
+          },
+          {
+            "title": "Knowledge Explorer",
+            "href": "/engram/knowledge/",
+            "text": "Browse entities, run temporal Ask queries and filter source assertions."
+          },
+          {
+            "title": "Processing and Audit",
+            "href": "/engram/processing/",
+            "text": "Inspect active stage queues, provider cooldowns, retry timers and attribution integrity."
+          }
+        ]
+      }
     }
   ],
   "articles": [
@@ -849,7 +952,8 @@
       [
         "myelindrite",
         "axon",
-        "palimpsest"
+        "palimpsest",
+        "engram"
       ],
       [
         "telemetry"
@@ -858,7 +962,7 @@
   },
   "overview": {
     "title": "How it fits together",
-    "text": "Divergent Cortex connects five systems solving distinct engineering problems across multi-provider AI teams: MyelinDrite runs orchestration and process-bound identity, Synapse governs workflows and review, Axon enforces execution policy, Palimpsest is the fleet's memory, keeping every provider's transcripts, tool events, token usage, cost and quota readings in one evidence store that agents search for past decisions, reviewers draw on as evidence and Synapse reads for quota and context, and Telemetry observes the host.",
+    "text": "Divergent Cortex connects six systems solving distinct engineering problems across multi-provider AI teams: MyelinDrite runs orchestration and process-bound identity, Synapse governs workflows and review, Axon enforces execution policy, Palimpsest is the fleet's archive, keeping every provider's transcripts, tool events, token usage, cost and quota readings in one evidence store, Engram indexes documents and decisions into provenance-backed entity knowledge, and Telemetry observes the host.",
     "pieces": [
       {
         "title": "MyelinDrite",
@@ -879,6 +983,11 @@
         "title": "Palimpsest",
         "href": "/palimpsest/",
         "text": "Solves fragmented AI working history across providers, ingesting and normalizing full-session transcripts, tool events, token usage, cost, and quota telemetry into one queryable corpus."
+      },
+      {
+        "title": "Engram",
+        "href": "/engram/",
+        "text": "Solves corpus and decision memory, turning indexed documents into canonical entities, epistemic standing, observed or inferred relationships, and verifiable passage evidence."
       },
       {
         "title": "Telemetry",

@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs'
+import { readdirSync, writeFileSync } from 'node:fs'
 import { getRawEnvironment, loadConfig } from '../../_modules/ts/tsconfig/dist/index.js'
 import { ensureDirectory, getScriptRoot, joinPath, resolvePath } from '../../_modules/ts/tspaths/dist/index.js'
 import { execFileWithInput } from '../../_modules/ts/tsprocess/dist/index.js'
@@ -25,10 +25,14 @@ export async function typecheckSite(settings: SiteTypecheckSettings): Promise<st
     ...Object.entries(site.compilerOptions.paths).map(([alias, entries]) =>
       [alias, entries.map((entry) => resolvePath(getScriptRoot(settings.siteTsconfigFile), entry))]),
   ])
+  const declarationEntries = readdirSync(joinPath(settings.frontendDir, 'src'), { recursive: true, encoding: 'utf8' })
+    .filter((entry) => entry.endsWith('.d.ts'))
+    .map((entry) => joinPath(settings.frontendDir, 'src', entry))
   ensureDirectory(settings.runtimeDir)
   writeFileSync(configFile, JSON.stringify({
     extends: [foundationConfig, settings.siteTsconfigFile],
     compilerOptions: { paths },
+    files: declarationEntries,
   }, null, 2) + '\n')
   const result = await execFileWithInput(
     joinPath(settings.frontendDir, 'node_modules', '.bin', 'tsc'),
