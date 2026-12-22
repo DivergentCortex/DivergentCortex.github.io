@@ -1,0 +1,381 @@
+{
+  "about": "Reviewed stand-in values for gaps in the Palimpsest capture. build-showcase-fixtures.py puts them only where the capture has no value, except for the fields an entry lists under replace. 'like' copies missing fields from another row. Each data file carries its note under 'illustrative'.",
+  "notes": {
+    "provider": "Illustrative: Grok's weekly reading and the DeepSeek and Gemini reset times stand in for readings the capture did not hold.",
+    "cli": "Illustrative: the Codex secondary limit stands in for a reading the capture did not hold.",
+    "operations": "Illustrative: Grok updates copies the Grok chat source where the capture had no reading, and file, line and import counts fill the document sources.",
+    "corpus": "Illustrative: conversation titles and folders are made up. The counts, dates, models and providers are captured.",
+    "agent": "Illustrative: seat names use demo projects, and each activity row takes the project in its seat name.",
+    "usage": "Illustrative: usage with no model name reads as unnamed model, and usage with no project reads as Unattributed."
+  },
+  "values": [
+    {
+      "family": "provider",
+      "view": "quota_limits",
+      "match": {
+        "provider": "grok"
+      },
+      "set": {
+        "used_percent": 38,
+        "remaining_fraction": 0.62,
+        "state": "open",
+        "value_state": "good",
+        "is_observation_stale": false,
+        "resets_at_local": "2026-12-04 12:52:54",
+        "resets_at_epoch": 1796417574000,
+        "captured_ts_local": "2026-11-29 12:18:41",
+        "captured_ts_epoch": 1795983521000,
+        "observation_age_minutes": 3
+      },
+      "replace": [
+        "captured_ts_epoch",
+        "captured_ts_local",
+        "is_observation_stale",
+        "observation_age_minutes",
+        "remaining_fraction",
+        "resets_at_epoch",
+        "resets_at_local",
+        "state",
+        "used_percent",
+        "value_state"
+      ]
+    },
+    {
+      "family": "provider",
+      "view": "latest",
+      "match": {
+        "provider": "grok"
+      },
+      "set": {
+        "used_percent": 38,
+        "remaining_fraction": 0.62,
+        "is_capped": false,
+        "usage_known": true,
+        "resets_at_local": "2026-12-04 12:52:54",
+        "resets_at_epoch": 1796417574000,
+        "captured_ts_local": "2026-11-29 12:18:41",
+        "captured_ts_epoch": 1795983521000,
+        "last_observed_at": "2026-11-29T20:18:41.000Z",
+        "captured_local_date": "2026-11-29",
+        "captured_age_seconds": 163,
+        "window_minutes": 10080
+      },
+      "replace": [
+        "resets_at_local",
+        "resets_at_epoch",
+        "captured_ts_local",
+        "captured_ts_epoch",
+        "last_observed_at",
+        "captured_local_date",
+        "captured_age_seconds"
+      ]
+    },
+    {
+      "family": "provider",
+      "view": "quota_limits",
+      "match": {
+        "provider": "deepseek"
+      },
+      "set": {
+        "resets_at_local": "2026-12-01 00:00:00",
+        "resets_at_epoch": 1796112000000
+      }
+    },
+    {
+      "family": "provider",
+      "view": "quota_limits",
+      "match": {
+        "bucket_key": "gemini-5h"
+      },
+      "set": {
+        "resets_at_local": "2026-11-29 16:02:00",
+        "resets_at_epoch": 1795996920000
+      }
+    },
+    {
+      "family": "provider",
+      "view": "quota_limits",
+      "match": {
+        "bucket_key": "gemini-argon-wtu-weekly"
+      },
+      "set": {
+        "resets_at_local": "2026-12-03 12:16:54",
+        "resets_at_epoch": 1796329014000
+      }
+    },
+    {
+      "family": "provider",
+      "view": "latest",
+      "match": {
+        "provider": "deepseek"
+      },
+      "set": {
+        "resets_at_local": "2026-12-01 00:00:00",
+        "resets_at_epoch": 1796112000000
+      }
+    },
+    {
+      "family": "provider",
+      "view": "latest",
+      "match": {
+        "bucket_key": "gemini-5h"
+      },
+      "set": {
+        "resets_at_local": "2026-11-29 16:02:00",
+        "resets_at_epoch": 1795996920000
+      }
+    },
+    {
+      "family": "provider",
+      "view": "latest",
+      "match": {
+        "bucket_key": "gemini-argon-wtu-weekly"
+      },
+      "set": {
+        "resets_at_local": "2026-12-03 12:16:54",
+        "resets_at_epoch": 1796329014000
+      }
+    },
+    {
+      "family": "cli",
+      "view": "rate-limits-live",
+      "match": {
+        "rate_limit_plan_type": "pro"
+      },
+      "set": {
+        "rate_limit_secondary_used_percent": 41,
+        "rate_limit_secondary_window_minutes": 10080,
+        "rate_limit_secondary_resets_at_local": "2026-12-04 15:58:08",
+        "rate_limit_secondary_resets_at": 1796428688,
+        "rate_limit_secondary_value_state": "good"
+      },
+      "replace": [
+        "rate_limit_secondary_value_state"
+      ]
+    },
+    {
+      "family": "operations",
+      "view": "adapter-status",
+      "match": {
+        "source": "grok_updates"
+      },
+      "like": {
+        "source": "grok_chat"
+      }
+    },
+    {
+      "family": "operations",
+      "view": "sweeps-summary",
+      "match": {
+        "source": "grok_updates"
+      },
+      "like": {
+        "source": "grok_chat"
+      }
+    },
+    {
+      "family": "operations",
+      "view": "adapter-status",
+      "match": {
+        "source": "grok_updates"
+      },
+      "set": {
+        "value_state": "good"
+      },
+      "replace": [
+        "value_state"
+      ]
+    },
+    {
+      "family": "operations",
+      "view": "component-health",
+      "match": {
+        "component": "adapter:grok_updates"
+      },
+      "like": {
+        "component": "adapter:grok_chat"
+      }
+    },
+    {
+      "family": "operations",
+      "view": "adapter-status",
+      "match": {
+        "source": "chatgpt_export"
+      },
+      "set": {
+        "files_tracked": 495,
+        "indexed_lines": 14331,
+        "indexed_bytes": 61204480
+      }
+    },
+    {
+      "family": "operations",
+      "view": "adapter-status",
+      "match": {
+        "source": "claude_desktop"
+      },
+      "set": {
+        "files_tracked": 876,
+        "indexed_lines": 26674,
+        "indexed_bytes": 148897792
+      }
+    },
+    {
+      "family": "operations",
+      "view": "adapter-status",
+      "match": {
+        "source": "perplexity_export"
+      },
+      "set": {
+        "files_tracked": 1,
+        "indexed_lines": 1966,
+        "indexed_bytes": 9437184
+      }
+    },
+    {
+      "family": "operations",
+      "view": "adapter-status",
+      "match": {
+        "source": "claude_cowork_manifest"
+      },
+      "set": {
+        "files_tracked": 159,
+        "indexed_lines": 159,
+        "indexed_bytes": 1835008
+      }
+    },
+    {
+      "family": "operations",
+      "view": "adapter-status",
+      "match": {
+        "source": "grok_session_docs"
+      },
+      "set": {
+        "files_tracked": 15,
+        "indexed_lines": 1290,
+        "indexed_bytes": 4718592
+      }
+    },
+    {
+      "family": "operations",
+      "view": "audit-title-coverage",
+      "match": {
+        "source": "claude_code_archive"
+      },
+      "set": {
+        "conversations": 78,
+        "newest_observed_at": "2026-11-05T21:15:03.893Z"
+      }
+    },
+    {
+      "family": "operations",
+      "view": "audit-title-coverage",
+      "match": {
+        "source": "cortex_text"
+      },
+      "set": {
+        "conversations": 3629,
+        "newest_observed_at": "2026-03-09T02:06:28.582Z"
+      }
+    },
+    {
+      "family": "operations",
+      "view": "import-runs",
+      "match": {
+        "source": "cortex_session"
+      },
+      "set": {
+        "last_run_started_at": "2026-03-09T01:58:04.000Z",
+        "records_skipped_duplicate": 0
+      }
+    },
+    {
+      "family": "operations",
+      "view": "import-runs",
+      "match": {
+        "source": "cortex_text"
+      },
+      "set": {
+        "last_run_started_at": "2026-03-09T02:07:11.000Z",
+        "last_run_finished_at": "2026-03-09T02:19:46.118Z",
+        "records_imported": 3629,
+        "records_skipped_duplicate": 0,
+        "errors": 0,
+        "value_state": "info"
+      },
+      "replace": [
+        "value_state"
+      ]
+    },
+    {
+      "family": "usage",
+      "view": "models",
+      "match": {
+        "exact_model": null
+      },
+      "set": {
+        "exact_model": "unnamed model"
+      }
+    },
+    {
+      "family": "usage",
+      "view": "flow",
+      "match": {
+        "exact_model": null
+      },
+      "set": {
+        "exact_model": "unnamed model"
+      }
+    },
+    {
+      "family": "usage",
+      "view": "day-models",
+      "match": {
+        "exact_model": null
+      },
+      "set": {
+        "exact_model": "unnamed model"
+      }
+    },
+    {
+      "family": "usage",
+      "view": "day-models-by-date",
+      "match": {
+        "exact_model": null
+      },
+      "set": {
+        "exact_model": "unnamed model"
+      }
+    },
+    {
+      "family": "usage",
+      "view": "daily",
+      "match": {
+        "exact_model": null
+      },
+      "set": {
+        "exact_model": "unnamed model"
+      }
+    },
+    {
+      "family": "usage",
+      "view": "flow-nodes",
+      "match": {
+        "name": null
+      },
+      "set": {
+        "name": "unnamed model"
+      }
+    },
+    {
+      "family": "usage",
+      "view": "daily",
+      "match": {
+        "project": null
+      },
+      "set": {
+        "project": "Unattributed"
+      }
+    }
+  ]
+}

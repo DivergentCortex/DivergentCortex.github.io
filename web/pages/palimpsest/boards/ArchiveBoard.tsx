@@ -112,7 +112,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
     }
   }
 
-  const blockChips: Array<[string, string, string]> = [
+  const blockCounts: Array<[string, string, string]> = [
     ['default', 'default', selected?.messages != null ? formatCount(selected.messages) : NOT_REPORTED],
     ['all', 'all', selected?.events != null ? formatCount(selected.events) : NOT_REPORTED],
     ['user', 'user', selected?.user_messages != null ? formatCount(selected.user_messages) : NOT_REPORTED],
@@ -124,6 +124,8 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
     ['hook context', 'hook context', NOT_REPORTED],
     ['metadata', 'metadata', NOT_REPORTED],
   ]
+  // A block type gets a chip only when the session's counts include it.
+  const blockChips = blockCounts.filter(([, , count]) => count !== NOT_REPORTED)
 
   const openProvenance = () => {
     if (!selected) return
@@ -249,16 +251,16 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
                 onChange={next => { const picked = next.find(id => id !== chip); if (picked) setChip(picked as typeof chip) }} />
             </>}>
             <RecordBlock label="blocks" body="prose"
-              meta={<RecessedWell tone="quiet"><span>{NOT_REPORTED}</span></RecessedWell>}
+              meta={<RecessedWell tone="quiet"><span>counts only</span></RecessedWell>}
               end={<>
                 <RecessedWell tone="quiet" utilityIcon="session"><span>{selected?.last_ts ?? NOT_REPORTED}</span></RecessedWell>
                 <Button variant="quiet" size="small" aria-disabled="true"
-                  aria-label="Copy unavailable: message block bodies are not reported"
-                  title="Copy unavailable: message block bodies are not reported">
+                  aria-label="Copy unavailable: message text is private"
+                  title="Copy unavailable: message text is private">
                   copy
                 </Button>
               </>}>
-              Message text: {NOT_REPORTED}. This page shows session details and counts.
+              Message text is private, so this page shows session details and counts.
             </RecordBlock>
             {selected && (
               <RecordBlock label="session metadata" tone="frost" body="mono"

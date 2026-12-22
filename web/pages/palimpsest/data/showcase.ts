@@ -24,6 +24,13 @@ function member(value: unknown, key: string | null): unknown {
 const rangeTotals = new Set(['summary', 'projects', 'models', 'flow', 'flow-nodes', 'day-models',
   'daily-by-lane', 'daily-by-lane-series', 'cost-by-provider', 'cost-by-provider-series'])
 
+/** The rows a request's limit asks for, in the envelope the API sends: how many came back and where the next ones start. */
+function page(response: unknown, limit: number): unknown {
+  if (!response || typeof response !== 'object' || !('rows' in response) || !Array.isArray(response.rows)) return response
+  if (!limit || response.rows.length <= limit) return response
+  return { ...response, rows: response.rows.slice(0, limit), returned: limit, complete: false, next_offset: limit }
+}
+
 export async function readPalimpsestShowcase(url: URL): Promise<unknown> {
   const prefix = '/upstream/palimpsest/api/'
   const family = url.pathname.slice(prefix.length)
@@ -57,5 +64,5 @@ export async function readPalimpsestShowcase(url: URL): Promise<unknown> {
     throw new Error('This demo has fleet-wide agent activity only.')
   }
   if (response === undefined) throw new Error('This Palimpsest request has no demo response.')
-  return response
+  return page(response, Number(url.searchParams.get('limit')))
 }

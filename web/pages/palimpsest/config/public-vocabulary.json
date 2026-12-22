@@ -1,0 +1,694 @@
+{
+  "about": "Reviewed public names for the Palimpsest demo data. build-showcase-fixtures.py keeps a captured name only when it is listed here, matches a pattern here, or has a replacement here. Any other name stops the build, which prints the view and field but not the name. Add a name only after checking that it is safe to publish.",
+  "names": {
+    "activity_state": [
+      "active",
+      "idle"
+    ],
+    "adapter_state": [
+      "failing",
+      "idle",
+      "processing"
+    ],
+    "alert_kind": [
+      "burn_excessive",
+      "context_critical",
+      "context_high"
+    ],
+    "attribution_basis": [
+      "synapse_recorded_launch",
+      "transcript_backfill"
+    ],
+    "attribution_confidence": [
+      "high",
+      "medium",
+      "none"
+    ],
+    "attribution_method": [
+      "agent_setting+cwd",
+      "agent_setting+whisper_to",
+      "no_identity_evidence"
+    ],
+    "attribution_source": [
+      "backfill",
+      "synapse"
+    ],
+    "attribution_state": [
+      "bound",
+      "provider_only",
+      "reconstructed"
+    ],
+    "attribution_states": [
+      "bound"
+    ],
+    "behavior_code": [
+      "high_context",
+      "mcp_server_overhead",
+      "parallel_sessions",
+      "review_sessions_active_over_many_hours_whole_sessions_with_requests_in_8_or_more_separate_hours",
+      "review_the_cortex_toolbox_plugin",
+      "save_max_effort_for_hard_tasks"
+    ],
+    "billing_mode": [
+      "subscription"
+    ],
+    "binding_method": [
+      "synapse_recorded_launch",
+      "synapse_transcript_link",
+      "transcript_backfill"
+    ],
+    "binding_source": [
+      "provider-receipt"
+    ],
+    "binding_state": [
+      "bound",
+      "provider_only",
+      "reconstructed"
+    ],
+    "block_type": [
+      "document",
+      "image",
+      "text",
+      "thinking",
+      "tool_result",
+      "tool_use"
+    ],
+    "bucket_display_name": [
+      "5-Hour Session Quota Used",
+      "7-Day Weekly Quota Used",
+      "API quota",
+      "Five Hour Limit Used",
+      "Gemini 4 Argon Weekly Limit",
+      "USAGE_PERIOD_TYPE_WEEKLY",
+      "Weekly Limit Used",
+      "primary"
+    ],
+    "bucket_key": [
+      "balance_usd",
+      "gemini-5h",
+      "gemini-argon-wtu-weekly",
+      "gemini-weekly",
+      "primary",
+      "session",
+      "week_all_models",
+      "week_fable",
+      "weekly"
+    ],
+    "bucket_name": [
+      "5-Hour Session Quota Used",
+      "7-Day Weekly Quota Used",
+      "API quota",
+      "Five Hour Limit Remaining",
+      "Gemini 4 Argon Weekly Limit",
+      "USAGE_PERIOD_TYPE_WEEKLY",
+      "Weekly Limit Remaining"
+    ],
+    "bucket_scope": [
+      "session",
+      "week"
+    ],
+    "capture_health_status": [
+      "clean"
+    ],
+    "capture_timezone": [
+      "America/Los_Angeles"
+    ],
+    "change_kind": [
+      "compressed",
+      "identity_changed",
+      "missing_key",
+      "new_key"
+    ],
+    "collector": [
+      "anthropic_usage_cli",
+      "antigravity_quota",
+      "codex_quota",
+      "deepseek_api_balance",
+      "grok_unified_log",
+      "synapse_agent_sessions"
+    ],
+    "collector_state": [
+      "failing",
+      "ok"
+    ],
+    "command": [
+      "capture"
+    ],
+    "command_state": [
+      "completed",
+      "failed"
+    ],
+    "comparison_direction": [
+      "above_inferred",
+      "below_inferred",
+      "comparison_withheld",
+      "matches_inferred",
+      "reference_building"
+    ],
+    "comparison_state": [
+      "excessive",
+      "insufficient_data",
+      "normal"
+    ],
+    "comparison_status": [
+      "capture_recorded_comparison_unavailable",
+      "comparison_ready"
+    ],
+    "component": [
+      "adapter:anthropic_usage",
+      "adapter:antigravity",
+      "adapter:antigravity_database",
+      "adapter:chatgpt_export",
+      "adapter:claude_code",
+      "adapter:claude_code_archive",
+      "adapter:claude_context",
+      "adapter:claude_cowork",
+      "adapter:claude_cowork_manifest",
+      "adapter:claude_desktop",
+      "adapter:codex",
+      "adapter:cortex_session",
+      "adapter:cortex_text",
+      "adapter:gemini",
+      "adapter:grok_chat",
+      "adapter:grok_session_docs",
+      "adapter:grok_updates",
+      "adapter:perplexity_export",
+      "api",
+      "collector:anthropic_usage_cli",
+      "collector:antigravity_quota",
+      "collector:codex_quota",
+      "collector:deepseek_api_balance",
+      "collector:grok_unified_log",
+      "collector:synapse_agent_sessions",
+      "engine"
+    ],
+    "compression": [
+      "zstd"
+    ],
+    "coverage_state": [
+      "cap_field_unavailable",
+      "comparison_ready",
+      "reference_building",
+      "week_reset_in_day"
+    ],
+    "description": [
+      "Review sessions active over many hours · whole sessions with requests in 8 or more separate hours",
+      "Review the \"cortex-toolbox\" plugin",
+      "Run fewer sessions at once · up to 13 at once",
+      "Run fewer sessions at once · up to 31 at once",
+      "Save max effort for hard tasks",
+      "Start fresh when you switch tasks · run /clear",
+      "Turn off axon-filetools when you don't need it"
+    ],
+    "detail": [
+      "2 conversations had no readable message list and were skipped",
+      "EACCES: permission denied (13 files)",
+      "EACCES: permission denied, open '<path>'",
+      "ENOENT: no such file or directory, stat '<path>'",
+      "HTTP 503 from usage endpoint",
+      "cannot read <path>: this Node (v18.19.1) has no zstd support; Node 22.15 or later is required",
+      "column \"entrypoint\" of relation \"claude_code\" does not exist",
+      "column \"originator\" of relation \"codex\" does not exist",
+      "deadlock detected",
+      "invalid input syntax for type json",
+      "unsupported Unicode escape sequence"
+    ],
+    "dimension": [
+      "mcp_server",
+      "plugin",
+      "skill",
+      "subagent"
+    ],
+    "engine_mode": [
+      "watch"
+    ],
+    "engine_state": [
+      "completed",
+      "running",
+      "stale",
+      "stopped"
+    ],
+    "error_message": [
+      "SIGTERM"
+    ],
+    "freshness": [
+      "current",
+      "delayed"
+    ],
+    "group_description": [
+      "For paid Pro plans, Argon quota is separate. Higher Argon quota (included as part of the larger Gemini quota bucket) is available on Ultra plans.",
+      "Models within this group: Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Hydrogen, Orchestrator (Neon), Orchestrator (Carbon), Orchestrator (Argon), Gemini 3.8 Flash"
+    ],
+    "group_key": [
+      "api",
+      "credits",
+      "default",
+      "gemini",
+      "gemini-argon-wtu",
+      "quota"
+    ],
+    "group_name": [
+      "Claude subscription",
+      "DeepSeek API",
+      "Gemini 4 Argon",
+      "Gemini Models",
+      "Grok Build credits"
+    ],
+    "kind": [
+      "adapter",
+      "anthropic",
+      "api",
+      "collector",
+      "documents",
+      "engine",
+      "journal",
+      "model",
+      "quota",
+      "source",
+      "synapse",
+      "tail"
+    ],
+    "last_change_kind": [
+      "identity_changed",
+      "new_key"
+    ],
+    "last_decision": [
+      "append",
+      "audit_only",
+      "new_generation"
+    ],
+    "last_error": [
+      "2 conversations had no readable message list and were skipped",
+      "EACCES: permission denied (13 files)",
+      "EACCES: permission denied, open '<path>'",
+      "ENOENT: no such file or directory, stat '<path>'",
+      "HTTP 503 from usage endpoint",
+      "cannot read <path>: this Node (v18.19.1) has no zstd support; Node 22.15 or later is required",
+      "column \"entrypoint\" of relation \"claude_code\" does not exist",
+      "column \"originator\" of relation \"codex\" does not exist",
+      "deadlock detected",
+      "invalid input syntax for type json",
+      "unsupported Unicode escape sequence"
+    ],
+    "last_error_state": [
+      "failing_now",
+      "resolved"
+    ],
+    "last_outcome": [
+      "completed",
+      "completed_with_failures"
+    ],
+    "last_provider": [
+      "anthropic",
+      "google-gemini-cli",
+      "openai-codex",
+      "xai"
+    ],
+    "last_run_outcome": [
+      "confirmed",
+      "failed",
+      "journaled",
+      "recorded"
+    ],
+    "last_run_state": [
+      "completed",
+      "completed_with_errors",
+      "confirmed",
+      "failed",
+      "journaled",
+      "recorded",
+      "retired"
+    ],
+    "last_sweep_outcome": [
+      "completed",
+      "completed_with_failures"
+    ],
+    "last_sweep_state": [
+      "active",
+      "completed"
+    ],
+    "last_sweep_trigger": [
+      "command",
+      "periodic",
+      "watch_event"
+    ],
+    "last_trigger": [
+      "command",
+      "periodic",
+      "watch_event"
+    ],
+    "lifecycle_state": [
+      "active",
+      "legacy"
+    ],
+    "member": [
+      "/caledon:commit-record-standards",
+      "/cortex-toolbox:anti-slop-code",
+      "/cortex-toolbox:documentation-standards",
+      "/cortex-toolbox:frontend-standards",
+      "/cortex-toolbox:logging-standards",
+      "/cortex-toolbox:mcp-standards",
+      "/cortex-toolbox:module-standards",
+      "/cortex-toolbox:project-synapse",
+      "/cortex-toolbox:python-standards",
+      "/cortex-toolbox:secrets-standards",
+      "/cortex-toolbox:testing-standards",
+      "/cortex-toolbox:visage-component-extraction",
+      "axon-filetools",
+      "caledon",
+      "chrome-devtools",
+      "conduxon",
+      "connexon",
+      "cortex-postgres",
+      "cortex-toolbox",
+      "cortex-toolbox:heimdall",
+      "memexon",
+      "plugin:caledon:caledon",
+      "superpowers"
+    ],
+    "member_name": [
+      "anti-slop-code",
+      "axon-filetools",
+      "caledon",
+      "chrome-devtools",
+      "commit-record-standards",
+      "conduxon",
+      "connexon",
+      "cortex-postgres",
+      "cortex-toolbox",
+      "documentation-standards",
+      "frontend-standards",
+      "heimdall",
+      "logging-standards",
+      "mcp-standards",
+      "memexon",
+      "module-standards",
+      "project-synapse",
+      "python-standards",
+      "secrets-standards",
+      "superpowers",
+      "testing-standards",
+      "visage-component-extraction"
+    ],
+    "member_namespace": [
+      "caledon",
+      "cortex-toolbox"
+    ],
+    "member_origin": [
+      "direct",
+      "plugin"
+    ],
+    "mode": [
+      "once",
+      "watch"
+    ],
+    "opened_reason": [
+      "first_seen",
+      "identity_changed",
+      "parse_version",
+      "v6_migration"
+    ],
+    "outcome": [
+      "completed",
+      "stopped"
+    ],
+    "parse_status": [
+      "ok",
+      "partial"
+    ],
+    "price_state": [
+      "catalog_tiered",
+      "model_not_named",
+      "no_price_row",
+      "priced"
+    ],
+    "priced_provider": [
+      "anthropic",
+      "google"
+    ],
+    "pricing_kind": [
+      "flat",
+      "tier"
+    ],
+    "provider": [
+      "anthropic",
+      "antigravity",
+      "claude",
+      "codex",
+      "cortex",
+      "deepseek",
+      "gemini",
+      "google",
+      "google-gemini-cli",
+      "grok",
+      "openai",
+      "openai-codex",
+      "openclaw",
+      "qwen3.5",
+      "xai"
+    ],
+    "reason": [
+      "EACCES: permission denied, open '<path>'",
+      "ENOENT: no such file or directory, stat '<path>'",
+      "cannot read <path>: this Node (v18.19.1) has no zstd support; Node 22.15 or later is required",
+      "column \"entrypoint\" of relation \"claude_code\" does not exist",
+      "column \"originator\" of relation \"codex\" does not exist",
+      "deadlock detected",
+      "invalid input syntax for type json",
+      "unsupported Unicode escape sequence"
+    ],
+    "reason_kind": [
+      "EACCES",
+      "ENOENT",
+      "deadlock_detected",
+      "invalid_json",
+      "missing_column",
+      "unsupported_unicode_escape",
+      "zstd_unsupported"
+    ],
+    "reason_pattern": [
+      "EACCES: permission denied, open '<path>'",
+      "ENOENT: no such file or directory, stat '<path>'",
+      "cannot read <path>: this Node (v18.19.1) has no zstd support; Node 22.15 or later is required",
+      "column \"entrypoint\" of relation \"claude_code\" does not exist",
+      "column \"originator\" of relation \"codex\" does not exist",
+      "deadlock detected",
+      "invalid input syntax for type json",
+      "unsupported Unicode escape sequence"
+    ],
+    "requested_by": [
+      "synapse-api:provider-usage-restart"
+    ],
+    "resets_timezone": [
+      "America/Los_Angeles"
+    ],
+    "role": [
+      "builder",
+      "unlaunched"
+    ],
+    "roots": [
+      "~/.claude/projects",
+      "~/.codex/sessions",
+      "~/.config/Claude/local-agent-mode-sessions",
+      "~/.gemini/antigravity-cli/brain",
+      "~/.gemini/antigravity/brain",
+      "~/.gemini/tmp",
+      "~/.grok/sessions",
+      "~/.palimpsest/live"
+    ],
+    "severity": [
+      "critical",
+      "warning"
+    ],
+    "source": [
+      "anthropic_usage",
+      "anthropic_usage_cli",
+      "antigravity",
+      "antigravity_database",
+      "antigravity_headless",
+      "chatgpt_export",
+      "claude_code",
+      "claude_code_archive",
+      "claude_context",
+      "claude_cowork",
+      "claude_cowork_manifest",
+      "claude_desktop",
+      "cli",
+      "codex",
+      "codex_app_server",
+      "codex_sessions_jsonl",
+      "codex_wham_usage",
+      "cortex_session",
+      "cortex_text",
+      "deepseek_balance_api",
+      "desktop",
+      "gemini",
+      "grok",
+      "grok_chat",
+      "grok_session_docs",
+      "grok_unified_log",
+      "grok_updates",
+      "perplexity_export",
+      "unattributed",
+      "unknown"
+    ],
+    "stage": [
+      "finished",
+      "processing"
+    ],
+    "state": [
+      "capped",
+      "failing",
+      "idle",
+      "ok",
+      "open",
+      "processing",
+      "running",
+      "stale",
+      "unknown"
+    ],
+    "status": [
+      "completed",
+      "failed"
+    ],
+    "store_state": [
+      "current"
+    ],
+    "sweep_state": [
+      "active",
+      "completed"
+    ],
+    "tier_key": [
+      "long_context",
+      "off_peak",
+      "peak",
+      "short_context"
+    ],
+    "tier_kind": [
+      "context_length",
+      "time_of_day"
+    ],
+    "trigger": [
+      "periodic",
+      "watch_event"
+    ],
+    "unattributed_note": [
+      "Usage from sources whose transcripts record no project, so it cannot be assigned to one."
+    ],
+    "unattributed_sources": [
+      "gemini"
+    ],
+    "usage_lane": [
+      "anthropic / claude_code",
+      "deepseek / claude_code",
+      "google / gemini",
+      "openai / codex"
+    ],
+    "value_state": [
+      "critical",
+      "good",
+      "info",
+      "missing",
+      "ready",
+      "warning"
+    ],
+    "value_type": [
+      "array",
+      "boolean",
+      "null",
+      "number",
+      "object",
+      "string"
+    ],
+    "week_state": [
+      "current",
+      "finished"
+    ],
+    "window_key": [
+      "last_24h",
+      "last_7d"
+    ],
+    "window_label": [
+      "Last 24h",
+      "Last 7d"
+    ],
+    "window_state": [
+      "active",
+      "capture_gap",
+      "quiet",
+      "week_reset"
+    ]
+  },
+  "models": [
+    "codex-auto-review",
+    "delivery-mirror",
+    "gateway-injected",
+    "qwen3.5-9b-dsv4:flash",
+    "<synthetic>"
+  ],
+  "patterns": {
+    "outcome_message": [
+      "capture anthropic_usage: sweeps \\d+, files \\d+, rows \\d+, failed \\d+",
+      "capture failed: claude usage exited \\d+"
+    ],
+    "latest_migration": [
+      "\\d{4}_[a-z0-9_]+\\.sql"
+    ],
+    "node_version": [
+      "v\\d+\\.\\d+\\.\\d+"
+    ],
+    "engine_version": [
+      "\\d{4}\\.\\d{2}\\.\\d{2}[.-]\\d+"
+    ],
+    "pages": [
+      "/api/[a-z]+\\?[A-Za-z0-9=&_-]+"
+    ],
+    "key_path": [
+      "[A-Za-z][A-Za-z0-9_.{}\\[\\]]*"
+    ],
+    "price_source": [
+      "https://(?:platform\\.claude\\.com|ai\\.google\\.dev)/[^@]*"
+    ],
+    "alert_detail": [
+      "context \\d+% of \\d+ \\([a-z0-9.\\[\\]-]+\\)",
+      "5m: \\d+ tokens, p95 \\d+, ratio \\d+\\.\\d+"
+    ],
+    "change_detail": [
+      "unmapped (?:string|number|array|boolean|object) on \\d+ lines; the adapter does not read it",
+      "mapped (?:string|null) last seen \\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} after \\d+ lines; newer lines carry it no more",
+      "now <path> original indexed \\d+ bytes, \\d+ lines"
+    ],
+    "resets_at_raw": [
+      "[A-Z][a-z]{2} \\d{1,2}, \\d{1,2}(?::\\d{2})?[ap]m"
+    ]
+  },
+  "replacements": {
+    "plan_type": {
+      "prolite": "pro",
+      "api": "api",
+      "Free": "free",
+      "subscription": "subscription"
+    },
+    "rate_limit_plan_type": {
+      "prolite": "pro"
+    },
+    "hostname": {
+      "*": "demo-workstation"
+    },
+    "database": {
+      "*": "palimpsest"
+    },
+    "roots": {
+      "*": "~/transcripts/archive"
+    },
+    "member": {
+      "*": "web-research"
+    },
+    "member_name": {
+      "*": "web-research"
+    },
+    "member_namespace": {
+      "*": "web-research"
+    }
+  }
+}
