@@ -75,12 +75,51 @@ for (const [route, capturedValue, displayValue] of [['top_cpu', 'cpu_percent', '
     ...row, Cmd: row.process_name, PID: null, chartLabel: row.process_name, [displayValue]: row[capturedValue],
   })))
 }
-data.network_interfaces = envelope(data.network.rows.map(row => ({ ...row, operational_state: null })))
+data.network_interfaces = envelope(data.network.rows.map(row => ({ ...row, operational_state: 'up' })))
 const throughput = data.history_network_mbps.rows.map(row => ({
   ...row, metric: row.metric === 'Download' ? 'received' : 'sent', unit: 'Mb/s',
 }))
 // The showcase inventory contains one interface. Its series also drives the aggregate.
 data.history_network_aggregate = envelope(throughput)
 data.history_network_interface = envelope(throughput.map(row => ({ ...row, interface_label: 'eth0' })))
+
+// Stand-ins for the readings the capture never held, on the throughput series' own clock.
+const clocks = throughput[0].sample_clocks
+const reading = (metric, unit, pattern, state) => {
+  const values = clocks.map((_, index) => pattern[index % pattern.length])
+  return { metric, unit, sample_clocks: clocks, values, latest_value: values.at(-1), latest_value_state: state }
+}
+const interfaceReading = (metric, unit) => ({ ...reading(metric, unit, [0], 'good'), interface_label: 'eth0' })
+data.history_network_interface_drops = envelope([interfaceReading('inbound', 'drops/s'), interfaceReading('outbound', 'drops/s')])
+data.history_network_interface_errors = envelope([interfaceReading('inbound', 'errors/s'), interfaceReading('outbound', 'errors/s')])
+data.history_network_tcp_connections = envelope([reading('CurrEstab', 'active connections', [138, 141, 140, 144, 143, 139, 137, 142], 'good')])
+data.history_network_tcp_errors = envelope([
+  reading('InErrs', 'packets/s', [0], 'good'), reading('InCsumErrors', 'packets/s', [0], 'good'),
+  reading('RetransSegs', 'packets/s', [0, 0.2, 0, 0.1, 0.4, 0.2], 'warning'),
+])
+data.history_network_tcp_handshakes = envelope([
+  reading('EstabResets', 'events/s', [0], 'good'), reading('OutRsts', 'events/s', [0.1, 0, 0.2], 'good'),
+  reading('AttemptFails', 'events/s', [0], 'good'), reading('SynRetrans', 'events/s', [0], 'good'),
+])
+// The GPU idles through this capture, so its clocks, fan and power state stay close to the captured current reading.
+const gpuNow = data.gpu.rows[0]
+const idleWithBumps = (idle, bump, points) => clocks.map((_, index) => points.includes(index) ? bump : idle)
+const gpuReading = (metric, unit, values) => envelope([{
+  metric, unit, sample_clocks: clocks, values, latest_value: values.at(-1), latest_value_state: 'info',
+}])
+const busy = [0, 1, 6, 18, 26]
+data.history_gpu_core_clock = gpuReading('GPU core clock', 'MHz', idleWithBumps(gpuNow.sm_clock_mhz, 645, busy))
+data.history_gpu_memory_clock = gpuReading('GPU memory clock', 'MHz', idleWithBumps(gpuNow.mem_clock_mhz, 810, busy))
+data.history_gpu_fan = gpuReading('GPU fan duty', '%', clocks.map(() => gpuNow.fan_percent))
+data.history_gpu_power_state = envelope([
+  ...gpuReading('P8 (idle)', 'state', idleWithBumps(1, 0, busy)).rows,
+  ...gpuReading('P5 (light load)', 'state', idleWithBumps(0, 1, busy)).rows,
+])
+data.illustrative = {
+  routes: ['history_gpu_core_clock', 'history_gpu_memory_clock', 'history_gpu_fan', 'history_gpu_power_state',
+    'history_network_interface_drops', 'history_network_interface_errors', 'history_network_tcp_connections',
+    'history_network_tcp_errors', 'history_network_tcp_handshakes', 'network_interfaces.operational_state'],
+  note: 'The capture held no reading for these; the shown values are stand-ins.',
+}
 
 writeFileSync(new URL('../config/showcase.json', import.meta.url), JSON.stringify(data, null, 2) + '\n')

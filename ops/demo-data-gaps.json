@@ -10,6 +10,11 @@
   "empty_columns_in": [
     "palimpsest"
   ],
+  "absent_readings": {
+    "history_cpu_idle": "The CPU page draws this only when the machine reports idle states.",
+    "history_gpu_gtt": "Only an AMD GPU has this reading, and the demo machine has an NVIDIA GPU.",
+    "sensor_voltages": "The Thermals page leaves voltages out when there are none."
+  },
   "name_fields": [
     "provider",
     "source",

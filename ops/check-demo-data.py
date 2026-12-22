@@ -1,10 +1,12 @@
 """Stop the build when a demo page's data has lost a name or a whole column.
 
 Reads the JSON files the public build serves. A name field with no value, or a field with no value in any row
-of a view, fails unless ops/demo-data-gaps.json lists it with the reason. The output is public, so it names the
-file, view and field and never prints a value.
+of a view, fails unless ops/demo-data-gaps.json lists it with the reason. So does a reading a Telemetry page asks
+for that the demo data does not hold. The output is public, so it names the file, view and field and never prints
+a value.
 """
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -41,6 +43,14 @@ def gaps(document, columns):
             yield view, field, count, totals[view, field]
 
 
+def unanswered_readings():
+    """Readings the Telemetry pages ask for that the demo data does not hold."""
+    page = ROOT / PAGES["telemetry"]["post_api"]
+    routes = (ROOT / "web/pages/telemetry/data/routes.ts").read_text().split("export const ROUTES = [")[1].split("]")[0]
+    held = json.loads((page / "showcase.json").read_text())
+    return {route for route in re.findall(r"'(\w+)'", routes) if route not in held}
+
+
 def main():
     known = {(entry["file"], entry["view"], field): entry.get("records") for entry in GAPS["known"] for field in entry["fields"]}
     seen, problems = set(), []
@@ -53,6 +63,9 @@ def main():
                 seen.add((name, view, field))
                 if (name, view, field) not in known or known[name, view, field] not in (None, count):
                     problems.append(f"{name}: {view}.{field} has no value in {count} of {total} records")
+    unanswered = unanswered_readings()
+    problems += [f"Telemetry asks for {route}, which its demo data does not hold" for route in sorted(unanswered - GAPS["absent_readings"].keys())]
+    problems += [f"{route} is listed in ops/demo-data-gaps.json but the demo data holds it" for route in sorted(GAPS["absent_readings"].keys() - unanswered)]
     problems += [f"{name}: {view}.{field} is listed in ops/demo-data-gaps.json but has no gap" for name, view, field in sorted(known.keys() - seen)]
     for problem in problems:
         print(f"::error::{problem}")
