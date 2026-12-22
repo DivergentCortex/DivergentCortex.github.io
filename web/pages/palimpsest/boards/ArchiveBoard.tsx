@@ -112,7 +112,7 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
     }
   }
 
-  const blockCounts: Array<[string, string, string]> = [
+  const blockChips: Array<[string, string, string]> = [
     ['default', 'default', selected?.messages != null ? formatCount(selected.messages) : NOT_REPORTED],
     ['all', 'all', selected?.events != null ? formatCount(selected.events) : NOT_REPORTED],
     ['user', 'user', selected?.user_messages != null ? formatCount(selected.user_messages) : NOT_REPORTED],
@@ -124,8 +124,6 @@ export function ArchiveArea({ apiData, onOpenSource, onOpenModal }: ArchiveAreaP
     ['hook context', 'hook context', NOT_REPORTED],
     ['metadata', 'metadata', NOT_REPORTED],
   ]
-  // A block type gets a chip only when the session's counts include it.
-  const blockChips = blockCounts.filter(([, , count]) => count !== NOT_REPORTED)
 
   const openProvenance = () => {
     if (!selected) return
