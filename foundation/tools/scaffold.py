@@ -20,7 +20,7 @@ MODULES_LINK = "_modules"
 GENERATED = (
     ".runtime", "__pycache__", ".ruff_cache", ".pytest_cache", ".mypy_cache",
     ".cache", ".vite", "node_modules", "dist", "build", "*.pyc", "*.pyo",
-    "*.tsbuildinfo",
+    "*.tsbuildinfo", "site.local.json",
 )
 
 

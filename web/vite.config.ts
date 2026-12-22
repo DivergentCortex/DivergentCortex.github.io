@@ -1,7 +1,7 @@
 import siteConfig from './config/site.json'
 
 const { createRequire } = require('node:module') as typeof import('node:module')
-const { existsSync, readFileSync } = require('node:fs') as typeof import('node:fs')
+const { loadConfig, mergeConfig } = require('../_modules/ts/tsconfig/dist/index.js') as typeof import('../_modules/ts/tsconfig/dist/index.js')
 const { getScriptRoot, joinPath, resolvePath } = require('../_modules/ts/tspaths/dist/index.js') as typeof import('../_modules/ts/tspaths/dist/index.js')
 const { init_log, log } = require('../_modules/ts/tslogger/dist/index.js') as typeof import('../_modules/ts/tslogger/dist/index.js')
 
@@ -13,50 +13,32 @@ interface SiteSettings {
   areas: Array<{ id: string; backend_url?: string; netdata_url?: string; grouped_backend_url?: string }>
 }
 
-type Settings = Record<string, unknown>
-
+const SITE_SETTINGS_FILE = 'config/site.json'
 const LOCAL_SETTINGS_FILE = 'config/site.local.json'
 
-function isSettings(value: unknown): value is Settings {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-/** Lays the local settings over the published ones: objects merge by key, `areas` entries merge by `id`, any other value is replaced. */
-function mergeSettings(base: Settings, local: Settings): Settings {
-  const merged: Settings = { ...base }
-  for (const [key, value] of Object.entries(local)) {
-    const current = merged[key]
-    if (key === 'areas' && Array.isArray(current) && Array.isArray(value)) {
-      merged[key] = current.map((area: Settings) => mergeSettings(area, value.find((entry: Settings) => entry.id === area.id) ?? {}))
-    } else if (isSettings(current) && isSettings(value)) {
-      merged[key] = mergeSettings(current, value)
-    } else {
-      merged[key] = value
-    }
-  }
-  return merged
-}
-
-/** The published site.json plus the machine's own addresses from site.local.json, which holds every listener and provider address. */
+/** The published site.json with site.local.json laid over it; the local file holds every listener and provider address. An absent local file reads as empty. */
 function readSiteSettings(webDir: string): SiteSettings {
-  const localFile = joinPath(webDir, LOCAL_SETTINGS_FILE)
-  const local: Settings = existsSync(localFile) ? JSON.parse(readFileSync(localFile, 'utf8')) : {}
-  const site = mergeSettings(siteConfig, local) as unknown as Partial<SiteSettings>
-  if (!site.api?.url || !site.frontend) throw new Error(`Missing api.url and frontend settings: define them in ${localFile}`)
+  const published = loadConfig(joinPath(webDir, SITE_SETTINGS_FILE))
+  const { areas: localAreas, ...local } = loadConfig(joinPath(webDir, LOCAL_SETTINGS_FILE))
+  const site = mergeConfig(published, local) as Partial<SiteSettings>
+  // mergeConfig replaces lists, so the areas merge entry by entry on their id.
+  const localEntries = (Array.isArray(localAreas) ? localAreas : []) as Array<{ id: string }>
+  site.areas = (published.areas as Array<{ id: string }>).map((area) => mergeConfig(area, localEntries.find((entry) => entry.id === area.id))) as SiteSettings['areas']
+  if (!site.api?.url || !site.frontend) throw new Error(`Missing api.url and frontend settings: define them in ${joinPath(webDir, LOCAL_SETTINGS_FILE)}`)
   return site as SiteSettings
 }
 
 module.exports = async function siteViteConfig(environment: { command: 'build' | 'serve'; mode: string }) {
   const webDir = getScriptRoot(__filename)
-  const site = readSiteSettings(webDir)
-  const runtimeDir = resolvePath(webDir, site.paths.runtime)
-  const logFile = joinPath(resolvePath(webDir, site.paths.site_root), 'logs', 'cfg.frontend.log')
+  const logFile = joinPath(resolvePath(webDir, siteConfig.paths.site_root), 'logs', 'cfg.frontend.log')
   init_log(logFile)
   // Vite bundles Foundation's configuration into its own tslogger instance, which opens no target of its own.
   // CMLOG_PATH is the logger's documented default-target override, so that instance writes to this same file.
   process.env.CMLOG_PATH = logFile
   log(`Site frontend configuration requested: directory=${webDir}`, 'info')
   try {
+    const site = readSiteSettings(webDir)
+    const runtimeDir = resolvePath(webDir, site.paths.runtime)
     const frontendDir = joinPath(resolvePath(webDir, site.foundation.dir), 'frontend')
     const requireFoundation = createRequire(joinPath(frontendDir, 'package.json'))
     const { loadConfigFromFile } = requireFoundation('vite') as typeof import('vite')

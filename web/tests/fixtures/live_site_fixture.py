@@ -17,6 +17,8 @@ from site_settings import CONFIG_FILE, WebSettings, load_settings
 
 HOST = "127.0.0.1"
 SERVICE_SECONDS = 12
+UNREACHABLE_BACKEND_URL = f"http://{HOST}:1"
+UNREACHABLE_BACKEND_AREAS = ("palimpsest", "synapse")
 FIXTURE_VERSION = "2026.10.27.386"
 SHADOW_MODULE = 'raise RuntimeError("a site module named service must never be imported by Foundation")\n'
 
@@ -59,6 +61,22 @@ def find_process(title: str) -> tuple[int, str, str] | None:
     return None
 
 
+def assign_local_addresses(config: dict, *, api_port: int, frontend_port: int) -> None:
+    """Give a generated site the listener and provider addresses the published site.json leaves out.
+
+    The generated site has no site.local.json, so its api, frontend and area providers are
+    defined here: its own free ports, and a refused local port for each area backend.
+    """
+    config["api"].update(host=HOST, port=api_port, url=f"http://{HOST}:{api_port}",
+                         cors_origins=[f"http://{HOST}:{frontend_port}"])
+    config["frontend"] = {"host": HOST, "port": frontend_port}
+    for area in config["areas"]:
+        if area["id"] in UNREACHABLE_BACKEND_AREAS:
+            area["backend_url"] = UNREACHABLE_BACKEND_URL
+        if area["id"] == "synapse":
+            area["grouped_backend_url"] = UNREACHABLE_BACKEND_URL
+
+
 def make_site(real: WebSettings, root: Path, *, relocate_foundation: bool) -> Path:
     """Use create-site, then assign free ports and one of the Foundation locations."""
     root.mkdir(parents=True)
@@ -74,11 +92,8 @@ def make_site(real: WebSettings, root: Path, *, relocate_foundation: bool) -> Pa
     assert generated.returncode == 0, generated.stderr
     config_path = web / CONFIG_FILE
     config = json.loads(config_path.read_text(encoding="utf-8"))
-    port = free_port()
     config["api"]["service_name"] = f"visage-{root.name.replace('_', '-')}"
-    config["api"]["port"] = port
-    config["api"]["url"] = f"http://{HOST}:{port}"
-    config["api"]["cors_origins"] = [f"http://{HOST}:{free_port()}"]
+    assign_local_addresses(config, api_port=free_port(), frontend_port=free_port())
     if relocate_foundation:
         elsewhere = f"{root.name}_elsewhere"
         moved = root.parent / elsewhere / "shared_foundation"

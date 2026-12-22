@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from pyconfig import load_config
+from pyconfig import load_config, merge_config
 from pypaths import file_exists, get_script_root, join_path, resolve_path
 from pyvalidate import http_url, required
 
@@ -86,10 +86,7 @@ def load_settings(web_dir: str | None = None) -> WebSettings:
     config_path = join_path(root, CONFIG_FILE)
     if not file_exists(config_path):
         raise FileNotFoundError(f"Website configuration not found: {config_path}")
-    config = load_config(config_path)
-    local_path = join_path(root, LOCAL_CONFIG_FILE)
-    if file_exists(local_path):
-        config = _merge(config, load_config(local_path))
+    config = _overlay_local(load_config(config_path), load_config(join_path(root, LOCAL_CONFIG_FILE)))
 
     site_root = resolve_path(root, _value(config, config_path, "paths", "site_root"))
     foundation_dir = resolve_path(root, _value(config, config_path, "foundation", "dir"))
@@ -134,20 +131,18 @@ def load_settings(web_dir: str | None = None) -> WebSettings:
     )
 
 
-def _merge(base: dict, local: dict) -> dict:
-    """Return base with local laid over it: objects merge by key, `areas` entries merge by `id`, any other value is replaced."""
-    merged = dict(base)
-    for key, value in local.items():
-        current = merged.get(key)
-        if key == "areas" and isinstance(current, list) and isinstance(value, list):
-            merged[key] = [
-                _merge(area, next((entry for entry in value if entry.get("id") == area.get("id")), {}))
-                for area in current
-            ]
-        elif isinstance(current, dict) and isinstance(value, dict):
-            merged[key] = _merge(current, value)
-        else:
-            merged[key] = value
+def _overlay_local(config: dict, local: dict) -> dict:
+    """Lay the local settings over the published ones; an absent local file is an empty object.
+
+    pyconfig merges objects key by key and replaces lists, so the `areas` list is merged here entry by entry on its `id`.
+    """
+    merged = merge_config(config, {key: value for key, value in local.items() if key != "areas"})
+    if "areas" in config:
+        local_areas = local.get("areas", [])
+        merged["areas"] = [
+            merge_config(area, next((entry for entry in local_areas if entry.get("id") == area.get("id")), {}))
+            for area in config["areas"]
+        ]
     return merged
 
 

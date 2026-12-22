@@ -2,12 +2,13 @@ import { createContext, useContext, useEffect, useRef, useState, type MouseEvent
 import { createPortal } from 'react-dom'
 import { BrandMark } from '@/core/components/BrandMark'
 import { directoryHref } from '@/core/runtime/navigation'
+import type { SitePage } from '@/core/runtime/siteConfig'
 import { ArrivalVeil } from './ArrivalVeil'
 import { Backdrop } from './Backdrop'
 import './AppShell.css'
 
 /** A page with a `redirect` is an alias: its sidebar link goes straight to the redirect target, so no link names an address that only forwards. */
-export interface AppShellPage { path: string; title: string; bare?: boolean; group?: string; immersive?: boolean; redirect?: string }
+export type AppShellPage = Omit<SitePage, 'component'>
 
 const StripContext = createContext<HTMLElement | null>(null)
 

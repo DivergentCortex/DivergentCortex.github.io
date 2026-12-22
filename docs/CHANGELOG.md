@@ -199,6 +199,15 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.21.1549] - The site.local.json overlay reads through the canonical configuration modules
+The site.local.json overlay reads through the canonical configuration modules
+
+- web/site_settings.py merges site.local.json over site.json with pyconfig merge_config; only the merge of `areas` entries by `id` is local, since pyconfig replaces lists. A missing local file reads as an empty object. web/tests/unit/test_site_settings_overlay.py pins the merge.
+- web/vite.config.ts reads both files with tsconfig loadConfig and mergeConfig, keeps the by-id merge of `areas`, and starts its log target before it reads the overlay.
+- foundation/tools/scaffold.py: create-site leaves site.local.json out of a generated site, so a generated test site never inherits this machine's addresses. web/tests/fixtures/live_site_fixture.py and web/tests/e2e/test_frontend_e2e.py give a generated site its own api, frontend and area provider addresses.
+- foundation/frontend/src/core/layout/AppShell.tsx: AppShellPage derives from SitePage, so the redirect field cannot drift. SiteShell.tsx and navigation.ts were reverted for a baseline build and restored byte for byte.
+- docs/CONFIGURATION.md: the Telemetry live source row sits inside the table. web/index.md names the canonical merge functions.
+
 ## [2026.12.21.1548] - In-app links use the directory form, and the published site configuration holds no local address
 ### In-app links use the directory form, and the published site configuration holds no local address
 

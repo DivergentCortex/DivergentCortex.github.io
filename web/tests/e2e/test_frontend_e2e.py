@@ -10,6 +10,7 @@ import shutil
 from pathlib import Path
 
 from fixtures.frontend_fixture import HOST, checked, free_port, response, verify_standalone
+from fixtures.live_site_fixture import assign_local_addresses
 from pyconfig import get_raw_environment, load_config, require_env
 from pylogger import init_log, log
 from pypaths import join_path, resolve_path
@@ -37,9 +38,8 @@ def verify_site(template: str, foundation: str, modules: str, evidence: str, rel
     config_path = join_path(web, "config", "site.json")
     config = load_config(config_path)
     api_port, frontend_port, chrome_port = free_port(), free_port(), free_port()
-    config["api"].update(port=api_port, url=f"http://{HOST}:{api_port}", service_name=f"visage-e2e-{label}")
-    config["frontend"].update(host=HOST, port=frontend_port)
-    config["api"]["cors_origins"] = [f"http://{HOST}:{frontend_port}"]
+    config["api"]["service_name"] = f"visage-e2e-{label}"
+    assign_local_addresses(config, api_port=api_port, frontend_port=frontend_port)
     Path(config_path).write_text(json.dumps(config, indent=2), encoding="utf-8")
     shutil.copyfile(join_path(web, "site.config.ts"), join_path(web, "site.baseline.config.ts"))
     Path(join_path(web, "site.config.ts")).write_text(

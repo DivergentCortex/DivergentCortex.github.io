@@ -13,9 +13,9 @@ The checkout contains local JSON, demonstration data and projected captures. Non
 | Palimpsest fixtures | `web/pages/palimpsest/config/` | Projected response bodies (`agent`, `cli`, `corpus`, `forensics`, `health`, `operations`, `provider-usage`, `usage`) read by `web/pages/palimpsest/data/showcase.ts`. |
 | Axon | `web/pages/axon/config/axon.json` | Demo responses for the Axon views, read through `showcaseTransport.ts`. |
 | Telemetry | `web/pages/telemetry/config/` | Panel help, page text and the showcase capture `showcase.json`. |
+| Telemetry live source | `web/config/site.local.json` | `netdata_url` on the `telemetry` area, proxied by `web/vite.config.ts` outside the showcase build; see [Telemetry](ARCHITECTURE.md#telemetry). |
 
 Every page reads only its own `config/` folder. The one registry of those paths is [`config/paths.json`](../config/paths.json): each page lists its config files under `pages.<page>`, and the loaders and build scripts read the paths from it, so a path changes in one place.
-| Telemetry live source | `web/config/site.local.json` | `netdata_url` on the `telemetry` area, proxied by `web/vite.config.ts` outside the showcase build; see [Telemetry](ARCHITECTURE.md#telemetry). |
 
 ## Synapse response files
 

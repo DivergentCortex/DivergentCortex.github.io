@@ -24,7 +24,7 @@ The frontend below describes the website-owned Vite entry and shared TypeScript 
 | api.service_name | visage-foundation-backend | API identity and process title; launcher adds -launcher |
 | portal.doors[].href, pages[].href | `/synapse/`, `/synapse/?open=fleet` | In-app links, always the directory form with the trailing slash. A static host answers the form without it with a 301, so a crawler indexes a redirect; `ops/audit-pages.py` fails the build on one. `areas[].route_namespace` stays without the slash: the router compares it with the current path, which never carries one |
 
-`site.json` is published with the repository and holds no local address. The addresses of the machine's own services live in `config/site.local.json`, which git ignores. `site_settings.py` and `vite.config.ts` lay it over `site.json` when it exists: objects merge key by key and an `areas` entry merges into the entry with the same `id`. It carries the keys below; a checkout without it can build and serve the showcase, but not run the live API or dev server, which then name the missing setting.
+`site.json` is published with the repository and holds no local address. The addresses of the machine's own services live in `config/site.local.json`, which git ignores. `site_settings.py` (through `pyconfig.merge_config`) and `vite.config.ts` (through `tsconfig` `loadConfig` and `mergeConfig`) lay it over `site.json` when it exists: objects merge key by key and an `areas` entry merges into the entry with the same `id`. `create-site` does not copy it into a generated site. It carries the keys below; a checkout without it can build and serve the showcase, but not run the live API or dev server, which then name the missing setting.
 
 | Key | Example | Purpose |
 |---|---|---|
