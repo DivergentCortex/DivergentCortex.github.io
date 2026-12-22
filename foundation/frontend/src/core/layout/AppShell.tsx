@@ -1,11 +1,13 @@
 import { createContext, useContext, useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { BrandMark } from '@/core/components/BrandMark'
+import { directoryHref } from '@/core/runtime/navigation'
 import { ArrivalVeil } from './ArrivalVeil'
 import { Backdrop } from './Backdrop'
 import './AppShell.css'
 
-export interface AppShellPage { path: string; title: string; bare?: boolean; group?: string; immersive?: boolean }
+/** A page with a `redirect` is an alias: its sidebar link goes straight to the redirect target, so no link names an address that only forwards. */
+export interface AppShellPage { path: string; title: string; bare?: boolean; group?: string; immersive?: boolean; redirect?: string }
 
 const StripContext = createContext<HTMLElement | null>(null)
 
@@ -40,8 +42,10 @@ const NO_DOORS: readonly AppShellDoor[] = []
 
 interface SidebarSection { key: string; heading?: string; pages: AppShellPage[] }
 
+/** A door address may carry the trailing slash a static host serves; the current path never does, so the comparison drops it. */
 function isWithin(path: string, door: AppShellDoor): boolean {
-  return path === door.href || path.startsWith(`${door.href}/`)
+  const base = door.href.replace(/\/+$/, '')
+  return path === base || path.startsWith(`${base}/`)
 }
 
 /** Gathers pages under their group heading, keeping first-seen order. Ungrouped pages take the fallback heading. */
@@ -97,13 +101,13 @@ export function AppShell({ siteName, pages, doors = NO_DOORS, activePath, onNavi
       <header className="app-shell__header">
         {homePath === undefined
           ? <span className="app-shell__brand"><span className="app-shell__mark"><BrandMark /></span>{siteName}</span>
-          : <a className="app-shell__brand" href={homePath} onClick={follow(homePath)}><span className="app-shell__mark"><BrandMark /></span>{siteName}</a>}
+          : <a className="app-shell__brand" href={directoryHref(homePath)} onClick={follow(homePath)}><span className="app-shell__mark"><BrandMark /></span>{siteName}</a>}
         {context && <div className="app-shell__context">{context}</div>}
         {doors.length > 0 && (
           <nav className="app-shell__doors" aria-label="Projects">
             {doors.map((door) => (
               <a key={door.id} className="app-shell__door" data-light={door.light}
-                href={door === currentDoor ? door.href : `${door.href}?portal=${door.light}`}
+                href={door === currentDoor ? directoryHref(door.href) : `${directoryHref(door.href)}?portal=${door.light}`}
                 aria-current={door === currentDoor ? 'location' : undefined}>
                 <span className="app-shell__door-name">{door.name}</span>
               </a>
@@ -121,8 +125,8 @@ export function AppShell({ siteName, pages, doors = NO_DOORS, activePath, onNavi
               <div key={section.key} className="app-shell__group">
                 {section.heading && <span className="app-shell__group-heading">{section.heading}</span>}
                 {section.pages.map((page) => (
-                  <a key={page.path} className="app-shell__link" href={page.path}
-                    aria-current={page.path === activePath ? 'page' : undefined} onClick={follow(page.path)}>
+                  <a key={page.path} className="app-shell__link" href={directoryHref(page.redirect ?? page.path)}
+                    aria-current={page.path === activePath ? 'page' : undefined} onClick={follow(page.redirect ?? page.path)}>
                     {page.title}
                   </a>
                 ))}

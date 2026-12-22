@@ -36,6 +36,14 @@ if (root / "robots.txt").is_file() and (root / "sitemap.xml").is_file():
         route = f"{origin}/{page.parent.relative_to(root).as_posix()}/".replace("/./", "/")
         if page.parent != root / "showcase" and route not in listed:
             print(f"::notice::Page omitted from the maintained sitemap: {route}")
+# The published site configuration carries no local address, and every in-app link in it is the directory form a static host serves without a redirect.
+site_text = (Path(__file__).resolve().parent.parent / "web/config/site.json").read_text()
+if re.search(r"127\.0\.0\.1|localhost|~/|/home/|\.divergentcortex\b", site_text):
+    errors.append(("web/config/site.json", "local or private address in the published configuration"))
+site_config = json.loads(site_text)
+for entry in (*site_config["portal"]["doors"], *site_config["pages"]):
+    if not urlsplit(entry["href"]).path.endswith("/"):
+        errors.append(("web/config/site.json", f"in-app link without trailing slash: {entry['href']}"))
 # Every Library publication has its crawlable page.
 library = json.loads((Path(__file__).resolve().parent.parent / "web/pages/library/library.json").read_text())
 for item in library.get("publications", []):
@@ -140,6 +148,8 @@ for path in files:
             checked += 1
             target = root / url.path.lstrip("/") if url.path.startswith("/") else path.parent / url.path
             if target.is_dir():
+                if not url.path.endswith("/"):
+                    errors.append((path.relative_to(root), f"directory link without trailing slash: {ref}"))
                 target /= "index.html"
             if not target.is_file():
                 errors.append((path.relative_to(root), ref))

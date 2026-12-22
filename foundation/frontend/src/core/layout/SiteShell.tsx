@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { BrandMark } from '@/core/components/BrandMark'
+import { directoryHref } from '@/core/runtime/navigation'
 import { Backdrop } from './Backdrop'
 import './AppShell.css'
 
@@ -60,7 +61,7 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
   })
   const current = doors.find(door => door.id === currentDoor)
   const homeGroup = homeDoor !== undefined && doors.some(door => door.id === homeDoor) ? homeDoor : null
-  const portalLink = <a className="app-shell__link" href={homeHref}>Portal</a>
+  const portalLink = <a className="app-shell__link" href={directoryHref(homeHref)}>Portal</a>
   const toggle = () => {
     setOpen(value => {
       const next = !value
@@ -84,7 +85,7 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
         </button>
         <nav className="app-shell__doors" aria-label="Projects">
           {doors.map(door => (
-            <a className="app-shell__door" data-light={door.light} href={door.href}
+            <a className="app-shell__door" data-light={door.light} href={directoryHref(door.href)}
               aria-current={door.id === currentDoor ? 'location' : undefined} key={door.id}>
               <span className="app-shell__door-name">{door.display_name}</span>
             </a>
@@ -99,7 +100,7 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
             {!collapsed.has(currentDoor) && pages.map(page => {
               const destination = sitePages?.find(item => item.door === currentDoor && item.id === page.id)
               return destination ? (
-                <a className="app-shell__link" data-current-area="" data-page-id={page.id} href={destination.href} key={page.id}
+                <a className="app-shell__link" data-current-area="" data-page-id={page.id} href={directoryHref(destination.href)} key={page.id}
                   aria-current={page.id === currentPage ? 'page' : undefined} onClick={event => {
                     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
                     event.preventDefault()
@@ -122,7 +123,7 @@ export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, curr
               <div className="app-shell__group" data-light={door.light} key={door.id}>
                 <button type="button" className="app-shell__group-heading app-shell__group-toggle" aria-expanded={!collapsed.has(door.id)} onClick={() => toggleGroup(door.id)}>{door.display_name}<span aria-hidden="true">{collapsed.has(door.id) ? '▸' : '▾'}</span></button>
                 {!collapsed.has(door.id) && sitePages.filter(page => page.door === door.id).map(page => (
-                  <a className="app-shell__link" href={page.href} key={page.id}>{page.title}</a>
+                  <a className="app-shell__link" href={directoryHref(page.href)} key={page.id}>{page.title}</a>
                 ))}
                 {!collapsed.has(door.id) && homeGroup === door.id && portalLink}
               </div>

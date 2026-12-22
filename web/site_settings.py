@@ -4,6 +4,12 @@ Every relative value in the file resolves against the website's own directory,
 which is this file's location, never the working directory. The website's entry
 point, launcher and tests all read their settings here, so no other file
 calculates a path or reads the configuration.
+
+web/config/site.json is published with the repository, so it holds no local
+address. The machine's own listener addresses, provider backend URLs and
+plugin locations live in web/config/site.local.json, which is not tracked and
+is merged over site.json when it exists: objects merge key by key, and an
+entry of `areas` merges into the site.json entry with the same `id`.
 """
 
 from __future__ import annotations
@@ -15,6 +21,7 @@ from pypaths import file_exists, get_script_root, join_path, resolve_path
 from pyvalidate import http_url, required
 
 CONFIG_FILE = join_path("config", "site.json")
+LOCAL_CONFIG_FILE = join_path("config", "site.local.json")
 FOUNDATION_BACKEND = "backend"
 FOUNDATION_UVICORN = join_path(".venv", "bin", "uvicorn")
 MODULES_PYTHON = join_path("_modules", "py")
@@ -80,6 +87,9 @@ def load_settings(web_dir: str | None = None) -> WebSettings:
     if not file_exists(config_path):
         raise FileNotFoundError(f"Website configuration not found: {config_path}")
     config = load_config(config_path)
+    local_path = join_path(root, LOCAL_CONFIG_FILE)
+    if file_exists(local_path):
+        config = _merge(config, load_config(local_path))
 
     site_root = resolve_path(root, _value(config, config_path, "paths", "site_root"))
     foundation_dir = resolve_path(root, _value(config, config_path, "foundation", "dir"))
@@ -124,9 +134,26 @@ def load_settings(web_dir: str | None = None) -> WebSettings:
     )
 
 
+def _merge(base: dict, local: dict) -> dict:
+    """Return base with local laid over it: objects merge by key, `areas` entries merge by `id`, any other value is replaced."""
+    merged = dict(base)
+    for key, value in local.items():
+        current = merged.get(key)
+        if key == "areas" and isinstance(current, list) and isinstance(value, list):
+            merged[key] = [
+                _merge(area, next((entry for entry in value if entry.get("id") == area.get("id")), {}))
+                for area in current
+            ]
+        elif isinstance(current, dict) and isinstance(value, dict):
+            merged[key] = _merge(current, value)
+        else:
+            merged[key] = value
+    return merged
+
+
 def _value(config: dict, config_path: str, section: str, key: str):
-    """Return config[section][key] or fail naming the file and the missing setting."""
+    """Return config[section][key] or fail naming the files that can hold the missing setting."""
     try:
         return config[section][key]
     except (KeyError, TypeError) as error:
-        raise KeyError(f"Missing setting {section}.{key} in {config_path}") from error
+        raise KeyError(f"Missing setting {section}.{key} in {config_path} or in the site.local.json beside it") from error

@@ -199,6 +199,16 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.21.1548] - In-app links use the directory form, and the published site configuration holds no local address
+### In-app links use the directory form, and the published site configuration holds no local address
+
+- foundation/frontend/src/core/runtime/navigation.ts: new `directoryHref` gives a site path without a file extension its trailing slash and keeps its query and fragment; `navigate` and `replace` push that form.
+- foundation/frontend/src/core/layout/AppShell.tsx, SiteShell.tsx: every door, sidebar, brand and Portal link renders through `directoryHref`. `AppShell` compares a door's `href` with its trailing slash removed, so door and sidebar-group matching on the slashless current path is unchanged. An `AppShellPage` with a `redirect` links straight to its target, so the Library sidebar Portal link is `/` instead of the `/portal` alias that answered 404.
+- web/config/site.json: every `portal.doors[].href` and `pages[].href` is the slash form (`/synapse/`, `/synapse/?open=fleet`), so GitHub Pages serves them without a 301; `route_namespace` values stay without a slash. The listener addresses, provider backend URLs, Netdata URL and MCP paths moved out of the published file into the untracked `web/config/site.local.json`.
+- web/site_settings.py, web/vite.config.ts: read `site.local.json` over `site.json` when it exists (objects merge by key, `areas` entries by `id`); a missing required setting names the local file. .gitignore lists it.
+- ops/audit-pages.py: the build fails on a site.json door or page `href` without the trailing slash, on a local or private address in site.json, and on a prerendered directory link without the trailing slash.
+- docs/ARCHITECTURE.md, docs/CONFIGURATION.md, web/index.md, foundation/frontend/index.md describe the slash form, the overlay file and the new audit checks.
+
 ## [2026.12.17.1547] - Remove the final retired ledger link from the showcase index
 Remove the final retired ledger link from the showcase index
 

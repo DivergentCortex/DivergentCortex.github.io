@@ -4,7 +4,7 @@ The checkout contains local JSON, demonstration data and projected captures. Non
 
 | Area | Files | Purpose |
 | --- | --- | --- |
-| Portal | [`web/config/site.json`](../web/config/site.json) | Area, door and page definitions. The portal reads door names, actions, lights, and destinations from this file. |
+| Portal | [`web/config/site.json`](../web/config/site.json) | Area, door and page definitions. The portal reads door names, actions, lights, and destinations from this file. Every in-app `href` ends in the trailing slash a static host serves without a redirect. The file is published, so it carries no local address; those live in the untracked `web/config/site.local.json` ([Web index](../web/index.md#site-configuration-and-backend-startup)). |
 | Search metadata | [`web/config/showcase-metadata.json`](../web/config/showcase-metadata.json) | Public origin, and title and description per installed route outside the Library. |
 | Library | [`web/pages/library/library.json`](../web/pages/library/library.json) | Article content, introduction and author attribution. Published text: no private captures or internal documents. |
 | Synapse | [Route files and page settings](../web/pages/synapse/config/README.md) | Demo response files plus help, walkthrough, replay and client logging settings. |
@@ -15,7 +15,7 @@ The checkout contains local JSON, demonstration data and projected captures. Non
 | Telemetry | `web/pages/telemetry/config/` | Panel help, page text and the showcase capture `showcase.json`. |
 
 Every page reads only its own `config/` folder. The one registry of those paths is [`config/paths.json`](../config/paths.json): each page lists its config files under `pages.<page>`, and the loaders and build scripts read the paths from it, so a path changes in one place.
-| Telemetry live source | [`web/config/site.json`](../web/config/site.json) | `netdata_url` on the `telemetry` area, proxied by `web/vite.config.ts` outside the showcase build; see [Telemetry](ARCHITECTURE.md#telemetry). |
+| Telemetry live source | `web/config/site.local.json` | `netdata_url` on the `telemetry` area, proxied by `web/vite.config.ts` outside the showcase build; see [Telemetry](ARCHITECTURE.md#telemetry). |
 
 ## Synapse response files
 

@@ -5,6 +5,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
+# Local addresses and private provider settings, merged over web/config/site.json at read time
+web/config/site.local.json
+
 # Editor and local workspace files
 .vscode/settings.json
 *.code-workspace

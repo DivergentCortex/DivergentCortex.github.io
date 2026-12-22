@@ -1,6 +1,7 @@
 import siteConfig from './config/site.json'
 
 const { createRequire } = require('node:module') as typeof import('node:module')
+const { existsSync, readFileSync } = require('node:fs') as typeof import('node:fs')
 const { getScriptRoot, joinPath, resolvePath } = require('../_modules/ts/tspaths/dist/index.js') as typeof import('../_modules/ts/tspaths/dist/index.js')
 const { init_log, log } = require('../_modules/ts/tslogger/dist/index.js') as typeof import('../_modules/ts/tslogger/dist/index.js')
 
@@ -12,10 +13,42 @@ interface SiteSettings {
   areas: Array<{ id: string; backend_url?: string; netdata_url?: string; grouped_backend_url?: string }>
 }
 
+type Settings = Record<string, unknown>
+
+const LOCAL_SETTINGS_FILE = 'config/site.local.json'
+
+function isSettings(value: unknown): value is Settings {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+/** Lays the local settings over the published ones: objects merge by key, `areas` entries merge by `id`, any other value is replaced. */
+function mergeSettings(base: Settings, local: Settings): Settings {
+  const merged: Settings = { ...base }
+  for (const [key, value] of Object.entries(local)) {
+    const current = merged[key]
+    if (key === 'areas' && Array.isArray(current) && Array.isArray(value)) {
+      merged[key] = current.map((area: Settings) => mergeSettings(area, value.find((entry: Settings) => entry.id === area.id) ?? {}))
+    } else if (isSettings(current) && isSettings(value)) {
+      merged[key] = mergeSettings(current, value)
+    } else {
+      merged[key] = value
+    }
+  }
+  return merged
+}
+
+/** The published site.json plus the machine's own addresses from site.local.json, which holds every listener and provider address. */
+function readSiteSettings(webDir: string): SiteSettings {
+  const localFile = joinPath(webDir, LOCAL_SETTINGS_FILE)
+  const local: Settings = existsSync(localFile) ? JSON.parse(readFileSync(localFile, 'utf8')) : {}
+  const site = mergeSettings(siteConfig, local) as unknown as Partial<SiteSettings>
+  if (!site.api?.url || !site.frontend) throw new Error(`Missing api.url and frontend settings: define them in ${localFile}`)
+  return site as SiteSettings
+}
+
 module.exports = async function siteViteConfig(environment: { command: 'build' | 'serve'; mode: string }) {
   const webDir = getScriptRoot(__filename)
-  // Vite tracks imported configuration files and reloads the proxy when a provider changes.
-  const site: SiteSettings = siteConfig
+  const site = readSiteSettings(webDir)
   const runtimeDir = resolvePath(webDir, site.paths.runtime)
   const logFile = joinPath(resolvePath(webDir, site.paths.site_root), 'logs', 'cfg.frontend.log')
   init_log(logFile)

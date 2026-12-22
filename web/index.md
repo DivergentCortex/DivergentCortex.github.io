@@ -22,12 +22,21 @@ The frontend below describes the website-owned Vite entry and shared TypeScript 
 | paths.runtime | .runtime | Site-owned runtime/cache anchor |
 | paths.endpoints | api/endpoints | Website-selected endpoint directory |
 | api.service_name | visage-foundation-backend | API identity and process title; launcher adds -launcher |
+| portal.doors[].href, pages[].href | `/synapse/`, `/synapse/?open=fleet` | In-app links, always the directory form with the trailing slash. A static host answers the form without it with a 301, so a crawler indexes a redirect; `ops/audit-pages.py` fails the build on one. `areas[].route_namespace` stays without the slash: the router compares it with the current path, which never carries one |
+
+`site.json` is published with the repository and holds no local address. The addresses of the machine's own services live in `config/site.local.json`, which git ignores. `site_settings.py` and `vite.config.ts` lay it over `site.json` when it exists: objects merge key by key and an `areas` entry merges into the entry with the same `id`. It carries the keys below; a checkout without it can build and serve the showcase, but not run the live API or dev server, which then name the missing setting.
+
+| Key | Example | Purpose |
+|---|---|---|
 | api.host / api.port | 127.0.0.1 / 8710 | API listener |
 | api.url | http://127.0.0.1:8710 | Configured API endpoint |
 | api.cors_origins | http://127.0.0.1 and http://localhost | Allowed browser origins |
 | frontend.host / frontend.port | 127.0.0.1 / 80 | Frontend listener settings |
+| areas[].backend_url, grouped_backend_url | provider base URLs | Upstream provider routes for `palimpsest` and `synapse` |
+| areas[].netdata_url | Netdata base URL | Telemetry live source on the `telemetry` area |
+| areas[].mcp | claude_config, plugin_root | Where the `synapse` area finds MCP servers and plugin projects |
 
-Read current keys from site.json before editing. Credentials stay in pysecrets. Changing foundation.dir alone relocates the shared Foundation; a sibling foundation link is optional.
+Read current keys from site.json and site.local.json before editing. Credentials stay in pysecrets. Changing foundation.dir alone relocates the shared Foundation; a sibling foundation link is optional.
 
 `run.py` bootstraps canonical modules, consumes resolved settings and runs the selected Foundation venv's uvicorn against `main:build_app` in factory mode. `main.py` owns the factory: logging and canonical process naming run inside it, followed by `create_app(AppSettings, discover_routers)`. Foundation receives settings and a callable; it never chooses the website or its endpoint location.
 
