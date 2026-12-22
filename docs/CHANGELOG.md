@@ -199,6 +199,72 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1573] - Demo Pipeline state colors and timestamps follow Visage
+Demo Pipeline state colors and timestamps follow Visage
+
+Routine collector, sweep and command states read quiet, failed states red and other states amber, and the Pipeline cards, tables and tooltips show served timestamps in the page's local format.
+
+## [2026.12.22.1572] - Fix Engram showcase typing and siteTypecheck declaration inclusion
+Fix Engram showcase typing and siteTypecheck declaration inclusion
+
+- Typed the passage mapping helper in `web/pages/engram/data/showcase.ts` with `Row` parameter and return types for strict TypeScript checking.
+- Included `.d.ts` declaration files from `src/` via `declarationEntries` in `foundation/frontend/siteTypecheck.ts` so site builds extending Foundation resolve ambient virtual module declarations.
+
+## [2026.12.22.1571] - Include Engram in Library ecosystem diagram and system overview
+Include Engram in Library ecosystem diagram and system overview
+
+Added engram to library.json diagram tiers and system overview pieces.
+
+## [2026.12.22.1570] - Wire Engram into Showcase metadata, portal, Library, build, and audit scripts
+Wire Engram into Showcase metadata, portal, Library, build, and audit scripts
+
+Added Engram knowledge_audit telemetry fields, Portal copy and piece link, Library product metadata, SEO metadata for all eight Engram routes, static subroute entrypoint generation, fixture staging in ops/build-pages.sh, and required-route validation in ops/audit-pages.py.
+
+## [2026.12.22.1569] - Register Engram area, routes, HTML template, and fixture paths
+Register Engram area, routes, HTML template, and fixture paths
+
+Added web/pages/engram/index.html, registered engram in web/area_registry.ts, added Engram doorway, area, and subpage routes in web/config/site.json, and declared config/paths.json pages.engram.
+
+## [2026.12.22.1568] - Add Engram page views across all 8 routes
+Add Engram page views across all 8 routes
+
+Copied OverviewPage, LibraryPage, KnowledgePage, RelationshipsPage, ProcessingPage, AuditPage, SearchPage, and SettingsPage into web/pages/engram/pages.
+
+## [2026.12.22.1567] - Add Engram prompt/runtime settings sections, workspace shell, and route registration
+Add Engram prompt/runtime settings sections, workspace shell, and route registration
+
+Added PromptSection, RuntimeSection, routes.ts, registration.ts, EngramSummary, and EngramWorkspace for DivergentCortex.github.io.
+
+## [2026.12.22.1566] - Add Engram settings API contracts and model/judge controls
+Add Engram settings API contracts and model/judge controls
+
+Copied api, parts, useSettingsSave, ProviderAvailability, LocalModelFields, ModelFields, ExtractionModelSection, and JudgesSection into web/pages/engram/features/settings with public-safe endpoint placeholders.
+
+## [2026.12.22.1565] - Add remaining Engram processing failure, retry, provider, and work item panels
+Add remaining Engram processing failure, retry, provider, and work item panels
+
+Copied FailureLog, ModelUsagePanel, ProcessingDiagnostics, ProviderPanel, RetryQueue, and WorkItemTable components into web/pages/engram/features/processing.
+
+## [2026.12.22.1564] - Add Engram entity explorer, relationship browser, and core processing displays
+Add Engram entity explorer, relationship browser, and core processing displays
+
+Copied EntityExplorer, RelationshipBrowser, processing API contracts, display cells, PipelineState, PipelineSummary, StageAttention, and ActiveWork components from Visage.
+
+## [2026.12.22.1563] - Wire Engram write showcase transport and knowledge feature modules
+Wire Engram write showcase transport and knowledge feature modules
+
+Added PUT/POST Engram dispatch to writeShowcaseResponse in showcaseTransport.ts and added knowledge feature panels (parts, entityKind, EvidenceFigures, KnowledgeQuality, RetrievalFeedback, AskPanel, ItemDetail).
+
+## [2026.12.22.1562] - Add Engram showcase fixture, transport router, and library feature modules
+Add Engram showcase fixture, transport router, and library feature modules
+
+Completed web/pages/engram/config/engram.json and web/pages/engram/data/showcase.ts to serve Engram health, collections, documents, passages, index runs, entities, relationships, knowledge audit, processing, retrieval quality/problems, and settings in showcase mode; wired readShowcaseResponse in showcaseTransport.ts and added features/library components.
+
+## [2026.12.22.1561] - Scaffold Engram showcase directory tree and initial sanitized API fixture
+Scaffold Engram showcase directory tree and initial sanitized API fixture
+
+Created web/pages/engram directory structure (config, data, pages, and feature folders) and began writing the sanitized engram.json fixture covering health checks, collections, indexed documents, passages, index runs, and embedding requests.
+
 ## [2026.12.22.1560] - Demo Palimpsest operations reads honor the provider limit
 Demo Palimpsest operations reads honor the provider limit
 

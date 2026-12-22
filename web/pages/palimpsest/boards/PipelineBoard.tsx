@@ -74,6 +74,15 @@ function envelopeRange<R>(envelope: CaptureEnvelope<R> | undefined, fallback: st
 
 const servedFlag = (v: boolean | null | undefined, yes: string, no: string) => (v == null ? NOT_REPORTED : v ? yes : no)
 
+const FAILED_STATES: readonly string[] = ['failed', 'failing', 'orphaned']
+
+/** A routine served state reads quiet; only a state that needs a person's eye takes amber or red. */
+function stateInk(state: string | null | undefined, routine: string): string {
+  if (state == null) return T.steel
+  if (state === routine) return T.steelBright
+  return FAILED_STATES.includes(state) ? T.crit : T.warn
+}
+
 export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAreaProps) {
   const [rebuildArmed, setRebuildArmed] = useState(false)
   const [pipeNote, setPipeNote] = useState('')
@@ -141,7 +150,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         cells: [
           { t: formatLabel(r.collector), provider: r.collector, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
           { t: formatLabel(r.kind), color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
-          { t: formatLabel(r.collector_state), color: r.collector_state === 'ok' ? T.ok : T.warn, align: 'left', bg: 'transparent', pad: '0' },
+          { t: formatLabel(r.collector_state), color: stateInk(r.collector_state, 'ok'), align: 'left', bg: 'transparent', pad: '0' },
           { t: formatLabel(r.freshness), color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.since_capture_seconds != null ? formatAge(r.since_capture_seconds) : NOT_REPORTED, color: T.text, align: 'right', bg: 'transparent', pad: '0' },
           { t: formatCount(r.consecutive_failures), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
@@ -175,7 +184,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         cells: [
           { t: formatLabel(r.source), provider: r.source, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
           { t: formatLabel(r.kind), color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.last_sweep_state ?? NOT_REPORTED, color: r.last_sweep_state === 'completed' ? T.ok : T.warn, align: 'left', bg: 'transparent', pad: '0' },
+          { t: r.last_sweep_state ?? NOT_REPORTED, color: stateInk(r.last_sweep_state, 'completed'), align: 'left', bg: 'transparent', pad: '0' },
           { t: formatCount(r.sweeps_24h), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
           { t: formatCount(r.failed_24h), color: T.steelBright, align: 'right', bg: 'transparent', pad: '0' },
           { t: formatCount(r.stalled_now), color: T.steelBright, align: 'right', bg: 'transparent', pad: '0' },
@@ -213,9 +222,9 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
           { t: r.command_id != null ? String(r.command_id) : NOT_REPORTED, color: T.steelBright, align: 'right', bg: 'transparent', pad: '0' },
           { t: r.command ?? NOT_REPORTED, color: T.text, align: 'left', bg: 'transparent', pad: '0' },
           { t: formatLabel(r.source), provider: r.source, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.command_state ?? NOT_REPORTED, color: r.command_state === 'completed' ? T.ok : T.warn, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.requested_at ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
-          { t: r.finished_at ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
+          { t: r.command_state ?? NOT_REPORTED, color: stateInk(r.command_state, 'completed'), align: 'left', bg: 'transparent', pad: '0' },
+          { t: formatLocalTimestamp(r.requested_at), color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
+          { t: formatLocalTimestamp(r.finished_at), color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
           { t: formatCount(r.rows_inserted), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
         ],
       })),
@@ -250,7 +259,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
           { t: formatCount(r.failures_total), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
           { t: formatCount(r.failures_24h), color: T.text, align: 'right', bg: 'transparent', pad: '0' },
           { t: formatCount(r.files_affected), color: T.steelBright, align: 'right', bg: 'transparent', pad: '0' },
-          { t: r.last_failed_at ?? NOT_REPORTED, color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
+          { t: formatLocalTimestamp(r.last_failed_at), color: T.steelBright, align: 'left', bg: 'transparent', pad: '0' },
           { t: r.reason_pattern ?? NOT_REPORTED, color: valueStateInk[servedValueState(r.failures_24h_value_state) ?? 'missing'], align: 'left', bg: 'transparent', pad: '0' },
         ],
       })),
@@ -271,7 +280,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
           label: `${formatLabel(r.collector)} (${formatLabel(r.kind)})`,
           provider: r.collector,
           value: `${formatLabel(r.collector_state)} · ${formatLabel(r.freshness)}`,
-          color: r.collector_state === 'ok' ? T.ok : T.warn,
+          color: stateInk(r.collector_state, 'ok'),
           stripe: PAL[idx % PAL.length],
         })),
         spec: collectorSpec,
@@ -292,7 +301,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
           label: `${formatLabel(r.source)} · ${formatLabel(r.kind)}`,
           provider: r.source,
           value: `${formatLabel(r.last_sweep_state)} · ${formatCount(r.sweeps_24h)} sweeps 24h`,
-          color: r.last_sweep_state === 'completed' ? T.ok : T.warn,
+          color: stateInk(r.last_sweep_state, 'completed'),
           stripe: PAL[idx % PAL.length],
         })),
         spec: sweepsSpec,
@@ -312,8 +321,8 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         nums: envelopeRows(commandPreviewEnvelope).map((r, idx) => ({
           label: `#${r.command_id ?? NOT_REPORTED} ${formatLabel(r.command)} · ${formatLabel(r.source)}`,
           provider: r.source,
-          value: `${r.command_state ?? NOT_REPORTED} · finished ${r.finished_at ?? NOT_REPORTED}`,
-          color: r.command_state === 'completed' ? T.ok : T.warn,
+          value: `${r.command_state ?? NOT_REPORTED} · finished ${formatLocalTimestamp(r.finished_at)}`,
+          color: stateInk(r.command_state, 'completed'),
           stripe: PAL[idx % PAL.length],
         })),
         spec: commandsSpec,
@@ -421,7 +430,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
       sig: 'audit-subagent',
       title: 'Subagent metadata',
       units: 'sessions',
-      range: subagent?.newest_sampled_at ? `sampled ${subagent.newest_sampled_at}` : NOT_REPORTED,
+      range: subagent?.newest_sampled_at ? `sampled ${formatLocalTimestamp(subagent.newest_sampled_at)}` : NOT_REPORTED,
       help: 'Subagent sessions and how many of them have a name.',
       fields: [
         { label: 'Sessions checked', value: formatCount(subagent?.cohort_sessions), color: 'var(--cortex-text-primary)' },
@@ -575,7 +584,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         { label: 'failures since success', value: r.failures_since_success != null ? String(r.failures_since_success) : NOT_REPORTED, color: 'var(--cortex-text-primary)' },
         { label: 'last error state', value: r.last_error_state ? formatLabel(r.last_error_state) : 'none', color: valueStateInk[servedValueState(r.last_error_value_state) ?? (r.last_error_state ? 'missing' : 'info')] },
         { label: 'last error', value: r.last_error || 'none', color: 'var(--cortex-text-primary)' },
-        { label: 'last failure', value: r.last_failure_at || 'none', color: 'var(--cortex-text-primary)' },
+        { label: 'last failure', value: r.last_failure_at ? formatLocalTimestamp(r.last_failure_at) : 'none', color: 'var(--cortex-text-primary)' },
         { label: 'reading now', value: r.current_file_path || 'nothing', color: 'var(--cortex-text-primary)' },
       ],
     })
@@ -674,7 +683,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                     </RecessedWell>
                     {r.last_error_state && (
                       <RecessedWell valueState={servedValueState(r.last_error_value_state)}
-                        tooltip={`${formatLabel(r.last_error_state)} · last error at ${r.last_failure_at ?? NOT_REPORTED}${r.last_error ? `: ${r.last_error}` : ''}`}>
+                        tooltip={`${formatLabel(r.last_error_state)} · last error at ${formatLocalTimestamp(r.last_failure_at)}${r.last_error ? `: ${r.last_error}` : ''}`}>
                         {`${formatLabel(r.last_error_state)} · last error ${formatAge(r.last_failure_age_seconds)}`}
                       </RecessedWell>
                     )}
@@ -715,7 +724,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                   <DataCardEvidenceRow>
                     <RecessedWell tone="quiet" statusIcon="idle"><span>{displayLabel(LABELS, r.lifecycle_state ?? NOT_REPORTED)}</span></RecessedWell>
                     <RecessedWell tone="quiet"><span>{formatLabel(r.kind)}</span></RecessedWell>
-                    <RecessedWell tone="quiet" utilityIcon="dateRange"><span>last ingest {r.last_ingest_at ?? NOT_REPORTED}</span></RecessedWell>
+                    <RecessedWell tone="quiet" utilityIcon="dateRange"><span>last ingest {formatLocalTimestamp(r.last_ingest_at)}</span></RecessedWell>
                   </DataCardEvidenceRow>
                   <DataCardReadingRow>
                     <DataCardReading valueState={servedValueState(titles?.titled_share_value_state)}>
