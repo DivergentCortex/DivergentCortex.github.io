@@ -199,6 +199,18 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1550] - Reconcile site configuration and directory-link documentation with the published site
+Reconcile site configuration and directory-link documentation with the published site
+
+Documentation-stage audit for the trailing-slash link and local-address removal change.
+
+- docs/INDEX.md adds the Site configuration and build files table (web/config/site.json, web/config/site.local.json, web/site_settings.py, web/vite.config.ts, foundation/tools/scaffold.py) and the Foundation runtime files table (navigation.ts directoryHref, Runtime, siteConfig, showcaseTransport, showcaseReplay, useApiRows, useHeldFailures, useElementWidth, useAttachments, attachmentDraftStore, modalHistory, copyText, format, identityColor, siteModule.d.ts), updates the AppShell and SiteShell rows for directoryHref, the redirect target and door matching, and names the audit-pages.py checks for site.json hrefs, local addresses and directory links.
+- docs/ARCHITECTURE.md corrects the build and deploy statement, documents the directoryHref form, the overlay merge and local-address audit check, the redirect page's sidebar target and the audit checks.
+- foundation/index.md documents create-site's exclusion of site.local.json and where a generated site defines its own addresses, and repairs its Architecture, Design and Web index links. foundation/frontend/index.md completes the layout and runtime inventory, states the two downstream showcase adaptations that read web/ paths, corrects its relative links and validate path, and drops the missing downstream path for the activity extraction contract.
+- web/index.md names pyvalidate, the page-path and usePath route_namespace matching, and the generated-site fixture addresses plus the overlay unit test.
+
+Source: web/site_settings.py, web/vite.config.ts, ops/audit-pages.py, foundation/tools/scaffold.py, foundation/frontend/src/core/runtime/navigation.ts, foundation/frontend/src/core/layout/AppShell.tsx, foundation/frontend/src/core/layout/SiteShell.tsx, web/tests/fixtures/live_site_fixture.py, web/tests/e2e/test_frontend_e2e.py, web/tests/unit/test_site_settings_overlay.py. This is the final entry of task 4473: foundation/frontend takes this slot in package.json and package-lock.json; no other manifest changed.
+
 ## [2026.12.21.1549] - The site.local.json overlay reads through the canonical configuration modules
 The site.local.json overlay reads through the canonical configuration modules
 

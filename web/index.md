@@ -12,7 +12,7 @@ The frontend below describes the website-owned Vite entry and shared TypeScript 
 
 ## Site configuration and backend startup
 
-`config/site.json` is the configuration home. `site_settings.py` is the sole Python reader, using canonical pyconfig and pypaths. Relative paths resolve against this website directory, never the working directory.
+`config/site.json` is the configuration home. `site_settings.py` is the sole Python reader, using canonical pyconfig, pypaths and pyvalidate. Relative paths resolve against this website directory, never the working directory.
 
 | Key | Baseline value | Purpose |
 |---|---|---|
@@ -22,7 +22,7 @@ The frontend below describes the website-owned Vite entry and shared TypeScript 
 | paths.runtime | .runtime | Site-owned runtime/cache anchor |
 | paths.endpoints | api/endpoints | Website-selected endpoint directory |
 | api.service_name | visage-foundation-backend | API identity and process title; launcher adds -launcher |
-| portal.doors[].href, pages[].href | `/synapse/`, `/synapse/?open=fleet` | In-app links, always the directory form with the trailing slash. A static host answers the form without it with a 301, so a crawler indexes a redirect; `ops/audit-pages.py` fails the build on one. `areas[].route_namespace` stays without the slash: the router compares it with the current path, which never carries one |
+| portal.doors[].href, pages[].href | `/synapse/`, `/synapse/?open=fleet` | In-app links, always the directory form with the trailing slash. A static host answers the form without it with a 301, so a crawler indexes a redirect; `ops/audit-pages.py` fails the build on one. `areas[].route_namespace` stays without the slash: each area's page path is built from it, `Runtime` matches that path with the current path from `usePath`, which strips trailing slashes, and `area_routers.py` mounts the area API under `/api/<route_namespace>` |
 
 `site.json` is published with the repository and holds no local address. The addresses of the machine's own services live in `config/site.local.json`, which git ignores. `site_settings.py` (through `pyconfig.merge_config`) and `vite.config.ts` (through `tsconfig` `loadConfig` and `mergeConfig`) lay it over `site.json` when it exists: objects merge key by key and an `areas` entry merges into the entry with the same `id`. `create-site` does not copy it into a generated site. It carries the keys below; a checkout without it can build and serve the showcase, but not run the live API or dev server, which then name the missing setting.
 
@@ -69,7 +69,7 @@ Reusable FastAPI infrastructure belongs in Foundation; general utilities belong 
 bash $VISAGE_SITES/web/tests/run_site_tests.sh $VISAGE_SITES/web $VISAGE_SITES/foundation $VISAGE_SITES/_modules/py -s
 ```
 
-The suite starts two generated sites on fresh free ports against one Foundation, with only foundation.dir changed for the relocated copy. It checks endpoint ownership, one served health route, the OpenAPI route families (`/health`, `/api/client-log`, `/api/palimpsest/*`, `/api/synapse/*`), that each copy loads the site and Palimpsest area endpoint directories, site-specific versions, Decision 364 errors, logs and API/launcher comm and cmdline. Never stop or reuse another seat's listener. Fixture runtime uptake does not prove an existing daemon was restarted.
+The suite starts two generated sites on fresh free ports against one Foundation, with only foundation.dir changed for the relocated copy. Each generated site gets its own api, frontend and area provider addresses because create-site copies no `site.local.json`; the unit suite pins the overlay merge in `web/tests/unit/test_site_settings_overlay.py`. It checks endpoint ownership, one served health route, the OpenAPI route families (`/health`, `/api/client-log`, `/api/palimpsest/*`, `/api/synapse/*`), that each copy loads the site and Palimpsest area endpoint directories, site-specific versions, Decision 364 errors, logs and API/launcher comm and cmdline. Never stop or reuse another seat's listener. Fixture runtime uptake does not prove an existing daemon was restarted.
 
 Read [Architecture](../docs/ARCHITECTURE.md#pages-and-data) and [DESIGN.md](../docs/DESIGN.md) before changing a site. The Glimpses reference feature remains specified, not built.
 

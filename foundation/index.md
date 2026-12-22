@@ -3,7 +3,7 @@
 Visage owns the shared platform. This repository contains a downstream snapshot for the public showcase. Develop and verify shared changes in Visage before synchronizing them into this copy.
 
 
-[ARCHITECTURE.md](../../docs/ARCHITECTURE.md#independent-backends-monitoring-and-commands) establishes Foundation and templates as the primary product; the central portal is a deployment of them. The base-site template contract is distinct from the deployed `web/` environment. Shared components supply complete canonical visual defaults without application CSS. The [application-area target contract](../../docs/ARCHITECTURE.md#application-areas) specifies how project areas will compose within one frontend and FastAPI runtime; it does not claim that integration is built. Standalone scaffolding below remains supported.
+[ARCHITECTURE.md](../docs/ARCHITECTURE.md) establishes Foundation and templates as the primary product; the central portal is a deployment of them. The base-site template contract is distinct from the deployed `web/` environment. Shared components supply complete canonical visual defaults without application CSS. The [application-area target contract](../docs/ARCHITECTURE.md) specifies how project areas will compose within one frontend and FastAPI runtime; it does not claim that integration is built. Standalone scaffolding below remains supported.
 
 ## Ownership and built surface
 
@@ -11,7 +11,7 @@ Visage owns the shared platform. This repository contains a downstream snapshot 
 - `frontend/`: the one Vite/React/TypeScript package and Cortex Core. Its current built inventory and #2834 frontend boundary contract are in [Frontend index](frontend/index.md).
 - `tools/` and `visage.sh`: explicit-argument scaffolding. The shell launcher uses canonical shpaths; the Python CLI configures the caller's selected template.
 
-Foundation owns reusable website functionality. General-purpose utilities belong to Cortex Modules; website configuration, entries, pages, SQL and HTTP endpoints belong to the website. Read [Architecture](../../docs/ARCHITECTURE.md#foundation-web-baseline-and-module-imports) and [DESIGN.md](../../docs/DESIGN.md) before changing it.
+Foundation owns reusable website functionality. General-purpose utilities belong to Cortex Modules; website configuration, entries, pages, SQL and HTTP endpoints belong to the website. Read [Architecture](../docs/ARCHITECTURE.md#design-and-handoff-material) and [DESIGN.md](../docs/DESIGN.md) before changing it.
 
 ## Boundary and dependencies
 
@@ -19,7 +19,7 @@ Foundation never locates, discovers or depends on a website directory (operators
 
 The backend consumes canonical pypaths, pyconfig, pylogger, pyversion and pyprocess through the website root's one `_modules` bridge. The shell tool also requires that bridge for shpaths. There is no local replacement logger, configuration reader or path utility. PostgreSQL access comes from canonical pypostgres, cleared for service adoption (#2705), and the backend has not adopted it yet; browser logging comes from the `@modules/tslogger/browser` entry, which needs the site's client-log route before a frontend calls it.
 
-Site-owned runtime files stay outside shared Foundation. Backend settings resolve flat root `logs/`; `srv.api.log` and `srv.launcher.log` are canonical targets, with pylogger-owned dates and locks disclosed in the installed inventory. Frontend `web/vite.config.ts` resolves `paths.runtime` for Vite cache and the generated site compiler profile; `cfg.frontend.log` lives in the same flat site-root logs directory. Built under #2834 R4: the TypeScript factory validates supplied paths through tsvalidate, uses tspaths for path operations and generates compiler inheritance from the same resolved `foundation.dir`. No site compiler edit accompanies relocation. The [Sites guide](../README.md#creating-a-standalone-website-from-the-template) gives the generated-site frontend/API/browser verification command, including the no-website Foundation check.
+Site-owned runtime files stay outside shared Foundation. Backend settings resolve flat root `logs/`; `srv.api.log` and `srv.launcher.log` are canonical targets, with pylogger-owned dates and locks disclosed in the installed inventory. Frontend `web/vite.config.ts` resolves `paths.runtime` for Vite cache and the generated site compiler profile; `cfg.frontend.log` lives in the same flat site-root logs directory. Built under #2834 R4: the TypeScript factory validates supplied paths through tsvalidate, uses tspaths for path operations and generates compiler inheritance from the same resolved `foundation.dir`. No site compiler edit accompanies relocation. The [Web index](../web/index.md#backend-verification) gives the backend site suite and the [Frontend index](frontend/index.md#validate) the frontend checks, including the no-website Foundation typecheck.
 
 ## Create a website
 
@@ -42,7 +42,7 @@ The target argument is the new website source directory, conventionally `<site_r
 | `PYTHONPATH` | Yes for visage.sh | The bridge's py directory, used to bootstrap canonical modules |
 | `PY_TEMP_WORKSPACE` | No | Canonical pyconfig setting for the temporary creation-evidence parent |
 
-The tool copies the selected template, excluding runtime state, caches, node_modules, builds and compiled files. It writes only site.name and foundation.dir in site.json. Files under `config/root/` are installed at the resolved site root without overwriting existing files: the baseline carries `.gitignore` and `logs/README.md`. The tool creates a missing `_modules` link; it does not create a Foundation link or ship a changelog.
+The tool copies the selected template, excluding runtime state, caches, node_modules, builds, compiled files and the untracked local overlay `site.local.json`. A generated site therefore never inherits the template machine's listener or provider addresses. It writes only site.name and foundation.dir in site.json. Files under `config/root/` are installed at the resolved site root without overwriting existing files: the baseline carries `.gitignore` and `logs/README.md`. The tool creates a missing `_modules` link; it does not create a Foundation link or ship a changelog.
 
 Implementation: `tools/cli.py` parses arguments, initializes logging and owns terminal failure diagnostics; `tools/scaffold.py` performs creation and propagates operational failures; `tools/site_paths.py` resolves explicit locations. The shell runs the Foundation backend venv's Python.
 
@@ -56,7 +56,7 @@ Start the generated site's API through its own launcher:
 PYTHONPATH=/absolute/new-site/_modules/py python3 /absolute/new-site/web/run.py
 ```
 
-The launcher interpreter must provide pyprocess process-naming dependencies, including setproctitle. Foundation's venv must have the backend dependencies installed. API settings come from the copy's site.json. See [Backend index](backend/index.md) for setup, backend/site suites and runtime receipts.
+The launcher interpreter must provide pyprocess process-naming dependencies, including setproctitle. Foundation's venv must have the backend dependencies installed. API settings come from the copy's `config/site.json` with its optional `config/site.local.json` laid over it; because `create-site` copies neither the template's local overlay nor its listener addresses, a generated site defines its own `api`, `frontend` and provider addresses there (keys in the [Web index](../web/index.md#site-configuration-and-backend-startup)). See [Backend index](backend/index.md) for setup, backend/site suites and runtime receipts.
 
 Run the scaffolding regression suite with explicit locations:
 

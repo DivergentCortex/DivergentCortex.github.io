@@ -3,7 +3,7 @@
 The foundation frontend: the one Vite, React and TypeScript package for every site. It renders what the API serves. SQL calculates, the API transports, this package renders.
 
 
-Foundation supplies complete canonical appearance, layout, states, accessibility and interactions through component defaults; ordinary applications provide content, data and supported options without local CSS. Extend reusable capabilities in Visage Foundation and synchronize verified public-safe changes into this snapshot. The [application-area target contract](../../../docs/ARCHITECTURE.md#application-areas) requires one central website to compose project page registrations into this shared runtime. The current site page contract is not a built application-area registry; the inventory below describes existing code.
+Foundation supplies complete canonical appearance, layout, states, accessibility and interactions through component defaults; ordinary applications provide content, data and supported options without local CSS. Extend reusable capabilities in Visage Foundation and synchronize verified public-safe changes into this snapshot. The [application-area target contract](../../docs/ARCHITECTURE.md) requires one central website to compose project page registrations into this shared runtime. The current site page contract is not a built application-area registry; the inventory below describes existing code.
 
 ## What this directory owns
 
@@ -15,7 +15,7 @@ Foundation supplies complete canonical appearance, layout, states, accessibility
 
 Belongs: reusable website frontend functionality: controls, components, hooks, browser functions, charts, CSS, themes, animations, layouts, web utilities and the runtime that boots a site.
 
-Does not belong: general-purpose TypeScript or JavaScript utilities (those are Cortex Modules `ts/`, imported as `@modules/*`), and a site's pages, features, assets, SQL or routes. Browser-specific gaps in a Cortex Module are fixed in Cortex Modules, not worked around here. Ownership and the proposed `hooks/` and `utilities/` layout are in [Module ownership](../../../docs/ARCHITECTURE.md#module-ownership-cortex-modules-foundation-and-site-web) (Operator #51839 and #51872). A site's own parts live in its `web/`. No second `package.json`, lockfile or `node_modules` may exist anywhere else under `sites/`.
+Does not belong: general-purpose TypeScript or JavaScript utilities (those are Cortex Modules `ts/`, imported as `@modules/*`), and a site's pages, features, assets, SQL or routes. Browser-specific gaps in a Cortex Module are fixed in Cortex Modules, not worked around here. Ownership and the proposed `hooks/` and `utilities/` layout are in [Module ownership](../../docs/ARCHITECTURE.md#design-and-handoff-material) (Operator #51839 and #51872). A site's own parts live in its `web/`. No second `package.json`, lockfile or `node_modules` may exist anywhere else under `sites/`.
 
 ## Layout
 
@@ -29,12 +29,12 @@ tsconfig.node.json         TypeScript factory and siteTypecheck.ts.
 eslint.config.js           Token, boundary and no-console rules; applies from whichever directory eslint runs in.
 src/main.tsx, App.tsx      Wiring only.
 src/core/theme/            tokens.css (the only file with raw colour values) and base.css.
-src/core/layout/           AppShell: site name header and the tab ribbon of registered pages.
+src/core/layout/           AppShell and SiteShell: brand header, project door bar, page sidebar and workspace; Page, Workspace, WorkspaceFrame, BalancedCardGrid, FactStrip, ListDetail, PageToolbar, Backdrop and ArrivalVeil.
 src/core/loading/          Loader: the one spinner and the one skeleton.
 src/core/components/       Shared components, hooks and class stylesheets; see the Shared component registry below.
 src/core/charts/shared/    ChartCanvas, ChartPanel, DrillModal, useDrill, token theme/tooltip, stackedBars, bars, areaLine builders and seriesIdentity (direct labels, small and row multiples, column legend).
 src/core/charts/stacked-bar-drill/  StackedBarDrillChart public harness and configured drill levels; index.md owns its contract.
-src/core/runtime/          Runtime (bootstrap), navigation, useApiRows, useElementWidth (an element's current width, through a ref), useHeldFailures (keeps a polled read's last error through a refetch; the same file's useLoggedFailure holds and logs one read's error), useAttachments, attachmentDraftStore (IndexedDB), SiteConfig types, the virtual:cortex-site declaration.
+src/core/runtime/          Runtime (bootstrap), navigation (directoryHref, navigate, replace, usePath), useApiRows, useElementWidth (an element's current width, through a ref), useHeldFailures (keeps a polled read's last error through a refetch; the same file's useLoggedFailure holds and logs one read's error), useAttachments, attachmentDraftStore (IndexedDB), modalHistory, copyText, format, identityColor, showcaseTransport and showcaseReplay (showcase build), SiteConfig types, the virtual:cortex-site declaration.
 ```
 
 ## Dependencies and consumers
@@ -45,7 +45,7 @@ Consumed by every site's `web/` through the `@/*` alias. The runtime imports the
 
 ## Boundary invariant
 
-Foundation never discovers, scans, imports or depends on `web/`; `web/` is portable source that locates Foundation through one setting in `web/config/` (operator #53371 and #53374). Built for the frontend in task #2834: `createViteConfig.ts` receives absolute paths from the website's own entry. Foundation frontend source and config contain no `web/` literal, `@site` alias or site-root variable; this index names them only to explain the boundary. The one location setting is `foundation.dir` in `web/config/site.json`, read by `web/vite.config.ts`. See [Architecture, Foundation, web baseline and module imports](../../../docs/ARCHITECTURE.md#foundation-web-baseline-and-module-imports).
+Foundation never discovers, scans, imports or depends on `web/`; `web/` is portable source that locates Foundation through one setting in `web/config/` (operator #53371 and #53374). Built for the frontend in task #2834: `createViteConfig.ts` receives absolute paths from the website's own entry. In this downstream snapshot two showcase adaptations name `web/` paths: `src/core/runtime/showcaseTransport.ts` imports the local demo fixtures it answers reads from, and `src/core/layout/app-shell.js` resolves the core from a `web/` base; the rest of Foundation frontend source and config contain no `web/` literal, `@site` alias or site-root variable. The one location setting is `foundation.dir` in `web/config/site.json`, read by `web/vite.config.ts`. See [Architecture, Foundation, web baseline and module imports](../../docs/ARCHITECTURE.md#design-and-handoff-material).
 
 ## Site contract
 
@@ -70,7 +70,7 @@ Foundation never discovers, scans, imports or depends on `web/`; `web/` is porta
 ## Validate
 
 ```bash
-cd /home/savage-henry/projects/visage/sites/foundation/frontend
+cd foundation/frontend
 npm install
 npm run typecheck                                  # Foundation src and config tooling; needs no site
 npm run lint                                       # this src
@@ -203,7 +203,7 @@ The same chart runner now includes both disposable consumers. W1/5031 records se
 
 ### Monitor activity verification and activation
 
-Built under #3185 R0 (revision 4405), with Huginn V2343 and Muninn V2344 PASS. Agent Dispatch uses cached selected-row detail with separate percent/ms units and coverage fields; Block Composition selects tool, hook or source/provider/model branches; Hook Activity supplies four independently actionable metrics; Tool Outcomes preserves raw status and supplied percentage values. Shared appearance is independently accepted under #3186 R0. The [activity extraction contract](../../../docs/references/chart_harnesses/monitor_activity_extraction_contract.md) retains the donor trace, KEEP/FIX/LEAVE ledger, exact scope prerequisites and exercised parity.
+Built under #3185 R0 (revision 4405), with Huginn V2343 and Muninn V2344 PASS. Agent Dispatch uses cached selected-row detail with separate percent/ms units and coverage fields; Block Composition selects tool, hook or source/provider/model branches; Hook Activity supplies four independently actionable metrics; Tool Outcomes preserves raw status and supplied percentage values. Shared appearance is independently accepted under #3186 R0. The activity extraction contract in the Visage Foundation docs retains the donor trace, KEEP/FIX/LEAVE ledger, exact scope prerequisites and exercised parity.
 
 Builder W3/5064 records the default chart runner's final fresh disposable integration at `/tmp/visage-3185-final-proof-5`: exit 0, one integration passed in 50.08s, including Foundation typecheck/lint/build/backend checks without a website, 12 chart units and six lifecycle fault cases. The existing Daily/Monitor and new activity consumers passed. A separate site regression passed 45 tests in 20.68s at `/tmp/visage-3185-final-regression`. These are retained builder results; the Raven passes preserve independent execution limits and this documentation stage adds no fresh browser certification.
 
@@ -225,7 +225,7 @@ Test log inventory below uses undated init_log targets. Canonical loggers append
 
 ### Layout scalability verification and activation
 
-Built under #3191 R1 (revision 4604), with Huginn V2515 and Muninn V2516 PASS. The [shared chart contract](src/core/charts/shared/index.md) documents optional semantic sizing and independent root/drill choices; [DESIGN.md](../../../docs/DESIGN.md#components) owns the seven family tokens and responsive bounds. AppShell retains its existing horizontal page-link strip and ordering. It scrolls the active link into view when the path, page registrations or navigation size changes, and reveals keyboard-focused links with tokenized inline clearance. Its ResizeObserver disconnects on cleanup. WorkspaceSection headings inherit canonical typography, the luminous rule and contrast-mode suppression even outside Workspace.
+Built under #3191 R1 (revision 4604), with Huginn V2515 and Muninn V2516 PASS. The [shared chart contract](src/core/charts/shared/index.md) documents optional semantic sizing and independent root/drill choices; [DESIGN.md](../../docs/DESIGN.md#components) owns the seven family tokens and responsive bounds. AppShell retains its existing horizontal page-link strip and ordering. It scrolls the active link into view when the path, page registrations or navigation size changes, and reveals keyboard-focused links with tokenized inline clearance. Its ResizeObserver disconnects on cleanup. WorkspaceSection headings inherit canonical typography, the luminous rule and contrast-mode suppression even outside Workspace.
 
 Builder W4/5606 records cinematic integration PASS in 74.38s: 32 family captures, 12 navigation scenarios with 5/12/25 pages across several application areas, and 16 representative compositions at 375/768/1024/1440 pixels. All 72 family/navigation/composition captures were opened by the builder. Overview, Palimpsest, chart-reference and form/config compositions had no body or main horizontal overflow; analytical regions retained Atmospheric treatment and enclosed controls retained Contained treatment. Evidence is in /tmp/visage-3191-acceptance, including layout-scalability.json and the existing test.cinematic.browser.log timeline. Run the chart runner's cinematic mode described below to reproduce these checks; it uses the existing log destinations.
 
