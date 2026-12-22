@@ -281,8 +281,8 @@
       }
     },
     "synapse": {
-      "route": "synapse/",
-      "entry": "synapse/index.html",
+      "route": "linchmoot/",
+      "entry": "linchmoot/index.html",
       "page": "web/pages/synapse/mockup/Synapse Watch.dc.html",
       "config": "web/pages/synapse/config/",
       "dir": "web/pages/synapse/",

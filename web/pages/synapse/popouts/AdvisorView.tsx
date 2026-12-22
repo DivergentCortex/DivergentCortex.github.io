@@ -64,7 +64,7 @@ function AdvisorAttachmentDialog({ attachment, onClose }: { attachment: AdvisorA
       .catch(failure => {
         if (controller.signal.aborted) return
         const message = failure instanceof Error ? failure.message : 'Could not load attachment.'
-        logError(new Error(message), { source: 'Synapse advisor attachment' })
+        logError(new Error(message), { source: 'LinchMoot advisor attachment' })
         setError(message)
       })
       .finally(() => { if (!controller.signal.aborted) setLoading(false) })
@@ -102,7 +102,7 @@ function AdvisorMessages({ messages, onOpenAttachment }: { messages: readonly Ad
             target="_blank" rel="noopener noreferrer" variant="secondary" size="small">{attachment.caption || attachment.name}</Button>}
       </p>)}
     </FeedItem>
-  })}</Feed> : <ContentState status="empty" detail="Synapse returned no messages." />
+  })}</Feed> : <ContentState status="empty" detail="LinchMoot returned no messages." />
 }
 
 export function AdvisorView({ openFleet }: AdvisorViewProps) {
@@ -119,7 +119,7 @@ export function AdvisorView({ openFleet }: AdvisorViewProps) {
   const currentSeat = seats.data?.agents.find(seat => seat.agent_id === agentId)
   const recipientName = currentSeat?.display_name ?? agentId
   const helpSeat = currentSeat ?? seats.data?.agents[0]
-  const sessionDetail = session.error?.message ?? 'Sign in to Synapse to open the Advisor office.'
+  const sessionDetail = session.error?.message ?? 'Sign in to LinchMoot to open the Advisor office.'
   const hasHistory = Boolean(conversation.data?.messages.length)
 
   useEffect(() => {
@@ -131,7 +131,7 @@ export function AdvisorView({ openFleet }: AdvisorViewProps) {
     const result = await sendJson<{ ok: boolean; message_id: number }>('/api/synapse/advisor/message', {
       body, agent_id: target.agentId,
     }, { headers: await operatorWriteHeaders() })
-    if (!result.ok || !Number.isInteger(result.message_id)) throw new Error('Synapse did not confirm the advisor message.')
+    if (!result.ok || !Number.isInteger(result.message_id)) throw new Error('LinchMoot did not confirm the advisor message.')
     void client.invalidateQueries({ queryKey: ['api-response', synapseRequest('advisor', 'conversation')] })
     return { posted: `Sent message #${result.message_id}` }
   }

@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 import type { AreaRegistration } from '../../features/areas/registration'
 import library from './library.json'
+import { publicSlug } from './publicSlug'
 
 const LibraryPage = lazy(() => import('./LibraryPage'))
 
@@ -15,7 +16,7 @@ export function registerLibrary(area: Pick<AreaRegistration, 'id' | 'display_nam
     pages: [
       { path: area.route_namespace, title: area.display_name, component: LibraryPage },
       ...library.products.map(item => ({
-        path: `${area.route_namespace}/${item.id}`,
+        path: `${area.route_namespace}/${publicSlug(item)}`,
         title: item.name,
         component: LibraryPage,
       })),

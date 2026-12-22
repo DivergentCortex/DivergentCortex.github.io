@@ -14,7 +14,7 @@
         "services": [
           {
             "id": "synapse-coordinator",
-            "name": "Synapse coordinator",
+            "name": "LinchMoot coordinator",
             "status": "running",
             "transport": "http+sse",
             "memory_mb": 142
@@ -47,7 +47,7 @@
             "services": [
               {
                 "id": "synapse-coordinator",
-                "name": "Synapse coordinator",
+                "name": "LinchMoot coordinator",
                 "status": "running",
                 "transport": "http+sse",
                 "memory_mb": 142
@@ -80,7 +80,7 @@
             "services": [
               {
                 "id": "synapse-coordinator",
-                "name": "Synapse coordinator",
+                "name": "LinchMoot coordinator",
                 "status": "running",
                 "transport": "http+sse",
                 "memory_mb": 142
@@ -113,7 +113,7 @@
             "services": [
               {
                 "id": "synapse-coordinator",
-                "name": "Synapse coordinator",
+                "name": "LinchMoot coordinator",
                 "status": "running",
                 "transport": "http+sse",
                 "memory_mb": 142
@@ -144,7 +144,7 @@
           "services": [
             {
               "id": "synapse-coordinator",
-              "name": "Synapse coordinator",
+              "name": "LinchMoot coordinator",
               "status": "running",
               "transport": "http+sse",
               "memory_mb": 142
@@ -3353,7 +3353,7 @@
                   "updated_at": "2026-12-03 03:44:31",
                   "activity_at": "2026-12-03 03:44:31",
                   "created_age": "1d ago",
-                  "description": "R1, reduced scope after the 00:04 split. Synapse flagged a stall at 23:51 (1.18M tokens in 20 minutes, 0 file changes, 37 repeated status reads on 'All Branch DPs'). #3125 is reduced to three things: (1) validate content on the 11 DPs that report success against `content/manifest.sha256`; (2) one install from a branch DP on a lab VM inside that DP's boundary group, proving the client pulls from the branch and not the site server; (3) build a prestaged content file for DP-BR-04, DP-BR-09 and DP-BR-12 as a fallback. Then submit. The three DPs failing hash validation on `stream.x64.x-none.dat` (1.9 GB) during the 22:00-06:00 WAN rate limit move to #3147, owned by sccm-engineer, not before 06:00. No more waiting on retries.",
+                  "description": "R1, reduced scope after the 00:04 split. LinchMoot flagged a stall at 23:51 (1.18M tokens in 20 minutes, 0 file changes, 37 repeated status reads on 'All Branch DPs'). #3125 is reduced to three things: (1) validate content on the 11 DPs that report success against `content/manifest.sha256`; (2) one install from a branch DP on a lab VM inside that DP's boundary group, proving the client pulls from the branch and not the site server; (3) build a prestaged content file for DP-BR-04, DP-BR-09 and DP-BR-12 as a fallback. Then submit. The three DPs failing hash validation on `stream.x64.x-none.dat` (1.9 GB) during the 22:00-06:00 WAN rate limit move to #3147, owned by sccm-engineer, not before 06:00. No more waiting on retries.",
                   "revision_id": 6038,
                   "updated_age": "3h ago",
                   "age_severity": null,

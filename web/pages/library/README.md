@@ -20,7 +20,7 @@ Run the existing showcase build and inspect the Library doorway and article rout
 
 ## A product article on Flow Storm
 
-Synapse is the reference implementation. A product moves to it with no rendering code of its own:
+LinchMoot is the reference implementation. A product moves to it with no rendering code of its own:
 
 1. Put everything the article says into one Flow Storm config in `flow-storm/configs/`. The config's `overview` holds the problem, what the system is, how it differs, status and scope. Each domain's `detail` is its introduction, with `meta` naming the at-a-glance heading it came from. Engineering decisions and known limits go on the gate or step they govern as titled `sections`. Practical scenarios become `scenarios` with their text as the `description`. Demonstration links go in the detail they demonstrate as markdown links.
 2. In `library.json`, replace the product's `sections`, `status` and `detail` with `workspace`: `config` (the file name), `demo` (the one demonstration entry) and `workflows`. Each workflow has an `id` (used as `?workflow=<id>`), a `label`, and optionally `domains` (the config domains it shows; none means the whole map) and `replaces` (other chart files whose step links open this workflow).

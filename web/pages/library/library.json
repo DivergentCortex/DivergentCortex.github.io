@@ -2,15 +2,16 @@
   "products": [
     {
       "id": "synapse",
-      "name": "Synapse",
+      "slug": "linchmoot",
+      "name": "LinchMoot",
       "statement": "Tracks ownership, revisions and independent review.",
       "subtitle": "Fleet operations and independent review",
-      "intro": "Synapse gives operators a persistent record of engineering work across projects, providers and agent sessions. Project threads carry decisions, a task ledger links each specification revision to its owner and evidence, and independent Raven reviewers record their verdicts. The advisor monitors blocked work and context limits so another specialist can take over with the decision history intact.",
+      "intro": "LinchMoot gives operators a persistent record of engineering work across projects, providers and agent sessions. Project threads carry decisions, a task ledger links each specification revision to its owner and evidence, and independent Raven reviewers record their verdicts. The advisor monitors blocked work and context limits so another specialist can take over with the decision history intact.",
       "workspace": {
-        "config": "synapse-operations.json",
+        "config": "linchmoot-operations.json",
         "demo": {
           "label": "Explore demonstration",
-          "href": "/synapse/?tour=1"
+          "href": "/linchmoot/?tour=1"
         },
         "workflows": [
           {
@@ -41,7 +42,7 @@
               "evidence"
             ],
             "replaces": [
-              "synapse-review.json"
+              "linchmoot-review.json"
             ],
             "select": "reviewEntry"
           },
@@ -72,7 +73,7 @@
       "name": "MyelinDrite",
       "statement": "Builds specialist environments and verifies process identity.",
       "subtitle": "Specialist runtime and process identity",
-      "intro": "MyelinDrite manages the lifecycle of AI specialists across model providers. It assembles the project brief, role instructions, skills and client settings, then enrolls a process identity that Synapse and Axon can verify. Operators can monitor the running fleet, continue a session or hand work to a replacement specialist.",
+      "intro": "MyelinDrite manages the lifecycle of AI specialists across model providers. It assembles the project brief, role instructions, skills and client settings, then enrolls a process identity that LinchMoot and Axon can verify. Operators can monitor the running fleet, continue a session or hand work to a replacement specialist.",
       "workspace": {
         "config": "myelindrite-launch.json",
         "placement": "article",
@@ -123,13 +124,13 @@
         ],
         [
           "Session lifecycle",
-          "Launch, observation, continuation and relief connect the execution environment to Synapse."
+          "Launch, observation, continuation and relief connect the execution environment to LinchMoot."
         ]
       ],
       "status": "Provider and client support varies. Process identity does not necessarily identify an individual conversation inside a shared desktop application.",
       "detail": {
         "purpose": "MyelinDrite is the execution control plane that enrolls process-bound identities, composes project-specific prompts, abstracts seven AI providers, and manages specialist sessions and fleet MCP servers.",
-        "fits": "It establishes the verified identities and composed contexts that Synapse coordinates, Axon enforces mutations against, and Palimpsest records.",
+        "fits": "It establishes the verified identities and composed contexts that LinchMoot coordinates, Axon enforces mutations against, and Palimpsest records.",
         "capabilities": [
           {
             "title": "Provider abstraction and roster",
@@ -170,7 +171,7 @@
               "Three PostgreSQL tables hold the authoritative record: agent_instance_reservations, agent_process_bindings, and agent_mcp_processes. Launchers enroll and bind a host process before the client starts across tmux seats, desktop apps, VS Code Claude sessions, and headless Proving Grounds jobs; a seat-name collision guard refuses catalog suffix spoofing before enrollment.",
               "Process verification reads Linux procfs evidence (PID, start ticks, PPID, parent start ticks, real and effective UID, kernel boot ID, and PID namespace, re-reading stat to reject process races) and verifies that an ancestor in the same OS account owns both opposite stdio pipe or Unix socket endpoints. No supplied PID, executable name, tool parameter, or environment variable is accepted as proof.",
               "Every fleet MCP server (Connexon, Conduxon, Memexon) consumes the single shared pyidentity module through run_recorded_service, scrubbing identity-claim environment variables, adopting the recorded host, admitting once via auto_register, confirming LISTEN process_binding_events before serving, and checking verify_process_binding in O(1) memory on every protected call.",
-              "tsidentity mirrors startup adoption, managed tmux adoption, dead-host closure, admission, revocation listening, and O(1) verification for TypeScript services such as Axon, which inherits the retained connection context across MCP, Daemon, and Warden and forwards service-authenticated attribution to Synapse without re-authenticating the agent.",
+              "tsidentity mirrors startup adoption, managed tmux adoption, dead-host closure, admission, revocation listening, and O(1) verification for TypeScript services such as Axon, which inherits the retained connection context across MCP, Daemon, and Warden and forwards service-authenticated attribution to LinchMoot without re-authenticating the agent.",
               "Accountability persists across continuation, replacement, and relief: lease tokens match stored SHA-256 generation digests in constant time, recipient resolution enforces exact agent IDs or unambiguous single-seat project roles, dead-host closure and stale reclamation verify generation proof before releasing a reservation, and closing a binding pushes immediate pg_notify revocation."
             ]
           },
@@ -178,7 +179,7 @@
             "title": "Dynamic prompt composition engine",
             "text": "Get-ComposedPrompt assembles deterministic, provider-aware system instructions at launch time rather than relying on manually copied prompt files.",
             "points": [
-              "Layers the configured core baseline (prompts/core_baseline.md), optional Markdown modules, per-project appends (prompts/appends/{slug}_sysPrompt_appends.md), agent identity context, problem statement, mission brief, read-only Synapse identity cadence block, and an opaque launch correlation marker.",
+              "Layers the configured core baseline (prompts/core_baseline.md), optional Markdown modules, per-project appends (prompts/appends/{slug}_sysPrompt_appends.md), agent identity context, problem statement, mission brief, read-only LinchMoot identity cadence block, and an opaque launch correlation marker.",
               "Persists generated artifacts under config/composed/ with a 40,960-byte size warning threshold, and supports stable unchanged-reuse artifacts plus an updated prompt index for daemon Codex seats."
             ]
           },
@@ -196,7 +197,7 @@
             "points": [
               "config/agents.json is the sole authoritative roster (21 authority roles including engineering, advisors, Huginn and Muninn reviewers, Doctor and Mentor behavioral specialists, documentation, infrastructure, research, exhibition, security, observability, quality, council, and platform).",
               "config/projects.json maps 46 registered project workspaces and default contexts; filesystem files alone never authorize a specialist.",
-              "Specialists create and claim their own work. Synapse wakes the System Advisor when work stalls or teams face conflicting requirements. The advisor helps the owner clear the dependency, verifies progress and routes behavioral issues to Doctor or Mentor. The operator retains reserved decisions.",
+              "Specialists create and claim their own work. LinchMoot wakes the System Advisor when work stalls or teams face conflicting requirements. The advisor helps the owner clear the dependency, verifies progress and routes behavioral issues to Doctor or Mentor. The operator retains reserved decisions.",
               "Maestros: each owns one platform or domain and decides whether a block or failure there is correct policy or a defect, such as the Axon, MyelinDrite, Palimpsest and testing maestros. Engineering for a platform stays with its maestro, while independent review stays with the Ravens.",
               "Ravens: Huginn and Muninn are the review pair. Each reads the same change and writes a separate report, one hunting simplification and stronger design, the other hidden flaws and operational danger. The advisor reads both, and neither is a builder of the work it reviews.",
               "Doctor and Mentor: the behavioral pair. They observe how agents actually behaved, reconstruct failures from the record, and write verified corrections to agent and skill definitions. Either may complete a repair, and each can consult the other.",
@@ -220,13 +221,13 @@
             "title": "MCP infrastructure and governed service reloads",
             "text": "MyelinDrite ships three core stdio MCP servers and enforces quorum-based restarts so no agent can disrupt running infrastructure unilaterally.",
             "points": [
-              "Connexon exposes Synapse coordination, Conduxon restricts advisor seat lifecycle, and Memexon provides narrow, fleet-locked, path-scoped Git operations (git_add, git_reset_paths, git_commit, git_push) that stamp the verified Agent trailer automatically and refuse mismatched staged vs working-tree files.",
+              "Connexon exposes LinchMoot coordination, Conduxon restricts advisor seat lifecycle, and Memexon provides narrow, fleet-locked, path-scoped Git operations (git_add, git_reset_paths, git_commit, git_push) that stamp the verified Agent trailer automatically and refuse mismatched staged vs working-tree files.",
               "Agents never run systemctl or kill services directly: request_service_reload and vote_service_reload enforce quiescence and quorum for full-system ops/reboot.sh and single-peer confirmation from a distinct online seat for registered services (axon, palimpsest, visage), announcing every reload across project threads."
             ]
           },
           {
             "title": "Instrumentation and unified logging",
-            "text": "Every PowerShell launcher, shell wrapper, Python MCP server, and Synapse service writes to one project logs/ folder through canonical fleet logging modules.",
+            "text": "Every PowerShell launcher, shell wrapper, Python MCP server, and LinchMoot service writes to one project logs/ folder through canonical fleet logging modules.",
             "points": [
               "Dedicated per-concern logs cover launcher sessions (srv.launcher), identity/presence/reclamation per server, per-call MCP tool.calls and tool.detail, Memexon git audits, pure ASGI dashboard request logging (route templates only, never query strings, cookies, or bodies), and launch/review/token streams.",
               "MyelinDrite registers no plugin hooks in source (hooks/hooks.json is empty): identity and message delivery rely on process bindings and the wake bridge rather than prompt-time hooks."
@@ -260,8 +261,8 @@
             "text": "Select a project, specialist, and provider, inspect the composed launch plan and instructions, preview staged launch logs, and browse session history."
           },
           {
-            "title": "Synapse Fleet Identity Cards",
-            "href": "/synapse/?open=fleet",
+            "title": "LinchMoot Fleet Identity Cards",
+            "href": "/linchmoot/?open=fleet",
             "text": "Open any launched agent to inspect its canonical agent ID, authority role, surface, context readings, and session continuity."
           }
         ]
@@ -328,11 +329,11 @@
       "status": "The execution architecture is undergoing migration. Not every policy boundary has completed its transition into centralized enforcement.",
       "detail": {
         "purpose": "Axon is governed AI execution infrastructure between autonomous agents and the systems they modify. Its Warden policy engine and persistent Daemon enforce authorization before mutations apply and record durable evidence.",
-        "fits": "Consumes process-bound identity from MyelinDrite and Synapse, enforces policy over file and process operations, and projects evidence to Synapse tasks.",
+        "fits": "Consumes process-bound identity from MyelinDrite and LinchMoot, enforces policy over file and process operations, and projects evidence to LinchMoot tasks.",
         "capabilities": [
           {
             "title": "Governed operation journal",
-            "text": "Inspect recorded operations by Synapse task, operation kind, outcome, verified agent, and timestamp (Operations)."
+            "text": "Inspect recorded operations by LinchMoot task, operation kind, outcome, verified agent, and timestamp (Operations)."
           },
           {
             "title": "Allowed vs refused enforcement",
@@ -344,7 +345,7 @@
           },
           {
             "title": "Task and review lineage",
-            "text": "Jump directly from recorded operations into Synapse Tasks to inspect the governing specification and verdicts (Link to task)."
+            "text": "Jump directly from recorded operations into LinchMoot Tasks to inspect the governing specification and verdicts (Link to task)."
           }
         ],
         "scenarios": [
@@ -358,7 +359,7 @@
           }
         ],
         "also": "Answers how to give autonomous agents enough access to engineer software without unrestricted authority.",
-        "try": "Open Operations, filter by outcome to compare applied and refused actions, open a record to inspect its actor and task, and follow the link into Synapse. Demo records are an example snapshot.",
+        "try": "Open Operations, filter by outcome to compare applied and refused actions, open a record to inspect its actor and task, and follow the link into LinchMoot. Demo records are an example snapshot.",
         "problem": "How do you give autonomous AI agents enough access to perform meaningful engineering work without giving them unrestricted authority over the systems they operate on? Recording an unauthorized action after it happens is only auditing; preventing an unauthorized action from happening requires enforcement. Axon exists as a governed execution boundary between AI agents and local files, repositories, and processes, enforcing policy before effects run and producing durable evidence linked to agent and task accountability.",
         "architecture": [
           {
@@ -399,7 +400,7 @@
             "points": [
               "Edit admission tracks exact inspected versions, line and character ranges, and observed file absence so an agent cannot blindly overwrite an uninspected existing file.",
               "SharedMutationExecutor and mutation-lock-queue serialize overlapping write scopes, perform safe three-way merges over non-overlapping edits while refusing ambiguous overlaps, and allow independent scopes to proceed concurrently.",
-              "For each ordinary mutation, the Daemon queries Synapse for task and revision admission (currently in record_only mode) without letting the seat adapter forge admission state."
+              "For each ordinary mutation, the Daemon queries LinchMoot for task and revision admission (currently in record_only mode) without letting the seat adapter forge admission state."
             ]
           },
           {
@@ -407,7 +408,7 @@
             "text": "The edit ledger records BEFORE state, immutable intent artifacts, and observed outcomes so reviewers can trace what actually changed.",
             "points": [
               "Crash recovery refuses unstarted PENDING entries instead of replaying them blindly and inspects recorded postconditions on interrupted APPLYING operations.",
-              "The evidence dispatcher projects compact v2 task manifests and secret-redacted unified diff reports (inline within size budgets or marked pull_required with SHA-256 digests and an optional HMAC-signed paged content listener) to Synapse; Change Requests are implemented in source to pause admitted mutations pending Synapse approval."
+              "The evidence dispatcher projects compact v2 task manifests and secret-redacted unified diff reports (inline within size budgets or marked pull_required with SHA-256 digests and an optional HMAC-signed paged content listener) to LinchMoot; Change Requests are implemented in source to pause admitted mutations pending LinchMoot approval."
             ]
           },
           {
@@ -432,7 +433,7 @@
             "title": "Defending against forgery, stale reads, and accidental destruction",
             "text": "Autonomous agents fail in subtle ways under concurrent edits, worktrees, and secret-bearing files.",
             "points": [
-              "Constant-time HMAC handoff verification prevents unauthenticated session claims within the Daemon transport boundary while keeping identity resolution in Synapse and tsidentity.",
+              "Constant-time HMAC handoff verification prevents unauthenticated session claims within the Daemon transport boundary while keeping identity resolution in LinchMoot and tsidentity.",
               "Secret-redaction rules mask sensitive lines before diff hashing and evidence transmission, and secondary checkout guards block writes into unregistered checkouts, linked worktrees, and .git metadata."
             ]
           }
@@ -446,9 +447,9 @@
             "text": "Browse the example operation journal, filter applied versus refused records, and inspect per-operation actor and resource summaries."
           },
           {
-            "title": "Synapse Task Records",
-            "href": "/synapse/?open=tasks",
-            "text": "Open the Synapse Tasks view, the task records Axon's operation evidence attaches to."
+            "title": "LinchMoot Task Records",
+            "href": "/linchmoot/?open=tasks",
+            "text": "Open the LinchMoot Tasks view, the task records Axon's operation evidence attaches to."
           }
         ]
       }
@@ -514,7 +515,7 @@
       "status": "The newer collection architecture is operational; search and retrieval remain development areas. The evidence-linked Memory Engine and Context Retrieval are planned. Cost estimates are not invoices.",
       "detail": {
         "purpose": "Every AI provider keeps its own history in its own format, and some of it is rewritten, compressed or deleted over time. Palimpsest collects the transcripts, token counts and quota readings from Claude Code, Claude Cowork, Codex, Gemini and Grok into one evidence store, keeps each original record as it arrived, and answers questions about usage, cost, quotas and sessions from that single place.",
-        "fits": "Synapse reads its quota, burn, context-fill and session-interval figures, along with the evidence it uses to tie a session to the agent that ran it. The launcher reads the same quota readings for its launch options.",
+        "fits": "LinchMoot reads its quota, burn, context-fill and session-interval figures, along with the evidence it uses to tie a session to the agent that ran it. The launcher reads the same quota readings for its launch options.",
         "capabilities": [
           {
             "title": "Usage",
@@ -570,7 +571,7 @@
           },
           {
             "title": "Reach it two ways",
-            "text": "Synapse reads the HTTP API. Agents read the same views through a read-only MCP server with four families: context, usage, operations and corpus."
+            "text": "LinchMoot reads the HTTP API. Agents read the same views through a read-only MCP server with four families: context, usage, operations and corpus."
           },
           {
             "title": "Two generations",
@@ -600,7 +601,7 @@
           }
         ],
         "differs": "Palimpsest does not replace the providers' records with a summary. It keeps each original record and calculates from it, so a cost, a token count or a quota comparison can be traced to the lines it came from, and where two independent records of the same use exist, such as Anthropic's gauge and the tokens Palimpsest counted, it shows them side by side. Where the evidence has a hole it says so: a missing count stays empty, a missing capture is shown as a gap, and tokens for a model with no price are counted apart and left out of the cost.",
-        "status": "Running today: the collector, the PostgreSQL store, the SQL views, the HTTP API that Synapse reads and a read-only MCP server. Designed and not built: the Memory Engine, which would turn evidence into evidence-linked claims and check what an agent says it did against what its tools returned, and Context Retrieval, which would give agents cited recall under a token budget. Partly built: terminal context readings from agent panes have a table, views and a validator but no route yet, the price catalog refresh has no active timer, and first-generation history is only partly imported, with Codex and Grok conversations whose files are gone, the old quota captures and the old watchdog alert history still to come. Current limits: search is the weakest part. The search that seats use today is the first generation's keyword search over full-text indexes, with filters. The current generation serves no message text, no conversation content and no search yet, and its planned search on PostgreSQL text search and pgvector has not started: the extension is not installed. Token counts are only as complete as the providers' files, and Antigravity counts before 2026-10-04 come from a backfill that omits some calls. Costs are estimates at list price.",
+        "status": "Running today: the collector, the PostgreSQL store, the SQL views, the HTTP API that LinchMoot reads and a read-only MCP server. Designed and not built: the Memory Engine, which would turn evidence into evidence-linked claims and check what an agent says it did against what its tools returned, and Context Retrieval, which would give agents cited recall under a token budget. Partly built: terminal context readings from agent panes have a table, views and a validator but no route yet, the price catalog refresh has no active timer, and first-generation history is only partly imported, with Codex and Grok conversations whose files are gone, the old quota captures and the old watchdog alert history still to come. Current limits: search is the weakest part. The search that seats use today is the first generation's keyword search over full-text indexes, with filters. The current generation serves no message text, no conversation content and no search yet, and its planned search on PostgreSQL text search and pgvector has not started: the extension is not installed. Token counts are only as complete as the providers' files, and Antigravity counts before 2026-10-04 come from a backfill that omits some calls. Costs are estimates at list price.",
         "explore": [
           {
             "title": "Usage",
@@ -691,7 +692,7 @@
       "status": "Public demonstration coverage is narrower than live operational telemetry. Host measurements and network capture coverage depend on deployment configuration.",
       "detail": {
         "purpose": "Telemetry provides real-time runtime and workstation observability beneath the agent fleet. It tracks CPU scheduling, GPU engines and VRAM, thermals, top processes, and network paths so operators can isolate hardware pressure.",
-        "fits": "Monitors the host running MyelinDrite seats, Synapse, Axon, Palimpsest, and local inference runtimes so hardware bottlenecks stay separate from agent stalls.",
+        "fits": "Monitors the host running MyelinDrite seats, LinchMoot, Axon, Palimpsest, and local inference runtimes so hardware bottlenecks stay separate from agent stalls.",
         "capabilities": [
           {
             "title": "Overview and bottlenecks",
@@ -858,7 +859,7 @@
   },
   "overview": {
     "title": "How it fits together",
-    "text": "Divergent Cortex connects five systems solving distinct engineering problems across multi-provider AI teams: MyelinDrite runs orchestration and process-bound identity, Synapse governs workflows and review, Axon enforces execution policy, Palimpsest is the fleet's memory, keeping every provider's transcripts, tool events, token usage, cost and quota readings in one evidence store that agents search for past decisions, reviewers draw on as evidence and Synapse reads for quota and context, and Telemetry observes the host.",
+    "text": "Divergent Cortex connects five systems solving distinct engineering problems across multi-provider AI teams: MyelinDrite runs orchestration and process-bound identity, LinchMoot governs workflows and review, Axon enforces execution policy, Palimpsest is the fleet's memory, keeping every provider's transcripts, tool events, token usage, cost and quota readings in one evidence store that agents search for past decisions, reviewers draw on as evidence and LinchMoot reads for quota and context, and Telemetry observes the host.",
     "pieces": [
       {
         "title": "MyelinDrite",
@@ -866,8 +867,8 @@
         "text": "Solves multi-provider agent orchestration and process-bound identity, launching and monitoring Claude, Codex, Gemini, and Grok seats so no agent can spoof another seat or run unmonitored."
       },
       {
-        "title": "Synapse",
-        "href": "/synapse/",
+        "title": "LinchMoot",
+        "href": "/linchmoot/",
         "text": "Solves multi-agent coordination and review governance in PostgreSQL, giving cross-provider teams shared threads, versioned task ledgers, opposing Raven reviews, and human steering authority."
       },
       {
@@ -1062,12 +1063,12 @@
                   "label": "Deployment pipeline example config"
                 },
                 {
-                  "href": "/library/flow-storm/files/synapse-operations.json",
-                  "label": "Synapse operational workflow config"
+                  "href": "/library/flow-storm/files/linchmoot-operations.json",
+                  "label": "LinchMoot operational workflow config"
                 },
                 {
-                  "href": "/library/flow-storm/files/synapse-review.json",
-                  "label": "Synapse review workflow config"
+                  "href": "/library/flow-storm/files/linchmoot-review.json",
+                  "label": "LinchMoot review workflow config"
                 },
                 {
                   "href": "/library/flow-storm/files/flow-storm.schema.json",
@@ -1082,7 +1083,7 @@
           ]
         },
         {
-          "title": "Real-world implementation: Synapse",
+          "title": "Real-world implementation: LinchMoot",
           "from": [
             {
               "doc": "docs/ARCHITECTURE.md",
@@ -1091,16 +1092,16 @@
             {
               "links": [
                 {
-                  "href": "/library/synapse/",
-                  "label": "Synapse workflows in the Library, drawn by Flow Storm"
+                  "href": "/library/linchmoot/",
+                  "label": "LinchMoot workflows in the Library, drawn by Flow Storm"
                 },
                 {
-                  "href": "/library/synapse/?workflow=review",
-                  "label": "Synapse independent review workflow"
+                  "href": "/library/linchmoot/?workflow=review",
+                  "label": "LinchMoot independent review workflow"
                 },
                 {
-                  "href": "/library/synapse/flow.html",
-                  "label": "Synapse operational workflow, full page"
+                  "href": "/library/linchmoot/flow.html",
+                  "label": "LinchMoot operational workflow, full page"
                 }
               ]
             }
@@ -1215,12 +1216,12 @@
       "nav_title": "Code review",
       "subtitle": "Opposing reviewers and evidence-based acceptance for changes written by AI agents",
       "intro": {
-        "flow": "synapse-operations.json",
+        "flow": "linchmoot-operations.json",
         "scenario": "detecting defects through independent review"
       },
       "demo": {
         "label": "Open the review workflow",
-        "href": "/library/synapse/?workflow=review"
+        "href": "/library/linchmoot/?workflow=review"
       },
       "sections": [
         {
@@ -1233,10 +1234,10 @@
           ]
         },
         {
-          "title": "How review runs in Synapse",
+          "title": "How review runs in LinchMoot",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "domain": "review"
             }
           ]
@@ -1245,7 +1246,7 @@
           "title": "Worked example: the defect one reviewer passed",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "scenario": "detecting defects through independent review"
             }
           ]
@@ -1281,19 +1282,19 @@
       "nav_title": "Agent identity",
       "subtitle": "Process-bound identity, admission and attribution for AI coding agents",
       "intro": {
-        "flow": "synapse-operations.json",
+        "flow": "linchmoot-operations.json",
         "domain": "identity"
       },
       "demo": {
         "label": "Open the identity workflow",
-        "href": "/library/synapse/?workflow=continuity"
+        "href": "/library/linchmoot/?workflow=continuity"
       },
       "sections": [
         {
           "title": "Identity in the coordination workflow",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "domain": "identity"
             }
           ]
@@ -1349,19 +1350,19 @@
       "nav_title": "Task lifecycle",
       "subtitle": "Admission, build, review, documentation and publication as one governed record",
       "intro": {
-        "flow": "synapse-operations.json",
+        "flow": "linchmoot-operations.json",
         "scenario": "complete engineering task lifecycle"
       },
       "demo": {
         "label": "Open the task lifecycle workflow",
-        "href": "/library/synapse/?workflow=lifecycle"
+        "href": "/library/linchmoot/?workflow=lifecycle"
       },
       "sections": [
         {
           "title": "Admission, build and close-out",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "domain": "coordination"
             }
           ]
@@ -1370,7 +1371,7 @@
           "title": "Records and evidence",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "domain": "evidence"
             }
           ]
@@ -1379,7 +1380,7 @@
           "title": "Worked example: one task from start to finish",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "scenario": "complete engineering task lifecycle"
             }
           ]
@@ -1388,7 +1389,7 @@
           "title": "Worked example: several specialists in parallel",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "scenario": "coordinating multiple ai specialists"
             }
           ]
@@ -1419,19 +1420,19 @@
       "nav_title": "Agent messaging",
       "subtitle": "Delivering one AI agent's message into another agent's live terminal",
       "intro": {
-        "flow": "synapse-operations.json",
+        "flow": "linchmoot-operations.json",
         "scenario": "real-time agent communication"
       },
       "demo": {
         "label": "Open the messaging workflow",
-        "href": "/library/synapse/?workflow=communications"
+        "href": "/library/linchmoot/?workflow=communications"
       },
       "sections": [
         {
           "title": "Messaging and the wake bridge",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "domain": "comms"
             }
           ]
@@ -1440,7 +1441,7 @@
           "title": "Worked example: a message reaches a live terminal",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "scenario": "real-time agent communication"
             }
           ]
@@ -1460,19 +1461,19 @@
       "nav_title": "Context and handoffs",
       "subtitle": "Compaction, handoffs and agent relief for long-running AI engineering work",
       "intro": {
-        "flow": "synapse-operations.json",
+        "flow": "linchmoot-operations.json",
         "scenario": "preserving work between ai sessions"
       },
       "demo": {
         "label": "Open the continuity workflow",
-        "href": "/library/synapse/?workflow=continuity"
+        "href": "/library/linchmoot/?workflow=continuity"
       },
       "sections": [
         {
           "title": "Context monitoring and agent relief",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "domain": "fleet"
             }
           ]
@@ -1481,7 +1482,7 @@
           "title": "Worked example: a handoff across providers",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "scenario": "preserving work between ai sessions"
             }
           ]
@@ -1490,7 +1491,7 @@
           "title": "Worked example: compaction only while idle",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "scenario": "automatic context management"
             }
           ]
@@ -1525,12 +1526,12 @@
       "nav_title": "Behavior correction",
       "subtitle": "Fixing the instructions behind a failure, then checking whether the fix held",
       "intro": {
-        "flow": "synapse-operations.json",
+        "flow": "linchmoot-operations.json",
         "scenario": "diagnosing and correcting agent behavior"
       },
       "demo": {
         "label": "Open the repair workflow",
-        "href": "/library/synapse/?workflow=repair"
+        "href": "/library/linchmoot/?workflow=repair"
       },
       "sections": [
         {
@@ -1543,10 +1544,10 @@
           ]
         },
         {
-          "title": "Behavioral repair in Synapse",
+          "title": "Behavioral repair in LinchMoot",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "domain": "behavior"
             }
           ]
@@ -1555,7 +1556,7 @@
           "title": "Worked example",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "scenario": "diagnosing and correcting agent behavior"
             }
           ]
@@ -1585,19 +1586,19 @@
       "nav_title": "Human oversight",
       "subtitle": "Operator control, advisor limits and policy enforcement before execution",
       "intro": {
-        "flow": "synapse-operations.json",
+        "flow": "linchmoot-operations.json",
         "scenario": "human oversight and delegated authority"
       },
       "demo": {
         "label": "Open the operational map",
-        "href": "/library/synapse/"
+        "href": "/library/linchmoot/"
       },
       "sections": [
         {
           "title": "Operator and advisor authority",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "domain": "control"
             }
           ]
@@ -1606,7 +1607,7 @@
           "title": "Worked example: an advisor holds a rollout",
           "from": [
             {
-              "flow": "synapse-operations.json",
+              "flow": "linchmoot-operations.json",
               "scenario": "human oversight and delegated authority"
             }
           ]

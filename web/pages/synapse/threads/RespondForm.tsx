@@ -85,7 +85,7 @@ export function RespondForm({ hidden, activeProjectsOnly, systemOrigin, source, 
   const topic = linked === 'other' ? chosen?.topic ?? '' : draft.topicDraft.trim()
   const ref_message_id = linked === 'this' && source !== null ? source.message_id : null
   const blocked = !destinationAvailable ? 'Choose a project with active agents or All projects (@system)'
-    : broadcast && systemOrigin === null ? 'Synapse did not report a project to send this system message from.'
+    : broadcast && systemOrigin === null ? 'LinchMoot did not report a project to send this system message from.'
     : !broadcast && wholeProjects.some(path => !listed.some(project => project.project_path === path))
       ? 'Remove any whole-project recipients that are no longer available.'
     : !broadcast && wholeProjects.length > 0 && hasFleetAddress(body)
@@ -104,7 +104,7 @@ export function RespondForm({ hidden, activeProjectsOnly, systemOrigin, source, 
       <span className="cortex-field-label">{activeProjectsOnly ? 'Post in project' : 'Send to'}</span>
       <Select label="Destination" fitTrigger placeholder="Choose a destination" options={destinationOptions}
         value={destinationAvailable ? destination : ''} onValueChange={next => setDraft(previous => relink(source, previous, { destination: next }))} />
-      {projects === null && <RecessedWell tone="warning">The Synapse project list is unavailable</RecessedWell>}
+      {projects === null && <RecessedWell tone="warning">The LinchMoot project list is unavailable</RecessedWell>}
     </div>
 
     {activeProjectsOnly && <RecipientPicker enabled={!hidden} recipients={recipients} onChange={setRecipients} />}

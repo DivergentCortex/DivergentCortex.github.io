@@ -67,7 +67,7 @@ export function TaskCreateDialog({ initialProject, projects, onCreated, onClose 
         priority: Number(priority),
         owner_id: ownerId === UNASSIGNED ? null : ownerId,
       })
-      if (!result.ok || !result.task) throw new Error('Synapse did not confirm task creation.')
+      if (!result.ok || !result.task) throw new Error('LinchMoot did not confirm task creation.')
       log(`Demo sandbox created task #${result.task_id}`, 'info')
       await client.invalidateQueries({
         predicate: ({ queryKey }) => queryKey[0] === 'api-response'
@@ -77,7 +77,7 @@ export function TaskCreateDialog({ initialProject, projects, onCreated, onClose 
       onCreated(result.task)
     } catch (failure) {
       const message = failure instanceof Error ? failure.message : 'The task could not be created.'
-      logError(new Error(message), { source: 'Synapse demo create task' })
+      logError(new Error(message), { source: 'LinchMoot demo create task' })
       setError(message)
     } finally {
       creating.current = false

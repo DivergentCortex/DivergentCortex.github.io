@@ -1,8 +1,8 @@
 {
   "$schema": "../flow-storm.schema.json",
-  "title": "How Synapse runs an engineering fleet",
-  "lead": "The whole operating loop: who may act, how work is admitted and built, how messages reach live terminals, how context is kept healthy, how independent review and close-out gate a task, and how agent behavior is repaired. Every step comes from the Synapse source documentation. Select any step for its rule, or play a scenario.",
-  "ariaLabel": "Synapse operational workflow flowchart",
+  "title": "How LinchMoot runs an engineering fleet",
+  "lead": "The whole operating loop: who may act, how work is admitted and built, how messages reach live terminals, how context is kept healthy, how independent review and close-out gate a task, and how agent behavior is repaired. Every step comes from the LinchMoot source documentation. Select any step for its rule, or play a scenario.",
+  "ariaLabel": "LinchMoot operational workflow flowchart",
   "caption": "Task states: open, claimed, in_progress, review, reviewing, documentation, sync, resolved. Scenarios replay the authored overnight demo.",
   "select": "operator",
   "stepMs": 2600,
@@ -45,7 +45,7 @@
             "list": [
               "Advisors carry zero governance voting weight, and even a fleet-scope advisor cannot claim a review or cast a verdict; the 12 advisor capabilities are operator-controlled, fail closed, reset on relaunch via the reservation boundary, and every advisor action is logged to an audit table.",
               "Operator posts addressing @system are distributed as typed system_directives rows to every other registered project with an active agent; @all stays project-local.",
-              "Synapse keeps Axon operation history bound to task revisions and formats evidence briefs from it for reviewers; Axon, not Synapse, holds custody of file mutations."
+              "LinchMoot keeps Axon operation history bound to task revisions and formats evidence briefs from it for reviewers; Axon, not LinchMoot, holds custody of file mutations."
             ]
           },
           {
@@ -54,7 +54,7 @@
           },
           {
             "title": "In the demonstration",
-            "body": "[Advisor authority and decisions](/synapse/?open=advisor): Review the 12 advisor capability toggles and the decisions recorded for a project."
+            "body": "[Advisor authority and decisions](/linchmoot/?open=advisor): Review the 12 advisor capability toggles and the decisions recorded for a project."
           }
         ],
         "meta": "Operational control"
@@ -69,7 +69,7 @@
         "sections": [
           {
             "title": "Agents on different providers",
-            "body": "An advisor launches a specialist on Claude, Codex, Gemini, Grok or DeepSeek through Conduxon, which records who launched it, and Synapse reads context from Claude, Codex and Gemini terminals."
+            "body": "An advisor launches a specialist on Claude, Codex, Gemini, Grok or DeepSeek through Conduxon, which records who launched it, and LinchMoot reads context from Claude, Codex and Gemini terminals."
           }
         ],
         "meta": "Identity and accountability"
@@ -101,7 +101,7 @@
           },
           {
             "title": "In the demonstration",
-            "body": "[Task ledgers and Raven verdicts](/synapse/?open=tasks): Inspect the demo's task #3112, where Huginn passed and Muninn returned the work, with handoff H1 and revision R1, and task #3140, the threat investigation and its revision."
+            "body": "[Task ledgers and Raven verdicts](/linchmoot/?open=tasks): Inspect the demo's task #3112, where Huginn passed and Muninn returned the work, with handoff H1 and revision R1, and task #3140, the threat investigation and its revision."
           }
         ],
         "meta": "Engineering accountability"
@@ -125,7 +125,7 @@
           },
           {
             "title": "In the demonstration",
-            "body": "[Plexus and live replay clock](/synapse/): Watch 24 authored thread beats arrive in order, four seconds apart."
+            "body": "[Plexus and live replay clock](/linchmoot/): Watch 24 authored thread beats arrive in order, four seconds apart."
           }
         ],
         "meta": "Parallel engineering"
@@ -140,11 +140,11 @@
         "sections": [
           {
             "title": "Context monitoring and agent relief",
-            "body": "Synapse reads each agent's context from its terminal every 15 seconds, asks a Claude agent for compaction instructions, and escalates to a live advisor the idle agents it must not release itself."
+            "body": "LinchMoot reads each agent's context from its terminal every 15 seconds, asks a Claude agent for compaction instructions, and escalates to a live advisor the idle agents it must not release itself."
           },
           {
             "title": "In the demonstration",
-            "body": "[Fleet telemetry and agent context](/synapse/?open=fleet): Inspect each agent's context window and usage, terminal movement and tool activity, and the standing down of a agent."
+            "body": "[Fleet telemetry and agent context](/linchmoot/?open=fleet): Inspect each agent's context window and usage, terminal movement and tool activity, and the standing down of a agent."
           }
         ],
         "meta": "Operational control"
@@ -217,7 +217,7 @@
           },
           {
             "title": "Governed execution through Axon",
-            "body": "Synapse owns tasks, revisions and approval history. Axon owns resource policy and its journal of file operations, and reports each operation to Synapse against the task revision."
+            "body": "LinchMoot owns tasks, revisions and approval history. Axon owns resource policy and its journal of file operations, and reports each operation to LinchMoot against the task revision."
           }
         ]
       }
@@ -314,13 +314,13 @@
         ],
         "links": [
           {
-            "label": "synapse walkthrough",
-            "href": "https://divergentcortex.github.io/synapse/",
+            "label": "LinchMoot walkthrough",
+            "href": "https://divergentcortex.github.io/linchmoot/",
             "kind": "demo"
           },
           {
-            "label": "synapse in the library",
-            "href": "https://divergentcortex.github.io/library/synapse/",
+            "label": "LinchMoot in the library",
+            "href": "https://divergentcortex.github.io/library/linchmoot/",
             "kind": "docs"
           }
         ]
@@ -492,7 +492,7 @@
             "collapsible": true,
             "open": true,
             "article": "identity.0",
-            "body": "An advisor launches a specialist on Claude, Codex, Gemini, Grok or DeepSeek through Conduxon, which records who launched it, and Synapse reads context from Claude, Codex and Gemini terminals."
+            "body": "An advisor launches a specialist on Claude, Codex, Gemini, Grok or DeepSeek through Conduxon, which records who launched it, and LinchMoot reads context from Claude, Codex and Gemini terminals."
           }
         ]
       }
@@ -656,7 +656,7 @@
         "workflows": [
           {
             "label": "independent review close-up",
-            "config": "synapse-review.json",
+            "config": "linchmoot-review.json",
             "select": "opened"
           }
         ],
@@ -715,7 +715,7 @@
       "icon": "shield",
       "detail": {
         "meta": "governed execution",
-        "body": "Axon, not Synapse, holds custody of file mutations and owns resource policy. It journals each operation and reports it to Synapse against the task revision.",
+        "body": "Axon, not LinchMoot, holds custody of file mutations and owns resource policy. It journals each operation and reports it to LinchMoot against the task revision.",
         "related": [
           {
             "node": "journal",
@@ -732,7 +732,7 @@
             "collapsible": true,
             "open": true,
             "article": "evidence.1",
-            "body": "Synapse owns tasks, revisions and approval history. Axon owns resource policy and its journal of file operations, and reports each operation to Synapse against the task revision."
+            "body": "LinchMoot owns tasks, revisions and approval history. Axon owns resource policy and its journal of file operations, and reports each operation to LinchMoot against the task revision."
           }
         ]
       }
@@ -743,7 +743,7 @@
       "group": "build",
       "label": "near context limit?",
       "detail": {
-        "body": "Synapse watches the agent's context. A agent near the ceiling hands the task over rather than finishing on a degraded context.",
+        "body": "LinchMoot watches the agent's context. A agent near the ceiling hands the task over rather than finishing on a degraded context.",
         "related": [
           {
             "node": "sweep",
@@ -787,13 +787,13 @@
       "group": "build",
       "label": "unauthorized resolution attempt?",
       "detail": {
-        "body": "Synapse rejects all attempts to mark a task resolved prior to passing raven review. Independent verdicts are the only way forward.",
+        "body": "LinchMoot rejects all attempts to mark a task resolved prior to passing raven review. Independent verdicts are the only way forward.",
         "sections": [
           {
             "title": "Engineering decision: preventing self-approval and silent feedback loops",
             "body": "Governance rules live in the data layer so no prompt or client wrapper can bypass them.",
             "list": [
-              "Synapse does not allow a task to gain the 'resolved' status until it has passed review, keeping independent review verdicts the sole path forward."
+              "LinchMoot does not allow a task to gain the 'resolved' status until it has passed review, keeping independent review verdicts the sole path forward."
             ]
           }
         ]
@@ -1034,7 +1034,7 @@
       "icon": "activity",
       "detail": {
         "meta": "context_sweep_loop",
-        "body": "Every 15 seconds Synapse parses the Claude, Codex and Gemini status readouts from each pane, verbatim, into `terminal_context_sweep`. It does not invent missing readings.",
+        "body": "Every 15 seconds LinchMoot parses the Claude, Codex and Gemini status readouts from each pane, verbatim, into `terminal_context_sweep`. It does not invent missing readings.",
         "sections": [
           {
             "title": "Wake bridge daemon (synapse-daemon)",
@@ -1057,13 +1057,13 @@
       "group": "fleet",
       "label": "context threshold reached?",
       "detail": {
-        "body": "By default Synapse acts on compaction at 50% context utilization.",
+        "body": "By default LinchMoot acts on compaction at 50% context utilization.",
         "sections": [
           {
             "title": "Engineering decision: context monitoring, compaction, and deterministic agent relief",
             "body": "Long-running agents degrade as working memory fills or panes stall, so lifecycle hygiene runs continuously from observed terminal state.",
             "list": [
-              "At 50% context utilization by default, Synapse asks Claude agents for a strategy reply via synapse-compact and submits /compact only when Fleet reports the pane idle."
+              "At 50% context utilization by default, LinchMoot asks Claude agents for a strategy reply via synapse-compact and submits /compact only when Fleet reports the pane idle."
             ]
           },
           {
@@ -1071,7 +1071,7 @@
             "collapsible": true,
             "open": true,
             "article": "fleet.0",
-            "body": "Synapse reads each agent's context from its terminal every 15 seconds, asks a Claude agent for compaction instructions, and escalates to a live advisor the idle agents it must not release itself."
+            "body": "LinchMoot reads each agent's context from its terminal every 15 seconds, asks a Claude agent for compaction instructions, and escalates to a live advisor the idle agents it must not release itself."
           },
           {
             "title": "Implementation terminology",
@@ -1089,7 +1089,7 @@
       "icon": "message-square",
       "detail": {
         "meta": "Claude agents",
-        "body": "Synapse asks the Claude agent for its compaction instructions through `synapse-compact`.",
+        "body": "LinchMoot asks the Claude agent for its compaction instructions through `synapse-compact`.",
         "related": [
           {
             "node": "ceiling",
@@ -1115,7 +1115,7 @@
       "icon": "layers",
       "detail": {
         "meta": "compaction",
-        "body": "Synapse submits `/compact` with the strategy the agent returned.",
+        "body": "LinchMoot submits `/compact` with the strategy the agent returned.",
         "sections": [
           {
             "title": "Known limits in source",
@@ -1178,7 +1178,7 @@
       "icon": "triangle-alert",
       "detail": {
         "meta": "agent relief",
-        "body": "Agents Synapse must not release itself are escalated to a live advisor."
+        "body": "Agents LinchMoot must not release itself are escalated to a live advisor."
       }
     },
     {
@@ -1312,7 +1312,7 @@
         "workflows": [
           {
             "label": "independent review close-up",
-            "config": "synapse-review.json",
+            "config": "linchmoot-review.json",
             "select": "dispatch"
           }
         ],
@@ -1464,7 +1464,7 @@
         "workflows": [
           {
             "label": "independent review close-up",
-            "config": "synapse-review.json",
+            "config": "linchmoot-review.json",
             "select": "quorum"
           }
         ],
@@ -1557,7 +1557,7 @@
       "icon": "scan",
       "detail": {
         "meta": "structural chatter detection",
-        "body": "Unauthorized terminal prose is classified per line against Synapse frames, Claude transcripts and Codex rollouts. Violations are recorded, never typed back into the pane, where automated replies would loop.",
+        "body": "Unauthorized terminal prose is classified per line against LinchMoot frames, Claude transcripts and Codex rollouts. Violations are recorded, never typed back into the pane, where automated replies would loop.",
         "sections": [
           {
             "title": "Known limit in source",
@@ -1567,7 +1567,7 @@
             "title": "Engineering decision: preventing self-approval and silent feedback loops",
             "body": "Governance rules live in the data layer so no prompt or client wrapper can bypass them.",
             "list": [
-              "Structural chatter detection classifies unauthorized terminal prose per line against Synapse frames, Claude transcripts, and Codex rollouts, recording violations without typing corrections back into panes where automated replies would trigger endless loops."
+              "Structural chatter detection classifies unauthorized terminal prose per line against LinchMoot frames, Claude transcripts, and Codex rollouts, recording violations without typing corrections back into panes where automated replies would trigger endless loops."
             ]
           }
         ]
@@ -1708,7 +1708,7 @@
       "icon": "archive",
       "detail": {
         "meta": "Axon",
-        "body": "Axon's journal of file operations, reported to Synapse against the task revision each one ran in."
+        "body": "Axon's journal of file operations, reported to LinchMoot against the task revision each one ran in."
       }
     },
     {
@@ -1720,7 +1720,7 @@
       "icon": "file-text",
       "detail": {
         "meta": "review evidence",
-        "body": "Synapse formats evidence briefs for reviewers from the Axon operation history bound to the task revision.",
+        "body": "LinchMoot formats evidence briefs for reviewers from the Axon operation history bound to the task revision.",
         "related": [
           {
             "node": "journal",
@@ -1737,7 +1737,7 @@
             "collapsible": true,
             "open": true,
             "article": "control.0",
-            "body": "Synapse keeps Axon operation history bound to task revisions and formats evidence briefs from it for reviewers; Axon, not Synapse, holds custody of file mutations."
+            "body": "LinchMoot keeps Axon operation history bound to task revisions and formats evidence briefs from it for reviewers; Axon, not LinchMoot, holds custody of file mutations."
           }
         ]
       }
@@ -2306,7 +2306,7 @@
     {
       "label": "coordinating multiple ai specialists",
       "description": "One detection becomes four tasks, worked at the same time by AI agents on three different providers that share what they find.",
-      "narrative": "Threat investigation across three providers. A detection becomes task #3140, the advisor splits it into four tasks by recording a revision, and Gemini, Codex and Claude agents work them in parallel. Demonstrates the task ledger with revisions, and agents on different providers under one advisor. From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "narrative": "Threat investigation across three providers. A detection becomes task #3140, the advisor splits it into four tasks by recording a revision, and Gemini, Codex and Claude agents work them in parallel. Demonstrates the task ledger with revisions, and agents on different providers under one advisor. From the authored overnight scenario in the LinchMoot demo, not a live incident.",
       "steps": [
         {
           "node": "advisor",
@@ -2393,7 +2393,7 @@
     {
       "label": "detecting defects through independent review",
       "description": "Two reviewers with opposite lenses read the same change apart, and one finds a flaw the other passed.",
-      "narrative": "Opposing reviews on a policy gate. Huginn passes Axon task #3112 and Muninn returns it with a reproduced window of about 40 ms in which a call ran with no policy evaluated. Revision R1 carries the fix. Demonstrates independent Raven reviews and the review gate. From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "narrative": "Opposing reviews on a policy gate. Huginn passes Axon task #3112 and Muninn returns it with a reproduced window of about 40 ms in which a call ran with no policy evaluated. Revision R1 carries the fix. Demonstrates independent Raven reviews and the review gate. From the authored overnight scenario in the LinchMoot demo, not a live incident.",
       "steps": [
         {
           "node": "opened",
@@ -2500,7 +2500,7 @@
     {
       "label": "preserving work between ai sessions",
       "description": "A session running out of context hands its task to a fresh session on another provider, and nothing is lost.",
-      "narrative": "A Claude agent at 81% context writes handoff H1 on #3112 and a Codex agent takes custody with the record intact. Demonstrates context monitoring, handoffs and agent relief. From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "narrative": "A Claude agent at 81% context writes handoff H1 on #3112 and a Codex agent takes custody with the record intact. Demonstrates context monitoring, handoffs and agent relief. From the authored overnight scenario in the LinchMoot demo, not a live incident.",
       "steps": [
         {
           "node": "revise",
@@ -2593,12 +2593,12 @@
     },
     {
       "label": "automatic context management",
-      "description": "When a session reaches half its context window, Synapse asks it how to compact and runs the compaction only while it is idle.",
+      "description": "When a session reaches half its context window, LinchMoot asks it how to compact and runs the compaction only while it is idle.",
       "narrative": "Compaction that never lands mid-turn. The 15-second sweep sees a Claude agent cross 50% of its context, asks the agent for its own compaction strategy, and submits /compact only once the pane is idle. Demonstrates context monitoring read straight from the terminal and compaction on the agent's terms. The default path for Claude agents, not one recorded session.",
       "steps": [
         {
           "node": "sweep",
-          "caption": "Every 15 seconds Synapse reads each agent's context straight from its terminal."
+          "caption": "Every 15 seconds LinchMoot reads each agent's context straight from its terminal."
         },
         {
           "node": "half",
@@ -2606,7 +2606,7 @@
         },
         {
           "node": "strategy",
-          "caption": "Synapse asks the agent how it wants to be compacted."
+          "caption": "LinchMoot asks the agent how it wants to be compacted."
         },
         {
           "node": "idle",
@@ -2614,14 +2614,14 @@
         },
         {
           "node": "compact",
-          "caption": "Synapse submits /compact with the agent's own strategy."
+          "caption": "LinchMoot submits /compact with the agent's own strategy."
         }
       ]
     },
     {
       "label": "human oversight and delegated authority",
       "description": "An AI advisor coordinates the work within limits the operator sets, and the final decision stays with the operator.",
-      "narrative": "An advisor holds a rollout. The advisor holds the Office 2026 pilot while the investigation runs, questions a clean proxy log, and leaves the release to the operator. Demonstrates advisor oversight with the operator keeping the decision. From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "narrative": "An advisor holds a rollout. The advisor holds the Office 2026 pilot while the investigation runs, questions a clean proxy log, and leaves the release to the operator. Demonstrates advisor oversight with the operator keeping the decision. From the authored overnight scenario in the LinchMoot demo, not a live incident.",
       "steps": [
         {
           "node": "operator",
@@ -2648,7 +2648,7 @@
       "steps": [
         {
           "node": "chatter",
-          "caption": "Synapse catches an agent writing prose into its terminal that it was not asked for, and records it."
+          "caption": "LinchMoot catches an agent writing prose into its terminal that it was not asked for, and records it."
         },
         {
           "node": "case",
@@ -2781,17 +2781,17 @@
     }
   ],
   "overview": {
-    "title": "Synapse",
+    "title": "LinchMoot",
     "meta": "Multi-agent engineering coordination",
-    "body": "Running multiple autonomous AI coding agents breaks down quickly when each session is an isolated chat window. Without a shared coordination substrate, agents duplicate work, overwrite each other's files, invent sender identities, self-approve unfinished changes, burn through context limits mid-task, and leave no durable record of why decisions were made. Synapse exists to turn independent, cross-provider agent sessions into a governed engineering organization with persistent state, enforceable review gates, and direct human authority.",
+    "body": "Running multiple autonomous AI coding agents breaks down quickly when each session is an isolated chat window. Without a shared coordination substrate, agents duplicate work, overwrite each other's files, invent sender identities, self-approve unfinished changes, burn through context limits mid-task, and leave no durable record of why decisions were made. LinchMoot exists to turn independent, cross-provider agent sessions into a governed engineering organization with persistent state, enforceable review gates, and direct human authority.",
     "sections": [
       {
-        "title": "What Synapse is",
-        "body": "Synapse is the coordination infrastructure that lets independent AI agents, running on different models and providers, work as one engineering organization. It keeps their tasks, threads and reviews in one PostgreSQL store, ties every action to the identity the launcher recorded, and leaves the final decision with a human.\n\nMyelinDrite launches each agent and records its identity. Synapse adopts that identity on every call and keeps the tasks and reviews the agent works under. Axon holds custody of file changes and reports each one against the task revision it ran in."
+        "title": "What LinchMoot is",
+        "body": "LinchMoot is the coordination infrastructure that lets independent AI agents, running on different models and providers, work as one engineering organization. It keeps their tasks, threads and reviews in one PostgreSQL store, ties every action to the identity the launcher recorded, and leaves the final decision with a human.\n\nMyelinDrite launches each agent and records its identity. LinchMoot adopts that identity on every call and keeps the tasks and reviews the agent works under. Axon holds custody of file changes and reports each one against the task revision it ran in."
       },
       {
         "title": "How it differs",
-        "body": "Synapse binds every participant to process-verified identity across heterogeneous providers, enforces asymmetric dual-reviewer quality gates with opposing Raven personas, separates coordination from review authority and file mutation, and preserves an auditable PostgreSQL ledger that survives session resets and agent relief."
+        "body": "LinchMoot binds every participant to process-verified identity across heterogeneous providers, enforces asymmetric dual-reviewer quality gates with opposing Raven personas, separates coordination from review authority and file mutation, and preserves an auditable PostgreSQL ledger that survives session resets and agent relief."
       },
       {
         "title": "Implementation status",
@@ -2803,7 +2803,7 @@
       },
       {
         "title": "Explore the demonstration",
-        "body": "Follow one overnight scenario on a scenario clock, from a security alert at 17:15 to the advisor's briefing at 07:15. The tour opens each part of Synapse in turn and highlights one control at a time.\n\n[Guided walkthrough](/synapse/?tour=1): Follow one overnight scenario on a scenario clock from 17:02 to 07:15: the DET-77031 investigation, the Office 2026 pilot hold, the Axon #3112 review split and handoff, and the morning briefing."
+        "body": "Follow one overnight scenario on a scenario clock, from a security alert at 17:15 to the advisor's briefing at 07:15. The tour opens each part of LinchMoot in turn and highlights one control at a time.\n\n[Guided walkthrough](/linchmoot/?tour=1): Follow one overnight scenario on a scenario clock from 17:02 to 07:15: the DET-77031 investigation, the Office 2026 pilot hold, the Axon #3112 review split and handoff, and the morning briefing."
       }
     ]
   }

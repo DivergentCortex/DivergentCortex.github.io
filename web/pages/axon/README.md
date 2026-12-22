@@ -1,10 +1,10 @@
 # Axon page
 
-The Axon area opens at `/axon` (door `axon`, page `operations` in `config/site.json`). It shows the governed file operations agents performed through Axon's tools, as recorded by Axon and served by Synapse. It is built and served by the running site.
+The Axon area opens at `/axon` (door `axon`, page `operations` in `config/site.json`). It shows the governed file operations agents performed through Axon's tools, as recorded by Axon and served by LinchMoot. It is built and served by the running site.
 
 ## Data
 
-`data/useAxonView.ts` reads `GET /upstream/synapse/api/synapse/axon?view=<selector>` directly from the Synapse service. There is no Visage relay, and `api/endpoints/axon/` holds no endpoints. Each selector is a `useLiveResponse` read refreshed every 30000 ms. The envelope is `ok`, `view`, `rows`, `returned`, `available`, `complete`, `error`. Row keys are the `v_axon_activity_*` column names, typed in `data/types.ts` and used unchanged. The view computes every number; the only transforms in page code are `Intl` digit grouping and the `%` suffix in `format/format.ts`.
+`data/useAxonView.ts` reads `GET /upstream/synapse/api/synapse/axon?view=<selector>` directly from the LinchMoot service. There is no Visage relay, and `api/endpoints/axon/` holds no endpoints. Each selector is a `useLiveResponse` read refreshed every 30000 ms. The envelope is `ok`, `view`, `rows`, `returned`, `available`, `complete`, `error`. Row keys are the `v_axon_activity_*` column names, typed in `data/types.ts` and used unchanged. The view computes every number; the only transforms in page code are `Intl` digit grouping and the `%` suffix in `format/format.ts`.
 
 A failed read (transport error or `ok: false`) returns no rows and the served message, and logs through `@modules/tslogger/browser`. No stand-in value is ever rendered.
 

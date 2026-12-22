@@ -6,17 +6,17 @@
   "cards": {
     "fleet": {
       "title": "Fleet now",
-      "status": "Live Synapse",
+      "status": "Live LinchMoot",
       "tag": {
-        "label": "Live Synapse",
+        "label": "Live LinchMoot",
         "tone": "ok"
       },
-      "shows": "Online agents and advisor presence from the Synapse roster.",
-      "read": "Live Synapse",
+      "shows": "Online agents and advisor presence from the LinchMoot roster.",
+      "read": "Live LinchMoot",
       "fields": [
         {
           "name": "agent_id",
-          "meaning": "Synapse agent identifier."
+          "meaning": "LinchMoot agent identifier."
         },
         {
           "name": "project_path",
@@ -24,7 +24,7 @@
         },
         {
           "name": "activity_group",
-          "meaning": "Activity classification reported by Synapse."
+          "meaning": "Activity classification reported by LinchMoot."
         }
       ],
       "filters": "Online agents, up to 100 roster entries.",
@@ -39,7 +39,7 @@
         "label": "Launcher unavailable",
         "tone": "warning"
       },
-      "shows": "The project picker uses the live Synapse registry. Provider, model, and execution options require the launcher.",
+      "shows": "The project picker uses the live LinchMoot registry. Provider, model, and execution options require the launcher.",
       "read": "No reachable launcher API supplies this information.",
       "fields": [],
       "filters": "None.",
@@ -123,7 +123,7 @@
         },
         {
           "name": "agent_id",
-          "meaning": "Attributed Synapse agent."
+          "meaning": "Attributed LinchMoot agent."
         },
         {
           "name": "provider",

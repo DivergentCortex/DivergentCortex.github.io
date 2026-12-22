@@ -11,7 +11,7 @@ Flow Storm is packaged as `@divergentcortex/flow-storm`; [its README](../flow-st
 
 ## Flow Storm
 
-Open `flow-storm/flow-storm.html` in a browser. It opens on the Synapse operational workflow. **Edit config** shows the JSON beside the chart and redraws as you type; **Open file** or dropping a `.json` file loads another chart.
+Open `flow-storm/flow-storm.html` in a browser. It opens on the LinchMoot operational workflow. **Edit config** shows the JSON beside the chart and redraws as you type; **Open file** or dropping a `.json` file loads another chart.
 
 To load a file by address, serve the folder and pass it in the query string:
 

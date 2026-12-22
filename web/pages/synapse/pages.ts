@@ -1,6 +1,6 @@
 import type { SiteShellPage } from '@/core/layout/SiteShell'
 
-/** Synapse's own virtual sub-pages. Each is reached through the `?open=` query parameter inside the one /synapse route, not a route of its own. */
+/** LinchMoot's own virtual sub-pages. Each is reached through the `?open=` query parameter inside the one /synapse route, not a route of its own. */
 export const synapsePages: readonly SiteShellPage[] = [
   { id: 'watch', title: 'Plexus' },
   { id: 'fleet', title: 'Fleet' },

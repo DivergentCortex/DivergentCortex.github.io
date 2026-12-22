@@ -2,7 +2,7 @@
   "$schema": "../flow-storm.schema.json",
   "eyebrow": "Divergent Cortex / Engineering Library / Interactive workflow",
   "title": "What happens when you `git push`",
-  "lead": "Illustrative deployment pipeline for `acme/web` using GitHub Actions and Argo. This is a design example, not the Synapse production pipeline. Click any step to see what runs, how long it usually takes, and where it can short-circuit.",
+  "lead": "Illustrative deployment pipeline for `acme/web` using GitHub Actions and Argo. This is a design example, not the LinchMoot production pipeline. Click any step to see what runs, how long it usually takes, and where it can short-circuit.",
   "ariaLabel": "Interactive deployment flowchart",
   "select": "push",
   "legend": {

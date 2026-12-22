@@ -11,6 +11,7 @@ import { usePath } from '@/core/runtime/navigation'
 import { doorIdentity } from './doorIdentity'
 import { EcosystemDiagram } from './EcosystemDiagram'
 import library from './library.json'
+import { publicSlug } from './publicSlug'
 import { PublicationArticle, publications, type Publication } from './PublicationArticle'
 import { LibraryReference, LibraryWorkspace, openReference } from './workspace/LibraryWorkspace'
 import '@/core/layout/EngineeringArticle.css'
@@ -31,11 +32,11 @@ function Breadcrumb({ name }: { name?: string }) {
   </nav>
 }
 
-function EntryCard({ entry }: { entry: Pick<Entry, 'id' | 'name' | 'subtitle' | 'intro'> }) {
+function EntryCard({ entry }: { entry: Pick<Entry, 'id' | 'name' | 'subtitle' | 'intro'> & { slug?: string } }) {
   return (
     <Card
       {...doorIdentity(entry.id, entry.name)}
-      footer={<Button href={`/library/${entry.id}/`} variant="secondary" size="small">Read article</Button>}>
+      footer={<Button href={`/library/${publicSlug(entry)}/`} variant="secondary" size="small">Read article</Button>}>
       <RecessedWell>{entry.subtitle}</RecessedWell>
       <p>{entry.intro}</p>
     </Card>
@@ -119,7 +120,7 @@ function Article({ entry }: { entry: Entry }) {
         <Card accent={accent} footer={
           <ControlRow>
             <Button href="/library/" variant="quiet">Library home</Button>
-            {product && <Button href={`/${entry.id}/`}>Explore demonstration</Button>}
+            {product && <Button href={`/${publicSlug(entry)}/`}>Explore demonstration</Button>}
           </ControlRow>
         }><p>{entry.intro}</p></Card>
       </PageSection>
@@ -171,7 +172,7 @@ function Home() {
 
 export default function LibraryPage() {
   const path = usePath()
-  const entry = entries.find(item => path === `/library/${item.id}`)
+  const entry = entries.find(item => path === `/library/${publicSlug(item)}`)
   const page = published.find(item => path === `/library/${item.id}`)
   useEffect(() => {
     const previousTitle = document.title

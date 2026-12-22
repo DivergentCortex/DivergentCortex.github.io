@@ -38,11 +38,13 @@
       "installed_outputs": [
         "index.html",
         "palimpsest/index.html",
+        "linchmoot/index.html",
         "synapse/index.html",
         "myelindrite/index.html",
         "axon/index.html",
         "telemetry/index.html",
         "library/index.html",
+        "library/linchmoot/index.html",
         "library/synapse/index.html",
         "library/myelindrite/index.html",
         "library/axon/index.html",

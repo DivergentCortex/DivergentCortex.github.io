@@ -34,9 +34,9 @@ export function DirectMessageDialog({ title, destination, onSend, onClose }: Dir
     try {
       setResult(await onSend(body.trim(), attachments.files))
     } catch (failure) {
-      const message = failure instanceof Error ? failure.message : 'Synapse did not confirm the message.'
+      const message = failure instanceof Error ? failure.message : 'LinchMoot did not confirm the message.'
       setError(message)
-      logError(new Error(message), { source: 'Synapse direct message' })
+      logError(new Error(message), { source: 'LinchMoot direct message' })
     } finally {
       posting.current = false
       setPending(false)

@@ -53,6 +53,6 @@ export function SystemBoard() {
       </div>
     </article>)}
     {!services?.length && <ContentState status={serviceRead.pending ? 'loading' : services ? 'empty' : 'unavailable'}
-      detail={serviceRead.error ?? (services ? 'Synapse returned no services.' : undefined)} />}
+      detail={serviceRead.error ?? (services ? 'LinchMoot returned no services.' : undefined)} />}
   </section>
 }

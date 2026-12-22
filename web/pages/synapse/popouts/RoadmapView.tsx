@@ -133,7 +133,7 @@ export function RoadmapView({ initialProject = null }: { initialProject?: string
         </Card>
         <div className="cortex-popout__roadmap-column">
           <Card title="Work in rework" actions={<CardHelpButton entryKey="roadmap_blocking" />}>
-            {roadmap ? <TaskLines items={roadmap.blocking_items} empty="Synapse returned no tasks in rework." />
+            {roadmap ? <TaskLines items={roadmap.blocking_items} empty="LinchMoot returned no tasks in rework." />
               : <UnservedNotice>{roadmapRead.error ?? 'Roadmap unavailable'}</UnservedNotice>}
           </Card>
           <Card title="Current work" actions={<CardHelpButton entryKey="roadmap_next" />}>
@@ -150,7 +150,7 @@ export function RoadmapView({ initialProject = null }: { initialProject?: string
           </>
         }
       >
-        {decisions.items.length === 0 && <p className="cortex-overview__empty">Synapse returned no decisions for this project.</p>}
+        {decisions.items.length === 0 && <p className="cortex-overview__empty">LinchMoot returned no decisions for this project.</p>}
         <ol className="cortex-feed">
           {decisions.items.map(decision => (
             <DecisionRow

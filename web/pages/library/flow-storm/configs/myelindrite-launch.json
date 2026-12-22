@@ -95,7 +95,7 @@
       "tone": "frost",
       "description": "Fleet tracking, resume, compact, close, governed reloads and unified logging.",
       "detail": {
-        "body": "Launch, observation, continuation and relief connect the execution environment to Synapse. Conduxon is advisor-gated, and fleet service reloads are never a single agent's decision.",
+        "body": "Launch, observation, continuation and relief connect the execution environment to LinchMoot. Conduxon is advisor-gated, and fleet service reloads are never a single agent's decision.",
         "sections": [
           {
             "title": "Execution lifecycle and Conduxon seat management",
@@ -247,7 +247,7 @@
       "icon": "clock",
       "detail": {
         "meta": "prompt composition",
-        "body": "The agent identity context, problem statement and mission brief follow, with the read-only Synapse identity cadence block and an opaque launch correlation marker."
+        "body": "The agent identity context, problem statement and mission brief follow, with the read-only LinchMoot identity cadence block and an opaque launch correlation marker."
       }
     },
     {
@@ -332,7 +332,7 @@
       "sub": "verified identity",
       "icon": "badge-check",
       "detail": {
-        "body": "Memexon derives Git author attribution and the Agent trailer solely from the verified seat. Axon inherits the retained connection context and forwards service-authenticated attribution to Synapse without re-authenticating the agent."
+        "body": "Memexon derives Git author attribution and the Agent trailer solely from the verified seat. Axon inherits the retained connection context and forwards service-authenticated attribution to LinchMoot without re-authenticating the agent."
       }
     },
     {
@@ -378,8 +378,8 @@
       "sub": "active seats per project",
       "icon": "monitor",
       "detail": {
-        "meta": "live Synapse",
-        "body": "Fleet now shows the active seats per project, read from the Synapse roster. An advisor checks live occupancy here before dispatching more seats."
+        "meta": "live LinchMoot",
+        "body": "Fleet now shows the active seats per project, read from the LinchMoot roster. An advisor checks live occupancy here before dispatching more seats."
       }
     },
     {
@@ -391,7 +391,7 @@
       "icon": "scroll-text",
       "detail": {
         "meta": "logs/ folder",
-        "body": "Every PowerShell launcher, shell wrapper, Python MCP server and Synapse service writes to one project logs/ folder through the canonical fleet logging modules. The page follows staged launch progress line by line (Progress and log).",
+        "body": "Every PowerShell launcher, shell wrapper, Python MCP server and LinchMoot service writes to one project logs/ folder through the canonical fleet logging modules. The page follows staged launch progress line by line (Progress and log).",
         "sections": [
           {
             "title": "Implementation terminology",

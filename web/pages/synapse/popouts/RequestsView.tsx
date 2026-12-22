@@ -96,7 +96,7 @@ function ResearchList({ project, projects }: { project: string | null; projects:
         detail={read.error ?? session.error?.message ?? (authenticated ? 'Research records unavailable.' : 'Sign in to read research records.')} />}
       {search !== null && rows === null && <ContentState status="error" detail="Research response did not include rows." />}
       {rows !== null && search !== null && search.returned === 0 && <ContentState status="empty"
-        detail={project ? 'Synapse returned no records for this project.' : 'Synapse returned no research records.'} />}
+        detail={project ? 'LinchMoot returned no records for this project.' : 'LinchMoot returned no research records.'} />}
       {rows !== null && rows.length > 0 && <ol className="cortex-feed">{rows.map(item => {
         const projectName = projects.find(row => row.project_path === item.project_path)?.display_name ?? null
         const isOpen = openRecord?.research_id === item.research_id
@@ -155,7 +155,7 @@ function DeferredRequests({ project, onOpenTask }: { project: string | null; onO
     titleMeta={data && <RecessedWell tone="frost">{data.total} deferred</RecessedWell>}
     actions={<CardHelpButton entryKey={sections.req.help} />}>
     {data === null && <ContentState status={pending ? 'loading' : error ? 'error' : 'unavailable'} detail={error ?? 'Select a project to see deferred tasks.'} />}
-    {data?.items.length === 0 && <ContentState status="empty" detail="Synapse returned no deferred tasks for this project." />}
+    {data?.items.length === 0 && <ContentState status="empty" detail="LinchMoot returned no deferred tasks for this project." />}
     {data && data.items.length > 0 && <ol className="cortex-feed">
       {data.items.map(task => <li key={task.task_id} className="cortex-feed__item cortex-tone--quiet">
         <div className="cortex-popout__feed-line"><RecessedWell>#{task.task_id}</RecessedWell>

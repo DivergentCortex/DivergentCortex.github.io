@@ -16,15 +16,12 @@ def discover_routers(settings: WebSettings) -> list[APIRouter]:
         if area.id in ids or area.route_namespace in namespaces:
             log(f"Area registration rejected: id={area.id}, namespace={area.route_namespace}, reason=duplicate", "error")
             raise ValueError("Duplicate area id or route namespace.")
-        if area.route_namespace != f"/{area.id}":
-            log(f"Area registration rejected: id={area.id}, namespace={area.route_namespace}, reason=namespace_mismatch", "error")
-            raise ValueError("Area route namespace must match /<area_id>.")
         ids.add(area.id)
         namespaces.add(area.route_namespace)
         require_directory(area.endpoints_dir)
     routers = load_site_routers(settings.endpoints_dir)
     for area in settings.areas:
-        router = APIRouter(prefix=f"/api{area.route_namespace}", tags=[area.id])
+        router = APIRouter(prefix=f"/api/{area.id}", tags=[area.id])
         for contribution in load_site_routers(area.endpoints_dir):
             router.include_router(contribution)
         routers.append(router)

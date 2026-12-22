@@ -10,10 +10,10 @@ export function CompactSeatButton({ agentId, available }: { agentId: string; ava
     mutationFn: async () => {
       const receipt = await sendJson<{ ok: boolean; attempt_id: number }>(`/api/synapse/agents/${encodeURIComponent(agentId)}/compact`, {},
         { headers: await operatorWriteHeaders() })
-      if (!receipt.ok) throw new Error('Synapse did not confirm the compaction request.')
+      if (!receipt.ok) throw new Error('LinchMoot did not confirm the compaction request.')
       return receipt
     },
-    onError: error => logError(error, { source: 'Synapse operator compaction request' }),
+    onError: error => logError(error, { source: 'LinchMoot operator compaction request' }),
   })
   return <div className="cortex-row-list">
     <Button size="small" accent="frost" aria-label={`Compact ${agentId}`} pending={request.isPending} disabled={!available}

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Synapse operational workflow, interactive flowchart | Divergent Cortex</title>
-<meta name="description" content="How Synapse runs an engineering fleet: operator and advisor authority, seat identity, task admission and build, Huginn and Muninn review, close-out, message delivery into live terminals, context and seat relief, and behavioral repair, as one interactive flowchart.">
-<link rel="canonical" href="https://divergentcortex.github.io/library/synapse/flow.html">
+<title>LinchMoot operational workflow, interactive flowchart | Divergent Cortex</title>
+<meta name="description" content="How LinchMoot runs an engineering fleet: operator and advisor authority, seat identity, task admission and build, Huginn and Muninn review, close-out, message delivery into live terminals, context and seat relief, and behavioral repair, as one interactive flowchart.">
+<link rel="canonical" href="https://divergentcortex.github.io/library/linchmoot/flow.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Synapse operational workflow, interactive flowchart">
-<meta property="og:description" content="Seventy steps across ten parts of Synapse, from operator steering to verified publication, with scenarios to play.">
-<meta property="og:url" content="https://divergentcortex.github.io/library/synapse/flow.html">
+<meta property="og:title" content="LinchMoot operational workflow, interactive flowchart">
+<meta property="og:description" content="Seventy steps across ten parts of LinchMoot, from operator steering to verified publication, with scenarios to play.">
+<meta property="og:url" content="https://divergentcortex.github.io/library/linchmoot/flow.html">
 <link rel="stylesheet" href="./flow-tokens.css">
 <link rel="stylesheet" href="./flow-button.css">
 <link rel="stylesheet" href="./flow-controls.css">
@@ -40,12 +40,12 @@
 <body>
 <main class="sheet">
   <header class="page-head">
-    <div class="page-eyebrow"><a href="/library/">Divergent Cortex Library</a> / Synapse</div>
-    <h1>Synapse operational workflow</h1>
-    <p class="page-lead">The whole operating loop of Synapse in one chart, drawn from its source documentation. Select a step for the rule behind it, or play a scenario. The second tab is a close-up of independent review, and the third is an illustrative deployment pipeline drawn by the same engine.</p>
+    <div class="page-eyebrow"><a href="/library/">Divergent Cortex Library</a> / LinchMoot</div>
+    <h1>LinchMoot operational workflow</h1>
+    <p class="page-lead">The whole operating loop of LinchMoot in one chart, drawn from its source documentation. Select a step for the rule behind it, or play a scenario. The second tab is a close-up of independent review, and the third is an illustrative deployment pipeline drawn by the same engine.</p>
   </header>
 
-  <div data-flow-storm data-tabs-label="Flowcharts" data-configs='[{"label":"Synapse operational workflow","src":"./configs/synapse-operations.json"},{"label":"Independent review close-up","src":"./configs/synapse-review.json"},{"label":"Deploy pipeline (illustrative example)","src":"./configs/deploy-example.json"}]'></div>
+  <div data-flow-storm data-tabs-label="Flowcharts" data-configs='[{"label":"LinchMoot operational workflow","src":"./configs/linchmoot-operations.json"},{"label":"Independent review close-up","src":"./configs/linchmoot-review.json"},{"label":"Deploy pipeline (illustrative example)","src":"./configs/deploy-example.json"}]'></div>
 
   <noscript>
     <p>This flowchart needs JavaScript. In short: a task is admitted through create_task, which checks it against every earlier task. A builder claims it and records work against revision R0, writing a handoff when its context nears the ceiling. Moving to review dispatches Huginn and Muninn in parallel, each without sight of the other's report. One REWORK returns the task for the next revision; two PASS verdicts from distinct non-owner reviewers send it to documentation (Mimir) and sync (Saga), and it resolves once remote publication is verified.</p>

@@ -1489,7 +1489,7 @@
         },
         {
           "name": "agent_id",
-          "meaning": "Synapse agent id when bound, NULL when not"
+          "meaning": "LinchMoot agent id when bound, NULL when not"
         },
         {
           "name": "attribution_states",

@@ -50,7 +50,7 @@ A chart that would fill more than about a screen and a half switches to screen v
 
 ### Where Flow Storm is used
 
-The Divergent Cortex site keeps a copy of the engine in `web/pages/library/flow-storm/` (engine, styles, icons, schema, types and `vendor/`), with its own configs in `configs/`. Its `ops/build-pages.sh` publishes them under `library/synapse/`. This repo is the upstream: changes land here first and are copied across. Once the package is published, the site can install a pinned version in place of the copy. On Dec 9 the five shared engine files were identical in both repos.
+The Divergent Cortex site keeps a copy of the engine in `web/pages/library/flow-storm/` (engine, styles, icons, schema, types and `vendor/`), with its own configs in `configs/`. Its `ops/build-pages.sh` publishes them under `library/linchmoot/`. This repo is the upstream: changes land here first and are copied across. Once the package is published, the site can install a pinned version in place of the copy. On Dec 9 the five shared engine files were identical in both repos.
 
 ## Packages
 

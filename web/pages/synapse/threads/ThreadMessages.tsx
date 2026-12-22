@@ -16,7 +16,7 @@ import { IncidentBrief } from './IncidentBrief'
 import walkthrough from '../config/walkthrough.json'
 import './ThreadMessages.css'
 
-/** Fields used by the thread row, with the names returned by Synapse. */
+/** Fields used by the thread row, with the names returned by LinchMoot. */
 export interface ThreadMessage {
   message_id: number
   project_name: string | null
@@ -34,7 +34,7 @@ export interface ThreadMessage {
   response_requested: number | boolean | null
   edited_at: string | null
   unread_agent_count: number | null
-  /** Screenshots stored with the message, as Synapse serves them. */
+  /** Screenshots stored with the message, as LinchMoot serves them. */
   attachment_count?: number | null
   attachments?: readonly { name: string; caption?: string | null }[] | null
 }
@@ -85,7 +85,7 @@ function MessageKind({ message }: { message: ThreadMessage }) {
   </RecessedWell>
 }
 
-/** Render the current page of Synapse messages with reply, expansion, and revision controls. */
+/** Render the current page of LinchMoot messages with reply, expansion, and revision controls. */
 export function ThreadMessages({ view, items, systemHidden, staged, sent = new Set(), read = new Set(), onStage, onRespond }: { view: MessageView | undefined; items: readonly ThreadMessage[]; systemHidden: boolean; staged: ReadonlySet<number>; sent?: ReadonlySet<number>; read?: ReadonlySet<number>; onStage: (message_id: number) => void; onRespond?: (message: ThreadMessage, opener: HTMLElement) => void }) {
   const [expanded, setExpanded] = useState<ReadonlySet<number>>(() => new Set())
   const [editing, setEditing] = useState<ThreadMessage | null>(null)

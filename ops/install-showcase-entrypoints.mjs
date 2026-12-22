@@ -2,6 +2,7 @@ import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { discoveryFiles, highlights, libraryPages } from './install-library-entrypoints.mjs'
+import { publicSlug } from './library-publication.mjs'
 
 const root = new URL('../', import.meta.url)
 const [sourcePath = '.runtime/showcase/site/index.html', destination = '.'] = process.argv.slice(2)
@@ -28,7 +29,7 @@ const templates = {
   '/': { file: 'portal/index.html', values: {
     intro: escape(overview.text), author, image: previewPath, alt: previewAlt,
     products: overview.pieces.map(({ title, href }) => {
-      const product = products[href.split('/')[1]]
+      const product = products[library.products.find(item => `/${publicSlug(item)}/` === href).id]
       return `<section><h2><a href="${escape(href)}">${escape(title)}</a></h2>
         <p>${escape(product.purpose)} ${escape(product.fits)}</p>
         <a href="/library${escape(href)}">Read about ${escape(title)}</a></section>`
@@ -39,7 +40,7 @@ const templates = {
 const person = { '@type': 'Person', name: library.author.name }
 const website = { '@type': 'WebSite', name: 'Divergent Cortex', url: new URL('/', metadata.public_origin).href, author: person }
 for (const product of library.products) {
-  const route = '/' + product.id + '/'
+  const route = '/' + publicSlug(product) + '/'
   if (!pages[route]) throw new Error('Missing product metadata: ' + route)
   templates[route] = { file: product.id + '/index.html', values: {
     name: escape(product.name), subtitle: escape(product.subtitle), intro: escape(product.intro), author,
@@ -134,6 +135,32 @@ if (process.argv.includes('--tools')) {
     const fallback = `<noscript><h1>${escape(tool.title)}</h1><p>${escape(tool.description)}</p><a href="${tool.parent}">Read the ${escape(parent.schema.name)} article</a></noscript>`
     writeFileSync(target, document.includes('<h1') ? document : document.replace('<body>', () => '<body>' + fallback))
   }
+}
+/* A static host cannot answer an old address with a redirect, so each one holds a page that sends the visitor on.
+   The refresh and canonical link tell a search engine where the page went. An address with a query or fragment is
+   sent on with it; the unclosed noscript keeps the plain refresh from replacing that navigation. */
+for (const [route, destination] of Object.entries(metadata.moved)) {
+  const target = new URL('.' + (route.endsWith('/') ? route + 'index.html' : route), output)
+  const url = new URL(destination, metadata.public_origin).href
+  const { title } = pages[destination] ?? metadata.tools[destination]
+  mkdirSync(new URL('.', target), { recursive: true })
+  writeFileSync(target, `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${escape(title)}</title>
+    <link rel="canonical" href="${escape(url)}">
+    <script>if (location.search || location.hash) { location.replace(${JSON.stringify(destination)} + location.search + location.hash); document.write('<noscript>') }</script>
+    <meta http-equiv="refresh" content="0; url=${escape(destination)}">
+    <noscript></noscript>
+    <style>html{color-scheme:dark;background:#06060c}</style>
+  </head>
+  <body>
+    <p>This page is now at <a href="${escape(destination)}">${escape(title)}</a>.</p>
+  </body>
+</html>
+`)
 }
 for (const [name, contents] of Object.entries(discoveryFiles(metadata.public_origin))) {
   writeFileSync(new URL(name, output), contents)

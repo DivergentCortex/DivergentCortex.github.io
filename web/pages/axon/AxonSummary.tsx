@@ -4,7 +4,7 @@ import { useAxonView } from './data/useAxonView'
 import { FORMAT } from './format/format'
 import type { HeadlineRow } from './data/types'
 
-/** The Overview card reads Axon's headline counts from Synapse. */
+/** The Overview card reads Axon's headline counts from LinchMoot. */
 export function AxonSummary() {
   const headline = useAxonView<HeadlineRow>('headline')
   const row = headline.rows?.[0]

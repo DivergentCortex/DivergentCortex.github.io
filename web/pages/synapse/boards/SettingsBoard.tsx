@@ -44,7 +44,7 @@ function ProjectSetting({ setting, path, signedIn, gates }: { setting: typeof SE
       const result = await sendJson<{ ok: boolean }>(`/api/synapse/settings/project/${writeRoute}`, {
         project_path: path, enabled,
       }, { headers: await operatorWriteHeaders() })
-      if (!result.ok) throw new Error('Synapse did not confirm the project setting.')
+      if (!result.ok) throw new Error('LinchMoot did not confirm the project setting.')
     },
     onSuccess: () => client.invalidateQueries({ queryKey: ['api-response', synapseRequest('projects', view, { project_path: path })], exact: true }),
   })
@@ -91,7 +91,7 @@ export function SettingsBoard() {
     <FactStrip size="roomy">
       <Card title="Message controls" accent="var(--cortex-door-light-frost)"
         footer={<Button accent="frost" aria-haspopup="dialog" onClick={() => setCatalogScope('messages')}><MessagesSquare aria-hidden="true" />Open message controls</Button>}>
-        <p>Set what Synapse announces and edit message templates and notifications.</p>
+        <p>Set what LinchMoot announces and edit message templates and notifications.</p>
       </Card>
       <Card title="Operator configuration" accent="var(--cortex-door-light-verdant)"
         footer={<Button accent="verdant" aria-haspopup="dialog" onClick={() => setCatalogScope('operator')}><SlidersHorizontal aria-hidden="true" />Open operator configuration</Button>}>
@@ -134,7 +134,7 @@ function DispatchGate({ stage, label, description, gate, signedIn }: { stage: St
       const result = await sendJson<{ ok: boolean }>(`/api/synapse/settings/dispatch/${stage}`, { enabled }, {
         headers: await operatorWriteHeaders(),
       })
-      if (!result.ok) throw new Error('Synapse did not confirm the dispatch change.')
+      if (!result.ok) throw new Error('LinchMoot did not confirm the dispatch change.')
     },
     onSuccess: () => client.invalidateQueries({ queryKey: ['api-response', path], exact: true }),
   })
@@ -162,6 +162,6 @@ function FleetDispatchSettings({ signedIn }: { signedIn: boolean }) {
       return gate ? <DispatchGate key={stage} stage={stage} label={label} description={description} gate={gate} signedIn={signedIn} />
         : <FactWell key={stage} label={label} tone="warning">Value unavailable</FactWell>
     })}</FactStrip> : <ContentState status={read.isPending ? 'loading' : 'unavailable'}
-      detail={read.error?.message ?? (read.isPending ? undefined : 'Synapse did not report fleet dispatch gates.')} />}
+      detail={read.error?.message ?? (read.isPending ? undefined : 'LinchMoot did not report fleet dispatch gates.')} />}
   </section>
 }

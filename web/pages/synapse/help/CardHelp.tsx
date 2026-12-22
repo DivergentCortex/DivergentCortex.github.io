@@ -39,7 +39,7 @@ export function readHelpEntry(entryKey: string): HelpEntryConfig | null {
 
 function entryTagTone(entry: HelpEntryConfig): SourceTone {
   if (entry.tone) return entry.tone
-  if (entry.status === 'live Synapse') return 'frost'
+  if (entry.status === 'live LinchMoot') return 'frost'
   if (entry.status === 'wrong semantics') return 'critical'
   return 'warning'
 }

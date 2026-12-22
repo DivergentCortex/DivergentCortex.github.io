@@ -30,7 +30,7 @@ export function RecipientPicker({ enabled, recipients, onChange }: RecipientPick
       for (;;) {
         const path = synapseRequest('agents', 'roster', { only_online: true, page_size: 100, page })
         const response = await fetchResponse<OnlineRoster & { continuation: number | null }>(path, signal)
-        if (!response.ok) throw new Error('Synapse did not return the online roster.')
+        if (!response.ok) throw new Error('LinchMoot did not return the online roster.')
         for (const seat of response.items) {
           if (seat.lifecycle !== 'active' || !seat.project_path ||
             !addressableAgent.test(seat.agent_id) || reserved.test(seat.agent_id)) continue
@@ -41,14 +41,14 @@ export function RecipientPicker({ enabled, recipients, onChange }: RecipientPick
         }
         if (response.complete) return agents
         if (response.continuation === null || response.continuation <= page || !Number.isInteger(response.continuation)) {
-          throw new Error('Synapse returned an incomplete online roster.')
+          throw new Error('LinchMoot returned an incomplete online roster.')
         }
         page = response.continuation
       }
     },
   })
   useEffect(() => {
-    if (enabled && roster.error) logError(roster.error, { source: 'Synapse message recipient roster' })
+    if (enabled && roster.error) logError(roster.error, { source: 'LinchMoot message recipient roster' })
   }, [enabled, roster.error])
   const chosen = new Set([...recipients.to, ...recipients.cc])
   const options = [...(roster.isError ? [] : roster.data ?? [])]

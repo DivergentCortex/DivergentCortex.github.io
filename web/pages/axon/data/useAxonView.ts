@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { logError } from '@modules/tslogger/browser'
 import { useLiveResponse } from '@/core/runtime/useApiRows'
 
-/** The Synapse route that serves Axon's governed-operation views. Pages read it directly, never through a Visage relay. */
+/** The LinchMoot route that serves Axon's governed-operation views. Pages read it directly, never through a Visage relay. */
 const AXON_ROUTE = '/upstream/synapse/api/synapse/axon'
 const REFRESH_MS = 30000
 

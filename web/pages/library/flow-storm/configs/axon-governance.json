@@ -18,11 +18,11 @@
     { "id": "request", "kind": "start", "group": "admit", "label": "governed request", "detail": { "body": "The MCP adapter submits an operation with its retained caller binding." } },
     { "id": "binding", "kind": "gate", "group": "admit", "label": "binding valid?", "detail": { "body": "The Daemon refuses requests without verified session attribution." } },
     { "id": "policy", "kind": "gate", "group": "admit", "label": "policy allows?", "detail": { "body": "Warden evaluates rules and records the decision. It never performs the mutation." } },
-    { "id": "queue", "kind": "step", "group": "execute", "label": "admit mutation", "detail": { "body": "The Daemon checks inspected versions and serializes overlapping write scopes. Synapse task admission is currently record-only." } },
+    { "id": "queue", "kind": "step", "group": "execute", "label": "admit mutation", "detail": { "body": "The Daemon checks inspected versions and serializes overlapping write scopes. LinchMoot task admission is currently record-only." } },
     { "id": "effect", "kind": "step", "group": "execute", "label": "execute and observe", "detail": { "body": "The Daemon executes the admitted operation and checks its outcome." } },
     { "id": "refused", "kind": "end", "group": "execute", "label": "stop before effect", "detail": { "body": "Invalid attribution, a denied decision or an admission conflict prevents the requested mutation." } },
     { "id": "journal", "kind": "store", "group": "record", "label": "execution journal", "detail": { "body": "The journal correlates before state, intent and observed outcome for recovery and review." } },
-    { "id": "projection", "kind": "end", "group": "record", "label": "project task evidence", "detail": { "body": "The dispatcher can send compact manifests and redacted diff evidence to Synapse." } }
+    { "id": "projection", "kind": "end", "group": "record", "label": "project task evidence", "detail": { "body": "The dispatcher can send compact manifests and redacted diff evidence to LinchMoot." } }
   ],
   "edges": [
     { "from": "request", "to": "binding" },

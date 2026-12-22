@@ -21,11 +21,12 @@ restricted = re.compile(r"career[-_ ]vulture|\blivery[-_]|curts[_ -]?resumes|\bb
 errors = []
 if (root / "overview").exists():
     errors.append(("overview/", "retired standalone page in public output"))
-for route in ("index.html", "palimpsest/index.html", "synapse/index.html", "myelindrite/index.html", "axon/index.html", "telemetry/index.html", "library/index.html", "sitemap.xml", "robots.txt", "showcase/version.json"):
+for route in ("index.html", "palimpsest/index.html", "linchmoot/index.html", "myelindrite/index.html", "axon/index.html", "telemetry/index.html", "library/index.html", "sitemap.xml", "robots.txt", "showcase/version.json"):
     if not (root / route).is_file():
         errors.append((route, "missing required public file"))
 # The operator chooses which pages to list. Report coverage without changing that selection.
 origin = json.loads((Path(__file__).resolve().parent.parent / "web/config/showcase-metadata.json").read_text())["public_origin"].rstrip("/")
+listed = set()
 if (root / "robots.txt").is_file() and (root / "sitemap.xml").is_file():
     robots = (root / "robots.txt").read_text()
     if "Disallow: /\n" in robots or f"Sitemap: {origin}/sitemap.xml" not in robots:
@@ -49,6 +50,17 @@ library = json.loads((Path(__file__).resolve().parent.parent / "web/pages/librar
 for item in library.get("publications", []):
     if not (root / "library" / item["id"] / "index.html").is_file():
         errors.append((f"library/{item['id']}/index.html", "missing publication page"))
+# Every retired address holds a page that forwards to a live one and names it as canonical.
+moved = json.loads((Path(__file__).resolve().parent.parent / "web/config/showcase-metadata.json").read_text())["moved"]
+forwarding = {}
+for route, destination in moved.items():
+    page = Path(route.lstrip("/") + ("index.html" if route.endswith("/") else ""))
+    forwarding[page] = destination
+    target = root / (destination.lstrip("/") + ("index.html" if destination.endswith("/") else ""))
+    if not (root / page).is_file() or not target.is_file() or destination in moved:
+        errors.append((page, f"retired address does not forward to a page: {destination}"))
+    if f"{origin}{route}" in listed:
+        errors.append(("sitemap.xml", f"lists a retired address: {route}"))
 json_count = 0
 checked = 0
 css_checked = 0
@@ -135,6 +147,13 @@ for path in files:
     if path.suffix == ".html":
         parser = References()
         parser.feed(text)
+        relative = path.relative_to(root)
+        if relative in forwarding:
+            destination = forwarding[relative]
+            if (parser.canonical != [origin + destination] or text.count(f'<meta http-equiv="refresh" content="0; url={destination}">') != 1
+                    or parser.links.count(destination) != 1 or parser.meta["robots"]):
+                errors.append((relative, "forwarding page does not send visitors and search engines to its new address"))
+            continue
         if not text.startswith("google-site-verification:") and (text.count(analytics) != 1 or text.count("<!-- Cloudflare Web Analytics -->") != 1):
             errors.append((path.relative_to(root), 'missing or duplicate analytics beacon'))
         if not text.startswith("google-site-verification:") and (text.count(google) != 1 or text.count("<!-- Google Analytics -->") != 1 or text.count("G-XESQFB13ZW") != 2):

@@ -117,7 +117,7 @@ export function useSeatSignals(projectPath: string | null, agents: readonly Agen
     if (!signedIn || result.isError || result.data?.ok !== true) continue
     for (const row of result.data.rows) {
       if (row.context_state !== 'fresh') continue
-      const reading = contextReading(row.percent_used, row.percent_remaining, row.context_window_tokens, row.used_tokens, 'Synapse live seat context', row.used_tokens_estimated)
+      const reading = contextReading(row.percent_used, row.percent_remaining, row.context_window_tokens, row.used_tokens, 'LinchMoot live seat context', row.used_tokens_estimated)
       if (reading) context.set(row.agent_id, reading)
     }
   }
@@ -132,7 +132,7 @@ export function useSeatSignals(projectPath: string | null, agents: readonly Agen
     const model = seatModel(seat, row)
     if (model) models.set(row.agent_id, model)
     if (context.has(row.agent_id) || row.activity === 'unknown' || row.reading_status !== 'read') continue
-    const reading = contextReading(row.context_used_pct, row.context_left_pct, row.context_window, row.used, 'Synapse terminal pane')
+    const reading = contextReading(row.context_used_pct, row.context_left_pct, row.context_window, row.used, 'LinchMoot terminal pane')
     if (reading) context.set(row.agent_id, reading)
   }
 
@@ -147,7 +147,7 @@ export function useSeatSignals(projectPath: string | null, agents: readonly Agen
   ].filter(Boolean)
   const contextError = [...new Set(errors)].join(' · ')
   useEffect(() => {
-    if (enabled && contextError) logError(new Error(contextError), { source: 'Synapse Fleet context' })
+    if (enabled && contextError) logError(new Error(contextError), { source: 'LinchMoot Fleet context' })
   }, [enabled, contextError])
   for (const result of [claude, codex]) {
     if (!enabled || result.isError || result.data?.ok !== true) continue

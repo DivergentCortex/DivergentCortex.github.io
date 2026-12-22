@@ -38,7 +38,7 @@ export function ThreadHandoffBar({ messages, staged, sent, unsent, unread, count
   const rowsOf = (ids: ReadonlySet<number>) => [...ids].flatMap(id => rowById.get(id) ?? [])
   async function copy(batch: readonly ThreadMessage[]) {
     if (!batch.length) return
-    const text = 'Source: Synapse shared thread\n\n' + batch.map(m => `#${m.message_id} [${m.created_at ?? ''}] ${m.sender_id ?? ''} ${m.kind ?? ''}${m.topic ? ` [${m.topic}]` : ''}\nProject: ${m.project_name ?? ''} (${m.project_path})\n${m.body ?? ''}`).join('\n\n')
+    const text = 'Source: LinchMoot shared thread\n\n' + batch.map(m => `#${m.message_id} [${m.created_at ?? ''}] ${m.sender_id ?? ''} ${m.kind ?? ''}${m.topic ? ` [${m.topic}]` : ''}\nProject: ${m.project_name ?? ''} (${m.project_path})\n${m.body ?? ''}`).join('\n\n')
     const signal = lifecycle.current?.signal
     if (!signal || signal.aborted) return
     const copied = await copyText(text)

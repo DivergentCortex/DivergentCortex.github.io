@@ -1,4 +1,4 @@
-# Synapse showcase configuration
+# LinchMoot showcase configuration
 
 The local showcase reads API-shaped JSON from this folder; the files are listed under `pages.synapse.served` in `config/paths.json`. Each route file contains a `views` object. A view pairs its `query` with the matching `response`, including additional project or ID reads where present. The production Visage build uses the API.
 

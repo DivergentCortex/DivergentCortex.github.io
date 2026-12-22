@@ -1,4 +1,4 @@
-/** Field names match Synapse's responses. */
+/** Field names match LinchMoot's responses. */
 
 export interface TaskOwnerPresentation {
   canonical_agent_id: string

@@ -25,7 +25,7 @@ function Groups({ step, l }: { step: Step; l: Launcher }) {
   </ChoiceTileGroup>
   if (step !== 'project') return <p role="status">{l.refusal}</p>
   if (registry.error) return <p role="status">{registry.error}</p>
-  return <ChoiceTileGroup label="Synapse projects" count={projects.length}>
+  return <ChoiceTileGroup label="LinchMoot projects" count={projects.length}>
     {projects.map(project => (
       <ChoiceTile key={project.project_path} project={project.display_name ?? undefined} data-project-choice={project.display_name} label={project.display_name ?? project.project_path}
         selected={l.sel.project === project.project_path} onClick={() => l.pickProject(project.project_path)} />

@@ -1,6 +1,6 @@
 # Divergent Cortex Showcase
 
-Interactive static showcase for the Divergent Cortex multi-agent engineering platform, letting visitors explore Synapse, Palimpsest, MyelinDrite, Axon, and Telemetry with local demonstration datasets, and read about their engineering in the Library.
+Interactive static showcase for the Divergent Cortex multi-agent engineering platform, letting visitors explore LinchMoot, Palimpsest, MyelinDrite, Axon, and Telemetry with local demonstration datasets, and read about their engineering in the Library.
 
 Public site: https://divergentcortex.github.io/. Every value shown is demonstration or sanitized captured data; [Architecture](docs/ARCHITECTURE.md#showcase-data-coverage) states why some panels show no value.
 
@@ -15,7 +15,7 @@ The local demonstration is this repository served on localhost:8000; [Setup](doc
 ## Products in the Showcase
 
 - **Palimpsest**: transcript memory, token usage, cost, and provider quotas across sessions.
-- **Synapse**: multi-agent coordination, tasks, independent Raven reviews, threads, and advisor oversight, plus a guided overnight scenario walkthrough.
+- **LinchMoot**: multi-agent coordination, tasks, independent Raven reviews, threads, and advisor oversight, plus a guided overnight scenario walkthrough.
 - **MyelinDrite**: multi-provider agent orchestration and process-bound seat identity.
 - **Axon**: governed execution and audited file mutations.
 - **Telemetry**: workstation CPU, GPU, thermal, network, and process observability.

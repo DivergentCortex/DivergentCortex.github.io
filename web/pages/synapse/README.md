@@ -1,6 +1,6 @@
-# Synapse page
+# LinchMoot page
 
-The Synapse application area: fleet coordination (agents, tasks, threads, advisor, roadmap) shown through Visage. Provider contract: the grouped HTTP API in `cortex-plugins/myelindrite/synapse/docs/API_GROUPED.md`.
+The LinchMoot application area: fleet coordination (agents, tasks, threads, advisor, roadmap) shown through Visage. Provider contract: the grouped HTTP API in `cortex-plugins/myelindrite/synapse/docs/API_GROUPED.md`.
 
 ## Built
 
@@ -24,7 +24,7 @@ Fleet puts the provider, running model and reasoning effort on one card line. Th
 
 An authenticated operator can browse the local Codex catalog, choose a model and supported effort, and apply the change to selected idle Codex sessions. Visage checks the same session generation before sending. It reports terminal confirmation separately from command delivery. A model change applies to the selected session and startup model choices belong to the launcher.
 
-Settings opens the Control Center. It separates global automation, context automation and warnings, and project dispatch. Fleet reports compaction worker availability and offers per-seat **Compact** when eligible. A receipt records that Synapse queued the request. The worker owns execution and completion.
+Settings opens the Control Center. It separates global automation, context automation and warnings, and project dispatch. Fleet reports compaction worker availability and offers per-seat **Compact** when eligible. A receipt records that LinchMoot queued the request. The worker owns execution and completion.
 
 Plexus **New message** has a posting project, repeatable To and CC pickers for active agents, and a whole-project picker for additional active projects. Review shows the destination and recipients. Additional projects receive their own post and receipt. **All projects (@system)** is the explicit fleet-wide steering option.
 
@@ -57,7 +57,7 @@ All values are milliseconds at 1x; the playback speed divides them. A control th
 
 ### Recording timings
 
-Open the showcase on this machine with `?tour&author`, for example `http://127.0.0.1:8000/synapse/?tour&author`. The recorder appears only in the showcase build, only on a local host (`localhost`, `127.0.0.1`, `[::1]`, `divergentcortex.demo` or a `.localhost` name) and only with `author` in the address.
+Open the showcase on this machine with `?tour&author`, for example `http://127.0.0.1:8000/linchmoot/?tour&author`. The recorder appears only in the showcase build, only on a local host (`localhost`, `127.0.0.1`, `[::1]`, `divergentcortex.demo` or a `.localhost` name) and only with `author` in the address.
 
 Start the walkthrough by hand, press **Start recording**, then drive the tour with its own controls. Each click on an enabled control ends one action of the step on screen, timed from the words appearing or from the click before. The step already on screen when recording starts is timed from the Start press. Back, Exit, the playback controls, the recorder's own buttons and clicks on text or empty space are not recorded. Leaving the tour ends the session and keeps the recording.
 

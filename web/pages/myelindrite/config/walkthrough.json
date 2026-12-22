@@ -2,18 +2,18 @@
   {
     "selector": ".cortex-launcher__title",
     "title": "Welcome to MyelinDrite",
-    "before": "We'll start in Launch and prepare the security engineer from the Synapse demo. Pause to look around or exit to try your own setup."
+    "before": "We'll start in Launch and prepare the security engineer from the LinchMoot demo. Pause to look around or exit to try your own setup."
   },
   {
     "selector": "[aria-label=\"Fleet now\"] .cortex-launcher-section__head",
     "title": "Who is available?",
-    "before": "Select the online count to inspect running agents in Synapse Fleet. Browse agents searches the full catalog. You can choose an agent or a project first."
+    "before": "Select the online count to inspect running agents in LinchMoot Fleet. Browse agents searches the full catalog. You can choose an agent or a project first."
   },
   {
     "selector": ".cortex-steps .cortex-step",
     "act": true,
     "title": "Start with a project",
-    "before": "Open Project to see the Synapse registry. The project sets where the agent will work."
+    "before": "Open Project to see the LinchMoot registry. The project sets where the agent will work."
   },
   {
     "selector": "[data-project-choice=\"threat-analysis\"]",
@@ -48,7 +48,7 @@
   {
     "selector": ".cortex-launcher-form > .cortex-launcher-field",
     "title": "Launch options",
-    "before": "Continue requests prior work. Agent Teams enables monitoring. Kitty exposes terminal controls, Synapse collab enables coordination and WSL targets Windows. Leave them off for this run."
+    "before": "Continue requests prior work. Agent Teams enables monitoring. Kitty exposes terminal controls, LinchMoot collab enables coordination and WSL targets Windows. Leave them off for this run."
   },
   {
     "selector": "[aria-label=\"Composed instructions\"]",

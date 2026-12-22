@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { referenceHtml } from '../web/pages/library/workspace/flowReference.js'
-import { publicationHtml, publicationPages } from './library-publication.mjs'
+import { publicationHtml, publicationPages, publicSlug } from './library-publication.mjs'
 
 const library = JSON.parse(readFileSync(new URL('../web/pages/library/library.json', import.meta.url), 'utf8'))
 // The Flow Storm engine attaches itself to globalThis; its markdown renders the configs' text.
@@ -32,13 +32,13 @@ export function libraryReferences() {
 /** A workspace product's article: its workflows by name, then the whole technical reference from its one config, folded. */
 function workspaceHtml(item) {
   const config = productConfig(item)
-  const workflows = '<ul>' + item.workspace.workflows.map(w => `<li>${link(`/library/${item.id}/${w.id === item.workspace.workflows[0].id ? '' : '?workflow=' + w.id}`, w.label)}</li>`).join('') + '</ul>'
+  const workflows = '<ul>' + item.workspace.workflows.map(w => `<li>${link(`${articleRoute(item)}${w.id === item.workspace.workflows[0].id ? '' : '?workflow=' + w.id}`, w.label)}</li>`).join('') + '</ul>'
   return `<h2>Explore the engineering system</h2>${workflows}<details><summary>Technical reference</summary>${referenceHtml(config, { markdown, headingLevel: 2 })}</details>`
 }
 const entries = [...library.products, ...library.articles]
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const link = (href, text) => `<a href="${escape(href)}">${escape(text)}</a>`
-const articleRoute = item => `/library/${item.id}/`
+const articleRoute = item => `/library/${publicSlug(item)}/`
 const listOf = items => '<ul>' + items.map(item => `<li>${link(articleRoute(item), item.name)}: ${escape(item.intro)}</li>`).join('') + '</ul>'
 const publications = publicationPages()
 const byKind = (...kinds) => publications.filter(item => kinds.includes(item.kind))
@@ -77,7 +77,7 @@ export function libraryPages() {
       continue
     }
     const sections = item.sections.map(([title, body]) => `<section><h2>${escape(title)}</h2><p>${escape(body)}</p></section>`).join('')
-    const demo = library.products.includes(item) ? `<p>${link('/' + item.id + '/', 'Explore demonstration')}</p>` : ''
+    const demo = library.products.includes(item) ? `<p>${link('/' + publicSlug(item) + '/', 'Explore demonstration')}</p>` : ''
     const workflows = item.workspace ? workspaceHtml(item) + (item.workspace.technology ? `<p>${link(item.workspace.technology.href, item.workspace.technology.label)}</p>` : '') : ''
     pages[articleRoute(item)] = {
       title: `${item.name} | ${item.subtitle} | Divergent Cortex`,

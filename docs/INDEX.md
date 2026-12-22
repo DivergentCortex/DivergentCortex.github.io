@@ -66,7 +66,7 @@ Synapse status values come from the source data, and formula wording lives in pa
 | [`showcase.json`](../web/pages/portal/showcase.json) | Overview (title, text, one piece per product with its link) and per-product side-panel copy, Telemetry included: purpose, fit, scenarios, capabilities, what to try, tour link, and a `depth` object per product (`problem`, `architecture[]`, `engineering[]` with optional `points[]`, `differs`, `status`, `explore[]`), rendered by `DepthView.tsx`. The `library` entry has no `depth` and sets `capabilities_label`, `try_label` and `demo_label`. | Top-level keys `overview` and one per door id | `Portal.tsx` |
 | [`Portal.css`](../web/pages/portal/Portal.css) | Portal-only styling, including the depth dialog (`.portal__depth*`), lit by the current door's light. | n/a | `Portal.tsx`, `DepthView.tsx`, `DepthSection.tsx` |
 | [`index.html`](../index.html) | Portal title, description, canonical and Open Graph tags, and the overview as static text with links to each product. | n/a | Static host |
-| [`synapse/`, `myelindrite/`, `palimpsest/`, `telemetry/`, `axon/` `index.html`](../synapse/index.html) | Built entry for each product, each with its own title, description, canonical and Open Graph tags. | n/a | Static host |
+| [`linchmoot/`, `myelindrite/`, `palimpsest/`, `telemetry/`, `axon/` `index.html`](../linchmoot/index.html) | Built entry for each product, each with its own title, description, canonical and Open Graph tags. | n/a | Static host |
 
 ## Library
 

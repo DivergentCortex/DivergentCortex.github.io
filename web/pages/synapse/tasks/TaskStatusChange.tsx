@@ -12,7 +12,7 @@ import { useTaskFilterOptions } from './readers/taskFilterOptionsReader'
 import { statusText } from './taskPresentation'
 import type { TaskRow } from './types'
 
-/** Synapse's answer to a status change. A deferral answers with its own request and the choices it needs. */
+/** LinchMoot's answer to a status change. A deferral answers with its own request and the choices it needs. */
 interface StatusChangeAnswer {
   status: string
   confirmation_required?: boolean
@@ -22,7 +22,7 @@ interface StatusChangeAnswer {
   error?: string
 }
 
-/** The task header's status control: the operator's audited change, made through Synapse's own route. */
+/** The task header's status control: the operator's audited change, made through LinchMoot's own route. */
 export function TaskStatusChange({ task }: { task: TaskRow }) {
   const [open, setOpen] = useState(false)
   return <>
@@ -63,17 +63,17 @@ function TaskStatusDialog({ task, onClose }: { task: TaskRow; onClose: () => voi
         },
         { headers: await operatorWriteHeaders() },
       )
-      log(`Synapse answered the status change of task ${task.task_id}: status=${result.status}`, 'info')
+      log(`LinchMoot answered the status change of task ${task.task_id}: status=${result.status}`, 'info')
       await client.invalidateQueries({ predicate: query => {
         const request = query.queryKey[1]
         return query.queryKey[0] === 'api-response' && typeof request === 'string' && request.startsWith('/upstream/synapse/')
       } })
-      // A deferral stays open: Synapse has recorded a request, not changed the status.
+      // A deferral stays open: LinchMoot has recorded a request, not changed the status.
       if (result.deferral_request) setAnswer(result)
       else onClose()
     } catch (failure) {
-      const message = failure instanceof Error ? failure.message : 'Synapse status change failed.'
-      logError(new Error(message), { source: 'Synapse task status change' })
+      const message = failure instanceof Error ? failure.message : 'LinchMoot status change failed.'
+      logError(new Error(message), { source: 'LinchMoot task status change' })
       setError(message)
     } finally {
       setPending(false)

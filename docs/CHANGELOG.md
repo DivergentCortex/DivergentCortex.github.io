@@ -12,6 +12,10 @@ Editable HTML templates now supply React entry documents. Public pages and stand
 
 Telemetry uses consistent fictional process names across charts and tables. The legacy standalone overview route is retired. The portal and Telemetry Overview remain available.
 
+### Unversioned LinchMoot public name
+
+The coordination product shown to visitors as Synapse is now LinchMoot on every page, title, description, structured data record, Library article and demo label. Its pages are at `/linchmoot/`, `/library/linchmoot/` and `/library/linchmoot/flow.html`; the three former addresses forward there and name the new page as canonical. `showcase-metadata.json` lists retired addresses under `moved`, and the audit fails the build when one stops forwarding. A Library entry can carry a `slug` that sets its public address without changing its `id`. The area id, source folder, `/api/synapse` routes and data fields are unchanged.
+
 ### Unversioned operator-maintained sitemap
 
 Pages publishes the tracked root sitemap unchanged, including on sitemap-only pushes. Local builds leave it untouched.

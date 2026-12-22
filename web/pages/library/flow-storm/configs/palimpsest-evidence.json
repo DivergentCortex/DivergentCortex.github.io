@@ -20,7 +20,7 @@
     { "id": "normalize", "kind": "step", "group": "storage", "label": "preserve and normalize", "detail": { "body": "Retain the original record beside typed columns. File generation and line identity trace the normalized record back to its source." } },
     { "id": "transaction", "kind": "store", "group": "storage", "label": "commit rows and position", "detail": { "body": "The new rows and the source checkpoint commit together. A failed transaction must not advance the checkpoint." } },
     { "id": "views", "kind": "step", "group": "delivery", "label": "read SQL views", "detail": { "body": "The API schema computes usage figures. Estimates are not provider invoices." } },
-    { "id": "http", "kind": "end", "group": "delivery", "label": "serve HTTP response", "detail": { "body": "Synapse reads served results. The public Library demonstration uses a captured response rather than live provider records." } },
+    { "id": "http", "kind": "end", "group": "delivery", "label": "serve HTTP response", "detail": { "body": "LinchMoot reads served results. The public Library demonstration uses a captured response rather than live provider records." } },
     { "id": "mcp", "kind": "end", "group": "delivery", "label": "serve read-only MCP", "detail": { "body": "Agents can read context, usage, operations and corpus views through the MCP server." } }
   ],
   "edges": [

@@ -31,7 +31,7 @@ export interface TourCue {
   rows?: readonly string[]
   /** The project whose Threads the beat reads from; a story without one uses the story project. */
   project?: string
-  /** The Synapse view the beat opens and works in, instead of reading Threads. */
+  /** The LinchMoot view the beat opens and works in, instead of reading Threads. */
   page?: 'fleet' | 'tasks' | 'settings'
   /** The task the Tasks view opens on. */
   task?: { id: number; project: string }

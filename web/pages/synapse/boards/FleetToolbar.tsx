@@ -17,7 +17,7 @@ interface FleetToolbarProps {
   onModelSearch: (value: string) => void
 }
 
-const filterOptions = fleetFilters.map(([id, label]) => ({ id, label, disabled: id === 'stalled', title: id === 'stalled' ? 'Synapse reports stalled seats in the attention group.' : undefined }))
+const filterOptions = fleetFilters.map(([id, label]) => ({ id, label, disabled: id === 'stalled', title: id === 'stalled' ? 'LinchMoot reports stalled seats in the attention group.' : undefined }))
 
 export function FleetToolbar({ filter, onFilter, motionPaused, onToggleMotion, allSelected, hasAgents, onToggleSelectAll, scopeLabel, onClearScope, modelSearch, onModelSearch }: FleetToolbarProps) {
   return <div className="cortex-fleet-toolbar" role="toolbar" aria-label="Fleet controls">

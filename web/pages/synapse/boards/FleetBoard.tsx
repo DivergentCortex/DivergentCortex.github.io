@@ -53,9 +53,9 @@ export interface AgentRow {
   name_agent: string | null
   name_instance: string | null
   name_provider: string | null
-  /** Served kind of seat: monitored seats are watched by Synapse; marauder seats (desktop and VS Code) are not. */
+  /** Served kind of seat: monitored seats are watched by LinchMoot; marauder seats (desktop and VS Code) are not. */
   seat_kind?: string | null
-  /** False when the served terminal inventory does not list the seat: Synapse's watcher does not watch it. */
+  /** False when the served terminal inventory does not list the seat: LinchMoot's watcher does not watch it. */
   terminal_watched?: boolean
   /** Served working or silent counter: the state, its display text and its band. */
   seconds_since_moved?: number | null
@@ -170,7 +170,7 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
       }, { headers })
       if (!result.ok || !Number.isInteger(result.message_id)) throw new Error('Delivery was not confirmed.')
       if (attachments.length && result.attachments?.length !== attachments.length) {
-        throw new Error('Synapse delivered the message without the screenshot. The screenshot route is not live yet.')
+        throw new Error('LinchMoot delivered the message without the screenshot. The screenshot route is not live yet.')
       }
     }))
     const failures = outcomes.flatMap((outcome, index) => outcome.status === 'rejected'
@@ -226,9 +226,9 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
           task={item.activity_reason?.task_id != null ? { id: item.activity_reason.task_id, status: item.task_status ?? null, reviews: item.task_review_attempts ?? null } : null}
           terminal={item.terminal_movement_state ? { label: item.terminal_movement_label ?? null, age: item.terminal_movement_age_display ?? null, state: servedValueState(item.terminal_movement_value_state), samples: item.terminal_frame_samples ?? null, samplesLabel: 'Recent terminal observations, oldest first', tip: 'Whether the terminal frame changed between samples.' } : null}
           tools={item.tool_activity_state
-            ? { label: item.tool_activity_label ?? null, age: item.tool_activity_age_display ?? null, state: servedValueState(item.tool_activity_value_state), samples: item.tool_call_samples ?? null, samplesLabel: 'Recent tool observations, oldest first', tip: `Synapse tool watcher.${item.tool_last_name ? ` Last tool: ${item.tool_last_name}.` : ''}` }
+            ? { label: item.tool_activity_label ?? null, age: item.tool_activity_age_display ?? null, state: servedValueState(item.tool_activity_value_state), samples: item.tool_call_samples ?? null, samplesLabel: 'Recent tool observations, oldest first', tip: `LinchMoot tool watcher.${item.tool_last_name ? ` Last tool: ${item.tool_last_name}.` : ''}` }
             : item.last_activity_tool && filter !== 'offline'
-              ? { label: item.last_activity_tool, age: null, samples: null, samplesLabel: '', tip: 'Last tool recorded by the Synapse roster.' }
+              ? { label: item.last_activity_tool, age: null, samples: null, samplesLabel: '', tip: 'Last tool recorded by the LinchMoot roster.' }
               : null}
           tokensRate={item.tokens_per_minute_display ?? null} tokensTotal={item.tokens_total_display ?? null}
           context={filter === 'offline' ? null : {
@@ -243,7 +243,7 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
           model={filter !== 'offline' && model ? { label: [model.model, model.effort].filter(Boolean).join(' · '),
             warning: Boolean(model.warning), help: model.warning ?? 'Model and effort for this session.' } : undefined}
           unmonitored={item.terminal_watched === false || (filter !== 'offline' && item.seat_kind === 'marauder' && !item.terminal_watched)
-            ? { label: 'Terminal not monitored', tip: 'The Synapse terminal watcher has no session for this seat.' }
+            ? { label: 'Terminal not monitored', tip: 'The LinchMoot terminal watcher has no session for this seat.' }
             : null}
           selected={selected.has(item.agent_id)} onToggle={() => toggle(item)} onOpen={() => { setAgent(item); setDrilled(true) }}
           actions={signedIn && item.name_provider === 'codex' && item.terminal_watched === true && filter !== 'offline'

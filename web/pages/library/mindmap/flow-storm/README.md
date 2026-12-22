@@ -2,7 +2,7 @@
 
 A flowchart you write as JSON. Open `flow-storm.html` in a browser and it draws the chart in the page: grouped panels, decisions, parallel forks and joins, rework loops, evidence lines, a details panel and scenarios you can step through. No build step. Layout uses ELK (Eclipse Layout Kernel, `vendor/elk.bundled.js`, EPL-2.0) when the page loads it, and falls back to a built-in layout when it doesn't.
 
-The page opens on the Synapse operational workflow, 70 steps across ten groups. Press **Edit config** to change it while you watch the chart redraw. Your edits stay in this browser until you press **Reset**.
+The page opens on the LinchMoot operational workflow, 70 steps across ten groups. Press **Edit config** to change it while you watch the chart redraw. Your edits stay in this browser until you press **Reset**.
 
 How a chart reads, moves and looks, and which site frontend standards it follows or departs from, is in [DESIGN.md](DESIGN.md).
 
@@ -121,8 +121,8 @@ Selecting a step shows its `detail` in the panel. Every part is optional and non
   "media": [ { "type": "image", "src": "shots/review.png", "alt": "The review queue", "caption": "Two reviewers, one task" } ],
   "sections": [ { "title": "Limits", "collapsible": true, "open": false, "body": "...", "table": { "rows": [["a", "b"]] } } ],
   "related": [ "huginn", { "node": "brief", "label": "what they read" } ],
-  "workflows": [ { "label": "Independent review close-up", "config": "synapse-review.json", "select": "dispatch" } ],
-  "links": [ { "label": "Synapse walkthrough", "href": "https://divergentcortex.github.io/synapse/", "kind": "demo" } ],
+  "workflows": [ { "label": "Independent review close-up", "config": "linchmoot-review.json", "select": "dispatch" } ],
+  "links": [ { "label": "LinchMoot walkthrough", "href": "https://divergentcortex.github.io/linchmoot/", "kind": "demo" } ],
   "source": "docs/ARCHITECTURE.md"
 }
 ```
@@ -173,7 +173,7 @@ Two more details, in the same shape as a step's:
 | `flow-storm-icons.js` | Lucide icons (ISC licence) |
 | `flow-tokens.css`, `flow-button.css`, `flow-controls.css`, `Almendra-Regular.woff2` | Copies of the Divergent Cortex Foundation tokens, button, form controls (the segmented scenario picker) and heading font |
 | `vendor/` | `elk.bundled.js` (elkjs 0.12.2) and its licence |
-| `examples/` | `synapse-operations.json` (the showcase), `synapse-review.json` and `deploy-pipeline.json` |
+| `examples/` | `linchmoot-operations.json` (the showcase), `linchmoot-review.json` and `deploy-pipeline.json` |
 | `package.json`, `index.mjs`, `index.cjs`, `index.d.ts` | The package and its entry for `import` and `require` |
 | `elk.mjs`, `elk.cjs`, `elk.d.ts` | The optional ELK entry |
 | `styles.css` | All the styles and the font in one stylesheet |

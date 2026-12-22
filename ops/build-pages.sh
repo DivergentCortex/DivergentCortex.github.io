@@ -39,19 +39,19 @@ done
 # Browsers ask for /favicon.ico on pages that name no icon: the brand mark, squared.
 install -D -m 0644 brand-media/site/favicon.ico "$output/brand-media/site/favicon.ico"
 install -D -m 0644 brand-media/site/favicon.ico "$output/favicon.ico"
-install -D -m 0644 web/pages/library/synapse-flow.html "$output/library/synapse/flow.html"
-install -D -m 0644 foundation/frontend/src/core/theme/tokens.css "$output/library/synapse/flow-tokens.css"
-install -D -m 0644 foundation/frontend/src/core/theme/fonts/Almendra-Regular.woff2 "$output/library/synapse/Almendra-Regular.woff2"
-install -D -m 0644 foundation/frontend/src/core/components/Button.css "$output/library/synapse/flow-button.css"
-install -D -m 0644 foundation/frontend/src/core/components/FormControls.css "$output/library/synapse/flow-controls.css"
-for asset in flow-storm.js flow-storm.css flow-storm-icons.js flow-storm.schema.json configs/synapse-operations.json configs/synapse-review.json configs/deploy-example.json vendor/elk.bundled.js vendor/ELK-LICENSE.md; do
-  install -D -m 0644 "web/pages/library/flow-storm/$asset" "$output/library/synapse/$asset"
+install -D -m 0644 web/pages/library/linchmoot-flow.html "$output/library/linchmoot/flow.html"
+install -D -m 0644 foundation/frontend/src/core/theme/tokens.css "$output/library/linchmoot/flow-tokens.css"
+install -D -m 0644 foundation/frontend/src/core/theme/fonts/Almendra-Regular.woff2 "$output/library/linchmoot/Almendra-Regular.woff2"
+install -D -m 0644 foundation/frontend/src/core/components/Button.css "$output/library/linchmoot/flow-button.css"
+install -D -m 0644 foundation/frontend/src/core/components/FormControls.css "$output/library/linchmoot/flow-controls.css"
+for asset in flow-storm.js flow-storm.css flow-storm-icons.js flow-storm.schema.json configs/linchmoot-operations.json configs/linchmoot-review.json configs/deploy-example.json vendor/elk.bundled.js vendor/ELK-LICENSE.md; do
+  install -D -m 0644 "web/pages/library/flow-storm/$asset" "$output/library/linchmoot/$asset"
 done
 # Version the chart page's own assets by content, so a new engine or config reaches
 # visitors at once instead of after the host's cache expires.
-for asset in flow-storm.js flow-storm.css flow-storm-icons.js vendor/elk.bundled.js configs/synapse-operations.json configs/synapse-review.json configs/deploy-example.json; do
-  v="$(sha256sum "$output/library/synapse/$asset" | cut -c1-10)"
-  sed -i "s#\"./$asset\"#\"./$asset?v=$v\"#g" "$output/library/synapse/flow.html"
+for asset in flow-storm.js flow-storm.css flow-storm-icons.js vendor/elk.bundled.js configs/linchmoot-operations.json configs/linchmoot-review.json configs/deploy-example.json; do
+  v="$(sha256sum "$output/library/linchmoot/$asset" | cut -c1-10)"
+  sed -i "s#\"./$asset\"#\"./$asset?v=$v\"#g" "$output/library/linchmoot/flow.html"
 done
 # The Mindmap project's pages and downloads for the Library's technology pages: the Flow
 # Storm builder with the site's engine copy, Mind Storm's page, and the example configs,
@@ -79,12 +79,12 @@ opening = '<script type="application/json" id="flow-config">'
 start = html.index(opening) + len(opening)
 end = html.index("</script>", start)
 html = html[:start] + "\n" + example + "\n" + html[end:]
-html = html.replace("?config=examples/deploy-pipeline.json", "?config=../files/synapse-operations.json")
+html = html.replace("?config=examples/deploy-pipeline.json", "?config=../files/linchmoot-operations.json")
 open(page, "w", encoding="utf-8").write(html)
 PY
 files="$output/library/flow-storm/files"
 install -D -m 0644 web/pages/library/flow-storm/configs/deploy-example.json "$files/deploy-pipeline.json"
-for asset in configs/synapse-operations.json configs/synapse-review.json flow-storm.schema.json flow-storm.d.ts; do
+for asset in configs/linchmoot-operations.json configs/linchmoot-review.json flow-storm.schema.json flow-storm.d.ts; do
   install -D -m 0644 "web/pages/library/flow-storm/$asset" "$files/$(basename "$asset")"
 done
 install -D -m 0644 "$mindmap/mind-storm/mind-storm.html" "$output/library/mind-storm/demo/mind-storm.html"

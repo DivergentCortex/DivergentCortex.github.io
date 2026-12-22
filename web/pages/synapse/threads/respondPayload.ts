@@ -1,7 +1,7 @@
 /** The destination value that addresses every project. */
 export const SYSTEM_DESTINATION = '@system'
 
-/** Synapse distributes an @system post to every project only when it is a steering post. */
+/** LinchMoot distributes an @system post to every project only when it is a steering post. */
 export const SYSTEM_KIND = 'steering'
 
 export interface MessageRecipients {
@@ -13,7 +13,7 @@ function withRecipientAddresses(body: string, { to, cc }: MessageRecipients): st
   const mentions = (ids: readonly string[]) => ids.map(id => `@${id}`).join(', ')
   const lines = [
     to.length ? `To ${mentions(to)}:` : '',
-    // Keep Synapse's explicit "To" grammar even for a CC-only post, so a
+    // Keep LinchMoot's explicit "To" grammar even for a CC-only post, so a
     // retired recipient never turns the message into an ambient project wake.
     cc.length ? (to.length ? `CC: ${mentions(cc)}` : `CC: Copy to ${mentions(cc)}:`) : '',
   ].filter(Boolean)
@@ -21,7 +21,7 @@ function withRecipientAddresses(body: string, { to, cc }: MessageRecipients): st
 }
 
 /**
- * Synapse reads @system as an address only on the body's first line, and not inside inline code there. The token alone
+ * LinchMoot reads @system as an address only on the body's first line, and not inside inline code there. The token alone
  * on that line is always read as the address, so any other first line gets it added above.
  */
 const addressesSystem = (body: string) => body.split('\n', 1)[0]?.trim().toLowerCase() === SYSTEM_DESTINATION
@@ -32,8 +32,8 @@ export function hasFleetAddress(body: string): boolean {
 }
 
 /**
- * The message a Respond dialog prepares, under the names Synapse's thread post route reads. `ref_message_id` is null when
- * no thread message is referenced; Synapse accepts a reference only to a message of the posting project.
+ * The message a Respond dialog prepares, under the names LinchMoot's thread post route reads. `ref_message_id` is null when
+ * no thread message is referenced; LinchMoot accepts a reference only to a message of the posting project.
  */
 export interface RespondPayload {
   project_path: string

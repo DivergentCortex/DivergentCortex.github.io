@@ -26,7 +26,7 @@ interface RespondResultProps {
 
 export function RespondResult({ payload, destination, receipt, wholeProjects, projectName, attachments, authenticated, pending, error, destinationUnavailable, onSend, onEdit, onClose }: RespondResultProps) {
   const broadcast = payload.project_path === SYSTEM_DESTINATION
-  // Synapse reads @system on the body's first line, and @fleet anywhere, as an all-systems directive whatever project it is posted in.
+  // LinchMoot reads @system on the body's first line, and @fleet anywhere, as an all-systems directive whatever project it is posted in.
   const allSystems = broadcast || hasFleetAddress(payload.body)
   const [confirming, setConfirming] = useState(false)
   const projectWideWake = !broadcast && /^(?:To @|CC: Copy to @)/im.test(payload.body)
@@ -39,7 +39,7 @@ export function RespondResult({ payload, destination, receipt, wholeProjects, pr
         {projectName(copy.project_path)} · {'error' in copy ? `Post unconfirmed: ${copy.error}` : `Posted #${copy.message_id}`}
       </li>)}
     </ul>}
-    {broadcast && !distribution && <RecessedWell tone="warning">Synapse did not confirm system distribution.</RecessedWell>}
+    {broadcast && !distribution && <RecessedWell tone="warning">LinchMoot did not confirm system distribution.</RecessedWell>}
     {distribution && ('distributed' in distribution
       ? <p role="alert">{distribution.detail}</p>
       : <><p role="status">{distribution.delivered.length} of {distribution.targets} projects received a copy.

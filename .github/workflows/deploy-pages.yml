@@ -11,6 +11,7 @@ on:
       - 'axon/index.html'
       - 'myelindrite/index.html'
       - 'palimpsest/index.html'
+      - 'linchmoot/index.html'
       - 'synapse/index.html'
       - 'telemetry/index.html'
       - 'library/**/index.html'

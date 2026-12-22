@@ -1,10 +1,10 @@
 {
   "$schema": "../flow-storm.schema.json",
-  "eyebrow": "Divergent Cortex / Engineering Library / Synapse",
-  "title": "How a Synapse task gets to resolved",
+  "eyebrow": "Divergent Cortex / Engineering Library / LinchMoot",
+  "title": "How a LinchMoot task gets to resolved",
   "lead": "A task moves from admission through build, independent review and close-out. Every stage writes to the revision ledger, and no implementing engineer can approve its own work. Select any step for the rule behind it, or play a scenario.",
-  "ariaLabel": "Synapse task lifecycle and review flowchart",
-  "caption": "States follow the Synapse task lifecycle: open, claimed, in_progress, review, reviewing, documentation, sync, resolved.",
+  "ariaLabel": "LinchMoot task lifecycle and review flowchart",
+  "caption": "States follow the LinchMoot task lifecycle: open, claimed, in_progress, review, reviewing, documentation, sync, resolved.",
   "select": "create",
   "stepMs": 2600,
   "legend": {
@@ -24,7 +24,7 @@
   },
   "domains": {
     "coordination": {
-      "label": "Synapse coordination",
+      "label": "LinchMoot coordination",
       "tone": "frost",
       "description": "Tasks, revisions and gates held in the PostgreSQL coordination store."
     },
@@ -201,7 +201,7 @@
       "label": "near context limit?",
       "detail": {
         "title": "near context limit?",
-        "body": "Synapse reads each agent's context from its terminal every 15 seconds. A agent near the ceiling writes a handoff instead of pushing on.",
+        "body": "LinchMoot reads each agent's context from its terminal every 15 seconds. A agent near the ceiling writes a handoff instead of pushing on.",
         "sections": [
           {
             "title": "Implementation terminology",
@@ -528,7 +528,7 @@
       "sub": "file operations by revision",
       "detail": {
         "meta": "Axon",
-        "body": "Axon, not Synapse, holds custody of file changes. Synapse keeps the operation history bound to task revisions."
+        "body": "Axon, not LinchMoot, holds custody of file changes. LinchMoot keeps the operation history bound to task revisions."
       }
     },
     {
@@ -539,7 +539,7 @@
       "sub": "support independent review",
       "detail": {
         "meta": "built from Axon history",
-        "body": "Synapse formats an evidence brief for reviewers from the Axon operation history."
+        "body": "LinchMoot formats an evidence brief for reviewers from the Axon operation history."
       }
     },
     {
@@ -772,7 +772,7 @@
   "scenarios": [
     {
       "label": "detecting defects through independent review",
-      "description": "From the authored overnight scenario in the Synapse demo, not a live incident.",
+      "description": "From the authored overnight scenario in the LinchMoot demo, not a live incident.",
       "steps": [
         {
           "node": "opened",

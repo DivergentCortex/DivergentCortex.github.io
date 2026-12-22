@@ -63,9 +63,9 @@ export function RespondDialog({ request, returnFocus, projects, activeProject, o
       attachments.clear()
       onSent()
       setReceipt(result)
-      log(`Synapse confirmed thread message #${result.message_id}`, 'info')
+      log(`LinchMoot confirmed thread message #${result.message_id}`, 'info')
       for (const copy of result.projectCopies) {
-        if ('error' in copy) logError(new Error(copy.error), { source: 'Synapse post whole-project copy' })
+        if ('error' in copy) logError(new Error(copy.error), { source: 'LinchMoot post whole-project copy' })
       }
       void client.invalidateQueries({ predicate: query => {
         const path = query.queryKey[1]
@@ -73,9 +73,9 @@ export function RespondDialog({ request, returnFocus, projects, activeProject, o
           (path.startsWith('/upstream/synapse/api/synapse/thread?') || path.startsWith('/upstream/synapse/api/synapse/projects?'))
       } })
     } catch (failure) {
-      const message = failure instanceof Error ? failure.message : 'Synapse did not confirm the post.'
+      const message = failure instanceof Error ? failure.message : 'LinchMoot did not confirm the post.'
       setError(message)
-      logError(new Error(message), { source: 'Synapse post thread message' })
+      logError(new Error(message), { source: 'LinchMoot post thread message' })
       void client.invalidateQueries({ queryKey: ['api-response', OPERATOR_SESSION_PATH] })
     } finally {
       posting.current = false

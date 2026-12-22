@@ -24,6 +24,8 @@ const library = JSON.parse(read('library.json'))
 createRequire(import.meta.url)('../web/pages/library/flow-storm/flow-storm.js')
 const { markdown: flowMarkdown } = globalThis.FlowStorm
 
+/** The name an entry's public address uses: its `slug` when it has one, its id otherwise. */
+export const publicSlug = entry => entry.slug ?? entry.id
 export const escape = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 export const slug = text => String(text).toLowerCase().replace(/`/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
@@ -262,11 +264,11 @@ function linkSteps(html, sources) {
   const flow = sources.find(s => s.flow)?.flow
   const page = flow && referencePage(flow)
   return html.replace(/<a href="#(ref-[^"]+)">(.*?)<\/a>/g, (whole, id, text) =>
-    anchors.has(id) ? whole : page ? `<a href="/library/${page.id}/#${id}">${text}</a>` : text)
+    anchors.has(id) ? whole : page ? `<a href="/library/${publicSlug(page)}/#${id}">${text}</a>` : text)
 }
 
 const entryOf = id => [...library.products, ...library.articles, ...library.publications].find(e => e.id === id)
-const routeOf = id => library.products.some(p => p.id === id) || entryOf(id) ? `/library/${id}/` : null
+const routeOf = id => entryOf(id) ? `/library/${publicSlug(entryOf(id))}/` : null
 
 /** Every publication, resolved: what both the React page and the crawlable HTML render. */
 export function publicationPages() {

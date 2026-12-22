@@ -14,6 +14,8 @@ root = Path(sys.argv[1]).resolve()
 snippet = (ops / "cloudflare-web-analytics.html").read_text().strip()
 google = (ops / "google-analytics.html").read_text().strip()
 library = json.loads((ops.parent / "web/pages/library/library.json").read_text())
+moved = json.loads((ops.parent / "web/config/showcase-metadata.json").read_text())["moved"]
+forwarding = {root / (route.lstrip("/") + ("index.html" if route.endswith("/") else "")) for route in moved}
 framed = {item["embed"]["src"].lstrip("/") for item in library.get("publications", []) if item.get("embed")}
 
 source = re.search(r'src="([^"]+)"', snippet)[1]
@@ -31,6 +33,9 @@ if (window.top === window) {{
 <!-- End Cloudflare Web Analytics -->"""
 
 for path in sorted(root.rglob("*.html")):
+    # A forwarding page is never the page a visitor reads, so it records no visit of its own.
+    if path in forwarding:
+        continue
     page = path.read_text()
     block = guarded if path.relative_to(root).as_posix() in framed else snippet
     blocks = [tag for tag in (block, google) if tag not in page]

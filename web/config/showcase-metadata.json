@@ -9,8 +9,8 @@
       "title": "Axon | Access Control and Execution Records for AI Agents",
       "description": "See how Axon checks agent identity and task authority before a file change, then records the decision and execution result against the task revision."
     },
-    "/synapse/": {
-      "title": "Synapse | AI Engineering Fleet Management and Code Review",
+    "/linchmoot/": {
+      "title": "LinchMoot | AI Engineering Fleet Management and Code Review",
       "description": "Manage agents across projects, revise specifications and trace each handoff, review verdict and correction through a persistent task ledger."
     },
     "/palimpsest/": {
@@ -26,8 +26,13 @@
       "description": "Investigate slow AI workloads with per-thread CPU readings, GPU engines, memory pressure, temperatures, process activity and network traffic."
     }
   },
+  "moved": {
+    "/synapse/": "/linchmoot/",
+    "/library/synapse/": "/library/linchmoot/",
+    "/library/synapse/flow.html": "/library/linchmoot/flow.html"
+  },
   "descriptions": {
-    "/library/synapse/": "Follow a task through Synapse, from specialist assignment and independent reviews to handoffs, governance and verified delivery.",
+    "/library/linchmoot/": "Follow a task through LinchMoot, from specialist assignment and independent reviews to handoffs, governance and verified delivery.",
     "/library/flow-storm/": "Learn how Flow Storm renders engineering workflows from JSON, including decision points, parallel steps, rework and interactive scenarios.",
     "/library/myelindrite/": "MyelinDrite builds each AI specialist’s working environment from its role, skills, project instructions and model settings. It launches the client and binds the specialist’s identity to that process.",
     "/library/axon/": "Axon checks an agent’s identity, task revision and permissions before a local operation runs. Its Warden evaluates policy and its daemon carries out approved work.",
@@ -35,10 +40,10 @@
     "/library/telemetry/": "Telemetry shows what the workstation is doing when an agent slows down. Compare CPU threads, GPU engines, memory use and temperatures with running processes and local models."
   },
   "tools": {
-    "/library/synapse/flow.html": {
-      "title": "Synapse operational workflow | Interactive flowchart",
-      "description": "Trace task ownership, independent reviews, handoffs and deployment through the Synapse operational workflow.",
-      "parent": "/library/synapse/"
+    "/library/linchmoot/flow.html": {
+      "title": "LinchMoot operational workflow | Interactive flowchart",
+      "description": "Trace task ownership, independent reviews, handoffs and deployment through the LinchMoot operational workflow.",
+      "parent": "/library/linchmoot/"
     },
     "/library/flow-storm/builder/flow-storm.html": {
       "title": "Flow Storm | Interactive engineering flowchart builder",

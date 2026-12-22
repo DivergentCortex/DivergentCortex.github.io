@@ -36,10 +36,10 @@ export function EditMessageDialog({ message, returnFocus, onClose }: {
         { body, reason },
         { method: 'PATCH', headers: await operatorWriteHeaders() },
       )
-      if (!result.ok || result.message_id !== message.message_id) throw new Error('Synapse did not confirm the edit.')
+      if (!result.ok || result.message_id !== message.message_id) throw new Error('LinchMoot did not confirm the edit.')
     } catch (failure) {
-      const detail = failure instanceof Error ? failure.message : 'Synapse could not save the edit.'
-      logError(new Error(detail), { source: 'Synapse edit thread message' })
+      const detail = failure instanceof Error ? failure.message : 'LinchMoot could not save the edit.'
+      logError(new Error(detail), { source: 'LinchMoot edit thread message' })
       setError(detail)
       saving.current = false
       setPending(false)

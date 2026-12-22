@@ -8,8 +8,8 @@
         "href": "/myelindrite/"
       },
       {
-        "title": "Synapse",
-        "href": "/synapse/"
+        "title": "LinchMoot",
+        "href": "/linchmoot/"
       },
       {
         "title": "Axon",
@@ -59,7 +59,7 @@
     "try": "Explore Usage, Quotas and Archive to trace resource consumption and session evidence."
   },
   "synapse": {
-    "purpose": "Synapse is the operations center for a fleet of AI engineers. It connects project conversations, agent availability and task ownership to a versioned record of specifications, work and independent reviews.",
+    "purpose": "LinchMoot is the operations center for a fleet of AI engineers. It connects project conversations, agent availability and task ownership to a versioned record of specifications, work and independent reviews.",
     "fits": "When reviewers disagree, the operator can see the disputed revision, follow the rework and verify what changed.",
     "capabilities": [
       {
@@ -90,13 +90,13 @@
       }
     ],
     "try": "Follow an overnight security investigation and engineering workflow in the guided demonstration.",
-    "tour_href": "/synapse/?tour=1",
-    "try_label": "Experience Synapse",
-    "capabilities_label": "What Synapse does"
+    "tour_href": "/linchmoot/?tour=1",
+    "try_label": "Experience LinchMoot",
+    "capabilities_label": "What LinchMoot does"
   },
   "myelindrite": {
     "purpose": "MyelinDrite manages the execution environment for each AI specialist. It assembles project instructions, skills and provider settings, launches the client and binds its identity to the running process.",
-    "fits": "It tracks the session through continuation and handoff. Synapse and Axon use that identity to verify requests.",
+    "fits": "It tracks the session through continuation and handoff. LinchMoot and Axon use that identity to verify requests.",
     "capabilities": [
       {
         "title": "Select a specialist, project and AI provider",
