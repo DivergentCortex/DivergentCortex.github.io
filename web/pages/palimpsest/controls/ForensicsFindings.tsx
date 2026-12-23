@@ -8,13 +8,16 @@ import { Card } from '@/core/components/Surface'
 import { UnservedNotice } from '@/core/components/UnservedNotice'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import strings from '../config/page-text.json'
-import { CHANGES_COLUMNS, FINDINGS_COLUMNS } from './forensicsColumns'
+import { CHANGES_COLUMNS, FINDINGS_COLUMNS, TOKEN_FINDINGS_COLUMNS } from './forensicsColumns'
 import { envelopeOf, settlingOf, type ForensicsContext } from './forensicsContext'
 import { servedText } from './forensicsSpecs'
 import { ForensicsChart } from './ForensicsChart'
+import { ReadTable } from './ForensicsReads'
 import { ForensicsTable, UNSERVED } from './ForensicsTable'
 
 const FINDINGS_ROUTE = 'quota-accounting-findings'
+/** The same read under a limit of one: the finding the view lists first. */
+const LATEST_ROUTE = 'quota-accounting-findings-latest'
 const CHANGES_ROUTE = 'quota-accounting-changes'
 const FINDINGS_HELP = 'fxAccountingFindings'
 
@@ -32,9 +35,9 @@ const PERCENT_SERIES = [
 
 /** The newest detected accounting finding, said as a finding: its served state, when it began, and how far the level moved against each baseline at each price basis. */
 function FindingHeadline({ context }: { context: ForensicsContext }) {
-  const envelope = envelopeOf(context, FINDINGS_ROUTE)
-  const settling = settlingOf(context, FINDINGS_ROUTE)
-  const first = envelope && Array.isArray(envelope.rows) ? envelope.rows[0] : undefined
+  const envelope = envelopeOf(context, LATEST_ROUTE)
+  const settling = settlingOf(context, LATEST_ROUTE)
+  const [first] = envelope && Array.isArray(envelope.rows) ? envelope.rows : []
   const state = first ? servedValueState(first.finding_value_state as string | null | undefined) : undefined
   const title = first ? `${servedText(first.finding_state, 'label')} accounting change` : 'Latest accounting finding'
   const open = first?.has_open_cycle === true
@@ -88,6 +91,8 @@ export function ForensicsFindings({ context }: { context: ForensicsContext }) {
         help="Every detected accounting change." envelope={findings} settling={settlingOf(context, FINDINGS_ROUTE)}
         columns={FINDINGS_COLUMNS} rowTitleKey="first_cycle_started_local_date"
         onInfo={() => context.onOpenSource(FINDINGS_HELP)} onOpenModal={context.onOpenModal} />
+      <ReadTable context={context} id="fxFindings" route="token-check-findings" previewRoute="token-check-findings-preview"
+        units="one finding per model and kind" columns={TOKEN_FINDINGS_COLUMNS} rowTitleKey="exact_model" />
       <BalancedCardGrid>
         <BalancedCardGridItem>
           <ForensicsChart id="fxChanges" title="Dollars per gauge point, every cycle" units="USD per quota point, dated list price and frozen weights"

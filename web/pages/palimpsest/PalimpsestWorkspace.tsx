@@ -402,6 +402,7 @@ export function PalimpsestWorkspace() {
               'claude-token-check-alerts': liveTokenAlerts.isPending,
             }}
             onOpenSource={openSource}
+            onOpenModal={openModal}
           />
         )}
 

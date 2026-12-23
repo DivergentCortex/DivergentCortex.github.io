@@ -9,6 +9,7 @@ import { useServiceActions, type ServiceActionName } from '../data/useServiceAct
 import type {
   AdapterStatusRow,
   CaptureEnvelope,
+  ChartOrModalSpec,
   ClaudeAlertRow,
   CollectorStatusRow,
   ComponentHealthRow,
@@ -16,6 +17,7 @@ import type {
   TokenCheckAlertRow,
 } from '../data/types'
 import { SystemAlerts, type AlertTab } from './system/SystemAlerts'
+import { SystemDatabase } from './system/SystemDatabase'
 import { RecordDialog } from './system/SystemDialogs'
 import { SystemLights } from './system/SystemLights'
 import { ServiceLog } from './system/SystemLog'
@@ -33,9 +35,10 @@ interface SystemAreaProps {
   apiData: Record<string, unknown>
   pending: Record<string, boolean>
   onOpenSource: (sourceId: string, match?: { field: string; value: string }) => void
+  onOpenModal: (spec: ChartOrModalSpec) => void
 }
 
-export function SystemArea({ apiData, pending, onOpenSource }: SystemAreaProps) {
+export function SystemArea({ apiData, pending, onOpenSource, onOpenModal }: SystemAreaProps) {
   const [selected, setSelected] = useState<Selection | null>(null)
   const [alertTab, setAlertTab] = useState<AlertTab>('open')
   const { alertMarks, runAction } = useServiceActions()
@@ -100,6 +103,7 @@ export function SystemArea({ apiData, pending, onOpenSource }: SystemAreaProps) 
         onOpen={key => setSelected({ group: 'source', key })} onInfo={() => onOpenSource('sys_sources')} />
       <CoreGroup engine={health} api={apiService} pending={Boolean(pending['component-health'])}
         onOpen={key => setSelected({ group: 'core', key })} onInfo={() => onOpenSource('sys_core')} />
+      <SystemDatabase health={health} onOpenSource={onOpenSource} onOpenModal={onOpenModal} />
       {dialog()}
     </Page>
   )

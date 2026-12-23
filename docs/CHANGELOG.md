@@ -205,6 +205,21 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1603] - Forensics harness map describes the compact evidence cards
+Forensics harness map describes the compact evidence cards
+
+The Foundation harness map states that the Forensics evidence reads are compact cards that open every served row in the detail dialog.
+
+## [2026.12.22.1602] - System board keeps its database panel
+### System board keeps its database panel
+
+The compact System board shows the database panel again, below the Core group: the applied schema updates, the statement that per-table row counts are not served yet, its help card and its detail dialog.
+
+## [2026.12.22.1601] - Forensics board compacted: evidence reads open from compact cards
+### Forensics board compacted: evidence reads open from compact cards
+
+The Forensics board keeps its findings first (headline, accounting changes and token count findings) and the four cycle charts, and now shows every other evidence read as a compact card with its served row count; each card opens the full table in a modal. The headline reads the findings view under a limit of one. The preview requests that fed the removed inline tables are gone.
+
 ## [2026.12.22.1600] - Palimpsest demo: document the Forensics board
 Palimpsest demo: document the Forensics board
 

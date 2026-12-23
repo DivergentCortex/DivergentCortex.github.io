@@ -15,13 +15,9 @@
       "headline_cause": "Cause: subscription changes versus provider accounting changes remain unresolved.",
       "headline_critical_note": "A critical state marks a significant anomaly that warrants investigation. It is not proof of provider misconduct.",
       "sections": {
-        "changes": "Accounting changes",
+        "changes": "Findings",
         "cycles": "Gauge cycles",
-        "anomalies": "Quota anomalies",
-        "tokens": "Token verification",
-        "models": "Model accounting",
-        "evidence": "Evidence quality",
-        "account": "Account history"
+        "evidence": "Evidence behind the findings"
       }
     },
     "archive": {

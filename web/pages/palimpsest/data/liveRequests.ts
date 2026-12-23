@@ -5,28 +5,22 @@ export type AreaId = 'usage' | 'quotas' | 'forensics' | 'archive' | 'pipeline' |
 
 const FORENSICS = '/upstream/palimpsest/api/forensics?view='
 
-/** The Forensics board's provider reads: each selector whole, and the long ones again under the limit their card draws. */
+/** The Forensics board's provider reads: each selector whole, plus the two short reads the board draws on its face. */
 export const FORENSICS_REQUESTS = {
   'quota-accounting-findings': `${FORENSICS}quota-accounting-findings&limit=500`,
+  'quota-accounting-findings-latest': `${FORENSICS}quota-accounting-findings&limit=1`,
   'quota-step-usage-state': `${FORENSICS}quota-step-usage-state`,
   'quota-accounting-changes': `${FORENSICS}quota-accounting-changes&limit=500`,
   'quota-cycles': `${FORENSICS}quota-cycles&limit=500`,
   'quota-cycle-models': `${FORENSICS}quota-cycle-models&limit=500`,
-  'quota-cycle-models-preview': `${FORENSICS}quota-cycle-models&limit=4`,
   'quota-falls': `${FORENSICS}quota-falls&limit=500`,
-  'quota-falls-preview': `${FORENSICS}quota-falls&limit=4`,
   'quota-fall-tiers': `${FORENSICS}quota-fall-tiers&limit=500`,
-  'quota-fall-tiers-preview': `${FORENSICS}quota-fall-tiers&limit=4`,
   'token-check-findings': `${FORENSICS}token-check-findings&limit=500`,
   'token-check-findings-preview': `${FORENSICS}token-check-findings&limit=4`,
   'token-check-weekly': `${FORENSICS}token-check-weekly&limit=500`,
-  'token-check-weekly-preview': `${FORENSICS}token-check-weekly&limit=4`,
   'frozen-price-weights': `${FORENSICS}frozen-price-weights&limit=500`,
-  'frozen-price-weights-preview': `${FORENSICS}frozen-price-weights&limit=4`,
   'quota-capture-gaps-ledger': `${FORENSICS}quota-capture-gaps&limit=500`,
-  'quota-capture-gaps-ledger-preview': `${FORENSICS}quota-capture-gaps&limit=4`,
   'cap-forensics-weekly-ledger': `${FORENSICS}cap-forensics-weekly&limit=500`,
-  'cap-forensics-weekly-ledger-preview': `${FORENSICS}cap-forensics-weekly&limit=4`,
   'account-observations': `${FORENSICS}account-observations&limit=500`,
   'account-entitlements': `${FORENSICS}account-entitlements&limit=500`,
 } as const
