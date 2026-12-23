@@ -1,0 +1,31 @@
+"use strict";
+
+// UTC clock text for runtime job identifiers, not persisted dates.
+
+function pad(value, width) {
+  return String(value).padStart(width, "0");
+}
+
+/** Current UTC as YYYY-MM-DDTHH-MM-SS-mmm, filename safe. Mirrors pydates.utc_backup_timestamp. */
+function utcBackupTimestamp() {
+  return new Date().toISOString().replace(/[:.]/g, "-").slice(0, 23);
+}
+
+/**
+ * Current UTC as YYYYmmddHHMMSS, with second resolution. Mirrors pydates.utc_job_timestamp.
+ *
+ * Multiple calls within one second may return the same value.
+ */
+function utcJobTimestamp() {
+  const now = new Date();
+  return (
+    pad(now.getUTCFullYear(), 4) +
+    pad(now.getUTCMonth() + 1, 2) +
+    pad(now.getUTCDate(), 2) +
+    pad(now.getUTCHours(), 2) +
+    pad(now.getUTCMinutes(), 2) +
+    pad(now.getUTCSeconds(), 2)
+  );
+}
+
+module.exports = { utcBackupTimestamp, utcJobTimestamp };

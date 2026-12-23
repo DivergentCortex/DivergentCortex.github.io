@@ -1,18 +1,25 @@
 import { createHash } from 'node:crypto'
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { referenceModel } from '../web/pages/library/workspace/flowReference.js'
 import { publicationPages } from './library-publication.mjs'
 
-const library = JSON.parse(readFileSync(new URL('../web/pages/library/library.json', import.meta.url), 'utf8'))
+const requireFromScript = createRequire(import.meta.url)
+const { ensureDirectory, joinPath, resolvePath } = requireFromScript('../_modules/js/jspaths')
+const { loadProjectPaths } = requireFromScript('../_modules/js/jspaths/load-project-paths')
+const { log } = requireFromScript('../_modules/js/jslogger')
+const { PROJECT_ROOT, WEB } = loadProjectPaths(fileURLToPath(import.meta.url))
+const libraryRoot = joinPath(WEB, 'pages', 'library')
+
+const library = JSON.parse(readFileSync(joinPath(libraryRoot, 'library.json'), 'utf8'))
 // The Flow Storm engine attaches itself to globalThis; its markdown renders the configs' text.
-createRequire(import.meta.url)('../web/pages/library/flow-storm/flow-storm.js')
+requireFromScript(joinPath(libraryRoot, 'flow-storm', 'flow-storm.js'))
 const { markdown } = globalThis.FlowStorm
 /** Publications resolved for the React page, keyed by id (see library-publication.mjs). */
 export const libraryPublications = () => Object.fromEntries(publicationPages().map(page => [page.id, page]))
-const productConfig = item => JSON.parse(readFileSync(new URL(`../web/pages/library/flow-storm/configs/${item.workspace.config}`, import.meta.url), 'utf8'))
+const productConfig = item => JSON.parse(readFileSync(joinPath(libraryRoot, 'flow-storm', 'configs', item.workspace.config), 'utf8'))
 
 /** A product's highlights: its at-a-glance sections, or for a workspace product its domain introductions. */
 export function highlights(item) {
@@ -105,11 +112,15 @@ export function libraryPages() {
   return pages
 }
 
-export function installLibraryTools(rootUrl, outputUrl) {
+export function installLibraryTools(outputDir = PROJECT_ROOT) {
+  const startedAt = process.hrtime.bigint()
+  const destination = typeof outputDir === 'string' ? resolvePath(PROJECT_ROOT, outputDir) : fileURLToPath(outputDir)
+  let copied = 0
   const copy = (srcRel, dstRel) => {
-    const dst = fileURLToPath(new URL(dstRel, outputUrl))
-    mkdirSync(dirname(dst), { recursive: true })
-    copyFileSync(fileURLToPath(new URL(srcRel, rootUrl)), dst)
+    const dst = joinPath(destination, dstRel)
+    ensureDirectory(dirname(dst))
+    copyFileSync(joinPath(PROJECT_ROOT, srcRel), dst)
+    copied += 1
     return dst
   }
   const sharedCss = [
@@ -125,9 +136,10 @@ export function installLibraryTools(rootUrl, outputUrl) {
   for (const asset of [...engineCore, 'flow-storm.schema.json', 'configs/synapse-operations.json', 'configs/synapse-review.json', 'configs/deploy-example.json']) {
     copy(`web/pages/library/flow-storm/${asset}`, `library/synapse/${asset}`)
   }
+  // Content-version chart scripts, styles and configs so updated assets bust cached static responses.
   let flowHtml = readFileSync(flowHtmlPath, 'utf8')
   for (const asset of ['flow-storm.js', 'flow-storm.css', 'flow-storm-icons.js', 'vendor/elk.bundled.js', 'configs/synapse-operations.json', 'configs/synapse-review.json', 'configs/deploy-example.json']) {
-    const digest = createHash('sha256').update(readFileSync(fileURLToPath(new URL(`library/synapse/${asset}`, outputUrl)))).digest('hex').slice(0, 10)
+    const digest = createHash('sha256').update(readFileSync(joinPath(destination, 'library/synapse', asset))).digest('hex').slice(0, 10)
     flowHtml = flowHtml.replaceAll(`"./${asset}"`, `"./${asset}?v=${digest}"`)
   }
   writeFileSync(flowHtmlPath, flowHtml)
@@ -136,8 +148,9 @@ export function installLibraryTools(rootUrl, outputUrl) {
   copy('web/pages/library/mindmap/flow-storm/flow-storm-builder.js', 'library/flow-storm/builder/flow-storm-builder.js')
   for (const asset of engineCore) copy(`web/pages/library/flow-storm/${asset}`, `library/flow-storm/builder/${asset}`)
   for (const [src, name] of sharedCss) copy(src, `library/flow-storm/builder/${name}`)
+  // Seed the staged builder's inline config from deploy-example.json and repoint its sample query at the staged downloads directory.
   let builderHtml = readFileSync(builderHtmlPath, 'utf8')
-  const example = JSON.stringify(JSON.parse(readFileSync(new URL('web/pages/library/flow-storm/configs/deploy-example.json', rootUrl), 'utf8')), null, 2).replaceAll('</', '<\\/')
+  const example = JSON.stringify(JSON.parse(readFileSync(joinPath(libraryRoot, 'flow-storm/configs/deploy-example.json'), 'utf8')), null, 2).replaceAll('</', '<\\/')
   const opening = '<script type="application/json" id="flow-config">'
   const start = builderHtml.indexOf(opening)
   if (start < 0) throw new Error('Missing inline flow-config in flow-storm builder HTML.')
@@ -155,6 +168,9 @@ export function installLibraryTools(rootUrl, outputUrl) {
   copy('web/pages/library/mindmap/mind-storm/mind-storm.html', 'library/mind-storm/demo/mind-storm.html')
   copy('web/pages/library/mindmap/mind-storm/mind-storm.schema.json', 'library/mind-storm/files/mind-storm.schema.json')
   copy('web/pages/library/mindmap/mind-storm/examples/myelindrite-v2.json', 'library/mind-storm/files/myelindrite-v2.json')
+  const durationMs = Number((process.hrtime.bigint() - startedAt) / 1000000n)
+  log(`Library tools staged (destination=${destination}, copied_files=${copied}, duration_ms=${durationMs})`, 'success')
+  return copied
 }
 
 export function discoveryFiles(origin) {

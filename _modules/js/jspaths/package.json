@@ -1,0 +1,6 @@
+{
+  "type": "commonjs",
+  "scripts": {
+    "test": "cd ../.. && node --test js/jspaths/tests/*.test.js"
+  }
+}

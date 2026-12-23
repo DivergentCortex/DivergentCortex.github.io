@@ -1,0 +1,10 @@
+{
+  "version": "2026.12.22-2245",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1"
+  }
+}

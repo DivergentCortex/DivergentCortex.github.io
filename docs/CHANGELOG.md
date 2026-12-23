@@ -205,6 +205,16 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.23.1636] - Audit staged Library tool routes and downloads in ops/audit-pages.py
+Audit staged Library tool routes and downloads in ops/audit-pages.py
+
+Verify all `metadata.tools` routes and `/library/` publication embeds and download files in `ops/audit-pages.py`, and load `jspaths/load-project-paths` directly in `ops/install-library-entrypoints.mjs` and `ops/install-showcase-entrypoints.mjs`.
+
+## [2026.12.23.1635] - Showcase build path resolution and canonical logging
+Showcase build path resolution and canonical logging
+
+Wired `_modules/js` (`jslogger`, `jspaths`, `jsdates`, `jserrors`, `jsversion`), `project_paths.js`, and matching `WEB`/`FOUNDATION` anchors in `project_paths.sh` so showcase and GitHub Pages build scripts resolve paths from `loadProjectPaths` and `load_project_paths` without parent-directory counting. Configured `ops/build-showcase.sh`, `ops/build-pages.sh`, `ops/install-showcase-entrypoints.mjs`, and `ops/install-library-entrypoints.mjs` to emit CMTrace logs to `logs/divergentcortex.showcase.build_YYYYMMDD.log` via `shlogger` and `jslogger`, documented the log in `logs/README.md`, rejected unknown flags with exit status 2 in `ops/install-showcase-entrypoints.mjs`, restored explanatory comments in `installLibraryTools`, added Library tool/builder/download sources to `reboot.json` `config_files`, and documented `./library/` cache clearing in `docs/SETUP.md`.
+
 ## [2026.12.23.1634] - Correct Library ownership, callers and walkthrough statements
 Correct Library ownership, callers and walkthrough statements
 

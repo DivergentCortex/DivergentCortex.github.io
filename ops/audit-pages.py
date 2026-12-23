@@ -25,7 +25,8 @@ for route in ("index.html", "palimpsest/index.html", "synapse/index.html", "myel
     if not (root / route).is_file():
         errors.append((route, "missing required public file"))
 # The operator chooses which pages to list. Report coverage without changing that selection.
-origin = json.loads((Path(__file__).resolve().parent.parent / "web/config/showcase-metadata.json").read_text())["public_origin"].rstrip("/")
+metadata = json.loads((Path(__file__).resolve().parent.parent / "web/config/showcase-metadata.json").read_text())
+origin = metadata["public_origin"].rstrip("/")
 if (root / "robots.txt").is_file() and (root / "sitemap.xml").is_file():
     robots = (root / "robots.txt").read_text()
     if "Disallow: /\n" in robots or f"Sitemap: {origin}/sitemap.xml" not in robots:
@@ -44,11 +45,23 @@ site_config = json.loads(site_text)
 for entry in (*site_config["portal"]["doors"], *site_config["pages"]):
     if not urlsplit(entry["href"]).path.endswith("/"):
         errors.append(("web/config/site.json", f"in-app link without trailing slash: {entry['href']}"))
-# Every Library publication has its crawlable page.
+# Every Library publication has its crawlable page, staged tool route, and downloadable asset.
 library = json.loads((Path(__file__).resolve().parent.parent / "web/pages/library/library.json").read_text())
 for item in library.get("publications", []):
     if not (root / "library" / item["id"] / "index.html").is_file():
         errors.append((f"library/{item['id']}/index.html", "missing publication page"))
+    embed_src = item.get("embed", {}).get("src", "")
+    if embed_src.startswith("/library/") and not (root / embed_src.lstrip("/")).is_file():
+        errors.append((embed_src.lstrip("/"), "missing embedded library tool page"))
+    for section in item.get("sections", []):
+        for entry in section.get("from", []):
+            for download in entry.get("files", []):
+                href = download.get("href", "")
+                if href.startswith("/library/") and not (root / href.lstrip("/")).is_file():
+                    errors.append((href.lstrip("/"), "missing library download file"))
+for route in metadata.get("tools", {}):
+    if not (root / route.lstrip("/")).is_file():
+        errors.append((route.lstrip("/"), "missing library tool page"))
 json_count = 0
 checked = 0
 css_checked = 0

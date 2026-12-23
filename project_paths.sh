@@ -4,3 +4,5 @@
 PROJECT_ROOT="$(get_script_root "${BASH_SOURCE[0]}")"
 LOGS="$(join_path "$PROJECT_ROOT" logs)"
 RUNTIME="$(join_path "$PROJECT_ROOT" .runtime)"
+WEB="$(join_path "$PROJECT_ROOT" web)"
+FOUNDATION="$(join_path "$PROJECT_ROOT" foundation)"

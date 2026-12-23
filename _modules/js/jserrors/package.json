@@ -1,0 +1,4 @@
+{
+  "type": "commonjs",
+  "scripts": { "test": "node --test tests/*.test.js" }
+}

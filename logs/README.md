@@ -7,6 +7,7 @@ Every log this repository writes sits directly in this folder. The fleet logger 
 | File | Component | Written by |
 |---|---|---|
 | `divergentcortex.reboot_YYYYMMDD.log` | The root reboot: build check, staged builds, the site server, health checks, Synapse announcement | `reboot.sh` and `ops/reboot/*.sh` through shlogger; `ops/reboot/read_manifest_version.cjs` through jslogger; the pyversion slot read through pylogger. All three write the same file |
+| `divergentcortex.showcase.build_YYYYMMDD.log` | Local showcase and GitHub Pages builds, entrypoint generation, and Library tool staging | `ops/build-showcase.sh` and `ops/build-pages.sh` through shlogger; `ops/install-showcase-entrypoints.mjs` and `ops/install-library-entrypoints.mjs` through jslogger |
 | `divergentcortex.site.server_YYYYMMDD.log` | The site's own `python3 -m http.server 8000`: its start, every request line, errors and its exit | `ops/reboot/site_server.sh`, started at boot by `divergentcortex-site.service` or by the reboot, through shlogger |
 | `divergentcortex.reboot.log.lock` | The shlogger write lock for the reboot log | shlogger. It is not a log and holds nothing to read |
 | `cfg.frontend.log` (date-suffixed) | Frontend configuration for the dev server and generated-site builds | `web/vite.config.ts` and Foundation configuration tooling through tslogger |
