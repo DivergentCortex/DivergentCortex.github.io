@@ -9,7 +9,7 @@ The goal is to keep the structure recognizable across languages so agents do not
 
 ## Active Phase 1 Families
 
-- `tslogger` - `logger.ts` and `cleanup.ts`
+- `tslogger` - `src/logger.ts` and `src/cleanup.ts` plus the delivery, transcript, browser entry, redaction, sanitize, error recording and client log intake modules (`src/client-log.ts`: `checkClientLogRequest`, `ingestClientLog`), compiled to `dist/`
 - `tsdates`
 - `tspaths` - `src/paths.ts`, `src/real-path.ts`, `src/project-root.ts` and `src/text.ts` (compiled to `dist/`)
 - `tsconfig`
@@ -24,6 +24,13 @@ The goal is to keep the structure recognizable across languages so agents do not
 - `tsmcp/CONTRACT.md` links to that same technical contract.
 
 This specialized family is active alongside the six Phase 1 families.
+
+## Errors Family
+
+- [tserrors](tserrors/README.md): Public errors and diagnostic reports with the same
+  codes, messages and statuses as `pyerrors`. It loads no logger, framework or
+  credential backend and needs no setup. The shared contract is the
+  [errors contract](../docs/architecture/errors-contract.md).
 
 ## Caller Identity Family
 
@@ -68,12 +75,13 @@ This specialized family is active alongside the six Phase 1 families.
 
 ### Source-backed capability status
 
-`tslogger`, `tsdates`, `tspaths`, `tsconfig`, `tsprocess` and `tsvalidate` have public
-implementation entries, including tspaths.realPathIfPresent and the initial
+`tslogger`, `tsdates`, `tspaths`, `tsconfig`, `tsprocess`, `tsvalidate`, `tserrors`,
+`tsidentity`, `tsmcp`, `tssecrets` and `tspostgres` have public implementation entries,
+including tspaths.realPathIfPresent and the initial
 [tsvalidate path assertions](tsvalidate/docs/README.md), requireAbsolutePath and
-requireAbsolutePaths. Their named ESM dist entries load without a TS transform. An entry file is capability evidence, not service-adoption or
-runtime proof. `tssecrets` and `tspostgres` are present; a capability they lack is Modules parity
-work, not a reason to reject TypeScript or write project-local substitutes.
+requireAbsolutePaths. Their named ESM dist entries load without a TS transform. An entry file is
+capability evidence, not service-adoption or runtime proof. A capability a family lacks is
+Modules parity work, not a reason to reject TypeScript or write project-local substitutes.
 
 ### Technical-contract links
 
@@ -84,6 +92,8 @@ technical facts, observed gaps and API boundaries:
 - `tsconfig/CONTRACT.md` -> `docs/architecture/config-contract.md`
 - `tsvalidate/CONTRACT.md` -> `docs/architecture/validation-contract.md`
 - `tsprocess/CONTRACT.md` -> `docs/architecture/process-contract.md`
+- `tsidentity/CONTRACT.md` -> `docs/architecture/identity-contract.md`
+- `tsmcp/CONTRACT.md` -> `docs/architecture/mcp-contract.md`
 - `tssecrets/CONTRACT.md` -> `docs/architecture/secrets-contract.md`
 - `tspostgres/CONTRACT.md` -> `docs/architecture/database-contract.md`
 
@@ -108,7 +118,6 @@ and `npm test` write into `dist/` only the output of sources that changed.
 The only files outside family folders are `INDEX.md` and `node-shims.d.ts`, which declares ambient `fs`, `path`, `os` and `process` types for source that does not use the Node type package. No legacy helper files remain; archived root re-exports are recorded in the [consumer matrix](../docs/architecture/ts-consumer-matrix.md).
 
 ### Later expansion, documented only
-- error contracts
 - serialization
 - HTTP
 - cleanup

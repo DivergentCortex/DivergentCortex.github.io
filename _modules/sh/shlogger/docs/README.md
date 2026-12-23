@@ -16,14 +16,16 @@ log "Operation started (target=example)" info
 `init_log NAME_OR_PATH [ENABLE_CONSOLE] [LEVEL] [START_PATH] [TARGET] [CONSOLE_LEVEL]` opens a log
 destination. An empty `LEVEL`, `START_PATH` or `TARGET` followed by a later argument takes its default.
 `NAME_OR_PATH` is either a bare `<owning-system>.<functional-area>` log name (non-empty, no
-path separator, no `.log` suffix, not `.` or `..`) or a legacy path template ending in `.log`.
+path separator, no `.log` suffix, not `.` or `..`) or a path template (the path form, with or
+without a `.log` extension).
 For a bare name, `init_log` resolves the project's `LOGS` directory in an isolated subshell
 by calling `shpaths` `load_project_paths` from `START_PATH` (defaulting to the calling script
 `${BASH_SOURCE[1]}`), joins `<LOGS>/<name>.log`, inserts `_YYYYMMDD` before `.log`, and
 sets `CMLOG_PATH`. Missing calling files, missing `project_paths.sh`, or an unset/empty
 `LOGS` variable return 1 with a stderr diagnostic before any directory or file is touched.
 Existing path templates continue to work unchanged: the logger inserts `_YYYYMMDD` before the
-extension and sets `CMLOG_PATH` to that dated path.
+extension, or at the end of the file name when there is no extension, and sets `CMLOG_PATH` to
+that dated path.
 `LEVEL` is the file gate (`info`, `verbose` or `debug`, any case) and beats `CMLOG_LEVEL`. The
 file takes info and above by default; verbose and debug are written only when `CMLOG_LEVEL` is
 `verbose` or `debug` or `LEVEL` says so. Warning and error are never gated and an unrecognized
@@ -54,8 +56,9 @@ declare_target audit          # a library's target; records drop until a host op
 close_log calls               # close_log with no argument closes every target
 ```
 
-`log` to a target that was never opened or declared returns 1 with a `shlogger:` line and writes
-nowhere. `declare_target` returns 1 for a blank name.
+`log` to an undeclared target returns 1 with a `shlogger:` line and writes nowhere. A declared
+target no host has opened drops records silently and returns 0. `declare_target` returns 1 for a
+blank name.
 
 `log MESSAGE [LEVEL] [TARGET]` appends a plain CMTrace record to the target's active file
 (`CMLOG_PATH` holds the default target's).
@@ -71,11 +74,23 @@ and fatal errors that cannot use the logger remain caller-owned stderr output.
 Neither function returns a data payload; callers must not use scan output
 as a success signal for the operation being logged.
 
-The implementation requires Bash, coreutils and GNU `sed` (redaction uses `sed -E -z`).
-It accesses only the configured log files and their archive directory; it does not
-contact external services. Dates come from `shdates` (`local_date_stamp`,
-`local_log_clock`) and directories from `shpaths` (`ensure_directory`); `logger.sh`
-sources both from its sibling folders, so a project needs only its `_modules` link.
+### Error recording
+
+`log_error VALUE [TARGET] [KEY...]` records a failure through the selected target at error
+severity as `Operation failed; report=<JSON>`. It is sourced by `index.sh` from
+`error_recording.sh` and uses `sherrors`: `VALUE` is a `sherrors` registry code, error class name
+or exit status, and the report carries the canonical code, exception type, stack frames and
+context key names, with every context value omitted. An empty `TARGET` uses the default target.
+The record is attributed to the caller of `log_error`. A `VALUE` that `sherrors` cannot classify
+returns 2 with its stderr diagnostic and writes no record.
+
+The implementation requires Bash, coreutils, GNU `sed` (redaction uses `sed -E -z`) and, for
+archival, `zip`, `unzip` and `sha256sum`. It accesses only the configured log files and their
+archive directory; it does not contact external services. Dates come from `shdates`
+(`local_date_stamp`, `local_log_clock`), directories and project `LOGS` resolution from `shpaths`
+(`ensure_directory`, `join_path`, `load_project_paths`), and error reports from `sherrors`.
+`index.sh` sources `logger.sh`, `cleanup.sh` and `error_recording.sh`; those files source their
+sibling dependencies, so a project needs only its `_modules` link.
 
 ## Failure contract
 
@@ -115,11 +130,16 @@ no opt-in (`redaction.sh` is sourced by `logger.sh`). `redact TEXT` prints the
 redacted text and is usable directly. Credential-shaped text becomes `[REDACTED]`: GitHub
 classic and fine-grained tokens, AWS access key ids (including the vendor example key, an
 accepted false positive), Slack tokens, PEM private keys (header and body), inline
-`Bearer` headers, and credentials in URLs (`https://user:secret@host` keeps scheme and
-user; a single-field `https://<20+ chars>@host` token is redacted, a short username is
-not). Patterns and replacement text match `pylogger`; the shared cases in
-`ts/tslogger/tests/redaction_cases.json` run in all four language loggers. Each `log` call
-now spawns one extra `sed`. Known difference: whitespace in the `Bearer` and URL patterns is
+`Bearer` headers, key=value credential assignments (`password`, `passwd`, `pwd`, `secret`,
+`token` and `api_key`, keys ignoring case, bare or quoted values, key and separator kept), and
+credentials in URLs (`https://user:secret@host` keeps scheme and user; a single-field
+`https://<20+ chars>@host` token is redacted, a short username is not). Patterns and replacement
+text match `pylogger`; the shared cases in `ts/tslogger/tests/redaction_cases.json` run in all
+four language loggers. A message holding no credential trigger (`://`, `gh[pousr]_`,
+`github_pat_`, `AKIA`, `xox[baprs]-`, a private key header, `Bearer` or `=`) is returned
+unchanged without starting `sed`. A trigger-bearing message runs one `sed`; a message holding a
+private key header also compiles the bounded PEM branch, which adds about 0.8 s to that call.
+Known difference: whitespace in the `Bearer` and URL patterns is
 `[[:space:]]` in the C locale, which matches only ASCII space, tab, newline, vertical tab, form
 feed and carriage return. pylogger's `\s` also matches Unicode spaces, U+0085 and the separators
 U+001C to U+001F, so a credential preceded by one of those characters is redacted by pylogger and
@@ -129,12 +149,16 @@ not by shlogger. `tests/test_redaction.sh` also times a 200000 character unbroke
 
 Run `bash sh/shlogger/tests/test_logger.sh` from the modules root through the
 sanctioned script runner. Tests use a temporary directory and cover console
-isolation, opt-in formatting, CMTrace output, size rotation, archival and cleanup.
+isolation, opt-in formatting, CMTrace output, size rotation, archival, cleanup, the
+40-call cost bound and private key redaction through `log()`.
 `sh/shlogger/tests/test_log_name.sh` (run from the modules root) and the consumer fixture
 `sh/shlogger/tests/fixtures/log_name_consumer/ops/consumer.sh` (run from a consumer project
 root carrying the `_modules` link, because its first line sources `_modules/sh/shlogger/index.sh`)
 verify bare-name `init_log` resolution through `shpaths load_project_paths`, subshell isolation,
 negative failure paths and legacy path-form compatibility.
+`sh/shlogger/tests/test_file_level.sh` covers the file level gate: the default drop of verbose
+and debug, `CMLOG_LEVEL` and the `LEVEL` argument, refusal of an invalid level before any file
+opens, and the console not being gated.
 `sh/shlogger/tests/test_targets.sh` covers named targets, `declare_target`, `close_log`, the console
 level and the `CMLOG_PATH` default target.
 `sh/shlogger/tests/test_redaction.sh` (needs `jq`) runs the shared redaction cases and

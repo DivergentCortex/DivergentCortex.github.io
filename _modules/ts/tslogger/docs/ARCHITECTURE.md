@@ -7,10 +7,14 @@ no runtime dependency: the diagnostic channel and the sink-recursion scope arriv
 binds it to a browser (`console.error`, a depth counter). `src/types.ts` and `src/levels.ts` hold the
 record, sink and option types and the level tables both bindings share, and import nothing.
 `src/transcript.ts` is the Node per-execution transcript sink.
-`src/cleanup.ts` retains the existing housekeeping API. `src/index.ts` is a lean export surface.
-The build emits NodeNext JS and declarations into `dist/`. The root `index.ts`, `logger.ts` and
-`cleanup.ts` are one-line barrels over `dist/`, so a root consumer and the direct test files see
-the compiled implementation and no second copy.
+`src/cleanup.ts` retains the existing housekeeping API; `src/archive.ts` owns size-rotation
+numbering, the closed-log sweep and daily ZIP publication. `src/redaction.ts` holds `redact`,
+`REDACTED` and `redactData`; `src/sanitize.ts` holds `scrub`, `REDACTED_VALUE` and `boundText`.
+`src/error-recording.ts` records a safe `tserrors` report through `log()`. `src/client-log.ts`
+is the Node receiving end of the browser beacon sink. `src/index.ts` is a lean export surface.
+The build emits NodeNext JS and declarations into `dist/`. The root `index.ts`, `logger.ts`,
+`cleanup.ts` and `browser.ts` are one-line barrels over `dist/`, so a root consumer and the
+direct test files see the compiled implementation and no second copy.
 
 ## Foundations
 
@@ -66,15 +70,27 @@ The beacon sink posts one JSON record per call with `navigator.sendBeacon`, fall
 `fetch` with `keepalive`. The payload holds `level` (canonical), `context`, `component`, `source`,
 `line`, `target`, `message` (at most 1000 characters) and `data`, with message and data redacted. It
 carries no timestamp: the endpoint converts to local time when it ingests, so no date is converted in
-the browser. A body above 60000 characters is sent without its data. A Python service receives the
-record with `ingest_client_log` in `py/pylogger`, which owns the same-origin, size, object and level
-rules, redaction and the local-time stamp; the route and the JSON decoding stay the service's. The
-record shape above is the shape that function reads.
+the browser. A body above 60000 characters is sent without its data. A Node service receives the
+record with `checkClientLogRequest` and `ingestClientLog` in the Node entry; a Python service uses
+`ingest_client_log` in `py/pylogger`. Both own the same-origin, Content-Length and size pre-read
+rules, the ingestion rules, redaction and the local-time stamp; the route and the JSON decoding
+stay the service's. The record shape above is the shape they read.
 
 Caller attribution reads one stack frame (V8 and Firefox/Safari formats). A minifier that inlines
 helpers can move that frame, so code that needs a stable `component` passes `options.component`.
 A browser sink must not log after an `await`: the browser scope that keeps a sink's own
 diagnostics out of its relay is a synchronous depth counter, where Node uses AsyncLocalStorage.
+
+## Client log intake
+
+`src/client-log.ts` is the Node receiving end of the browser beacon sink, exported from the Node
+entry and not from the browser entry. `checkClientLogRequest` applies the same-origin rule, then
+the plain-decimal Content-Length check, then the size limit before the caller reads the body;
+`ingestClientLog` applies the same-origin, size, object and level rules and writes the record
+through `log()`. Quoted fields use escaped ASCII JSON quoting so the line matches pylogger and
+jslogger, and an opened, declared or delivery-configured target is required (`isTargetKnown`). The shared cases in
+`tests/client_log_cases.json` drive `tests/client-log.test.mjs` here and the pylogger and
+jslogger suites; the contract records the JSON number rendering divergence.
 
 ## Axon behavior mapping
 

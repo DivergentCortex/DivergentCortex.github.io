@@ -5,6 +5,18 @@ Changes to the `shlogger` family. History for this module before 2026-09-05 live
 
 Version numbers come from docs/CHANGELOG.md; gaps are entries for other parts of the project.
 
+## [2026.12.22.2242] - shlogger docs: align redaction, error recording and release text with current source
+shlogger docs: align redaction, error recording and release text with current source
+
+Documentation pass for task 3524 (shlogger conditional redaction); no source code changed.
+- sh/shlogger/docs/README.md: Secret redaction describes the trigger prefilter, the key=value pattern, the gated PEM branch and the about 0.8 s private-key-header cost (the stale "Each log call spawns one extra sed" claim is removed); documents log_error VALUE [TARGET] [KEY...], path templates without an extension, undeclared versus declared target behavior, the archive and sherrors dependencies, test_file_level.sh and the 40-call cost bound.
+- sh/shlogger/docs/ARCHITECTURE.md: lists error_recording.sh, the index.sh source set, the file level gate, the private-key-header cost, log_error behavior, every test suite and the sherrors dependency.
+- sh/shlogger/docs/INDEX.md: adds error_recording.sh, test_file_level.sh, test_log_name.sh, test_targets.sh and the fixtures that were missing from the index.
+- docs/architecture/logger-contract.md: records Shell log_error and Shell's conditional sed and private-key-header cost.
+- docs/architecture/paths-contract.md and docs/architecture/language-consumption-rules.md: correct the stale TypeScript and JavaScript name-only parity note and the Shell source example to shlogger/index.sh.
+- docs/ARCHITECTURE.md, docs/README.md and sh/INDEX.md: replace stale logger defect claims with the gaps logger-contract records, name the full shlogger entrypoint source set and remove sherrors from the Bash later-expansion list.
+Verification: shlogger suites pass through axon_run_script: test_logger.sh 72 assertions, test_file_level.sh 22, test_targets.sh 18, test_log_name.sh 24, test_redaction.sh 32. No native manifest exists for sh/shlogger or the modules repository, so this slot is the release identifier.
+
 ## [2026.12.13.2225] - Error handling family in Bash, and domain error marks for process and vault failures
 Error handling family in Bash, and domain error marks for process and vault failures
 

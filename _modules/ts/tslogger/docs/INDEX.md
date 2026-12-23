@@ -1,5 +1,23 @@
 # tslogger documentation
 
-- [README](README.md): direct API, per-execution transcript, browser entry, secret redaction and scrub, client log intake, compiled consumption and failure contract.
-- [Architecture](ARCHITECTURE.md): delivery core and its Node and browser bindings, browser entry, and Axon behavior mapping.
+- [README](README.md): direct API, per-execution transcript, browser entry, secret redaction and scrub, safe error recording, client log intake, compiled consumption and failure contract.
+- [Architecture](ARCHITECTURE.md): delivery core and its Node and browser bindings, browser entry, client log intake, and Axon behavior mapping.
 - [Changelog](CHANGELOG.md): tool-recorded change history.
+- [../src/index.ts](../src/index.ts): Node entry export surface: logger, cleanup, error recording, redaction, scrub, delivery, transcript and client log intake.
+- [../src/logger.ts](../src/logger.ts): target registration and resolution, caller attribution, primary CMTrace writes and the file level gate.
+- [../src/client-log.ts](../src/client-log.ts): client log intake. `checkClientLogRequest` applies the same-origin, Content-Length and size rules before the body is read; `ingestClientLog` applies the same-origin, size, object and level rules and writes pylogger's line text. Exported from the Node entry; called by a service's beacon endpoint. Shared cases: [../tests/client_log_cases.json](../tests/client_log_cases.json).
+- [../tests/client-log.test.mjs](../tests/client-log.test.mjs): runs the shared client log cases plus the target, alias and scrub cases.
+- [../src/redaction.ts](../src/redaction.ts): `redact`, `REDACTED` and `redactData`, the credential patterns applied to every message and exported data.
+- [../src/sanitize.ts](../src/sanitize.ts): `scrub`, `REDACTED_VALUE` and `boundText`, the whole-value scrub ported from pylogger.
+- [../src/error-recording.ts](../src/error-recording.ts): `logError` and `log_error`, canonical tserrors reports recorded through `log()` with context values omitted.
+- [../src/delivery-core.ts](../src/delivery-core.ts), [../src/delivery.ts](../src/delivery.ts), [../src/delivery-browser.ts](../src/delivery-browser.ts): registered providers, sink dispatch, stderr mirroring and the Node and browser bindings.
+- [../src/transcript.ts](../src/transcript.ts): the per-execution transcript sink, `runWithTranscript`, `currentTranscript` and `transcriptSink`.
+- [../src/browser.ts](../src/browser.ts), [../src/browser-log.ts](../src/browser-log.ts), [../src/browser-sink.ts](../src/browser-sink.ts), [../src/browser-errors.ts](../src/browser-errors.ts): browser entry export surface, browser `log`, beacon and console sinks, and the error, boundary and window handlers.
+- [../src/levels.ts](../src/levels.ts), [../src/types.ts](../src/types.ts): the level tables and the shared record, sink and option types.
+- [../src/cleanup.ts](../src/cleanup.ts), [../src/archive.ts](../src/archive.ts): `cleanupLogs`, size-rotation numbering, the closed-log sweep and daily ZIP publication.
+- [../dist/](../dist/): compiled Node and browser entries and declarations (`dist/index.js`, `dist/browser.js`, `dist/client-log.js`) that consumers load.
+- [../browser.ts](../browser.ts), [../index.ts](../index.ts), [../logger.ts](../logger.ts), [../cleanup.ts](../cleanup.ts): root barrel files over `dist/`.
+- [../tests/](../tests/): Node test suites and shared fixtures, including `redaction_cases.json` and `client_log_cases.json`; `npm test` builds and runs them.
+- [../CONTRACT.md](../CONTRACT.md): symlink to the shared logger technical contract.
+- [../OWNERSHIP.md](../OWNERSHIP.md): ownership metadata and packaging rules.
+- [../package.json](../package.json): package metadata, exports map and test script.

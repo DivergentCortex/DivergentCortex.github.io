@@ -31,9 +31,16 @@ dropped, and afterwards they are written. A name that was never declared or open
 falls back to the default target. pylogger raises `RuntimeError` for that case; the difference
 is known and open.
 
+`logError(error, { target?, context? })` (alias `log_error`, `src/error-recording.ts`) records a
+canonical `tserrors` report through `log()` as `Operation failed; report=<JSON>` at error
+severity, attributed to the caller. It records the error type, frames and context field names,
+with every context value `[omitted]`; `tserrors` is loaded on first call and the selected target
+must be initialized first.
+
 Import runtime JS and declarations from `_modules/ts/tslogger/dist/index.js`.
 The same entry exports `cleanupLogs`, `LogOptions`, `LogLevel`, `LogRecord`,
-`LogSink`, `LoggingConfiguration` and `LazyLogTarget`.
+`LogSink`, `LoggingConfiguration` and `LazyLogTarget`, along with `logError`,
+`isTargetKnown`, `scrub`, `REDACTED_VALUE` and the client log intake surface.
 Run `npm ci && npm run build` in this family before compiling consumers.
 Use the whole-repository root bridge. A Node import directly inside `src/`
 or `dist/` is `../_modules/ts/tslogger/dist/index.js`.
@@ -137,9 +144,10 @@ transcript. It exports:
   with `navigator.sendBeacon`, falling back to a `fetch` with `keepalive`, as one JSON body:
   `level` (canonical), `context`, `component`, `source`, `line`, `target`, `message` (at most
   1000 characters) and `data`. Message and data are redacted for credential-shaped text. There is
-  no timestamp: the endpoint stamps local time on ingestion. The receiving end for a Python
-  service is `ingest_client_log` in `py/pylogger` (decoded record, Origin, Host and body length
-  in; the log line or a refusal code out); the endpoint route stays the service's own.
+  no timestamp: the endpoint stamps local time on ingestion. The receiving side is module code:
+  `checkClientLogRequest` and `ingestClientLog` in the Node entry (Client log intake below), or
+  `ingest_client_log` in `py/pylogger` for a Python service (decoded record, Origin, Host and
+  body length in; the log line or a refusal code out). The endpoint route stays the service's own.
 - `logError(error, { source?, componentStack?, data?, level?, target? })` records a caught error
   as `Name: message` with `error_name`, `stack` and `component_stack` in the data.
 - `logBoundaryError(error, { componentStack?, digest? })` is for React `componentDidCatch(error,
@@ -165,8 +173,9 @@ credentials (`password`, `passwd`, `pwd`, `secret`, `token`, `api_key`, bare or 
 matched without case, the key kept). The patterns and
 replacement text are those of `pylogger` (`py/pylogger/redaction.py`, the reference);
 `redact` and `REDACTED` are exported for text returned to a caller. Shared cases in
-`tests/redaction_cases.json` run in pylogger, tslogger, shlogger and the PowerShell Witness
-with identical expected output. One known difference: JavaScript `\s` does not match the
+`tests/redaction_cases.json` run in pylogger, tslogger, jslogger and shlogger with identical
+expected output; the PowerShell Witness keeps its own copy of the shape cases without the
+key=value cases. One known difference: JavaScript `\s` does not match the
 Python-only separators U+001C to U+001F inside the `Bearer` and URL patterns.
 
 `scrub(text)` and `REDACTED_VALUE` are ports of pylogger's: a lone surrogate becomes `?`, CR, LF and
@@ -195,16 +204,17 @@ const refusal = raw.length > CLIENT_LOG_MAX_BODY_BYTES
 Both return `null` or a frozen `{ code, reason }`. The rules, codes (`client_log_cross_origin`,
 `client_log_invalid_length`, `client_log_too_large`, `client_log_invalid_record`,
 `client_log_invalid_level`), bounds and line text are pylogger's; `tests/client_log_cases.json`
-holds pylogger, tslogger and jslogger to them. A target never opened or declared throws here,
-unlike `log()`'s default fallback. snake_case aliases `check_client_log_request` and
+holds pylogger, tslogger and jslogger to them. A target neither opened, declared nor provided by
+the delivery configuration throws here, unlike `log()`'s default fallback. snake_case aliases `check_client_log_request` and
 `ingest_client_log` are exported. The full contract is in `py/pylogger/CONTRACT.md`, Client log intake.
 
 ## Verification and activation
 
-`npm test` checks strict compilation, existing rotation/archival/cleanup behavior
-and registered delivery. Tests cover cached identity, caller attribution, lazy
-creation, stderr/stdout isolation, relay failures and async reentrancy.
-Compiled delivery tests also execute through `axon_run_script`.
+`npm test` runs the strict build, compiles the TypeScript test files and runs the Node suites.
+Tests cover rotation, archival, cleanup, registered delivery, cached identity, caller attribution,
+lazy creation, stderr/stdout isolation, relay failures, async reentrancy, error recording, the
+browser entry, the shared redaction cases and the shared client log cases in
+`tests/client_log_cases.json`.
 
 This is a library. Linked services load new JS only after their own reload/build
 process. Source test evidence is PROVEN CORRECT, not downstream PROVEN RUNNING.

@@ -44,6 +44,7 @@ Behavior:
 - Returns a `Secret` handle instance without caching the raw credential value.
 - Raises `CredentialNotFound` if the secret does not exist in the backend.
 - Raises `BackendUnavailable` if the Secret Service backend is unreachable.
+- When `DBUS_SESSION_BUS_ADDRESS` is unset, the backend derives the per-user session bus address (`unix:path=<XDG_RUNTIME_DIR or /run/user/<uid>>/bus`) for the duration of initializing `secretstorage` when that socket exists, then restores the environment. A client spawned without session variables still reaches the keyring, matching `tssecrets`.
 - Raises `CollectionLocked` if the key collection is locked; it never waits on a prompt. The only wait in pysecrets is the 30 second write-lock wait of the writers.
 
 ### set_secret(name: str, value: str, metadata: dict | None = None) -> None

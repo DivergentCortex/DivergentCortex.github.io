@@ -9,7 +9,7 @@ The goal is to keep the structure recognizable across languages so agents do not
 
 ## Active Phase 1 Families
 
-- `shlogger` - `logger.sh` and `cleanup.sh`
+- `shlogger` - `logger.sh`, `archive.sh`, `redaction.sh`, `error_recording.sh`, `cleanup.sh` and `index.sh`
 - `shdates` - `dates.sh`
 - `shpaths` - `paths.sh`
 - `shconfig` - `config.sh` and `runtime.sh`
@@ -27,10 +27,11 @@ The goal is to keep the structure recognizable across languages so agents do not
 ## Current Reality
 
 ### Active now
-- `shlogger` - `logger.sh` and `cleanup.sh`; [API and console opt-in](shlogger/docs/README.md)
+- `shlogger` - `index.sh`, `logger.sh`, `archive.sh`, `redaction.sh`, `error_recording.sh` and `cleanup.sh`; [API, targets, archival and redaction](shlogger/docs/README.md)
 - `shdates` - `dates.sh`, `jobclock.sh` and `resetclock.sh`
 - `shpaths` - `paths.sh`; [project-root discovery contract](../docs/architecture/paths-contract.md#shell-project-root-discovery)
 - `shconfig` - `config.sh` and `runtime.sh`
+- `sherrors` - `errors.sh` and `index.sh`; [API](sherrors/README.md), the same error codes and diagnostic reports as `pyerrors`
 - `shvalidate` - intended core family, documentation only
 - `shprocess` - intended core family, documentation only
 
@@ -62,7 +63,7 @@ Author every change here in canonical `modules/`. Never hand-roll a local varian
 Full rules: `docs/architecture/language-consumption-rules.md`.
 
 ### Supported shell logging entrypoint
-`shlogger/index.sh` is the one supported shell logging entrypoint (`logger.sh` plus `cleanup.sh`). A project sources it through its `_modules` link: `source "$PROJECT_ROOT/_modules/sh/shlogger/index.sh"`. A consumer that lists `_modules/sh/` sees `shlogger/` beside `sh_logger.sh` and `sh_cleanup.sh` because the link exposes the whole modules repository, and a plugin ZIP carries what the link shows; only `shlogger/` is the entrypoint. This is the root cause of the report that `argus_frameweaver` "receives" `sh_logger.sh`, `sh_cleanup.sh` and `shlogger`: it has one whole-repository `_modules` link and nothing else, and it never sources any of them.
+`shlogger/index.sh` is the one supported shell logging entrypoint; it sources `logger.sh` (which loads `shdates/dates.sh`, `redaction.sh`, `shpaths/paths.sh` and `archive.sh`), `cleanup.sh` and `error_recording.sh` (which loads `sherrors/errors.sh` and adds `log_error`). A project sources it through its `_modules` link: `source "$PROJECT_ROOT/_modules/sh/shlogger/index.sh"`. A consumer that lists `_modules/sh/` sees `shlogger/` beside `sh_logger.sh` and `sh_cleanup.sh` because the link exposes the whole modules repository, and a plugin ZIP carries what the link shows; only `shlogger/` is the entrypoint. This is the root cause of the report that `argus_frameweaver` "receives" `sh_logger.sh`, `sh_cleanup.sh` and `shlogger`: it has one whole-repository `_modules` link and nothing else, and it never sources any of them.
 
 Packaging is verified for the dereferencing copy a plugin goes through: a bare consumer was staged with `rsync -aLm` (hidden entries, `node_modules`, `venv` and `logs` excluded, as the packager excludes them), the staged copy held no symlinks, and from it `shlogger/index.sh`, `sh_logger.sh`, and `sh_logger.sh` plus `sh_cleanup.sh` each sourced, initialized a log and wrote a CMTrace line, with `cleanup_logs` defined. `package-plugins.sh` itself was not run against the repository and is not the packager of non-plugin consumers.
 
@@ -76,7 +77,6 @@ Every other project sourcing the shell logger already uses `_modules/sh/shlogger
 
 ### Later expansion, documented only
 - secrets
-- error contracts
 - serialization
 - database
 - HTTP

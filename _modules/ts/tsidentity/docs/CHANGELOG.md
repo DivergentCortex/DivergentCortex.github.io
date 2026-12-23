@@ -2,6 +2,11 @@
 
 Version numbers come from docs/CHANGELOG.md; gaps are entries for other parts of the project.
 
+## [2026.12.15.2231] - Exercise a recorded host above a socket broker in tsidentity tests
+Exercise a recorded host above a socket broker in tsidentity tests
+
+The fixture uses real process and socket evidence with scripted binding and listener results. Two failing assertions expose the difference between bootstrap and retained connection admission. Test changes only. No runtime or package changes.
+
 ## [2026.12.13.2188] - TypeScript families build incrementally, so tests no longer rewrite live dist files
 TypeScript families build incrementally, so tests no longer rewrite live dist files
 
