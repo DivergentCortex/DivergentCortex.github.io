@@ -2,6 +2,16 @@
 
 Version numbers come from docs/CHANGELOG.md; gaps are entries for other parts of the project.
 
+## [2026.12.17.2235] - Harden pysecrets backend construction against OSError and concurrent environment changes
+Harden pysecrets backend construction against OSError and concurrent environment changes
+
+SecretServiceBackend translates OSError from secretstorage dbus_init into BackendUnavailable alongside SecretStorageException, and serializes the temporary DBUS_SESSION_BUS_ADDRESS window and dbus_init with a construction lock so concurrent first use cannot observe or restore a sibling's derived bus address. Tests cover PermissionError translation and two-thread construction serialization.
+
+## [2026.12.17.2233] - Derive the session bus for pysecrets and keep credential backend errors distinct in pypostgres
+Derive the session bus for pysecrets and keep credential backend errors distinct in pypostgres
+
+pysecrets SecretServiceBackend derives unix:path=<XDG_RUNTIME_DIR or /run/user/<uid>>/bus when DBUS_SESSION_BUS_ADDRESS is unset, applying it only while secretstorage initializes and restoring the environment afterward. pypostgres resolves the stored credential before opening any pool or connection so pysecrets VaultError failures such as BackendUnavailable propagate unchanged instead of being reported as DatabaseConnectError; other setup failures stay sanitized. Tests cover the fallback, environment restoration, and credential failures across query, connection and identity hosts.
+
 ## [2026.11.16.2080] - pysecrets: each write-lock refusal ends with its own action
 pysecrets: each write-lock refusal ends with its own action
 

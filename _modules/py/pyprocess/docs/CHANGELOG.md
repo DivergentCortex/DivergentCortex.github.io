@@ -5,6 +5,21 @@ Changes to the `pyprocess` family. History for this module before 2026-09-05 liv
 
 Version numbers come from docs/CHANGELOG.md; gaps are entries for other parts of the project.
 
+## [2026.12.22.2241] - docs(pyprocess): scope the managed log target wording to log_target.py
+docs(pyprocess): scope the managed log target wording to log_target.py
+
+Documentation follow-up for task 2792 (py/pyprocess spawn_detached): py/pyprocess/docs/ARCHITECTURE.md now states that the managed modules share the pyprocess pylogger target through LOG_TARGET in log_target.py, instead of claiming the target is declared once there; detached.py and procname.py keep their own declare_target calls. Verification: pytest py/pyprocess/tests with pythonpath=py passed 158 tests and 25 subtests. No source code changed; no native manifest exists for pyprocess or the modules tree, so this changelog slot is the release identifier.
+
+## [2026.12.22.2239] - docs(pyprocess): reconcile process family docs and repository rosters with current source
+docs(pyprocess): reconcile process family docs and repository rosters with current source
+
+Documentation reconciliation for task 2792 (py/pyprocess spawn_detached) across the pyprocess family and the source-backed rosters:
+- py/pyprocess/docs/ARCHITECTURE.md now covers command execution, inherited and detached launches, streamed managed processes, process naming, process identity, stdio attribution, inventory readers and module boundaries; verified against detached.py, inherited.py, process.py, managed.py, managed_io.py, managed_group.py, managed_types.py, procname.py, process_identity.py, stdio_peer.py, inventory.py, session_bus.py, result_text.py and log_target.py.
+- py/pyprocess/docs/README.md adds inspect_process_link, the ProcessInspectionError/ProcessNotRunning hierarchy, pre-launch validation, Debug-level inventory logging, UTF-8 replacement in read_process_environ, the empty/string/bytes argv rejection rule and the current tsprocess and jsprocess parity surface; removed the stale TypeScript mirror placement and stale "unchanged" wording.
+- py/pyprocess/docs/INDEX.md and docs/managed-process.md add missing entries for log_target.py, test_inherited.py, test_managed_logging.py, CONTRACT.md and OWNERSHIP.md, correct the wait deadline ValueError rule and remove the unverified claim that TypeScript spawnManaged follows the Python managed contract.
+- py/INDEX.md updates the pyprocess roster to its exported surface, records pynetspeed as a live family without docs, and corrects the pydb status; docs/INDEX.md, docs/README.md and docs/ARCHITECTURE.md bring the Python, TypeScript, JavaScript, Shell and PowerShell family rosters and the process family description in line with the code; docs/architecture/process-contract.md adds the managed-process and process-evidence contract lines; js/INDEX.md, sh/INDEX.md, ts/INDEX.md and ps/INDEX.md add the missing jserrors, sherrors, tserrors and pserrors entries.
+No source code changed; no native manifest exists for pyprocess or the modules tree, so this changelog slot is the release identifier.
+
 ## [2026.11.11.1933] - pyidentity and pyprocess docs: step-2 batches 2-4 and read_process_environ (task 3359)
 pyidentity and pyprocess docs: step-2 batches 2-4 and read_process_environ (task 3359)
 

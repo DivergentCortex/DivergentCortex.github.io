@@ -34,8 +34,8 @@
    - The function writes through the package-private `_log_for_helper` (one shared `_write`), preserving the caller, target selection, error severity and file behavior. Missing targets retain the normal explicit failure contract. No global handler is installed.
 
 6. Browser Log Ingestion:
-   - `client_log.py` exposes `ingest_client_log`, the framework-free receiving end for tslogger's beacon sink. It imports no web framework and no project path; the caller supplies the decoded record, Origin, Host, body length and a target, and maps a returned `ClientLogRefusal.code` to a status.
-   - It writes through the one `log()` path, so redaction, level gate, rotation and the local-time stamp (pydates, at write) are the logger's. It adds the same-origin, size, object and level rules, redaction before bounding, terminator escaping and a component restricted to a safe character set. See [the rules and codes](README.md#browser-log-ingestion-ingest_client_log).
+   - `client_log.py` exposes `check_client_log_request` (the pre-read same-origin, Content-Length and size check the caller applies before reading the body) and `ingest_client_log`, the framework-free receiving end for the tslogger beacon sink. It imports no web framework and no project path; the caller supplies the decoded record, Origin, Host, body length and a target, and maps a returned `ClientLogRefusal.code` to a status.
+   - `ingest_client_log` writes through the one `log()` path, so redaction, level gate, rotation and the local-time stamp (pydates, at write) are the logger's. It adds the same-origin, size, object and level rules, redaction before bounding, terminator escaping, JSON-quoted line fields and a component restricted to a safe character set. The shared cases in `ts/tslogger/tests/client_log_cases.json` hold pylogger, tslogger and jslogger to identical codes and line text. See [the rules and codes](README.md#browser-log-ingestion-ingest_client_log).
 
 ## Stream Isolation Contract
 

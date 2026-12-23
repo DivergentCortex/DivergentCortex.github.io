@@ -42,7 +42,11 @@ minutes. It is checked against the bounds in Configuration; an invalid one raise
 
 Supply only a stored service/purpose name. pypostgres calls pysecrets on each
 physical connection creation. Callers never pass a DSN or password. Use a
-reader-role credential unless write access is explicitly required.
+reader-role credential unless write access is explicitly required. A credential
+backend failure is not a database failure: before opening a pool or connection,
+pypostgres resolves the stored name and lets `pysecrets.VaultError` (for example
+`BackendUnavailable` or `CredentialNotFound`) propagate unchanged. Other
+setup failures remain `DatabaseConnectError`.
 
 `get_db(name="default") -> Database` returns the registered instance.
 `close_db(name="default") -> None` closes and removes it; an absent name is

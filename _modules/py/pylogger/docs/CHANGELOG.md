@@ -5,6 +5,33 @@ Changes to the `pylogger` family. History for this module before 2026-09-05 live
 
 Version numbers come from docs/CHANGELOG.md; gaps are entries for other parts of the project.
 
+## [2026.12.22.2243] - Logger family docs: reconcile client-log intake, redaction and family indexes with current source
+Logger family docs: reconcile client-log intake, redaction and family indexes with current source
+
+- py/pylogger/docs/README.md: the 180000-byte limit rationale matches the code (60000 UTF-16 code units are at most 180000 UTF-8 bytes); redaction parity names jslogger and records that the PowerShell Witness has no key=value pattern.
+- py/pylogger/docs/ARCHITECTURE.md: Browser Log Ingestion covers check_client_log_request, the JSON-quoted line fields and the shared client_log_cases.json suite.
+- py/pylogger/docs/INDEX.md: adds the key=value and shared redaction parity tests, and archive.py now describes the daily ZIP sweep used by logger rotation.
+- ts/tslogger/docs/INDEX.md: full file map including client-log.ts, sanitize.ts, redaction.ts, error-recording.ts, dist entries and tests.
+- ts/tslogger/docs/ARCHITECTURE.md: names archive.ts, redaction.ts, sanitize.ts, error-recording.ts and client-log.ts; Browser entry names both Node and Python receivers; adds the Client log intake section.
+- ts/tslogger/docs/README.md: documents logError, the added Node exports, both intake receivers, the shared redaction cases across pylogger, tslogger, jslogger and shlogger, and the test script scope.
+- js/jslogger/docs/README.md: documents logError, browser.js, index.js exports and npm test scope.
+- js/jslogger/docs/ARCHITECTURE.md: components and behavior cover redaction, sanitize, client-log, error-recording and browser.js; boundaries name jsdates, jspaths, lazy adm-zip and lazy jserrors.
+- js/jslogger/docs/INDEX.md: adds error-recording.js and every test suite.
+- docs/architecture/logger-contract.md: records that intake compares the Origin authority without a request scheme.
+No source code changed.
+
+## [2026.12.15.2232] - Restore lazy dependency loading in tslogger and jslogger and merge existing cleanup manifests during loose-folder retirement
+Restore lazy dependency loading in tslogger and jslogger and merge existing cleanup manifests during loose-folder retirement
+
+Changes:
+- Replaced eager top-level imports of tserrors/jserrors in ts/tslogger/src/error-recording.ts and js/jslogger/error-recording.js with lazy loading inside logError().
+- Replaced eager top-level import of tspaths loadProjectPathsSync in ts/tslogger/src/logger.ts with lazy loading inside namedLogPath().
+- Updated retireLooseFolders and _retire_loose_folders across py/pylogger/archive.py, ts/tslogger/src/archive.ts, and js/jslogger/archive.js to append unseen non-empty lines from .archives/.cleanup_manifest.jsonl into an existing .archive/.cleanup_manifest.jsonl before unlinking the legacy file and removing .archives/.
+- Added regression tests in ts/tslogger/tests/error-recording.test.mjs, ts/tslogger/tests/cleanup.test.ts, js/jslogger/tests/error-recording.test.js, js/jslogger/tests/archive.test.js, and py/pylogger/tests/test_archive.py.
+
+Verification:
+- Rebuilt tslogger and ran tests: 180/180 passing in ts/tslogger; 15/15 passing in py/pylogger/tests/test_archive.py (322/326 in pylogger/tests overall, 4 retained archive-pruning failures); 167/171 passing in js/jslogger (4 retained startup-cleanup failures); sh/shlogger smoke test exit 0.
+
 ## [2026.12.13.2213] - Logger documents describe the ZIP archive
 Logger documents describe the ZIP archive
 

@@ -1,9 +1,9 @@
 # Managed streamed processes
 
 Canonical API for a streamed, managed provider process. It is separate
-from `spawn_detached` (a fire-and-forget worker that returns only a pid); the
-`spawn_detached` surface is unchanged. The lifecycle suites `test_managed.py` and
-`test_managed_failures.py` pass when run through Axon.
+from `spawn_detached` (a fire-and-forget worker that returns only a pid). The
+lifecycle suites `test_managed.py`, `test_managed_failures.py` and
+`test_managed_logging.py` cover boundary, fault-injection and logging behavior.
 
 ## Imports and launch
 
@@ -71,7 +71,8 @@ are dropped) and carries the child pid so concurrent processes can be told apart
   In child mode this describes the child only, never its descendants.
 - `wait(timeout_seconds: float | None = None) -> ManagedResult`: waits for terminal
   supervision. A positive finite wait deadline raises ProcessTimeout if not ready
-  and does not cancel the child. The default waits until supervision completes.
+  and does not cancel the child; a boolean, non-finite or non-positive deadline
+  raises ValueError. The default waits until supervision completes.
 - `cancel() -> ManagedResult`: requests cancellation and waits for bounded cleanup.
   Repeated calls return the same immutable terminal result and send no new signals.
 
@@ -101,9 +102,14 @@ in incomplete cleanup, not successful delivery.
 - `../tests/test_managed.py`: boundary and native lifecycle regressions.
 - `../tests/test_managed_failures.py`: pipe faults, shared stream caps, startup
   failure, unknown cleanup and a surviving descendant after leader completion.
-- `../../check_managed_process.py`: sanctioned full-family test entry with explicit
-  source imports. Malformed UTF-8 stdin is handled inside the write-error boundary
-  and the pipe is closed, rather than leaving the child waiting for input.
+- `../tests/test_managed_logging.py`: real child logging through the pyprocess
+  target with no argv, env or stdin text and no fallback log file.
+- `../../check_managed_process.py`: full-family pytest entry for
+  `py/pyprocess/tests`.
+- `../log_target.py`: the shared `pyprocess` pylogger target.
 
-The managed API is Python-first; the TypeScript mirror follows this contract.
-The existing [API](README.md) remains the reference for unchanged process helpers.
+Malformed UTF-8 stdin is handled inside the write-error boundary and the pipe is
+closed, rather than leaving the child waiting for input.
+
+The managed API is Python first; `ts/tsprocess` exports its own `spawnManaged` with
+a separate contract. The [API](README.md) documents the other process helpers.

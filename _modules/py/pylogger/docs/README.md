@@ -44,9 +44,10 @@ replacement text live in `pylogger/redaction.py`.
 `from pylogger import redact, REDACTED` exposes the same function for text that is returned
 to a caller rather than logged (a tool response, a git stderr). `redact` is idempotent.
 This is pattern based: a secret with no recognizable shape is not caught, so credentials are
-still never passed to `log()` on purpose. tslogger, shlogger and the PowerShell Witness
-mirror the shape-based patterns and replacement text; the key=value assignment form is
-redacted by pylogger today and not yet by the other families.
+still never passed to `log()` on purpose. tslogger, jslogger, shlogger and the PowerShell
+Witness mirror the shape-based patterns and replacement text. The key=value assignment form is
+redacted by pylogger, tslogger, jslogger and shlogger; the PowerShell Witness does not redact
+it yet.
 
 ### Log-argument helpers: scrub, sanitize, fields
 
@@ -95,7 +96,7 @@ reason)`. The rules run in this order and the first failure wins:
 | Code | Rule | Suggested status |
 | --- | --- | --- |
 | `client_log_cross_origin` | No `Origin` passes (a non-browser client). A present `Origin` must be exactly `scheme://authority`, the only form a browser sends, with a printable-ASCII authority holding no path, query, fragment or userinfo, and the authority must equal the `Host` header (spaces and tabs trimmed) without regard to ASCII case. `Origin: null`, any other Origin shape, a missing or empty `Host`, or a non-ASCII `Host` is refused. | 403 |
-| `client_log_too_large` | `body_length` above `max_body_bytes` (`CLIENT_LOG_MAX_BODY_BYTES`, 180000, because the beacon sink never sends more than 60000 UTF-16 units, which can exceed 70000 bytes in UTF-8). | 413 |
+| `client_log_too_large` | `body_length` above `max_body_bytes` (`CLIENT_LOG_MAX_BODY_BYTES`, 180000: the beacon sink sends at most 60000 UTF-16 code units, at most 180000 UTF-8 bytes). | 413 |
 | `client_log_invalid_record` | The decoded body is not a JSON object. | 400 |
 | `client_log_invalid_level` | `level` is not exactly one of `info`, `success`, `warning`, `error`, `verbose`, `debug`. | 400 |
 

@@ -41,7 +41,7 @@ py/pysecrets/
 ### Backend Layer (`backends/`)
 
 - `base.SecretBackend`: Protocol declaring `get_secret`, `set_secret`, `list_secrets`, and `remove_secret`.
-- `secretservice.SecretServiceBackend`: Connects to `org.freedesktop.secrets` via `secretstorage`. Checks collection lock status upfront and refuses to prompt interactively, preventing unattended process hangs.
+- `secretservice.SecretServiceBackend`: Connects to `org.freedesktop.secrets` via `secretstorage`. When `DBUS_SESSION_BUS_ADDRESS` is unset, it derives `unix:path=<XDG_RUNTIME_DIR or /run/user/<uid>>/bus` from the existing per-user socket for initialization and restores the environment afterward. Checks collection lock status upfront and refuses to prompt interactively, preventing unattended process hangs.
 
 ### Audit Layer (`audit.py`)
 

@@ -6,13 +6,15 @@
 - [../tests/test_error_recording.py](../tests/test_error_recording.py): Real-sink non-disclosure, caller attribution, isolation and process classification.
 - [../redaction.py](../redaction.py): redact() and REDACTED, the credential patterns applied to every record before it is written.
 - [../tests/test_redaction.py](../tests/test_redaction.py): one test per pattern with exact replacement output, plus file, console and stdlib-record redaction.
+- [../tests/test_redaction_key_value.py](../tests/test_redaction_key_value.py): key=value credential assignment cases.
+- [../tests/test_redaction_parity.py](../tests/test_redaction_parity.py): runs the shared `ts/tslogger/tests/redaction_cases.json`, which tslogger, jslogger and shlogger run too.
 - [../sanitize.py](../sanitize.py): scrub(), sanitize() and fields() for values a caller puts in a log message.
 - [../tests/test_sanitize.py](../tests/test_sanitize.py): one test per branch of scrub, sanitize and fields.
 - [../client_log.py](../client_log.py): check_client_log_request (pre-read origin, length and size check), ingest_client_log and ClientLogRefusal, the receiving end for the tslogger beacon sink: same-origin, size, object and level rules, redaction, escaping, JSON-quoted fields and the safe component.
 - [../tests/test_client_log.py](../tests/test_client_log.py): accepted record, each refusal code, the pre-read check, terminator and attribute injection, redaction, bounds and the local-time stamp.
 - [../tests/test_client_log_parity.py](../tests/test_client_log_parity.py): runs the shared `ts/tslogger/tests/client_log_cases.json`, which tslogger and jslogger run too.
 - [../cleanup.py](../cleanup.py): Age-based log cleanup; expired logs go through `archive_logs`, which publishes `.archive/.log_archive_YYYY-MM-DD.zip`.
-- [../archive.py](../archive.py): Transactional daily ZIP publication used by cleanup; logger rotation uses `.archives/YYYYMMDD/` loose files.
+- [../archive.py](../archive.py): Size-rotation numbering, the closed-log sweep, transactional daily ZIP publication and migration of loose `.archives/` day folders; used by `logger.py` and `cleanup.py`.
 - [../__init__.py](../__init__.py): Public package exports and namespace definition.
 - [../tests/](../tests/): Regression suites covering rotation, multi-target routing, archiving, and error cases.
 - [../tests/test_stdlib_bridge.py](../tests/test_stdlib_bridge.py): Root/named attachment, caller ownership, CRITICAL, exception/stack rendering, record preservation and diagnostic rotation ceilings.
