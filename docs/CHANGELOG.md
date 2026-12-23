@@ -205,6 +205,13 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1586] - Show source problems and loading on the demo Pipeline page
+Show source problems and loading on the demo Pipeline page
+
+- PipelineBoard: a source card's freshness and reader-state wells take a warning or critical tone for any word other than the routine one, so a failing source shows red.
+- PipelineBoard: the engine strip, the four count cards, Operations evidence and Audit show a loader while their reads are in flight, and the source line reads "loading sources" until the source read arrives.
+- PalimpsestWorkspace: passes the pending reads to the Pipeline page.
+
 ## [2026.12.22.1585] - Rebuild Engram knowledge_audit and processing fixture rows to SQL parity
 Rebuild Engram knowledge_audit and processing fixture rows to SQL parity
 

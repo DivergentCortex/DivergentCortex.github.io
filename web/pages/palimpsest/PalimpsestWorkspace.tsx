@@ -367,6 +367,12 @@ export function PalimpsestWorkspace() {
         {area === 'pipeline' && (
           <PipelineArea
             apiData={apiData}
+            pending={{
+              ...operations.pending,
+              ...snapshots.pending,
+              health: liveHealth.isPending,
+              'usage-daily-state': liveDailyState.isPending,
+            }}
             onOpenSource={openSource}
             onOpenModal={openModal}
           />

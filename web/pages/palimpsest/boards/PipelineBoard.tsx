@@ -9,6 +9,7 @@ import { servedValueState, valueStateInk } from '@/core/components/StateValue'
 import { DataCardEvidenceRow, DataCardReadingRow } from '@/core/components/DataCardRows'
 import { displayLabel, type LabelMap } from '@/core/format/labels'
 import { RecessedWell } from '@/core/components/RecessedWell'
+import { ContentState } from '@/core/components/ContentState'
 import { ServedTable, type ServedTableColumn, type ServedTableRow } from '@/core/components/ServedTable'
 import helpConfig from '../config/help.config.json'
 import strings from '../config/page-text.json'
@@ -37,6 +38,8 @@ const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, str
 
 interface PipelineAreaProps {
   apiData: Record<string, unknown>
+  /** Reads still in flight, keyed like apiData; a section shows a loader until its reads arrive. */
+  pending: Readonly<Record<string, boolean | undefined>>
   onOpenSource: (sourceId: string, match?: { field: string; value: string }) => void
   onOpenModal: (spec: ChartOrModalSpec) => void
 }
@@ -76,6 +79,14 @@ const servedFlag = (v: boolean | null | undefined, yes: string, no: string) => (
 
 const FAILED_STATES: readonly string[] = ['failed', 'failing', 'orphaned']
 
+const OPERATIONS_ROUTES = [
+  'collector-status', 'sweeps-summary', 'engine-commands', 'ingest-failures-summary',
+  'sweeps-summary-preview', 'engine-commands-preview', 'ingest-failures-summary-preview',
+]
+const AUDIT_ROUTES = [
+  'audit-session-agent-binding', 'audit-session-agent-binding-totals', 'audit-title-coverage', 'audit-subagent-metadata',
+]
+
 /** A routine served state reads quiet; only a state that needs a person's eye takes amber or red. */
 function stateInk(state: string | null | undefined, routine: string): string {
   if (state == null) return T.steel
@@ -83,7 +94,13 @@ function stateInk(state: string | null | undefined, routine: string): string {
   return FAILED_STATES.includes(state) ? T.crit : T.warn
 }
 
-export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAreaProps) {
+/** The well tone for a served state: the routine word is quiet, failed words are critical, any other word is a warning. */
+function stateTone(state: string | null | undefined, routine: string): 'quiet' | 'warning' | 'critical' {
+  if (state == null || state === routine) return 'quiet'
+  return FAILED_STATES.includes(state) ? 'critical' : 'warning'
+}
+
+export function PipelineArea({ apiData, pending, onOpenSource, onOpenModal }: PipelineAreaProps) {
   const [rebuildArmed, setRebuildArmed] = useState(false)
   const [pipeNote, setPipeNote] = useState('')
 
@@ -536,24 +553,28 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
   const counts = [
     {
       id: 'count_conversations',
+      loading: Boolean(pending.health),
       label: 'tracked files',
       value: health?.open_generations != null ? formatCount(health.open_generations) : NOT_REPORTED,
       note: 'files being followed now',
     },
     {
       id: 'count_message_blocks',
+      loading: Boolean(pending['usage-daily-state']),
       label: displayLabel(LABELS, 'usage_rows'),
       value: dailyState?.usage_rows != null ? formatCount(dailyState.usage_rows) : NOT_REPORTED,
       note: dailyState?.store_state ?? NOT_REPORTED,
     },
     {
       id: 'count_usage_events',
+      loading: Boolean(pending['adapter-status']),
       label: 'sources',
       value: adapterEnvelope?.available != null ? formatCount(adapterEnvelope.available) : NOT_REPORTED,
       note: adapterEngine?.engine_state ? `engine ${adapterEngine.engine_state}` : NOT_REPORTED,
     },
     {
       id: 'count_usage_snapshots',
+      loading: Boolean(pending.sweeps),
       label: displayLabel(LABELS, 'sweeps'),
       value: sweepsEnvelope?.available != null ? formatCount(sweepsEnvelope.available) : NOT_REPORTED,
       note: 'every sweep run on record',
@@ -562,7 +583,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
 
   const adapterLine = adapterEnvelope && !adapterEnvelope.error
     ? `${adapterEnvelope.returned ?? NOT_REPORTED} sources · engine ${adapterEngine?.engine_state ?? NOT_REPORTED} · run ${adapterEngine?.engine_run_id ?? NOT_REPORTED}`
-    : 'source data not reported'
+    : pending['adapter-status'] ? 'loading sources' : 'source data not reported'
 
   const openAdapterDetail = (r: AdapterStatusRow) => {
     onOpenModal({
@@ -616,12 +637,14 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         </>}
       >
         <DataCardEvidenceRow>
-          <RecessedWell tone={health?.engine_state === 'running' ? 'ok' : 'quiet'} statusIcon={health?.engine_state === 'running' ? 'working' : 'idle'}>
-            <span>{health?.engine_state ?? NOT_REPORTED}</span>
-          </RecessedWell>
-          <RecessedWell tone="quiet" utilityIcon="session">
-            <span>run {health?.engine_run_id ?? NOT_REPORTED} · updated {formatLocalTimestamp(health?.last_tick_at)} · mode {health?.engine_mode ?? NOT_REPORTED} · processing {health?.adapters_processing ?? NOT_REPORTED}</span>
-          </RecessedWell>
+          {pending.health ? <ContentState status="loading" /> : <>
+            <RecessedWell tone={health?.engine_state === 'running' ? 'ok' : 'quiet'} statusIcon={health?.engine_state === 'running' ? 'working' : 'idle'}>
+              <span>{health?.engine_state ?? NOT_REPORTED}</span>
+            </RecessedWell>
+            <RecessedWell tone="quiet" utilityIcon="session">
+              <span>run {health?.engine_run_id ?? NOT_REPORTED} · updated {formatLocalTimestamp(health?.last_tick_at)} · mode {health?.engine_mode ?? NOT_REPORTED} · processing {health?.adapters_processing ?? NOT_REPORTED}</span>
+            </RecessedWell>
+          </>}
           {rebuildArmed && (
             <RecessedWell tone="critical" statusIcon="attention" role="alert">
               <span>Rebuilds all stored data from the source files. Click again to start.</span>
@@ -639,12 +662,14 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         {counts.map(c => (
           <BalancedCardGridItem key={c.id} size="compact">
             <DataCard title={c.label} onInfo={() => onOpenSource(c.id)}>
-              <DataCardReadingRow>
-                <DataCardReading>{c.value}</DataCardReading>
-                <RecessedWell tone="quiet" utilityIcon="evidence" tooltip={wellTips.kpi_caption}>
-                  <span>{c.note}</span>
-                </RecessedWell>
-              </DataCardReadingRow>
+              {c.loading ? <ContentState status="loading" /> : (
+                <DataCardReadingRow>
+                  <DataCardReading>{c.value}</DataCardReading>
+                  <RecessedWell tone="quiet" utilityIcon="evidence" tooltip={wellTips.kpi_caption}>
+                    <span>{c.note}</span>
+                  </RecessedWell>
+                </DataCardReadingRow>
+              )}
             </DataCard>
           </BalancedCardGridItem>
         ))}
@@ -674,11 +699,11 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
                   onOpen={() => openAdapterDetail(r)}
                 >
                   <DataCardEvidenceRow>
-                    <RecessedWell valueState={servedValueState(r.freshness_value_state)}>
+                    <RecessedWell valueState={servedValueState(r.freshness_value_state)} tone={stateTone(r.freshness, 'current')}>
                       {r.freshness ?? null}
                     </RecessedWell>
                     <RecessedWell tone="quiet"><span>{formatLabel(r.kind)}</span></RecessedWell>
-                    <RecessedWell tone={r.adapter_state === 'processing' ? 'violet' : 'quiet'}>
+                    <RecessedWell tone={r.adapter_state === 'processing' ? 'violet' : stateTone(r.adapter_state, 'idle')}>
                       <span>{r.adapter_state ?? NOT_REPORTED}</span>
                     </RecessedWell>
                     {r.last_error_state && (
@@ -750,14 +775,20 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
         </BalancedCardGrid>
       </PageSection>
 
-      <DeckSection
-        title="Operations evidence"
-        onDeckInfo={() => onOpenSource('deck_pipeline')}
-        tiles={opsTiles}
-      />
+      {OPERATIONS_ROUTES.some(r => pending[r]) ? (
+        <PageSection title="Operations evidence" onInfo={() => onOpenSource('deck_pipeline')}>
+          <ContentState status="loading" />
+        </PageSection>
+      ) : (
+        <DeckSection
+          title="Operations evidence"
+          onDeckInfo={() => onOpenSource('deck_pipeline')}
+          tiles={opsTiles}
+        />
+      )}
 
       <PageSection title={strings.showcase.sections.audit} onInfo={() => onOpenSource('audit')}>
-        <BalancedCardGrid>
+        {AUDIT_ROUTES.some(r => pending[r]) ? <ContentState status="loading" /> : <BalancedCardGrid>
           {auditCards.map(card => (
             <BalancedCardGridItem key={card.id}>
               <DataCard
@@ -783,7 +814,7 @@ export function PipelineArea({ apiData, onOpenSource, onOpenModal }: PipelineAre
               </DataCard>
             </BalancedCardGridItem>
           ))}
-        </BalancedCardGrid>
+        </BalancedCardGrid>}
       </PageSection>
     </Page>
   )
