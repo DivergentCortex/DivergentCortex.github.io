@@ -88,6 +88,15 @@ try {
   }
   const jsonLd = graph => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>`
 
+  /* Each product area shows its own door in the browser tab; every other page shows the public door. */
+  function iconLinks(route) {
+    const { folder, public: publicSet, areas } = metadata.icons
+    const set = areas.find(area => route.startsWith(`/${area}/`)) ?? publicSet
+    const png = (rel, size) => `<link rel="${rel}" type="image/png" sizes="${size}x${size}" href="${folder}/${set}/door-${size}.png">`
+    const tab = [png('icon', 16), png('icon', 32)]
+    return set === publicSet ? [...tab, `<link rel="icon" sizes="any" href="${folder}/${set}/favicon.ico">`, png('apple-touch-icon', 180)] : tab
+  }
+
   function pageMetadata(route, page) {
     const { title, schema } = page
     const description = metadata.descriptions[route] ?? page.description
@@ -99,7 +108,7 @@ try {
       `<link rel="canonical" href="${escape(url.href)}">`,
       '<meta name="robots" content="index, follow, max-image-preview:large">',
       '<meta name="theme-color" content="#06060c">',
-      '<link rel="icon" href="/brand-media/site/favicon.ico">',
+      ...iconLinks(route),
       '<meta property="og:locale" content="en_US">',
       '<meta property="og:site_name" content="Divergent Cortex">',
       `<meta property="og:type" content="${schema?.type === 'TechArticle' ? 'article' : 'website'}">`,

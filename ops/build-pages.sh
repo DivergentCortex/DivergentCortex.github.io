@@ -37,7 +37,7 @@ ensure_directory "$output" >/dev/null
   --base /showcase/ \
   --outDir "$(join_path "$output" showcase)"
 
-for area in synapse palimpsest myelindrite telemetry axon engram; do
+for area in synapse palimpsest myelindrite telemetry axon; do
   fixtures="$(jq -r --arg area "$area" '.pages[$area].post_api' config/paths.json)"
   fixtures="${fixtures%/}"
   if jq -e --arg area "$area" '.pages[$area].served' config/paths.json >/dev/null; then
@@ -59,9 +59,10 @@ for asset in \
 do
   install -D -m 0644 "$asset" "$output/$asset"
 done
-# Browsers ask for /favicon.ico on pages that name no icon: the brand mark, squared.
-install -D -m 0644 brand-media/site/favicon.ico "$output/brand-media/site/favicon.ico"
-install -D -m 0644 brand-media/site/favicon.ico "$output/favicon.ico"
+while IFS= read -r -d '' file; do install -D -m 0644 "$file" "$output/$file"; done \
+  < <(find brand-media/site/icons -type f -print0)
+# Browsers ask for /favicon.ico on pages that name no icon: the public door.
+install -D -m 0644 brand-media/site/icons/spare-silver/favicon.ico "$output/favicon.ico"
 node "$(join_path "$PROJECT_ROOT" ops install-showcase-entrypoints.mjs)" "$(join_path "$output" showcase index.html)" "$output" --tools
 rm "$(join_path "$output" showcase index.html)"
 # Publish the operator-maintained sitemap and verify it survives processing unchanged.
