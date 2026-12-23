@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { Plugin, UserConfig } from 'vite'
@@ -8,6 +9,9 @@ import { rebootBuildInputs } from '../ops/reboot/buildInputs.ts'
 import { libraryPublications, libraryReferences } from '../ops/install-library-entrypoints.mjs'
 import { assertRouteStyled, collectShowcaseRouteAssets, type ClientOutput } from './routeAssets.ts'
 
+const requireHere = createRequire(import.meta.url)
+const { init_log, log } = requireHere('../_modules/ts/tslogger/dist/index.js') as typeof import('../_modules/ts/tslogger/dist/index.js')
+
 async function withShowcaseFetch<T>(repoRoot: string, run: () => Promise<T>): Promise<T> {
   const originalFetch = globalThis.fetch
   globalThis.fetch = async (input, init) => {
@@ -15,11 +19,15 @@ async function withShowcaseFetch<T>(repoRoot: string, run: () => Promise<T>): Pr
     const parsed = new URL(target, 'http://127.0.0.1')
     if (parsed.hostname !== '127.0.0.1') return originalFetch(input, init)
     const rel = decodeURIComponent(parsed.pathname).replace(/^\/+/, '')
+    const fullPath = join(repoRoot, rel)
     try {
-      const bytes = await readFile(join(repoRoot, rel))
+      const bytes = await readFile(fullPath)
       return new Response(bytes, { status: 200, headers: { 'Content-Type': 'application/json' } })
-    } catch {
-      return new Response('Not found', { status: 404 })
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error)
+      const code = (error as NodeJS.ErrnoException | null)?.code
+      log(`Showcase SSR fixture read failed target=${parsed.pathname} path=${fullPath} code=${code ?? 'unknown'}: ${detail}`, 'error')
+      return new Response(detail, { status: code === 'ENOENT' ? 404 : 500 })
     }
   }
   try {
@@ -79,26 +87,47 @@ function showcasePrerenderPlugin(web: string): Plugin {
     }),
     async buildApp(builder) {
       const repoRoot = resolve(web, '..')
+      const logFile = join(repoRoot, 'logs', 'cfg.frontend.log')
+      init_log(logFile)
+      process.env.CMLOG_PATH = logFile
+      const startedAt = Date.now()
       const client = builder.environments.client
       const server = builder.environments.ssr
-      const built = await builder.build(client)
-      const clientOutputs = (Array.isArray(built) ? built : [built]) as unknown as ClientOutput[]
-      await builder.build(server)
-      const outDir = resolve(builder.config.root, client.config.build.outDir)
-      const shell = readFileSync(join(outDir, 'index.html'), 'utf8')
-      const routeAssets = collectShowcaseRouteAssets(clientOutputs, web, builder.config.base, shell)
-      const { prerenderShowcaseRoute } = (await import(pathToFileURL(join(ssrOutDir, 'prerender.mjs')).href)) as {
-        prerenderShowcaseRoute(path: string): Promise<{ html: string; dehydratedState?: unknown }>
-      }
-      const rendered: Record<string, { html: string; dehydratedState?: unknown; headLinks: string }> = {}
-      await withShowcaseFetch(repoRoot, async () => {
-        for (const routePath of Object.keys(routeAssets.headLinksByRoute)) {
-          const result = await prerenderShowcaseRoute(routePath)
-          assertRouteStyled(routeAssets, routePath, result.html)
-          rendered[routePath] = { ...result, headLinks: routeAssets.headLinksByRoute[routePath] }
+      log(`Showcase SSR build started: repo=${repoRoot}`, 'info')
+      try {
+        const built = await builder.build(client)
+        const clientOutputs = (Array.isArray(built) ? built : [built]) as unknown as ClientOutput[]
+        await builder.build(server)
+        const outDir = resolve(builder.config.root, client.config.build.outDir)
+        const shell = readFileSync(join(outDir, 'index.html'), 'utf8')
+        const routeAssets = collectShowcaseRouteAssets(clientOutputs, web, builder.config.base, shell)
+        const routePaths = Object.keys(routeAssets.headLinksByRoute)
+        log(`Showcase SSR prerender started: routes=${routePaths.length}`, 'info')
+        const { prerenderShowcaseRoute } = (await import(pathToFileURL(join(ssrOutDir, 'prerender.mjs')).href)) as {
+          prerenderShowcaseRoute(path: string): Promise<{ html: string; dehydratedState?: unknown }>
         }
-      })
-      writeFileSync(join(ssrOutDir, 'prerendered.json'), JSON.stringify({ base: routeAssets.base, routes: rendered }))
+        const rendered: Record<string, { html: string; dehydratedState?: unknown; headLinks: string }> = {}
+        await withShowcaseFetch(repoRoot, async () => {
+          for (const routePath of routePaths) {
+            try {
+              const result = await prerenderShowcaseRoute(routePath)
+              assertRouteStyled(routeAssets, routePath, result.html)
+              rendered[routePath] = { ...result, headLinks: routeAssets.headLinksByRoute[routePath] }
+            } catch (error) {
+              const detail = error instanceof Error ? error.message : String(error)
+              log(`Showcase SSR prerender failed route=${routePath}: ${detail}`, 'error')
+              throw error
+            }
+          }
+        })
+        const outPath = join(ssrOutDir, 'prerendered.json')
+        writeFileSync(outPath, JSON.stringify({ base: routeAssets.base, routes: rendered }))
+        log(`Showcase SSR prerender completed: routes=${routePaths.length} output=${outPath} duration_ms=${Date.now() - startedAt}`, 'success')
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : String(error)
+        log(`Showcase SSR build failed duration_ms=${Date.now() - startedAt}: ${detail}`, 'error')
+        throw error
+      }
     },
   }
 }

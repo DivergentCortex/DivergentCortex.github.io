@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { ChevronRight, ChevronsLeft } from 'lucide-react'
 import { Button } from '@/core/components/Button'
@@ -38,7 +38,12 @@ export async function findLibrary(signal: AbortSignal): Promise<Collection | nul
 
 export function useCollections({ global = false, remember = true } = {}) {
   const key = global ? 'engram.search.scope' : selectionKey
-  const [selected, setSelected] = useState(() => (remember && typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(key) : null) ?? (global ? 'all' : ''))
+  const [selected, setSelected] = useState(global ? 'all' : '')
+  useEffect(() => {
+    if (!remember || typeof sessionStorage === 'undefined') return
+    const saved = sessionStorage.getItem(key)
+    if (saved) setSelected(saved)
+  }, [key, remember])
   const [offset, setOffset] = useState(0)
   const collections = useQuery({
     queryKey: ['engram', 'collections', offset],

@@ -22,7 +22,7 @@ const assets = source.match(/<head>([\s\S]*?)<\/head>/)?.[1]
   .replace(/<meta (?:charset|name="viewport")[^>]*>|<title><\/title>|<link rel="icon"[^>]*>/g, '').trim()
 if (!assets?.includes('type="module"')) throw new Error('Missing Vite application entry')
 
-const FALLBACK_GUARD = `<script>(function(){var r=document.getElementById('root');if(r.dataset.route!==location.pathname.replace(/(.)\\/$/,'$1'))r.replaceChildren()})()</script>`
+const FALLBACK_GUARD = `<script>(function(){var r=document.getElementById('root');if(r.dataset.route!==location.pathname.replace(/(.)\\/$/,'$1')||/[?&](?:area|scenario|workflow|open)=/.test(location.search))r.replaceChildren()})()</script>`
 
 const previewPath = '/brand-media/brand_artwork/divergent-cortex-portal-preview.png'
 const previewAlt = 'Divergent Cortex violet doorway reflected on a dark floor'

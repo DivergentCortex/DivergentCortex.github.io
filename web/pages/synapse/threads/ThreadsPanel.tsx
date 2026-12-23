@@ -50,8 +50,8 @@ export function ThreadsPanel({ title, label, view, pending, error, selection, pa
   const unread = shownIds(selection.unread)
   const counts = systemHidden ? { sent: sent.size, unsent: unsent.size, unread: String(unread.size) } : selection.counts
   const count = systemHidden ? String(visible.length) : shown ? shown.complete || shown.available == null
-    ? shown.returned.toLocaleString()
-    : `${shown.returned.toLocaleString()} of ${shown.available.toLocaleString()}` : null
+    ? shown.returned.toLocaleString('en-US')
+    : `${shown.returned.toLocaleString('en-US')} of ${shown.available.toLocaleString('en-US')}` : null
   const nextPage = shown?.next_page ?? null
   function changePage(next: number | null) {
     if (next === null) return

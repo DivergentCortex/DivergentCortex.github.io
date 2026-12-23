@@ -63,10 +63,12 @@ export interface DialogProps {
   /** Browser Back from a drilled level, which steps up one level; Close, Escape and the backdrop still call onClose. */
   onHistoryBack?: () => void
   historyView?: ModalView
+  /** Mounts standard dialogs into a portal. Passing false keeps the dialog inline for server prerendering. */
+  portal?: boolean
   children: ReactNode
 }
 
-export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissOnEscape = true, onEscapeDismiss, wrapFromPanel = false, overlayClassName, contentInOverlay = false, open, onClose, title, titleAccessory, description, returnFocus, focusPanel = false, className, closeLabel = 'Close', historyDepth = 1, onHistoryBack, historyView, children }: DialogProps) {
+export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissOnEscape = true, onEscapeDismiss, wrapFromPanel = false, overlayClassName, contentInOverlay = false, open, onClose, title, titleAccessory, description, returnFocus, focusPanel = false, className, closeLabel = 'Close', historyDepth = 1, onHistoryBack, historyView, portal = true, children }: DialogProps) {
   const opener = useRef<HTMLElement | null>(null)
   const panel = useRef<HTMLDivElement>(null)
   useModalHistory(open ? historyDepth : 0, onHistoryBack ?? onClose, historyView)
@@ -113,52 +115,55 @@ export function Dialog({ layout = 'standard', dismissOnBackdrop = true, dismissO
       {!contentInOverlay && content}
     </Primitive.Root>
   }
+  const standardBody = (
+    <>
+      <Primitive.Overlay className="cortex-dialog-overlay" onClick={event => {
+        if (dismissOnBackdrop && event.target === event.currentTarget) onClose()
+      }} />
+      <Primitive.Content ref={panel} className={className ? `cortex-dialog ${className}` : 'cortex-dialog'} {...(description ? {} : { 'aria-describedby': undefined })}
+        onOpenAutoFocus={event => {
+          if (!focusPanel) return
+          event.preventDefault()
+          opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+          panel.current?.focus({ preventScroll: true })
+        }}
+        onPointerDownOutside={event => {
+          const target = event.detail.originalEvent.target
+          if (target instanceof HTMLElement &&
+            (target.classList.contains('cortex-dialog-overlay') || target.closest('[data-tour-layer]'))) event.preventDefault()
+        }}
+        onInteractOutside={event => {
+          const target = event.detail.originalEvent.target
+          if (target instanceof HTMLElement && target.closest('[data-tour-layer]')) event.preventDefault()
+        }}
+        onFocusOutside={event => {
+          const target = event.detail.originalEvent.target
+          if (target instanceof HTMLElement && target.closest('[data-tour-layer]')) event.preventDefault()
+        }}
+        onEscapeKeyDown={event => {
+          if (dismissOnEscape && !onEscapeDismiss) return
+          event.preventDefault()
+          if (dismissOnEscape) onEscapeDismiss?.()
+        }}
+        onCloseAutoFocus={event => {
+          const target = returnFocus?.current ?? (focusPanel ? opener.current : null)
+          if (target?.isConnected) {
+            event.preventDefault()
+            target.focus()
+          }
+        }}>
+        <header className="cortex-dialog-heading">
+          {titleAccessory ? <div className="cortex-dialog-title-group"><Primitive.Title>{title}</Primitive.Title>{titleAccessory}</div> : <Primitive.Title>{title}</Primitive.Title>}
+          <Tooltip text={closeLabel}><Primitive.Close asChild><Button compact iconOnly variant="quiet" aria-label={closeLabel}><X aria-hidden="true" /></Button></Primitive.Close></Tooltip>
+        </header>
+        {description && <Primitive.Description>{description}</Primitive.Description>}
+        {children}
+      </Primitive.Content>
+    </>
+  )
   return (
     <Primitive.Root open={open} onOpenChange={value => { if (!value) onClose() }}>
-      <Primitive.Portal>
-        <Primitive.Overlay className="cortex-dialog-overlay" onClick={event => {
-          if (dismissOnBackdrop && event.target === event.currentTarget) onClose()
-        }} />
-        <Primitive.Content ref={panel} className={className ? `cortex-dialog ${className}` : 'cortex-dialog'} {...(description ? {} : { 'aria-describedby': undefined })}
-          onOpenAutoFocus={event => {
-            if (!focusPanel) return
-            event.preventDefault()
-            opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
-            panel.current?.focus({ preventScroll: true })
-          }}
-          onPointerDownOutside={event => {
-            const target = event.detail.originalEvent.target
-            if (target instanceof HTMLElement &&
-              (target.classList.contains('cortex-dialog-overlay') || target.closest('[data-tour-layer]'))) event.preventDefault()
-          }}
-          onInteractOutside={event => {
-            const target = event.detail.originalEvent.target
-            if (target instanceof HTMLElement && target.closest('[data-tour-layer]')) event.preventDefault()
-          }}
-          onFocusOutside={event => {
-            const target = event.detail.originalEvent.target
-            if (target instanceof HTMLElement && target.closest('[data-tour-layer]')) event.preventDefault()
-          }}
-          onEscapeKeyDown={event => {
-            if (dismissOnEscape && !onEscapeDismiss) return
-            event.preventDefault()
-            if (dismissOnEscape) onEscapeDismiss?.()
-          }}
-          onCloseAutoFocus={event => {
-            const target = returnFocus?.current ?? (focusPanel ? opener.current : null)
-            if (target?.isConnected) {
-              event.preventDefault()
-              target.focus()
-            }
-          }}>
-          <header className="cortex-dialog-heading">
-            {titleAccessory ? <div className="cortex-dialog-title-group"><Primitive.Title>{title}</Primitive.Title>{titleAccessory}</div> : <Primitive.Title>{title}</Primitive.Title>}
-            <Tooltip text={closeLabel}><Primitive.Close asChild><Button compact iconOnly variant="quiet" aria-label={closeLabel}><X aria-hidden="true" /></Button></Primitive.Close></Tooltip>
-          </header>
-          {description && <Primitive.Description>{description}</Primitive.Description>}
-          {children}
-        </Primitive.Content>
-      </Primitive.Portal>
+      {portal ? <Primitive.Portal>{standardBody}</Primitive.Portal> : standardBody}
     </Primitive.Root>
   )
 }

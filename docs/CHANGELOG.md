@@ -205,6 +205,37 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1615] - Await engram index-run seed on search routes and extend BalancedCardGrid SSR capacity to 8 columns
+Await engram index-run seed on search routes and extend BalancedCardGrid SSR capacity to 8 columns
+
+Completed remaining #4497 Pass 2 runtime and grid fixes:
+- `web/features/ssr/prerenderShowcase.ts`: awaited shared-library `runsPromise` at the end of `seedEngram` so non-overview `/engram/*` routes such as `/engram/search` never leave `["engram","index-run",<id>]` pending during strict SSR seed verification.
+- Foundation `BalancedCardGrid`: emitted `--balanced-cap-7` and `--balanced-cap-8` and added matching container-query rules for compact and dense grids so 7-column dense Library grids match hydrated track counts on first paint.
+
+## [2026.12.22.1614] - Library engineering articles draw their flow sections as stages
+### Library engineering articles draw their flow sections as stages
+
+An article section taken from a flow domain (`ops/library-publication.mjs`) carries that stage of the reference model, and `PublicationArticle.tsx` draws it with the same stage and step cards as the product pages. Step links to a step that is not on the article go to that step on its product page. The reference card styles and the README describe the card layout.
+
+## [2026.12.22.1613] - Library technical reference drawn as stages of numbered step cards
+### Library technical reference drawn as stages of numbered step cards
+
+The reference on a Library flow page is a model built from the Flow Storm config (`workspace/flowReference.js`, `referenceModel`) and drawn by `workspace/FlowReference.tsx` with Foundation cards: an overview, one card per flow domain in that domain's chart colour, its steps numbered in run order (three or four to a row), decisions with their outcomes on the card, engineering decisions as highlighted cards in their stage, and the scenarios. "Implementation terminology" sections, stored state names and code identifiers stay out of the reference; the chart's details panel reads the configs as before. Step links (`#ref-<step>`) open the folded reference. Library product pages turn off the chart's "Read this flow as text" list, which repeated the reference.
+
+## [2026.12.22.1612] - SSR Pass 2 parity, strict seed logging, inline dialog portal, query-view guard, and locale stability
+SSR Pass 2 parity, strict seed logging, inline dialog portal, query-view guard, and locale stability
+
+Aligned pre-hydration layout and initial markup with hydrated views across showcase routes:
+- Foundation `BalancedCardGrid`: extracted `columnsForWeights` and set `--balanced-cap-2..6` container-query variables so CSS SSR column counts match client `columnsFor` sizing across breakpoints (eliminating Palimpsest Panels 4-to-3 reflow).
+- Foundation `Dialog` and `/synapse/` `WelcomeScene`: added optional `portal={false}` prop so the initial Synapse welcome modal renders inline during SSR without a portal jump, and seeded `/api/synapse/operator/session` in `web/features/ssr/prerenderShowcase.ts` so `Demo session` renders on first paint.
+- Showcase SSR logging & strict query seeding: wired canonical `_modules/ts/tslogger` (`logs/cfg.frontend.log`) in `web/vite.showcase.config.mts` with `ENOENT` vs I/O error discrimination and intent/result/failure records, and switched `prerenderShowcase.ts` from `prefetchQuery` to strict `fetchQuery` asserting seeded query cache `status === 'success'`.
+- Query-string & foreign locale parity: extended `FALLBACK_GUARD` in `ops/install-showcase-entrypoints.mjs` and `foundation/frontend/src/main.tsx` for non-default `?area=`, `?scenario=`, `?workflow=`, and `?open=` views, added `onRecoverableError` logging through `@modules/tslogger/browser`, deferred `SiteShell`/`WorkspaceParts` browser storage reads to `useEffect`, pinned `en-US` integer formatting in `parts.tsx` and `ThreadsPanel.tsx`, and documented showcase SSR prerendering in `docs/ARCHITECTURE.md`.
+
+## [2026.12.22.1611] - Align pre-hydration BalancedCardGrid tracks, inline welcome dialog, query-view guard and recoverable error logging
+Align pre-hydration BalancedCardGrid tracks, inline welcome dialog, query-view guard and recoverable error logging
+
+Matched pre-hydration BalancedCardGrid container column rules to runtime columnsForWeights math, added inline dialog rendering option and query-parameter fallback clearing for non-default views, deferred saved sidebar state sync to post-hydration effects, and logged recoverable hydration errors through tslogger.
+
 ## [2026.12.22.1610] - Keep hydrated SSR query state fresh during Engram startup and align Overview quality cards
 Keep hydrated SSR query state fresh during Engram startup and align Overview quality cards
 

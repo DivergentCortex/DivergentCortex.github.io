@@ -5,7 +5,7 @@ import { InfoButton } from '@/core/components/InfoButton'
 import { SourceDialog, type SourceField } from '@/core/components/SourceDialog'
 import { isRouteUnavailable } from '../library/api'
 
-const counts = new Intl.NumberFormat()
+const counts = new Intl.NumberFormat('en-US')
 
 export function formatCount(value: number | null | undefined): string {
   return value == null ? 'not reported' : counts.format(value)

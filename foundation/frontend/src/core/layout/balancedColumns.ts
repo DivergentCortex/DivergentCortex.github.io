@@ -6,8 +6,8 @@ import { useLayoutEffect, useRef, type DependencyList } from 'react'
  * number of tracks the container can fit, never leaves a lone item on the last row
  * when another count avoids it, and keeps the row widths within one track of each other.
  */
-export function columnsFor(items: Element[], capacity: number): number {
-  if (items.length < 2) return 1
+export function columnsForWeights(weights: readonly number[], capacity: number): number {
+  if (weights.length < 2) return 1
   let best = 1
   let bestSingletons = Infinity
   let bestSpread = Infinity
@@ -15,8 +15,7 @@ export function columnsFor(items: Element[], capacity: number): number {
     let occupied = 0
     let cards = 0
     const rows: { cards: number; occupied: number }[] = []
-    for (const item of items) {
-      const span = item.getAttribute('data-size') === 'wide' ? 2 : 1
+    for (const span of weights) {
       if (occupied + span > columns) {
         rows.push({ cards, occupied })
         occupied = 0
@@ -38,6 +37,10 @@ export function columnsFor(items: Element[], capacity: number): number {
     }
   }
   return best
+}
+
+export function columnsFor(items: Element[], capacity: number): number {
+  return columnsForWeights(items.map(item => (item.getAttribute('data-size') === 'wide' ? 2 : 1)), capacity)
 }
 
 /**

@@ -103,7 +103,7 @@ function WelcomeScene({ playing, speed, onPlayback, onContinue, onExit }: {
   useEffect(() => {
     if (playing && remaining === 0) onContinue()
   }, [playing, remaining, onContinue])
-  return <Dialog open onClose={onExit} dismissOnBackdrop={false} focusPanel
+  return <Dialog open onClose={onExit} dismissOnBackdrop={false} focusPanel portal={false}
     title="Welcome to the Synapse demo" className="synapse-walkthrough-intro"
     description="We will begin in Fleet Management, where you can see the agents working across our engineering projects. Then we will follow an overnight security investigation through Plexus, Tasks and Settings.">
     <p>{walkthrough.intro.guidance}</p>

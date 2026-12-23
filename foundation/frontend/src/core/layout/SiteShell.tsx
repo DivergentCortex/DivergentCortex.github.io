@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { BrandMark } from '@/core/components/BrandMark'
 import { directoryHref } from '@/core/runtime/navigation'
 import { Backdrop } from './Backdrop'
@@ -51,7 +51,10 @@ function readInitialSidebarOpen(): boolean {
 
 /** Shared project navigation: one shell for every page, with the door bar, the full site sidebar and the page tray. */
 export function SiteShell({ siteName, doors, pages, sitePages, currentDoor, currentPage, homeHref = '/', homeDoor, tray, workspaceScroll, children, onPage }: SiteShellProps) {
-  const [open, setOpen] = useState<boolean>(readInitialSidebarOpen)
+  const [open, setOpen] = useState<boolean>(true)
+  useEffect(() => {
+    if (!readInitialSidebarOpen()) setOpen(false)
+  }, [])
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(() => new Set(doors.filter(door => door.id !== currentDoor).map(door => door.id)))
   const toggleGroup = (id: string) => setCollapsed(previous => {
     const next = new Set(previous)
