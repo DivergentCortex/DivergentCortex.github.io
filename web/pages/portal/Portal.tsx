@@ -128,6 +128,7 @@ export function Portal() {
           <span className="portal__mark portal__mark--mirror"><BrandMark /></span>
         </div>
         <span className="portal__tagline">{tagline}</span>
+        <Button href="https://divergentcortex.com/" variant="secondary" size="small">divergentcortex.com</Button>
       </header>
       <div className="portal__stage">
         {doors.map((door, index) => {
