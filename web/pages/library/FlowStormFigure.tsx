@@ -16,6 +16,8 @@ export type FlowStormFigureProps = {
   /** expanded fills the available width; compact sits beside prose. */
   presentation?: Exclude<FlowStormPresentation, 'standalone'>
   controls?: false | FlowStormControls
+  /** false leaves out the chart's "Read this flow as text" list. */
+  outline?: false
   /** Link to the chart's own page for exploring a large diagram. */
   expandHref?: string
   expandLabel?: string
@@ -65,7 +67,7 @@ async function loadSource(source: FlowStormSource): Promise<object> {
  * keeps its details dock beside the drawing when there is room and under it
  * when there is not, and is destroyed on unmount.
  */
-export function FlowStormFigure({ config, presentation = 'expanded', controls, expandHref, expandLabel, openWorkflow, onRender, onSelect }: FlowStormFigureProps) {
+export function FlowStormFigure({ config, presentation = 'expanded', controls, outline, expandHref, expandLabel, openWorkflow, onRender, onSelect }: FlowStormFigureProps) {
   const workflowHandler = useRef(openWorkflow)
   workflowHandler.current = openWorkflow
   const renderHandler = useRef(onRender)
@@ -89,6 +91,7 @@ export function FlowStormFigure({ config, presentation = 'expanded', controls, e
         chart = api.render(element, chartConfig, {
           presentation,
           controls: JSON.parse(controlsKey) ?? undefined,
+          ...(outline === false && { outline }),
           expandHref,
           expandLabel,
           openWorkflow: (src, link) => workflowHandler.current ? workflowHandler.current(src, link) : false,
@@ -104,7 +107,7 @@ export function FlowStormFigure({ config, presentation = 'expanded', controls, e
       cancelled = true
       chart?.destroy()
     }
-  }, [config, presentation, controlsKey, expandHref, expandLabel])
+  }, [config, presentation, controlsKey, outline, expandHref, expandLabel])
 
   return <div className="cortex-flow-storm">
     {state.status !== 'ready' && <ContentState status={state.status} detail={state.detail} />}

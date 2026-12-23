@@ -4,7 +4,7 @@ The Library is the public engineering knowledge area of the existing showcase. I
 
 - `library.json`: public articles, introduction and author attribution. This is the shared content source for the React page and indexable HTML.
 - `LibraryPage.tsx`: Library index and article reader.
-- `workspace/`: a product article told through Flow Storm. `LibraryWorkspace.tsx` draws the product's workflows as tabs over its one config; `flowReference.js` renders that same config as the technical reference, in the page (folded) and in the build's crawlable HTML; `focusConfig.ts` narrows the config to a workflow's domains. `flowReference.js` and `focusConfig.ts` are interim until the Flow Storm engine ships its own reference renderer and workflow focus.
+- `workspace/`: a product article told through Flow Storm. `LibraryWorkspace.tsx` draws the product's workflows as tabs over its one config; `flowReference.js` reads that same config as stages of ordered steps and `FlowReference.tsx` draws them as the technical reference, folded on the page and prerendered into the built HTML; `focusConfig.ts` narrows the config to a workflow's domains. `focusConfig.ts` is interim until the Flow Storm engine ships its own workflow focus. A page with the reference turns off the chart's "Read this flow as text" list.
 - `coverage/<product>.md`: where each section of a product's former article now lives in its config.
 - `EcosystemDiagram.tsx`: conceptual system responsibilities in a fixed-width rail. Order, note and the operator come from `library.json` `diagram`; each product's one-line `statement` comes from `products[]`. A tier id that matches neither renders nothing.
 - `doorIdentity.tsx`: a product card's door mark and light.

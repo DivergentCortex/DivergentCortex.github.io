@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { referenceHtml } from '../web/pages/library/workspace/flowReference.js'
+import { referenceModel } from '../web/pages/library/workspace/flowReference.js'
 import { publicationHtml, publicationPages } from './library-publication.mjs'
 
 const library = JSON.parse(readFileSync(new URL('../web/pages/library/library.json', import.meta.url), 'utf8'))
@@ -23,17 +23,16 @@ export function highlights(item) {
   return [...byTitle].map(([title, html]) => ({ title, html }))
 }
 
-/** Each workspace config's technical reference as HTML, built in Node so the page never waits for the engine. */
+/** Each workspace config's technical reference, read in Node so the page never waits for the engine. */
 export function libraryReferences() {
   return Object.fromEntries([...library.products, ...library.articles, ...library.publications].filter(item => item.workspace)
-    .map(item => [item.workspace.config, referenceHtml(productConfig(item), { markdown, headingLevel: 3 })]))
+    .map(item => [item.workspace.config, referenceModel(productConfig(item), { markdown })]))
 }
 
-/** A workspace product's article: its workflows by name, then the whole technical reference from its one config, folded. */
+/** A workspace product's workflows by name. */
 function workspaceHtml(item) {
-  const config = productConfig(item)
   const workflows = '<ul>' + item.workspace.workflows.map(w => `<li>${link(`/library/${item.id}/${w.id === item.workspace.workflows[0].id ? '' : '?workflow=' + w.id}`, w.label)}</li>`).join('') + '</ul>'
-  return `<h2>Explore the engineering system</h2>${workflows}<details><summary>Technical reference</summary>${referenceHtml(config, { markdown, headingLevel: 2 })}</details>`
+  return `<h2>Explore the engineering system</h2>${workflows}`
 }
 const entries = [...library.products, ...library.articles]
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')

@@ -4,6 +4,8 @@ import { Card } from '@/core/components/Surface'
 import { PageSection } from '@/core/layout/Page'
 import { ControlRow } from '@/core/layout/Workspace'
 import library from './library.json'
+import { FlowStage } from './workspace/FlowReference'
+import type { ReferenceStage } from './workspace/flowReference.js'
 import { LibraryWorkspace, type WorkspaceSpec } from './workspace/LibraryWorkspace'
 
 /** A technology page or engineering article, resolved at build time from the sources that hold
@@ -17,7 +19,8 @@ export type Publication = {
   demo: { label: string; href: string } | null
   workspace: (WorkspaceSpec & { demo?: { label: string; href: string } }) | null
   embed: { src: string; label: string; title: string } | null
-  sections: { id: string; title: string; html: string }[]
+  /** Each section is prose (html) or one stage of a flow. */
+  sections: { id: string; title: string; html: string; stage?: ReferenceStage }[]
   related: { href: string; title: string; text: string }[]
 }
 
@@ -41,7 +44,9 @@ export function PublicationArticle({ page }: { page: Publication }) {
       {page.embed && <iframe className="cortex-library-embed" src={page.embed.src} title={page.embed.title} loading="lazy" />}
       {page.sections.map(section => (
         <PageSection key={section.id} id={section.id} title={section.title}>
-          <Card><div className="cortex-library-reference__body" dangerouslySetInnerHTML={{ __html: section.html }} /></Card>
+          {section.stage
+            ? <FlowStage stage={section.stage} headingLevel={3} />
+            : <Card><div className="cortex-library-reference__body" dangerouslySetInnerHTML={{ __html: section.html }} /></Card>}
         </PageSection>
       ))}
       {page.related.length > 0 && <PageSection title="Related">

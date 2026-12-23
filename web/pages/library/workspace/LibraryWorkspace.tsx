@@ -7,12 +7,13 @@ import { ControlRow } from '@/core/layout/Workspace'
 import { FlowStormFigure, loadEngine } from '../FlowStormFigure'
 import type { FlowStormChart } from '../flow-storm/flow-storm.js'
 import { appendContext, clearStepNote, markParallel, type PanelConfig } from './chartPanel'
-import { referenceHtml } from './flowReference.js'
+import { FlowReference } from './FlowReference'
+import { referenceModel, type ReferenceModel } from './flowReference.js'
 import { focusConfig } from './focusConfig'
 import './LibraryWorkspace.css'
 
-/** The technical references the showcase build renders from the configs (see vite.showcase.config.mts). */
-declare const __LIBRARY_REFERENCE__: Record<string, string> | undefined
+/** The technical references the showcase build reads from the configs (see vite.showcase.config.mts). */
+declare const __LIBRARY_REFERENCE__: Record<string, ReferenceModel> | undefined
 const builtReference = (file: string) => typeof __LIBRARY_REFERENCE__ === 'undefined' ? undefined : __LIBRARY_REFERENCE__[file]
 
 /** The element id of a product's folded technical reference, for controls that open it. */
@@ -79,8 +80,9 @@ function workflowFromUrl(workflows: readonly Workflow[]) {
   return workflows.find(w => w.id === id)?.id ?? workflows[0].id
 }
 
-/** One Flow Storm workspace for a product: its workflows as tabs over the product's one config. */
-export function LibraryWorkspace({ spec, label }: { spec: WorkspaceSpec; label: string }) {
+/** One Flow Storm workspace for a product: its workflows as tabs over the product's one config.
+    A page that carries the technical reference turns the chart's own text outline off. */
+export function LibraryWorkspace({ spec, label, outline }: { spec: WorkspaceSpec; label: string; outline?: false }) {
   const { config, error } = useProductConfig(spec.config)
   const [current, setCurrent] = useState(() => workflowFromUrl(spec.workflows))
   const [select, setSelect] = useState<string>()
@@ -167,7 +169,7 @@ export function LibraryWorkspace({ spec, label }: { spec: WorkspaceSpec; label: 
           <span className="cortex-library-scenario__count" aria-live="polite">{play.step >= 0 ? `Step ${play.step + 1} of ${active.steps.length}` : `${active.steps.length} steps`}</span>
         </ControlRow>
       </div>}
-      {error ? <p role="alert">{error}</p> : focused && <FlowStormFigure config={focused} presentation="expanded" controls={ENGINE_CONTROLS}
+      {error ? <p role="alert">{error}</p> : focused && <FlowStormFigure config={focused} presentation="expanded" controls={ENGINE_CONTROLS} outline={outline}
         openWorkflow={openWorkflow}
         onRender={drawn => { chart.current = drawn as Driven; if (scenario) chart.current.useScenario(scenario) }}
         onSelect={(node, drawn) => {
@@ -180,27 +182,32 @@ export function LibraryWorkspace({ spec, label }: { spec: WorkspaceSpec; label: 
 }
 
 /** The product config as a technical reference, folded under its summary until asked for.
-    The showcase build supplies the HTML; elsewhere it is rendered once the engine is loaded. */
+    The showcase build supplies the model; elsewhere it is read once the engine is loaded. */
 export function LibraryReference({ spec }: { spec: WorkspaceSpec }) {
   const built = builtReference(spec.config)
   const { config } = useProductConfig(spec.config)
-  const [html, setHtml] = useState(built)
+  const [model, setModel] = useState(built)
   useEffect(() => {
-    if (html || !config) return
+    if (model || !config) return
     let live = true
-    loadEngine().then(api => { if (live) setHtml(referenceHtml(config, { markdown: api.markdown, headingLevel: 3 })) })
+    loadEngine().then(api => { if (live) setModel(referenceModel(config, { markdown: api.markdown })) })
     return () => { live = false }
-  }, [config, html])
+  }, [config, model])
   useEffect(() => {
-    if (!html || !window.location.hash.startsWith('#ref-')) return
-    const details = document.getElementById(REFERENCE_ID)
-    if (details instanceof HTMLDetailsElement) details.open = true
-    document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
-  }, [html])
+    if (!model) return
+    function reveal() {
+      if (!window.location.hash.startsWith('#ref-')) return
+      const details = document.getElementById(REFERENCE_ID)
+      if (details instanceof HTMLDetailsElement) details.open = true
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
+    }
+    reveal()
+    window.addEventListener('hashchange', reveal)
+    return () => window.removeEventListener('hashchange', reveal)
+  }, [model])
   return <details className="cortex-library-reference" id={REFERENCE_ID}>
     <summary>Technical reference</summary>
-    <p className="cortex-library-reference__lead">Complete engineering documentation, drawn from the same configuration as the workflows above.</p>
-    {html ? <div className="cortex-library-reference__body" dangerouslySetInnerHTML={{ __html: html }} /> : <ContentState status="loading" />}
+    {model ? <FlowReference model={model} lead="Complete engineering documentation, drawn from the same configuration as the workflows above." /> : <ContentState status="loading" />}
   </details>
 }
 

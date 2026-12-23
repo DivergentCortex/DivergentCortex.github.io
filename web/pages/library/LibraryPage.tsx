@@ -98,7 +98,7 @@ function WorkspaceArticle({ entry, workspace }: { entry: Entry; workspace: Works
           <Button href="/library/" variant="quiet">Library home</Button>
         </ControlRow>
       </div>
-      <LibraryWorkspace spec={workspace} label={entry.name} />
+      <LibraryWorkspace spec={workspace} label={entry.name} outline={false} />
       <LibraryReference spec={workspace} />
       <footer className="cortex-library-product__credit">Created and engineered by {library.author.name}</footer>
     </div>
@@ -124,7 +124,7 @@ function Article({ entry }: { entry: Entry }) {
         }><p>{entry.intro}</p></Card>
       </PageSection>
       {workspace && <PageSection title="Engineering workflows">
-        <LibraryWorkspace spec={workspace} label={entry.name} />
+        <LibraryWorkspace spec={workspace} label={entry.name} outline={false} />
         <LibraryReference spec={workspace} />
         {workspace.technology && <Button href={workspace.technology.href} variant="secondary">{workspace.technology.label}</Button>}
       </PageSection>}

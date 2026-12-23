@@ -93,7 +93,7 @@
           },
           {
             "title": "Task lifecycle and gates",
-            "body": "A implementing engineer cannot resolve its own task. Only two distinct PASS verdicts from non-owner reviewers resolve it, and one REWORK returns it."
+            "body": "An implementing engineer cannot resolve its own task. Only two distinct PASS verdicts from non-owner reviewers resolve it, and one REWORK returns it."
           },
           {
             "title": "Revisions, handoffs and remediation",
@@ -144,7 +144,7 @@
           },
           {
             "title": "In the demonstration",
-            "body": "[Fleet telemetry and agent context](/synapse/?open=fleet): Inspect each agent's context window and usage, terminal movement and tool activity, and the standing down of a agent."
+            "body": "[Fleet telemetry and agent context](/synapse/?open=fleet): Inspect each agent's context window and usage, terminal movement and tool activity, and the standing down of an agent."
           }
         ],
         "meta": "Operational control"
@@ -743,7 +743,7 @@
       "group": "build",
       "label": "near context limit?",
       "detail": {
-        "body": "Synapse watches the agent's context. A agent near the ceiling hands the task over rather than finishing on a degraded context.",
+        "body": "Synapse watches the agent's context. An agent near the ceiling hands the task over rather than finishing on a degraded context.",
         "related": [
           {
             "node": "sweep",
@@ -1474,7 +1474,7 @@
             "collapsible": true,
             "open": true,
             "article": "coordination.1",
-            "body": "A implementing engineer cannot resolve its own task. Only two distinct PASS verdicts from non-owner reviewers resolve it, and one REWORK returns it."
+            "body": "An implementing engineer cannot resolve its own task. Only two distinct PASS verdicts from non-owner reviewers resolve it, and one REWORK returns it."
           },
           {
             "title": "Proving Grounds, Raven reviews, and behavioral specialists",
@@ -2304,7 +2304,7 @@
   ],
   "scenarios": [
     {
-      "label": "coordinating multiple ai specialists",
+      "label": "coordinating multiple AI specialists",
       "description": "One detection becomes four tasks, worked at the same time by AI agents on three different providers that share what they find.",
       "narrative": "Threat investigation across three providers. A detection becomes task #3140, the advisor splits it into four tasks by recording a revision, and Gemini, Codex and Claude agents work them in parallel. Demonstrates the task ledger with revisions, and agents on different providers under one advisor. From the authored overnight scenario in the Synapse demo, not a live incident.",
       "steps": [
@@ -2498,7 +2498,7 @@
       ]
     },
     {
-      "label": "preserving work between ai sessions",
+      "label": "preserving work between AI sessions",
       "description": "A session running out of context hands its task to a fresh session on another provider, and nothing is lost.",
       "narrative": "A Claude agent at 81% context writes handoff H1 on #3112 and a Codex agent takes custody with the record intact. Demonstrates context monitoring, handoffs and agent relief. From the authored overnight scenario in the Synapse demo, not a live incident.",
       "steps": [
@@ -2551,11 +2551,11 @@
     {
       "label": "real-time agent communication",
       "description": "A message posted by one agent reaches another agent's terminal whole, without colliding with anything typed there.",
-      "narrative": "How one agent's message reaches another. A agent posts to a project thread, PostgreSQL wakes the waiting agents, and the wake bridge pastes the whole framed message into a Codex agent's terminal under that agent's input lock. Demonstrates LISTEN/NOTIFY delivery and terminal input that cannot collide. The general delivery path, not one recorded message.",
+      "narrative": "How one agent's message reaches another. An agent posts to a project thread, PostgreSQL wakes the waiting agents, and the wake bridge pastes the whole framed message into a Codex agent's terminal under that agent's input lock. Demonstrates LISTEN/NOTIFY delivery and terminal input that cannot collide. The general delivery path, not one recorded message.",
       "steps": [
         {
           "node": "say",
-          "caption": "A agent posts to a project thread."
+          "caption": "An agent posts to a project thread."
         },
         {
           "node": "notify",
@@ -2644,7 +2644,7 @@
     {
       "label": "diagnosing and correcting agent behavior",
       "description": "When an agent misbehaves, two specialists find the cause and correct its instructions, and later work shows whether it helped.",
-      "narrative": "Fixing an agent's instructions rather than its output. A agent writes prose into its terminal that nobody asked for, the advisor sends the case to Doctor and Mentor, and whoever has the fix corrects the agent's definition or skill. Later work shows whether it held. Demonstrates behavioral repair without typing into the pane. The demo data holds no Doctor or Mentor record, so this is the general path.",
+      "narrative": "Fixing an agent's instructions rather than its output. An agent writes prose into its terminal that nobody asked for, the advisor sends the case to Doctor and Mentor, and whoever has the fix corrects the agent's definition or skill. Later work shows whether it held. Demonstrates behavioral repair without typing into the pane. The demo data holds no Doctor or Mentor record, so this is the general path.",
       "steps": [
         {
           "node": "chatter",
@@ -2687,7 +2687,7 @@
         },
         {
           "node": "claim",
-          "caption": "A agent claims it under its recorded identity."
+          "caption": "An agent claims it under its recorded identity."
         },
         {
           "node": "work",

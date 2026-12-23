@@ -17,7 +17,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { referenceHtml } from '../web/pages/library/workspace/flowReference.js'
+import { referenceModel, titleOf } from '../web/pages/library/workspace/flowReference.js'
 
 const read = path => readFileSync(new URL(`../web/pages/library/${path}`, import.meta.url), 'utf8')
 const library = JSON.parse(read('library.json'))
@@ -209,7 +209,7 @@ function scenarioHtml(config, label) {
   const steps = scenario.steps.map(step => {
     const id = typeof step === 'string' ? step : step.node
     const caption = typeof step === 'string' ? '' : step.caption ?? ''
-    const name = nodes.get(id)?.label ?? id
+    const name = nodes.has(id) ? titleOf(nodes.get(id)) : id
     return `<li><a href="#ref-${escape(id)}">${escape(name)}</a>${caption ? ': ' + escape(caption) : ''}</li>`
   }).join('')
   return `${scenario.description ? `<p>${escape(scenario.description)}</p>` : ''}${scenario.narrative ? `<p>${escape(scenario.narrative)}</p>` : ''}<ol>${steps}</ol>`
@@ -231,7 +231,8 @@ function resolve(source) {
     const config = flowConfig(source.flow)
     const only = { ...config, overview: undefined, scenarios: [], domains: { [source.domain]: config.domains[source.domain] } }
     if (!only.domains[source.domain]) throw new Error(`Domain not found: ${source.domain}`)
-    return referenceHtml(only, { markdown: flowMarkdown, headingLevel: 3 })
+    // A domain is drawn as its stage of the flow, the same as on the product page.
+    return referenceModel(only, { markdown: flowMarkdown }).stages[0]
   }
   if (source.flow && source.scenario) return scenarioHtml(flowConfig(source.flow), source.scenario)
   if (source.product) return detailItem(library.products.find(p => p.id === source.product), source.list, source.item)
@@ -257,12 +258,17 @@ function introText(intro) {
 
 /* A step link into a config whose step is not on this page goes to the step in that
    config's full technical reference on its product page. */
-function linkSteps(html, sources) {
-  const anchors = new Set([...html.matchAll(/\sid="(ref-[^"]+)"/g)].map(m => m[1]))
+function linkSteps(sections, sources) {
+  const stages = sections.flatMap(section => section.stage ?? [])
+  const steps = stages.flatMap(stage => stage.groups.flatMap(group => group.steps))
+  const anchors = new Set([...stages, ...steps].map(item => item.anchor))
   const flow = sources.find(s => s.flow)?.flow
   const page = flow && referencePage(flow)
-  return html.replace(/<a href="#(ref-[^"]+)">(.*?)<\/a>/g, (whole, id, text) =>
-    anchors.has(id) ? whole : page ? `<a href="/library/${page.id}/#${id}">${text}</a>` : text)
+  const href = id => anchors.has(id) || !page ? `#${id}` : `/library/${page.id}/#${id}`
+  for (const item of [...sections, ...stages, ...steps, ...stages.flatMap(stage => stage.notes)]) {
+    item.html = item.html.replace(/<a href="#(ref-[^"]+)">/g, (_, id) => `<a href="${href(id)}">`)
+  }
+  for (const target of steps.flatMap(step => step.outcomes.flatMap(outcome => outcome.targets))) target.href = href(target.href.slice(1))
 }
 
 const entryOf = id => [...library.products, ...library.articles, ...library.publications].find(e => e.id === id)
@@ -272,9 +278,12 @@ const routeOf = id => library.products.some(p => p.id === id) || entryOf(id) ? `
 export function publicationPages() {
   return library.publications.map(entry => {
     const sources = entry.sections.flatMap(section => section.from)
-    const sections = entry.sections.map(section => ({ id: section.id ?? slug(section.title), title: section.title, html: section.from.map(resolve).join('') }))
-    const all = linkSteps(sections.map(s => `<section data-id="${s.id}">${s.html}</section>`).join('\u0001'), sources).split('\u0001')
-    sections.forEach((s, k) => { s.html = all[k].replace(/^<section data-id="[^"]*">|<\/section>$/g, '') })
+    // A section is either prose (html) or one stage of a flow.
+    const sections = entry.sections.map(section => {
+      const parts = section.from.map(resolve)
+      return { id: section.id ?? slug(section.title), title: section.title, html: parts.filter(part => typeof part === 'string').join(''), stage: parts.find(part => typeof part !== 'string') }
+    })
+    linkSteps(sections, sources)
     const related = (entry.related ?? []).map(id => {
       const target = entryOf(id)
       if (!target || !routeOf(id)) throw new Error(`Unknown related page: ${id}`)

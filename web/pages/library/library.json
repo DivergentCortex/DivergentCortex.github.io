@@ -1498,7 +1498,7 @@
           "from": [
             {
               "flow": "synapse-operations.json",
-              "scenario": "coordinating multiple ai specialists"
+              "scenario": "coordinating multiple AI specialists"
             }
           ]
         },
@@ -1570,7 +1570,7 @@
       "subtitle": "Compaction, handoffs and agent relief for long-running AI engineering work",
       "intro": {
         "flow": "synapse-operations.json",
-        "scenario": "preserving work between ai sessions"
+        "scenario": "preserving work between AI sessions"
       },
       "demo": {
         "label": "Open the continuity workflow",
@@ -1591,7 +1591,7 @@
           "from": [
             {
               "flow": "synapse-operations.json",
-              "scenario": "preserving work between ai sessions"
+              "scenario": "preserving work between AI sessions"
             }
           ]
         },

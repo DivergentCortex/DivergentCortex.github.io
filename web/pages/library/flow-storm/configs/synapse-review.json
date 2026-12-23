@@ -201,7 +201,7 @@
       "label": "near context limit?",
       "detail": {
         "title": "near context limit?",
-        "body": "Synapse reads each agent's context from its terminal every 15 seconds. A agent near the ceiling writes a handoff instead of pushing on.",
+        "body": "Synapse reads each agent's context from its terminal every 15 seconds. An agent near the ceiling writes a handoff instead of pushing on.",
         "sections": [
           {
             "title": "Implementation terminology",
@@ -230,7 +230,7 @@
       "icon": "send",
       "detail": {
         "meta": "state: review",
-        "body": "A implementing engineer cannot resolve its own task. Moving to review is the implementing engineer's last step on this revision.",
+        "body": "An implementing engineer cannot resolve its own task. Moving to review is the implementing engineer's last step on this revision.",
         "sections": [
           {
             "title": "Implementation terminology",

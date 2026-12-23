@@ -1,6 +1,32 @@
-/** The technical reference for a Flow Storm config, as plain semantic HTML. */
-export function referenceHtml(config: object, options: {
+/** The technical reference for a Flow Storm config, as stages of ordered steps. */
+export type ReferenceStep = {
+  anchor: string
+  number: number
+  title: string
+  /** The step's short facts on one line. */
+  line: string
+  decision: boolean
+  outcomes: { answer: string; targets: { href: string; label: string }[] }[]
+  html: string
+}
+
+export type ReferenceStage = {
+  anchor: string
+  label: string
+  accent?: string
+  meta: string
+  html: string
+  groups: { id: string; label: string; steps: ReferenceStep[] }[]
+  /** The stage's engineering decisions, each once. */
+  notes: { title: string; html: string }[]
+}
+
+export type ReferenceModel = {
+  overview: { meta: string; html: string } | null
+  stages: ReferenceStage[]
+  scenarios: { label: string; html: string }[]
+}
+
+export function referenceModel(config: object, options: {
   markdown: (text: string | string[]) => string
-  headingLevel?: number
-  idPrefix?: string
-}): string
+}): ReferenceModel
