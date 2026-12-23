@@ -205,6 +205,11 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1597] - Palimpsest demo: add the twelve captured Forensics reads
+Palimpsest demo: add the twelve captured Forensics reads
+
+The demo fixture now holds the reads the Forensics board draws, with the existing forensics views unchanged. One account evidence reference carries demo text. The demo data check lists the fields the provider serves with no value: view_version on nine reads and the rate limit tier columns of quota-fall-tiers. The table column lists, cell text and shared context for the board are added under controls/.
+
 ## [2026.12.22.1596] - Index the website tests and remove chart example files the repository does not have
 Index the website tests and remove chart example files the repository does not have
 

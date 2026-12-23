@@ -296,6 +296,80 @@
       ],
       "records": 30,
       "reason": "The 30 days of the Unattributed row have no project."
+    },
+    {
+      "file": "web/pages/palimpsest/config/forensics.json",
+      "view": "frozen-price-weights",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/forensics.json",
+      "view": "quota-accounting-changes",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/forensics.json",
+      "view": "quota-accounting-findings",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/forensics.json",
+      "view": "quota-cycle-models",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/forensics.json",
+      "view": "quota-cycles",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/forensics.json",
+      "view": "quota-fall-tiers",
+      "fields": [
+        "rate_limit_tier_after",
+        "rate_limit_tier_before",
+        "view_version"
+      ],
+      "reason": "The API does not set view_version, and no account observation names a rate limit tier."
+    },
+    {
+      "file": "web/pages/palimpsest/config/forensics.json",
+      "view": "quota-falls",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/forensics.json",
+      "view": "token-check-findings",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
+    },
+    {
+      "file": "web/pages/palimpsest/config/forensics.json",
+      "view": "token-check-weekly",
+      "fields": [
+        "view_version"
+      ],
+      "reason": "The API does not set view_version."
     }
   ]
 }
