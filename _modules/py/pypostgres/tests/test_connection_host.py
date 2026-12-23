@@ -218,6 +218,9 @@ class ConnectionNamingAndIdleTests(_HostTestCase):
         })
         patcher.start()
         self.addCleanup(patcher.stop)
+        credential = mock.patch("pypostgres.connection.require_credential")
+        credential.start()
+        self.addCleanup(credential.stop)
 
     def test_the_pool_is_built_with_the_pool_name_and_the_idle_limit(self) -> None:
         settings = pypostgres.PostgresSettings(pool_min=0, pool_max=3, pool_max_idle_seconds=42.0)

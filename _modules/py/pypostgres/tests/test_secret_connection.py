@@ -16,6 +16,7 @@ import psycopg
 
 from pylogger import close_log, init_log
 from pypostgres import DatabaseConnectError, postgres
+from pysecrets.errors import BackendUnavailable
 
 _SCRATCH_DSN = "postgresql://u@localhost:5432/db?options=-c%20search_path%3Dtest_scratch_0a1b2c3d"
 _PLAIN_DSN = "postgresql://u@localhost:5432/db"
@@ -72,6 +73,11 @@ class SecretConnectionOptionsTests(unittest.TestCase):
         self.assertNotIn("options", captured)
         self.assertEqual(captured["conninfo"], _SCRATCH_DSN)
 
+    def test_a_credential_backend_failure_is_not_a_database_connect_error(self) -> None:
+        with (mock.patch.object(postgres, "get_secret", side_effect=BackendUnavailable("no bus")),
+              self.assertRaises(BackendUnavailable)):
+            postgres.SecretConnection.connect(secret_name="test/db")
+
 
 class AsyncSecretConnectionTests(unittest.IsolatedAsyncioTestCase):
     """The asyncio connection takes its DSN only from the stored name, off the event loop."""
@@ -119,6 +125,11 @@ class AsyncSecretConnectionTests(unittest.IsolatedAsyncioTestCase):
             await postgres.AsyncSecretConnection.connect(secret_name="test/db")
         self.assertIsNone(raised.exception.__cause__)
         self.assertNotIn("search_path", str(raised.exception))
+
+    async def test_a_credential_backend_failure_is_not_a_database_connect_error(self) -> None:
+        with (mock.patch.object(postgres, "get_secret", side_effect=BackendUnavailable("no bus")),
+              self.assertRaises(BackendUnavailable)):
+            await postgres.AsyncSecretConnection.connect(secret_name="test/db")
 
 
 if __name__ == "__main__":

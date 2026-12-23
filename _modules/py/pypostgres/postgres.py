@@ -17,9 +17,10 @@ from psycopg.rows import AsyncRowFactory, Row, RowFactory
 from psycopg_pool import ConnectionPool, PoolClosed, PoolTimeout
 
 from pylogger import log, log_error
-from pysecrets import get_secret
+from pysecrets import VaultError, get_secret
 
 from .backend import Cursor
+from .credential import require_credential
 from .errors import (
     DatabaseConnectError,
     DatabaseError,
@@ -117,6 +118,14 @@ class SecretConnection(psycopg.Connection[Row]):
                 cursor_factory=cursor_factory,
                 **kwargs,
             )
+        except VaultError as error:
+            log(
+                f"Database credential resolution failed; secret_name={secret_name}; "
+                f"error_type={type(error).__name__}",
+                "error",
+                target=LOG_TARGET,
+            )
+            raise
         except Exception as error:
             log_error(error, context={"operation": "postgres_connect"}, target=LOG_TARGET)
             log(
@@ -179,6 +188,14 @@ class AsyncSecretConnection(psycopg.AsyncConnection[Row]):
                 cursor_factory=cursor_factory,
                 **kwargs,
             )
+        except VaultError as error:
+            log(
+                f"Database credential resolution failed; secret_name={secret_name}; "
+                f"error_type={type(error).__name__}",
+                "error",
+                target=LOG_TARGET,
+            )
+            raise
         except Exception as error:
             log_error(error, context={"operation": "postgres_async_connect"}, target=LOG_TARGET)
             log(
@@ -228,6 +245,7 @@ class PostgresBackend:
         self._pool: ConnectionPool[SecretConnection[tuple[object, ...]]] | None = None
         log(f"Opening PostgreSQL pool (secret_name={secret_name}, read_only={read_only}, "
             f"pool_min={settings.pool_min}, pool_max={settings.pool_max})", "info", target=LOG_TARGET)
+        require_credential(secret_name)
         try:
             # The pool retains a name, not a materialized DSN. Its workers can
             # only see sanitized exceptions from SecretConnection.connect().

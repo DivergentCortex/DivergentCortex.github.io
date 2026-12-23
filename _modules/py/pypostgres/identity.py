@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING, Any
 from pylogger import log, log_error
 from pyvalidate import normalize_string, required
 
+from .credential import require_credential
 from .errors import (
     DatabaseConfigurationError,
     DatabaseConnectError,
@@ -43,6 +44,7 @@ class IdentityHost:
             f"pypostgres_identity_transaction_{id(self)}", default=None)
         log(f"Opening identity PostgreSQL pool (secret_name={secret_name}, "
             f"pool_min={settings.pool_min}, pool_max={settings.pool_max})", "info", target=LOG_TARGET)
+        require_credential(secret_name)
         try:
             from psycopg.rows import dict_row
             from psycopg_pool import ConnectionPool

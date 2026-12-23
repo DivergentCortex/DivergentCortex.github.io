@@ -13,6 +13,9 @@ happens.
 """
 from __future__ import annotations
 
+import os
+import socket
+import stat
 import threading
 import time
 from unittest.mock import patch
@@ -22,7 +25,10 @@ from secretstorage.exceptions import SecretServiceNotAvailableException
 from pypaths import add_module_path
 
 add_module_path()
-from pysecrets.backends.secretservice import SecretServiceBackend
+from pysecrets.backends.secretservice import (
+    SecretServiceBackend,
+    default_session_bus_address,
+)
 from pysecrets.errors import BackendUnavailable, CollectionLocked, CredentialNotFound
 
 _PATCH_TARGET = "pysecrets.backends.secretservice"
@@ -87,6 +93,120 @@ def test_construction_raises_backend_unavailable_when_dbus_unreachable() -> None
         except BackendUnavailable:
             raised = True
     assert raised
+
+
+def test_construction_translates_oserror_from_dbus_init_to_backend_unavailable() -> None:
+    with patch(f"{_PATCH_TARGET}.dbus_init", side_effect=PermissionError("socket denied")):
+        try:
+            SecretServiceBackend()
+            raised = False
+        except BackendUnavailable:
+            raised = True
+    assert raised
+
+
+def test_backend_construction_serializes_the_environment_window(monkeypatch, tmp_path) -> None:
+    monkeypatch.delenv("DBUS_SESSION_BUS_ADDRESS", raising=False)
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
+    bus = tmp_path / "bus"
+    server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    server.bind(str(bus))
+    server.close()
+    collection = _FakeCollection()
+    guard = threading.Lock()
+    state = {"inside": 0, "overlapped": False, "addresses": []}
+    barrier = threading.Barrier(2)
+    errors: list[BaseException] = []
+
+    def fake_dbus_init():
+        with guard:
+            state["inside"] += 1
+            if state["inside"] > 1:
+                state["overlapped"] = True
+            state["addresses"].append(os.environ.get("DBUS_SESSION_BUS_ADDRESS"))
+        time.sleep(0.05)
+        with guard:
+            state["inside"] -= 1
+        return object()
+
+    def construct() -> None:
+        barrier.wait()
+        try:
+            SecretServiceBackend()
+        except BaseException as exc:  # noqa: BLE001 - assertion evidence
+            errors.append(exc)
+
+    with patch.multiple(
+        _PATCH_TARGET,
+        dbus_init=fake_dbus_init,
+        get_default_collection=lambda _conn: collection,
+    ):
+        workers = [threading.Thread(target=construct) for _ in range(2)]
+        for worker in workers:
+            worker.start()
+        for worker in workers:
+            worker.join(timeout=5)
+    assert all(not worker.is_alive() for worker in workers)
+    assert not errors
+    assert state["overlapped"] is False
+    assert state["addresses"] == [f"unix:path={bus}", f"unix:path={bus}"]
+    assert "DBUS_SESSION_BUS_ADDRESS" not in os.environ
+
+
+def test_default_session_bus_address_prefers_the_environment(monkeypatch) -> None:
+    monkeypatch.setenv("DBUS_SESSION_BUS_ADDRESS", "unix:path=/custom/bus")
+    assert default_session_bus_address() is None
+
+
+def test_default_session_bus_address_uses_the_runtime_dir_socket(monkeypatch, tmp_path) -> None:
+    monkeypatch.delenv("DBUS_SESSION_BUS_ADDRESS", raising=False)
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
+    bus = tmp_path / "bus"
+    server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    server.bind(str(bus))
+    server.close()
+    assert default_session_bus_address() == f"unix:path={bus}"
+
+
+def test_default_session_bus_address_derives_the_uid_when_runtime_dir_is_unset(monkeypatch) -> None:
+    monkeypatch.delenv("DBUS_SESSION_BUS_ADDRESS", raising=False)
+    monkeypatch.delenv("XDG_RUNTIME_DIR", raising=False)
+    fake_socket = type("SocketStat", (), {"st_mode": stat.S_IFSOCK})()
+    with (patch("pysecrets.backends.secretservice.os.getuid", return_value=2468),
+          patch("pysecrets.backends.secretservice.os.stat", return_value=fake_socket)):
+        assert default_session_bus_address() == "unix:path=/run/user/2468/bus"
+
+
+def test_default_session_bus_address_is_none_without_a_bus_socket(monkeypatch, tmp_path) -> None:
+    monkeypatch.delenv("DBUS_SESSION_BUS_ADDRESS", raising=False)
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
+    assert default_session_bus_address() is None
+
+
+def test_backend_supplies_the_default_bus_during_dbus_init_and_restores_env(
+    monkeypatch, tmp_path
+) -> None:
+    monkeypatch.delenv("DBUS_SESSION_BUS_ADDRESS", raising=False)
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
+    bus = tmp_path / "bus"
+    server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    server.bind(str(bus))
+    server.close()
+    collection = _FakeCollection()
+    seen: list[str | None] = []
+
+    def fake_dbus_init():
+        seen.append(os.environ.get("DBUS_SESSION_BUS_ADDRESS"))
+        return object()
+
+    with patch.multiple(
+        _PATCH_TARGET,
+        dbus_init=fake_dbus_init,
+        get_default_collection=lambda _conn: collection,
+    ):
+        SecretServiceBackend()
+    assert seen == [f"unix:path={bus}"]
+    assert "DBUS_SESSION_BUS_ADDRESS" not in os.environ
 
 
 def test_locked_collection_raises_without_calling_unlock_and_without_hanging() -> None:

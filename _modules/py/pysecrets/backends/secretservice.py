@@ -23,6 +23,8 @@ Never logs. Never prints. Raises, and lets credentials.py handle audit.
 """
 from __future__ import annotations
 
+import os
+import stat
 import threading
 
 from secretstorage import dbus_init, get_default_collection
@@ -39,6 +41,32 @@ __all__ = ["APPLICATION", "SecretServiceBackend"]
 
 APPLICATION = "cortex-fleet"
 
+_CONSTRUCTION_LOCK = threading.Lock()
+
+
+def default_session_bus_address() -> str | None:
+    """Return the per-user session bus address when the environment does not name one.
+
+    Clients spawned outside a login session (Desktop app workers, cron, systemd
+    units) often lack DBUS_SESSION_BUS_ADDRESS and XDG_RUNTIME_DIR. The standard
+    per-user session bus socket is still present, so derive it from the user id.
+    """
+    if (os.environ.get("DBUS_SESSION_BUS_ADDRESS") or "").strip():
+        return None
+    runtime_dir = (os.environ.get("XDG_RUNTIME_DIR") or "").strip()
+    if not runtime_dir:
+        try:
+            runtime_dir = f"/run/user/{os.getuid()}"
+        except AttributeError:
+            return None
+    bus_path = os.path.join(runtime_dir, "bus")
+    try:
+        if not stat.S_ISSOCK(os.stat(bus_path).st_mode):
+            return None
+    except OSError:
+        return None
+    return f"unix:path={bus_path}"
+
 
 class SecretServiceBackend:
     """Talks to org.freedesktop.secrets via secretstorage."""
@@ -51,15 +79,26 @@ class SecretServiceBackend:
         # other's reply and wait forever (psycopg_pool workers creating connections
         # concurrently did exactly that). Every D-Bus call below runs under this lock.
         self._lock = threading.Lock()
-        try:
-            self._connection = dbus_init()
-        except SecretStorageException as exc:
-            raise BackendUnavailable(
-                "Attempted to open a D-Bus session connection for the Secret "
-                f"Service. Blocked by: {exc}. Confirm the session bus is "
-                "reachable and gnome-keyring-daemon (or another Secret "
-                "Service provider) is running."
-            ) from exc
+        with _CONSTRUCTION_LOCK:
+            previous_bus = os.environ.get("DBUS_SESSION_BUS_ADDRESS")
+            applied_bus = default_session_bus_address()
+            if applied_bus is not None:
+                os.environ["DBUS_SESSION_BUS_ADDRESS"] = applied_bus
+            try:
+                self._connection = dbus_init()
+            except (SecretStorageException, OSError) as exc:
+                raise BackendUnavailable(
+                    "Attempted to open a D-Bus session connection for the Secret "
+                    f"Service. Blocked by: {exc}. Confirm the session bus is "
+                    "reachable and gnome-keyring-daemon (or another Secret "
+                    "Service provider) is running."
+                ) from exc
+            finally:
+                if applied_bus is not None:
+                    if previous_bus is None:
+                        os.environ.pop("DBUS_SESSION_BUS_ADDRESS", None)
+                    else:
+                        os.environ["DBUS_SESSION_BUS_ADDRESS"] = previous_bus
         try:
             self._collection = get_default_collection(self._connection)
         except SecretStorageException as exc:
