@@ -265,8 +265,11 @@ function linkSteps(sections, sources) {
   const flow = sources.find(s => s.flow)?.flow
   const page = flow && referencePage(flow)
   const href = id => anchors.has(id) || !page ? `#${id}` : `/library/${page.id}/#${id}`
-  for (const item of [...sections, ...stages, ...steps, ...stages.flatMap(stage => stage.notes)]) {
-    item.html = item.html.replace(/<a href="#(ref-[^"]+)">/g, (_, id) => `<a href="${href(id)}">`)
+  const relink = html => html.replace(/<a href="#(ref-[^"]+)">/g, (_, id) => `<a href="${href(id)}">`)
+  for (const item of [...sections, ...steps, ...stages.flatMap(stage => stage.notes)]) item.html = relink(item.html)
+  for (const stage of stages) {
+    stage.intro = relink(stage.intro)
+    stage.background = relink(stage.background)
   }
   for (const target of steps.flatMap(step => step.outcomes.flatMap(outcome => outcome.targets))) target.href = href(target.href.slice(1))
 }

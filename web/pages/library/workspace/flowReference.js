@@ -128,7 +128,9 @@ export function referenceModel(config, { markdown }) {
       label: sentence(domain.label ?? id),
       accent: TONES[domain.tone],
       meta: domain.detail?.meta ?? '',
-      html: (domain.description ? `<p>${escape(domain.description)}</p>` : '') + (domain.detail ? content(domain.detail, 3) : ''),
+      // One sentence leads the stage; the longer account follows its steps.
+      intro: domain.description ? `<p>${escape(domain.description)}</p>` : '',
+      background: domain.detail ? content(domain.detail, 3) : '',
       groups: stageGroups,
       notes: [...notes.values()].map(sec => ({ title: sec.title, html: content(sec, 4) })),
     }

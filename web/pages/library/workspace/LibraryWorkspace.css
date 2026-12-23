@@ -43,6 +43,8 @@
 .cortex-library-group { display: grid; gap: var(--cortex-space-sm); min-inline-size: 0; }
 .cortex-article-topics.cortex-library-steps { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); align-items: start; }
 .cortex-article-topics.cortex-library-steps > :last-child:nth-child(odd) { grid-column: auto; }
+/* A note or scenario card is as tall as its words. */
+.cortex-article-topics.cortex-library-cards { align-items: start; }
 .cortex-library-prose { display: grid; gap: var(--cortex-space-sm); min-inline-size: 0; }
 .cortex-library-prose table { display: block; overflow-x: auto; }
 /* A table keeps whole words and scrolls sideways when it cannot fit; a narrow screen stacks a field under its name. */

@@ -15,7 +15,10 @@ export type ReferenceStage = {
   label: string
   accent?: string
   meta: string
-  html: string
+  /** The one sentence that leads the stage. */
+  intro: string
+  /** The stage's longer account, shown after its steps. */
+  background: string
   groups: { id: string; label: string; steps: ReferenceStep[] }[]
   /** The stage's engineering decisions, each once. */
   notes: { title: string; html: string }[]

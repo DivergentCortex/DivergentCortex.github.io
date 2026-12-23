@@ -23,7 +23,7 @@ function Step({ step, accent }: { step: ReferenceStep; accent?: string }) {
   </Card>
 }
 
-/** One stage of a flow: its introduction, then its steps in the order they run. */
+/** One stage of a flow: its introduction, its steps in the order they run, then its longer account. */
 export function FlowStage({ stage, headingLevel = 2 }: { stage: ReferenceStage; headingLevel?: 2 | 3 }) {
   const [only, ...rest] = stage.groups
   // A label the title or another label already says is left out.
@@ -31,18 +31,19 @@ export function FlowStage({ stage, headingLevel = 2 }: { stage: ReferenceStage; 
     label && [stage.label, ...all.slice(0, at)].every(said => said.toLowerCase() !== label.toLowerCase()))
   return <Card id={stage.anchor} headingLevel={headingLevel} accent={stage.accent} title={stage.label}
     titleMeta={labels.length > 0 && labels.map(label => <Pill key={label}>{label}</Pill>)}>
-    <Prose html={stage.html} />
+    <Prose html={stage.intro} />
     {stage.groups.map(group => <div key={group.id} className="cortex-library-group">
       {rest.length > 0 && <SectionHeader title={group.label} />}
       <div className="cortex-article-topics cortex-library-steps">
         {group.steps.map(step => <Step key={step.anchor} step={step} accent={stage.accent} />)}
       </div>
     </div>)}
-    {stage.notes.length > 0 && <div className="cortex-article-topics">
+    {stage.notes.length > 0 && <div className="cortex-article-topics cortex-library-cards">
       {stage.notes.map((note, at) => <Card key={at} headingLevel={3} headingTreatment="elevated" accent={stage.accent} title={note.title}>
         <Prose html={note.html} />
       </Card>)}
     </div>}
+    <Prose html={stage.background} />
   </Card>
 }
 
@@ -55,7 +56,7 @@ export function FlowReference({ model, lead }: { model: ReferenceModel; lead: st
     </Card>
     {model.stages.map(stage => <FlowStage key={stage.anchor} stage={stage} />)}
     {model.scenarios.length > 0 && <Card title="Scenarios">
-      <div className="cortex-article-topics">
+      <div className="cortex-article-topics cortex-library-cards">
         {model.scenarios.map(scenario => <Card key={scenario.label} headingLevel={3} title={scenario.label}>
           <Prose html={scenario.html} />
         </Card>)}
