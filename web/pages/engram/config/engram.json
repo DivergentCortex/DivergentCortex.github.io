@@ -1335,215 +1335,55 @@
     "service_version": "2026.12.22.1420",
     "view_version": "engram.v2",
     "assertions": 5,
-    "assertions_state": "good",
     "mentions": 16,
     "confirmed_mentions": 12,
     "confirmed_mentions_pct": "75.0",
-    "confirmed_mentions_state": "warning",
     "pending_proposal_objects": 2,
-    "pending_proposal_objects_state": "warning",
     "confirmed_proposal_objects": 4,
-    "confirmed_proposal_objects_state": "good",
     "conflicting_pending_objects": 1,
-    "conflicting_pending_objects_state": "warning",
     "passages": 44,
-    "passages_state": "good",
     "passages_with_discoveries": 39,
-    "passage_coverage_pct": "88.6",
-    "passage_coverage_state": "good",
+    "passage_coverage_pct": "88.64",
     "documents_with_discoveries": 9,
-    "documents_with_discoveries_state": "good",
     "active_indexed_documents": 10,
     "document_coverage_pct": "90.0",
-    "document_coverage_state": "warning",
     "documents_completed_last_hour": 6,
-    "documents_completed_last_hour_state": "good",
     "decisions_last_hour": 9,
-    "decisions_last_hour_state": "good",
     "published_items": 6,
-    "published_items_state": "good",
     "rejected_decisions": 1,
-    "rejected_decisions_state": "warning",
     "integrated_entities": 6,
-    "integrated_entities_state": "good",
     "cross_document_entities": 3,
     "proposed_mention_resolutions": 7,
-    "proposed_mention_resolutions_state": "info",
     "linked_relationships": 3,
-    "linked_relationships_state": "good",
     "unresolved_mentions": 4,
     "unresolved_mentions_state": "warning",
-    "unresolved_mentions_threshold": 3,
+    "unresolved_mentions_threshold": 0,
     "uncertain_attribution": 2,
     "uncertain_attribution_pct": "40.0",
     "uncertain_attribution_state": "warning",
-    "uncertain_attribution_threshold": 1,
+    "uncertain_attribution_threshold": 0,
+    "extraction_accuracy_pct": null,
+    "integration_accuracy_pct": null,
+    "extraction_accuracy_state": "missing",
+    "integration_accuracy_state": "missing",
     "rows": [
       {
         "view_version": "engram.v2",
-        "section": "Coverage",
-        "label": "Active indexed documents",
-        "count": 10,
-        "count_state": "good",
-        "detail": "10 documents currently active across indexed collections."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Coverage",
-        "label": "Documents with discoveries",
-        "count": 9,
-        "count_state": "good",
-        "detail": "9 of 10 indexed documents completed discovery extraction; 1 timed out during local decoding."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Knowledge",
-        "label": "Assertions",
-        "count": 5,
-        "count_state": "good",
-        "detail": "Canonical assertions extracted with explicit epistemic standing."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Knowledge",
-        "label": "Linked relationships",
-        "count": 3,
-        "count_state": "good",
-        "detail": "Extracted statements linking two entities or items."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Integration",
-        "label": "Mentions",
-        "count": 16,
-        "count_state": "good",
-        "detail": "Total entity mentions discovered across indexed passages."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Integration",
-        "label": "Unresolved mentions",
-        "count": 4,
-        "count_state": "warning",
-        "count_threshold": 3,
-        "detail": "4 shorthand references across architecture passages await canonical entity resolution."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Integration",
-        "label": "Linked objects",
-        "count": 6,
-        "count_state": "good",
-        "detail": "Canonical entities linked across documents."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Integration",
-        "label": "Provisional local objects",
-        "count": 2,
-        "count_state": "info",
-        "detail": "Document-local mention identities not yet promoted across files."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Integration",
-        "label": "Objects shared across documents",
-        "count": 3,
-        "count_state": "good",
-        "detail": "Canonical entities supported by assertions from two or more documents."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Integration",
-        "label": "Conflicting mention proposals",
-        "count": 1,
-        "count_state": "warning",
-        "count_threshold": 1,
-        "detail": "Mention aliases with competing candidate objects."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Integration",
-        "label": "Pending proposal objects",
-        "count": 2,
-        "count_state": "warning",
-        "count_threshold": 1,
-        "detail": "Model identity merge proposals awaiting resolution."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Integration",
-        "label": "Confirmed proposal objects",
-        "count": 4,
-        "count_state": "good",
-        "detail": "Model proposals linked to canonical objects."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Integration",
-        "label": "Conflicting pending objects",
-        "count": 1,
-        "count_state": "warning",
-        "count_threshold": 1,
-        "detail": "Proposals carrying more than one candidate canonical target."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Integrity",
-        "label": "Uncertain attribution",
-        "count": 2,
-        "count_state": "warning",
-        "count_threshold": 1,
-        "detail": "2 extracted assertions failed exact character-span quote verification."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Integrity",
-        "label": "Passage-only attribution",
-        "count": 1,
-        "count_state": "info",
-        "detail": "Assertions attributed to a passage without a specific acting entity."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Integrity",
-        "label": "Invalid assertion offsets",
-        "count": 0,
-        "count_state": "good",
-        "count_threshold": 1,
-        "detail": "Extracted assertions whose character offsets fall outside the stored passage span."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Throughput",
-        "label": "Documents completed (last hour)",
-        "count": 6,
-        "count_state": "good",
-        "detail": "Documents finishing semantic extraction within the preceding hour."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Throughput",
-        "label": "Decisions recorded (last hour)",
-        "count": 9,
-        "count_state": "good",
-        "detail": "Integration decisions committed within the preceding hour."
+        "section": "Accuracy",
+        "label": "Extraction factual accuracy",
+        "count": null,
+        "count_state": "missing",
+        "count_threshold": null,
+        "detail": "Not measured. Coverage and valid offsets do not verify source fidelity."
       },
       {
         "view_version": "engram.v2",
         "section": "Accuracy",
-        "label": "Verified quotation assertions",
-        "count": 4,
-        "count_state": "good",
-        "detail": "Assertions carrying exact character-verified source quotes."
-      },
-      {
-        "view_version": "engram.v2",
-        "section": "Mention types",
-        "label": "system",
-        "count": 8,
-        "count_state": "info",
-        "detail": "Mentions classified as platform or infrastructure systems."
+        "label": "Integration correctness",
+        "count": null,
+        "count_state": "missing",
+        "count_threshold": null,
+        "detail": "Not measured. Publication and entity reuse do not verify associations, direction or supersession."
       },
       {
         "view_version": "engram.v2",
@@ -1551,30 +1391,277 @@
         "label": "rule",
         "count": 3,
         "count_state": "info",
-        "detail": "Assertions stating operational requirements or policy rules."
+        "count_threshold": null,
+        "detail": "Model-discovered assertion kind"
       },
       {
         "view_version": "engram.v2",
-        "section": "Predicates",
-        "label": "enforces_before_execution",
-        "count": 1,
-        "count_state": "warning",
-        "detail": "Predicate connecting Warden Policy Engine to Axon execution."
+        "section": "Coverage",
+        "label": "Passages",
+        "count": 44,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Source passages on active revisions"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Coverage",
+        "label": "Passages with discoveries",
+        "count": 39,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Passages with at least one published mention or assertion"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Coverage",
+        "label": "Published semantic runs",
+        "count": 11,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Published attempts including historical retries on active revisions"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Coverage",
+        "label": "Active indexed documents",
+        "count": 10,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Active document revisions in readable collections"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Coverage",
+        "label": "Documents with discoveries",
+        "count": 9,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Documents with at least one published mention or assertion"
       },
       {
         "view_version": "engram.v2",
         "section": "Cross-document objects",
         "label": "Synapse · Warden · Palimpsest",
         "count": 3,
-        "count_state": "good",
+        "count_state": "info",
+        "count_threshold": null,
         "detail": "Canonical objects referenced across multiple library documents."
       },
       {
         "view_version": "engram.v2",
-        "section": "Relationship examples",
-        "label": "Huginn and Muninn -> Synapse",
+        "section": "Integration",
+        "label": "Proposed mention resolutions",
+        "count": 7,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Mention objects the integration model bound to another entity as the discovery subject; model proposals, not confirmed merges"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Integration",
+        "label": "Integrated entities",
+        "count": 6,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Object IDs bound to items by integration, not verified identities"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Integration",
+        "label": "Published items",
+        "count": 6,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Distinct items supported by active discoveries, including historical knowledge"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Integration",
+        "label": "Confirmed proposal objects",
+        "count": 4,
+        "count_state": "good",
+        "count_threshold": 0,
+        "detail": "Mention objects redirected to a proposed entity"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Integration",
+        "label": "Entities reused across items",
+        "count": 3,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Object IDs bound to multiple distinct items"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Integration",
+        "label": "Integrated entities shared across documents",
+        "count": 3,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Object IDs bound by decisions on multiple active documents, not confirmed merges"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Integration",
+        "label": "Pending proposal objects",
+        "count": 2,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Mention objects with proposals and no active redirect"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Integration",
+        "label": "Conflicting mention proposals",
+        "count": 1,
+        "count_state": "warning",
+        "count_threshold": 0,
+        "detail": "Mention objects proposed as more than one entity; identity needs review"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Integration",
+        "label": "Conflicting pending objects",
+        "count": 1,
+        "count_state": "warning",
+        "count_threshold": 0,
+        "detail": "Pending objects with multiple proposed targets"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Integration",
+        "label": "Rejected decisions",
+        "count": 1,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Active discovery judgments that published no item"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Integrity",
+        "label": "Unresolved mentions",
+        "count": 4,
+        "count_state": "warning",
+        "count_threshold": 0,
+        "detail": "No resolved canonical identity; includes provisional local objects"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Integrity",
+        "label": "Uncertain attribution",
+        "count": 2,
+        "count_state": "warning",
+        "count_threshold": 0,
+        "detail": "Assertions marked uncertain"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Integrity",
+        "label": "Assertions without quotation",
         "count": 1,
         "count_state": "good",
+        "count_threshold": 0,
+        "detail": "Valid optional-quotation state, not an error"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Integrity",
+        "label": "Passage-only attribution",
+        "count": 1,
+        "count_state": "good",
+        "count_threshold": 0,
+        "detail": "Source passage is retained; actor anchoring has not been established"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Integrity",
+        "label": "Invalid assertion offsets",
+        "count": 0,
+        "count_state": "good",
+        "count_threshold": 0,
+        "detail": "Non-null offsets outside the originating passage"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Knowledge",
+        "label": "Mentions",
+        "count": 16,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Stored mention rows, not unique concepts"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Knowledge",
+        "label": "Linked objects",
+        "count": 6,
+        "count_state": "good",
+        "count_threshold": 0,
+        "detail": "Distinct object IDs supported by source identifiers or confirmed merges"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Knowledge",
+        "label": "Assertions",
+        "count": 5,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Stored assertion rows across published attempts"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Knowledge",
+        "label": "Linked relationships",
+        "count": 3,
+        "count_state": "good",
+        "count_threshold": 0,
+        "detail": "Assertions with both subject and target mention links"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Knowledge",
+        "label": "Objects shared across documents",
+        "count": 3,
+        "count_state": "good",
+        "count_threshold": 0,
+        "detail": "Canonical object IDs linked from more than one active document"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Knowledge",
+        "label": "Provisional local objects",
+        "count": 2,
+        "count_state": "warning",
+        "count_threshold": 0,
+        "detail": "Engram-owned objects awaiting identity resolution"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Mention types",
+        "label": "system",
+        "count": 8,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Model-discovered kind"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Predicates",
+        "label": "enforces_before_execution",
+        "count": 1,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Stored assertions using this predicate"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Relationship examples",
+        "label": "Huginn and Muninn \u2192 requires_quorum \u2192 Synapse",
+        "count": 1,
+        "count_state": "info",
+        "count_threshold": null,
         "relationship": {
           "subject_label": "Huginn and Muninn",
           "subject_kind": "person",
@@ -1584,14 +1671,15 @@
           "source_title": "Synapse Independent Review and Rework Policy",
           "assertion_id": 3001
         },
-        "detail": "Huginn and Muninn inspect changes in parallel before task closure."
+        "detail": "Synapse Independent Review and Rework Policy \u00b7 assertion 3001"
       },
       {
         "view_version": "engram.v2",
         "section": "Relationship examples",
-        "label": "Warden Policy Engine -> Axon",
+        "label": "Warden Policy Engine \u2192 enforces_before_execution \u2192 Axon",
         "count": 1,
-        "count_state": "warning",
+        "count_state": "info",
+        "count_threshold": null,
         "relationship": {
           "subject_label": "Warden Policy Engine",
           "subject_kind": "component",
@@ -1601,128 +1689,27 @@
           "source_title": "Axon Warden Admission and File Custody Contract",
           "assertion_id": 3002
         },
-        "detail": "Protected custody rules enforce strictly while general task admission records in record_only mode."
+        "detail": "Axon Warden Admission and File Custody Contract \u00b7 assertion 3002"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Throughput",
+        "label": "Decisions in the last hour",
+        "count": 9,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Decisions on active discoveries in the preceding 60 minutes, including rejections"
+      },
+      {
+        "view_version": "engram.v2",
+        "section": "Throughput",
+        "label": "Documents completed in the last hour",
+        "count": 6,
+        "count_state": "info",
+        "count_threshold": null,
+        "detail": "Active documents with completed extraction work in the preceding 60 minutes"
       }
-    ],
-    "sections": {
-      "Coverage": [
-        { "view_version": "engram.v2", "section": "Coverage", "label": "Active indexed documents", "count": 10, "count_state": "good", "detail": "10 documents currently active across indexed collections." },
-        { "view_version": "engram.v2", "section": "Coverage", "label": "Documents with discoveries", "count": 9, "count_state": "good", "detail": "9 of 10 indexed documents completed discovery extraction; 1 timed out during local decoding." }
-      ],
-      "Integration": [
-        { "view_version": "engram.v2", "section": "Integration", "label": "Mentions", "count": 16, "count_state": "good", "detail": "Total entity mentions discovered across indexed passages." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Unresolved mentions", "count": 4, "count_state": "warning", "count_threshold": 3, "detail": "4 shorthand references across architecture passages await canonical entity resolution." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Linked objects", "count": 6, "count_state": "good", "detail": "Canonical entities linked across documents." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Provisional local objects", "count": 2, "count_state": "info", "detail": "Document-local mention identities not yet promoted across files." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Objects shared across documents", "count": 3, "count_state": "good", "detail": "Canonical entities supported by assertions from two or more documents." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Conflicting mention proposals", "count": 1, "count_state": "warning", "count_threshold": 1, "detail": "Mention aliases with competing candidate objects." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Pending proposal objects", "count": 2, "count_state": "warning", "count_threshold": 1, "detail": "Model identity merge proposals awaiting resolution." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Confirmed proposal objects", "count": 4, "count_state": "good", "detail": "Model proposals linked to canonical objects." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Conflicting pending objects", "count": 1, "count_state": "warning", "count_threshold": 1, "detail": "Proposals carrying more than one candidate canonical target." }
-      ],
-      "Knowledge": [
-        { "view_version": "engram.v2", "section": "Knowledge", "label": "Assertions", "count": 5, "count_state": "good", "detail": "Canonical assertions extracted with explicit epistemic standing." },
-        { "view_version": "engram.v2", "section": "Knowledge", "label": "Linked relationships", "count": 3, "count_state": "good", "detail": "Extracted statements linking two entities or items." }
-      ],
-      "Integrity": [
-        { "view_version": "engram.v2", "section": "Integrity", "label": "Uncertain attribution", "count": 2, "count_state": "warning", "count_threshold": 1, "detail": "2 extracted assertions failed exact character-span quote verification." },
-        { "view_version": "engram.v2", "section": "Integrity", "label": "Passage-only attribution", "count": 1, "count_state": "info", "detail": "Assertions attributed to a passage without a specific acting entity." },
-        { "view_version": "engram.v2", "section": "Integrity", "label": "Invalid assertion offsets", "count": 0, "count_state": "good", "count_threshold": 1, "detail": "Extracted assertions whose character offsets fall outside the stored passage span." }
-      ],
-      "Throughput": [
-        { "view_version": "engram.v2", "section": "Throughput", "label": "Documents completed (last hour)", "count": 6, "count_state": "good", "detail": "Documents finishing semantic extraction within the preceding hour." },
-        { "view_version": "engram.v2", "section": "Throughput", "label": "Decisions recorded (last hour)", "count": 9, "count_state": "good", "detail": "Integration decisions committed within the preceding hour." }
-      ],
-      "Accuracy": [
-        { "view_version": "engram.v2", "section": "Accuracy", "label": "Verified quotation assertions", "count": 4, "count_state": "good", "detail": "Assertions carrying exact character-verified source quotes." }
-      ],
-      "Mention types": [
-        { "view_version": "engram.v2", "section": "Mention types", "label": "system", "count": 8, "count_state": "info", "detail": "Mentions classified as platform or infrastructure systems." }
-      ],
-      "Assertion types": [
-        { "view_version": "engram.v2", "section": "Assertion types", "label": "rule", "count": 3, "count_state": "info", "detail": "Assertions stating operational requirements or policy rules." }
-      ],
-      "Predicates": [
-        { "view_version": "engram.v2", "section": "Predicates", "label": "enforces_before_execution", "count": 1, "count_state": "warning", "detail": "Predicate connecting Warden Policy Engine to Axon execution." }
-      ],
-      "Cross-document objects": [
-        { "view_version": "engram.v2", "section": "Cross-document objects", "label": "Synapse · Warden · Palimpsest", "count": 3, "count_state": "good", "detail": "Canonical objects referenced across multiple library documents." }
-      ],
-      "Relationship examples": [
-        {
-          "view_version": "engram.v2",
-          "section": "Relationship examples",
-          "label": "Huginn and Muninn -> Synapse",
-          "count": 1,
-          "count_state": "good",
-          "relationship": {
-            "subject_label": "Huginn and Muninn",
-            "subject_kind": "person",
-            "predicate": "requires_quorum",
-            "object_label": "Synapse",
-            "object_kind": "system",
-            "source_title": "Synapse Independent Review and Rework Policy",
-            "assertion_id": 3001
-          },
-          "detail": "Huginn and Muninn inspect changes in parallel before task closure."
-        },
-        {
-          "view_version": "engram.v2",
-          "section": "Relationship examples",
-          "label": "Warden Policy Engine -> Axon",
-          "count": 1,
-          "count_state": "warning",
-          "relationship": {
-            "subject_label": "Warden Policy Engine",
-            "subject_kind": "component",
-            "predicate": "enforces_before_execution",
-            "object_label": "Axon",
-            "object_kind": "system",
-            "source_title": "Axon Warden Admission and File Custody Contract",
-            "assertion_id": 3002
-          },
-          "detail": "Protected custody rules enforce strictly while general task admission records in record_only mode."
-        }
-      ]
-    },
-    "measures": {
-      "Mentions": { "view_version": "engram.v2", "section": "Integration", "label": "Mentions", "count": 16, "count_state": "good", "detail": "Total entity mentions discovered across indexed passages." },
-      "Unresolved mentions": { "view_version": "engram.v2", "section": "Integration", "label": "Unresolved mentions", "count": 4, "count_state": "warning", "count_threshold": 3, "detail": "4 shorthand references across architecture passages await canonical entity resolution." },
-      "Linked objects": { "view_version": "engram.v2", "section": "Integration", "label": "Linked objects", "count": 6, "count_state": "good", "detail": "Canonical entities linked across documents." },
-      "Provisional local objects": { "view_version": "engram.v2", "section": "Integration", "label": "Provisional local objects", "count": 2, "count_state": "info", "detail": "Document-local mention identities not yet promoted across files." },
-      "Objects shared across documents": { "view_version": "engram.v2", "section": "Integration", "label": "Objects shared across documents", "count": 3, "count_state": "good", "detail": "Canonical entities supported by assertions from two or more documents." },
-      "Conflicting mention proposals": { "view_version": "engram.v2", "section": "Integration", "label": "Conflicting mention proposals", "count": 1, "count_state": "warning", "count_threshold": 1, "detail": "Mention aliases with competing candidate objects." },
-      "Pending proposal objects": { "view_version": "engram.v2", "section": "Integration", "label": "Pending proposal objects", "count": 2, "count_state": "warning", "count_threshold": 1, "detail": "Model identity merge proposals awaiting resolution." },
-      "Confirmed proposal objects": { "view_version": "engram.v2", "section": "Integration", "label": "Confirmed proposal objects", "count": 4, "count_state": "good", "detail": "Model proposals linked to canonical objects." },
-      "Conflicting pending objects": { "view_version": "engram.v2", "section": "Integration", "label": "Conflicting pending objects", "count": 1, "count_state": "warning", "count_threshold": 1, "detail": "Proposals carrying more than one candidate canonical target." },
-      "Assertions": { "view_version": "engram.v2", "section": "Knowledge", "label": "Assertions", "count": 5, "count_state": "good", "detail": "Canonical assertions extracted with explicit epistemic standing." },
-      "Linked relationships": { "view_version": "engram.v2", "section": "Knowledge", "label": "Linked relationships", "count": 3, "count_state": "good", "detail": "Extracted statements linking two entities or items." },
-      "Uncertain attribution": { "view_version": "engram.v2", "section": "Integrity", "label": "Uncertain attribution", "count": 2, "count_state": "warning", "count_threshold": 1, "detail": "2 extracted assertions failed exact character-span quote verification." },
-      "Passage-only attribution": { "view_version": "engram.v2", "section": "Integrity", "label": "Passage-only attribution", "count": 1, "count_state": "info", "detail": "Assertions attributed to a passage without a specific acting entity." },
-      "Invalid assertion offsets": { "view_version": "engram.v2", "section": "Integrity", "label": "Invalid assertion offsets", "count": 0, "count_state": "good", "count_threshold": 1, "detail": "Extracted assertions whose character offsets fall outside the stored passage span." }
-    },
-    "findings": {
-      "identity": [
-        { "view_version": "engram.v2", "section": "Integration", "label": "Mentions", "count": 16, "count_state": "good", "detail": "Total entity mentions discovered across indexed passages." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Unresolved mentions", "count": 4, "count_state": "warning", "count_threshold": 3, "detail": "4 shorthand references across architecture passages await canonical entity resolution." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Linked objects", "count": 6, "count_state": "good", "detail": "Canonical entities linked across documents." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Provisional local objects", "count": 2, "count_state": "info", "detail": "Document-local mention identities not yet promoted across files." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Objects shared across documents", "count": 3, "count_state": "good", "detail": "Canonical entities supported by assertions from two or more documents." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Conflicting mention proposals", "count": 1, "count_state": "warning", "count_threshold": 1, "detail": "Mention aliases with competing candidate objects." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Pending proposal objects", "count": 2, "count_state": "warning", "count_threshold": 1, "detail": "Model identity merge proposals awaiting resolution." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Confirmed proposal objects", "count": 4, "count_state": "good", "detail": "Model proposals linked to canonical objects." },
-        { "view_version": "engram.v2", "section": "Integration", "label": "Conflicting pending objects", "count": 1, "count_state": "warning", "count_threshold": 1, "detail": "Proposals carrying more than one candidate canonical target." }
-      ],
-      "attribution": [
-        { "view_version": "engram.v2", "section": "Knowledge", "label": "Assertions", "count": 5, "count_state": "good", "detail": "Canonical assertions extracted with explicit epistemic standing." },
-        { "view_version": "engram.v2", "section": "Integrity", "label": "Uncertain attribution", "count": 2, "count_state": "warning", "count_threshold": 1, "detail": "2 extracted assertions failed exact character-span quote verification." },
-        { "view_version": "engram.v2", "section": "Integrity", "label": "Passage-only attribution", "count": 1, "count_state": "info", "detail": "Assertions attributed to a passage without a specific acting entity." }
-      ],
-      "relationships": [
-        { "view_version": "engram.v2", "section": "Knowledge", "label": "Linked relationships", "count": 3, "count_state": "good", "detail": "Extracted statements linking two entities or items." },
-        { "view_version": "engram.v2", "section": "Knowledge", "label": "Assertions", "count": 5, "count_state": "good", "detail": "Canonical assertions extracted with explicit epistemic standing." }
-      ]
-    }
+    ]
   },
   "processing": {
     "service_version": "2026.12.22.1420",
@@ -1740,7 +1727,7 @@
       {
         "stage_label": "Indexing",
         "stage_state": "good",
-        "stage_answer": "Caught up",
+        "stage_answer": "Complete",
         "unit_label": "documents",
         "stage_kind": "pipeline",
         "not_started_total": 0,
@@ -1800,7 +1787,7 @@
       {
         "stage_label": "Embeddings",
         "stage_state": "good",
-        "stage_answer": "Caught up",
+        "stage_answer": "Complete",
         "unit_label": "passages",
         "stage_kind": "pipeline",
         "not_started_total": 0,
@@ -1859,8 +1846,8 @@
       },
       {
         "stage_label": "Semantic extraction",
-        "stage_state": "warning",
-        "stage_answer": "2 retrying · 1 failed",
+        "stage_state": "critical",
+        "stage_answer": "Needs attention",
         "unit_label": "documents",
         "stage_kind": "pipeline",
         "not_started_total": 0,
@@ -1885,7 +1872,7 @@
         "disabled_count": 0,
         "completed_total": 6,
         "outstanding_total": 3,
-        "failure_total": 1,
+        "failure_total": 3,
         "eligible_total_state": "good",
         "eligible_total_threshold": null,
         "pending_count_state": "good",
@@ -1908,7 +1895,7 @@
         "exhausted_count_threshold": 1,
         "disabled_count_state": "good",
         "disabled_count_threshold": 1,
-        "outstanding_total_state": "warning",
+        "outstanding_total_state": "good",
         "outstanding_total_threshold": 1,
         "failure_total_state": "critical",
         "failure_total_threshold": 1,
@@ -1920,7 +1907,7 @@
       {
         "stage_label": "Knowledge integration",
         "stage_state": "good",
-        "stage_answer": "Caught up",
+        "stage_answer": "Complete",
         "unit_label": "discoveries",
         "stage_kind": "pipeline",
         "not_started_total": 0,

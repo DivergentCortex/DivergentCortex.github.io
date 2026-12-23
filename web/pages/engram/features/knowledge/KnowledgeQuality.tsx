@@ -1,6 +1,5 @@
 import { FigureCard, FigureCardGrid } from '@/core/components/FigureCard'
 import { Meter } from '@/core/components/Meter'
-import { servedValueState } from '@/core/components/StateValue'
 import { WorkspaceSection } from '@/core/layout/Workspace'
 import type { KnowledgeAuditResponse } from '../library/api'
 import { Status } from '../library/WorkspaceParts'
@@ -26,26 +25,8 @@ export interface OverviewAudit extends KnowledgeAuditResponse {
   conflicting_pending_objects?: number | null
   extraction_accuracy_pct?: Percentage
   integration_accuracy_pct?: Percentage
-  extraction_accuracy_state?: string | null
-  integration_accuracy_state?: string | null
   documents_completed_last_hour?: number | null
   decisions_last_hour?: number | null
-  assertions_state?: string | null
-  passages_state?: string | null
-  documents_with_discoveries_state?: string | null
-  linked_relationships_state?: string | null
-  document_coverage_state?: string | null
-  passage_coverage_state?: string | null
-  confirmed_mentions_state?: string | null
-  documents_completed_last_hour_state?: string | null
-  decisions_last_hour_state?: string | null
-  published_items_state?: string | null
-  rejected_decisions_state?: string | null
-  integrated_entities_state?: string | null
-  proposed_mention_resolutions_state?: string | null
-  pending_proposal_objects_state?: string | null
-  confirmed_proposal_objects_state?: string | null
-  conflicting_pending_objects_state?: string | null
 }
 
 const qualityHelp = {
@@ -74,20 +55,17 @@ const qualityHelp = {
   filters: 'Readable collections only. The activity window is independent of lifetime coverage.',
 }
 
-function Coverage({ label, percent, count, total, state, emptyReason }: {
+function Coverage({ label, percent, count, total, emptyReason }: {
   label: string
   percent?: Percentage
   count?: number | null
   total?: number | null
-  state?: string | null
   emptyReason?: string
 }) {
-  const valueState = servedValueState(state)
-  return <FigureCard label={label} valueState={valueState} tone="quiet"
+  return <FigureCard label={label} tone="quiet"
     value={percent == null ? (emptyReason ?? 'Not reported') : percent + '%'}
     detail={<>{count == null || total == null ? 'Not reported' : formatCount(count) + ' of ' + formatCount(total)}
-      {valueState && <Status tone={valueState}>{valueState === 'warning' ? 'Incomplete' : valueState === 'missing' ? 'Not reported' : valueState}</Status>}
-      {percent != null && <Meter label={label} percent={percent} valueState={valueState} />}</>} />
+      {percent != null && <Meter label={label} percent={percent} />}</>} />
 }
 
 export function KnowledgeQuality({ audit, emptyReason }: { audit: OverviewAudit; emptyReason?: string }) {
@@ -97,9 +75,9 @@ export function KnowledgeQuality({ audit, emptyReason }: { audit: OverviewAudit;
       ? <Status tone="warning">Coverage and accuracy unavailable. Integration totals may be stale on this release.</Status>
       : 'Coverage measures discovery, not processing completion or factual accuracy.'}>
     <FigureCardGrid density="compact" label="Discovery and validation">
-      <Coverage label="Documents with findings" percent={audit.document_coverage_pct} count={audit.documents_with_discoveries} total={audit.active_indexed_documents} state={audit.document_coverage_state} emptyReason={emptyReason} />
-      <Coverage label="Passages with findings" percent={audit.passage_coverage_pct} count={audit.passages_with_discoveries} total={audit.passages} state={audit.passage_coverage_state} emptyReason={emptyReason} />
-      <Coverage label="Confirmed identities" percent={audit.confirmed_mentions_pct} count={audit.confirmed_mentions} total={audit.mentions} state={audit.confirmed_mentions_state} emptyReason={emptyReason} />
+      <Coverage label="Documents with findings" percent={audit.document_coverage_pct} count={audit.documents_with_discoveries} total={audit.active_indexed_documents} emptyReason={emptyReason} />
+      <Coverage label="Passages with findings" percent={audit.passage_coverage_pct} count={audit.passages_with_discoveries} total={audit.passages} emptyReason={emptyReason} />
+      <Coverage label="Confirmed identities" percent={audit.confirmed_mentions_pct} count={audit.confirmed_mentions} total={audit.mentions} emptyReason={emptyReason} />
       <RetrievalQualityCards />
     </FigureCardGrid>
   </WorkspaceSection>
@@ -108,15 +86,15 @@ export function KnowledgeQuality({ audit, emptyReason }: { audit: OverviewAudit;
 export function IntegrationFigures({ audit }: { audit: OverviewAudit }) {
   return <WorkspaceSection title="Throughput and integration" surface="atmospheric" actions={<CardHelp spec={qualityHelp} />}>
     <FigureCardGrid density="compact" label="Recent work and published knowledge">
-      <FigureCard label="Documents completed" value={formatCount(audit.documents_completed_last_hour)} detail="last hour" valueState={servedValueState(audit.documents_completed_last_hour_state)} />
-      <FigureCard label="Decisions" value={formatCount(audit.decisions_last_hour)} detail="last hour" valueState={servedValueState(audit.decisions_last_hour_state)} />
-      <FigureCard label="Published items" value={formatCount(audit.published_items)} detail="not verified facts" valueState={servedValueState(audit.published_items_state)} />
-      <FigureCard label="Rejected decisions" value={formatCount(audit.rejected_decisions)} valueState={servedValueState(audit.rejected_decisions_state)} />
-      <FigureCard label="Integrated entities" value={formatCount(audit.integrated_entities)} detail={formatCount(audit.cross_document_entities) + ' across documents'} valueState={servedValueState(audit.integrated_entities_state)} />
-      <FigureCard label="Identity proposals" value={formatCount(audit.proposed_mention_resolutions)} detail="all proposals, not confir&shy;mations" valueState={servedValueState(audit.proposed_mention_resolutions_state)} />
-      <FigureCard label="Pending matches" value={formatCount(audit.pending_proposal_objects)} detail="objects awaiting resolution" valueState={servedValueState(audit.pending_proposal_objects_state)} />
-      <FigureCard label="Confirmed matches" value={formatCount(audit.confirmed_proposal_objects)} detail="objects linked to a proposed target" valueState={servedValueState(audit.confirmed_proposal_objects_state)} />
-      <FigureCard label="Pending conflicts" value={formatCount(audit.conflicting_pending_objects)} detail="pending with multiple targets" valueState={servedValueState(audit.conflicting_pending_objects_state)} />
+      <FigureCard label="Documents completed" value={formatCount(audit.documents_completed_last_hour)} detail="last hour" />
+      <FigureCard label="Decisions" value={formatCount(audit.decisions_last_hour)} detail="last hour" />
+      <FigureCard label="Published items" value={formatCount(audit.published_items)} detail="not verified facts" />
+      <FigureCard label="Rejected decisions" value={formatCount(audit.rejected_decisions)} />
+      <FigureCard label="Integrated entities" value={formatCount(audit.integrated_entities)} detail={formatCount(audit.cross_document_entities) + ' across documents'} />
+      <FigureCard label="Identity proposals" value={formatCount(audit.proposed_mention_resolutions)} detail="all proposals, not confir&shy;mations" />
+      <FigureCard label="Pending matches" value={formatCount(audit.pending_proposal_objects)} detail="objects awaiting resolution" />
+      <FigureCard label="Confirmed matches" value={formatCount(audit.confirmed_proposal_objects)} detail="objects linked to a proposed target" />
+      <FigureCard label="Pending conflicts" value={formatCount(audit.conflicting_pending_objects)} detail="pending with multiple targets" />
     </FigureCardGrid>
   </WorkspaceSection>
 }

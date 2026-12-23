@@ -44,6 +44,67 @@ async function loadFixture(origin: string): Promise<EngramFixture> {
   return demoState
 }
 
+const AUDIT_FINDING_MEMBERS: Record<string, readonly [string, string][]> = {
+  identity: [
+    ['Knowledge', 'Mentions'],
+    ['Integrity', 'Unresolved mentions'],
+    ['Knowledge', 'Linked objects'],
+    ['Knowledge', 'Provisional local objects'],
+    ['Knowledge', 'Objects shared across documents'],
+    ['Integration', 'Conflicting mention proposals'],
+    ['Integration', 'Pending proposal objects'],
+    ['Integration', 'Confirmed proposal objects'],
+    ['Integration', 'Conflicting pending objects'],
+  ],
+  attribution: [
+    ['Knowledge', 'Assertions'],
+    ['Integrity', 'Uncertain attribution'],
+    ['Integrity', 'Passage-only attribution'],
+  ],
+  relationships: [
+    ['Knowledge', 'Linked relationships'],
+    ['Knowledge', 'Assertions'],
+  ],
+  integrity: [
+    ['Knowledge', 'Assertions'],
+    ['Integrity', 'Assertions without quotation'],
+    ['Integrity', 'Invalid assertion offsets'],
+  ],
+}
+
+const AUDIT_MEASURE_SECTIONS = new Set(['Coverage', 'Knowledge', 'Integrity'])
+
+function buildKnowledgeAudit(audit: Row): Row {
+  const rows = (audit.rows as Row[] | undefined) ?? []
+  const sections: Record<string, Row[]> = {}
+  const measures: Record<string, Row> = {}
+  for (const row of rows) {
+    const section = String(row.section ?? '')
+    const label = String(row.label ?? '')
+    ;(sections[section] ??= []).push(row)
+    if (AUDIT_MEASURE_SECTIONS.has(section) && label) measures[label] = row
+  }
+  const findings: Record<string, Row[]> = {}
+  for (const [key, members] of Object.entries(AUDIT_FINDING_MEMBERS)) {
+    findings[key] = members.flatMap(([section, label]) => {
+      const match = rows.find(row => row.section === section && row.label === label)
+      return match ? [match] : []
+    })
+  }
+  return {
+    ...audit,
+    returned: rows.length,
+    available: rows.length,
+    complete: true,
+    next_offset: null,
+    objects_available: (sections['Cross-document objects'] ?? []).length,
+    relationships_available: (sections['Relationship examples'] ?? []).length,
+    sections,
+    measures,
+    findings,
+  }
+}
+
 function paginate<T>(items: readonly T[], url: URL, defaultLimit = 25, prefix = '') {
   const limitRaw = url.searchParams.get(`${prefix}limit`)
   const offsetRaw = url.searchParams.get(`${prefix}offset`)
@@ -314,7 +375,7 @@ export async function readEngramShowcase(url: URL): Promise<unknown> {
     }
   }
 
-  if (route === '/knowledge-audit') return state.knowledge_audit
+  if (route === '/knowledge-audit') return buildKnowledgeAudit(state.knowledge_audit)
 
   if (route === '/processing') {
     const retryPage = paginate(state.processing.retries, url, 50, 'retries_')

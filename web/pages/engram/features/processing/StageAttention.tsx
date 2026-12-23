@@ -31,20 +31,30 @@ function Counter({ counter }: { counter: StageCounter }) {
   </RecessedWell>
 }
 
-function counters(stage: ProcessingStage): StageCounter[] {
-  return [
-    { key: 'pending_count', label: 'Pending', value: stage.pending_count, state: stage.pending_count_state, threshold: stage.pending_count_threshold },
-    { key: 'queued_count', label: 'Queued', value: stage.queued_count, state: stage.queued_count_state, threshold: stage.queued_count_threshold },
-    { key: 'running_count', label: 'Running', value: stage.running_count, state: stage.running_count_state, threshold: stage.running_count_threshold },
-    { key: 'outstanding_total', label: 'Outstanding', value: stage.outstanding_total, state: stage.outstanding_total_state, threshold: stage.outstanding_total_threshold },
-    { key: 'failure_total', label: 'Failures', value: stage.failure_total, state: stage.failure_total_state, threshold: stage.failure_total_threshold },
-    { key: 'exhausted_count', label: 'Exhausted', value: stage.exhausted_count, state: stage.exhausted_count_state, threshold: stage.exhausted_count_threshold },
-    { key: 'failed_count', label: 'Failed', value: stage.failed_count, state: stage.failed_count_state, threshold: stage.failed_count_threshold },
-    { key: 'interrupted_count', label: 'Interrupted', value: stage.interrupted_count, state: stage.interrupted_count_state, threshold: stage.interrupted_count_threshold },
-    { key: 'retrying_count', label: 'Retrying', value: stage.retrying_count, state: stage.retrying_count_state, threshold: stage.retrying_count_threshold },
-    { key: 'deferred_count', label: 'Deferred', value: stage.deferred_count, state: stage.deferred_count_state, threshold: stage.deferred_count_threshold },
-    { key: 'disabled_count', label: 'Disabled', value: stage.disabled_count, state: stage.disabled_count_state, threshold: stage.disabled_count_threshold },
-  ]
+const COUNTER_FIELDS = [
+  { key: 'pending_count', label: 'Pending' },
+  { key: 'queued_count', label: 'Queued' },
+  { key: 'running_count', label: 'Running', card: true },
+  { key: 'outstanding_total', label: 'Outstanding', card: true },
+  { key: 'failure_total', label: 'Failures' },
+  { key: 'exhausted_count', label: 'Exhausted' },
+  { key: 'failed_count', label: 'Failed', card: true },
+  { key: 'interrupted_count', label: 'Interrupted' },
+  { key: 'retrying_count', label: 'Retrying', card: true },
+  { key: 'deferred_count', label: 'Deferred' },
+  { key: 'disabled_count', label: 'Disabled' },
+] as const
+
+type CounterSpec = (typeof COUNTER_FIELDS)[number]
+
+function toStageCounter(stage: ProcessingStage, spec: CounterSpec): StageCounter {
+  return {
+    key: spec.key,
+    label: spec.label,
+    value: stage[spec.key],
+    state: stage[`${spec.key}_state`],
+    threshold: stage[`${spec.key}_threshold`],
+  }
 }
 
 function StageCard({ stage, onHelp }: { stage: ProcessingStage; onHelp: () => void }) {
@@ -60,10 +70,7 @@ function StageCard({ stage, onHelp }: { stage: ProcessingStage; onHelp: () => vo
         valueState={servedValueState(stage.completed_total_state)}
         label={(stage.stage_label ?? stage.stage) + ' completed ' + (stage.completed_total ?? NOT_REPORTED) + ' of ' + (stage.eligible_total ?? NOT_REPORTED) + ' eligible'} />}
       <DataCardStatsGrid>
-        <Counter counter={{ key: 'running_count', label: 'Running', value: stage.running_count, state: stage.running_count_state, threshold: stage.running_count_threshold }} />
-        <Counter counter={{ key: 'outstanding_total', label: 'Outstanding', value: stage.outstanding_total, state: stage.outstanding_total_state, threshold: stage.outstanding_total_threshold }} />
-        <Counter counter={{ key: 'failed_count', label: 'Failed', value: stage.failed_count, state: stage.failed_count_state, threshold: stage.failed_count_threshold }} />
-        <Counter counter={{ key: 'retrying_count', label: 'Retrying', value: stage.retrying_count, state: stage.retrying_count_state, threshold: stage.retrying_count_threshold }} />
+        {COUNTER_FIELDS.filter(spec => 'card' in spec).map(spec => <Counter key={spec.key} counter={toStageCounter(stage, spec)} />)}
       </DataCardStatsGrid>
       <ControlRow>
         <RecessedWell>Completed {formatCount(stage.completed_total)} of {formatCount(stage.eligible_total)} eligible</RecessedWell>
@@ -97,7 +104,7 @@ export function StageAttention({ stages }: { stages: ProcessingStage[] | null })
         </ControlRow>
         <ContentState status="empty" detail="Counts of this stage's work by state, read from GET /api/processing. Each count takes the value state its SQL view serves." />
         <DataCardStatsGrid>
-          {counters(help).map(counter => <Counter key={counter.key} counter={counter} />)}
+          {COUNTER_FIELDS.map(spec => <Counter key={spec.key} counter={toStageCounter(help, spec)} />)}
         </DataCardStatsGrid>
         <ControlRow>
           <Status>{`Recorded in ${help.log_target ?? NOT_REPORTED}`}</Status>

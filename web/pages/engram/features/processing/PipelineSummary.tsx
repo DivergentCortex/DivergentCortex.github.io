@@ -14,7 +14,7 @@ import { ModelUsagePanel } from './ModelUsagePanel'
 
 const pipelineHelp = {
   subject: 'Pipeline activity',
-  shows: 'Completed work against eligible work for each stage, alongside current execution and failures. Provider requests are listed separately.',
+  shows: 'Completed work against eligible work for each stage, alongside current execution and failures.',
   read: 'Each stage counts its own unit, named beside its counts. The word after the stage name says whether it is Working, Complete, Waiting, Idle or Needs attention; the mark beside it is the stage state, not activity. Interrupted, retrying and exhausted work are included in failures. Unavailable means the stage does not record that count. Completion does not establish accuracy.',
   request: 'GET /api/processing',
   sqlView: 'knowledge.processing_stages',

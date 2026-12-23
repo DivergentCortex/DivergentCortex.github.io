@@ -205,6 +205,21 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1585] - Rebuild Engram knowledge_audit and processing fixture rows to SQL parity
+Rebuild Engram knowledge_audit and processing fixture rows to SQL parity
+
+- Rebuild knowledge_audit.rows in engram.json against knowledge.audit_overview and drop duplicated sections, measures, findings, and unserved state keys
+- Derive sections, measures, findings, and pagination completeness from rows in showcase.ts
+- Update processing stage labels and semantic failure metrics to match processing_stages SQL rules
+- Unify StageAttention card and dialog counters onto one shared descriptor table
+
+## [2026.12.22.1584] - Align Engram knowledge quality, audit, and processing views with served API fields
+Align Engram knowledge quality, audit, and processing views with served API fields
+
+- Drop unserved client state props from KnowledgeQuality, EvidenceFigures, and AuditPage so served counts render directly from GET /api/knowledge-audit
+- Remove duplicated helper text in PipelineSummary and begin unifying StageAttention counter definitions
+- Wire buildKnowledgeAudit into the Engram showcase adapter and refresh static HTML entrypoints
+
 ## [2026.12.22.1583] - Restore real Engram SQL/API fixture shapes and seed provider_execution telemetry stage
 Restore real Engram SQL/API fixture shapes and seed provider_execution telemetry stage
 

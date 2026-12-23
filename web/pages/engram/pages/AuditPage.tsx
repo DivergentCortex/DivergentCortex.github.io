@@ -123,8 +123,6 @@ function AuditReport({ audit, emptyDetail }: { audit: AuditResponse; emptyDetail
   const sectionEntries = Object.entries(sections)
   const examples = sections['Relationship examples'] ?? []
 
-  const pendingRow = measures['Pending proposal objects']
-  const conflictingRow = measures['Conflicting pending objects']
   const linkedObjectsRow = measures['Linked objects']
   const passageOnlyRow = measures['Passage-only attribution']
   const assertionsRow = measures['Assertions']
@@ -166,12 +164,10 @@ function AuditReport({ audit, emptyDetail }: { audit: AuditResponse; emptyDetail
           summary={emptySummary ?? 'Pending matches await your resolution; conflicts have more than one proposed target.'}
           actions={<CardHelp spec={identityHelp} />}>
           <ControlRow>
-            <RecessedWell valueState={servedValueState(pendingRow?.count_state) ?? 'missing'}
-              valueThreshold={pendingRow?.count_threshold?.toString()}>
+            <RecessedWell>
               Pending matches: {formatCount(audit.pending_proposal_objects)}
             </RecessedWell>
-            <RecessedWell valueState={servedValueState(conflictingRow?.count_state) ?? 'missing'}
-              valueThreshold={conflictingRow?.count_threshold?.toString()}>
+            <RecessedWell>
               Conflicting matches: {formatCount(audit.conflicting_pending_objects)}
             </RecessedWell>
             <RecessedWell valueState={servedValueState(linkedObjectsRow?.count_state) ?? 'missing'}

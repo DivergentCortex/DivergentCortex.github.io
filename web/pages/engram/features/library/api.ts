@@ -216,16 +216,24 @@ export interface LifecycleEvent {
 }
 
 export interface KnowledgeAuditRow {
-  view_version: string | null
+  view_version?: string | null
   section: string
   label: string
   count: number | null
   detail: string
+  count_state?: string | null
+  count_threshold?: number | null
 }
 
 export interface KnowledgeAuditResponse {
   service_version: string | null
+  view_version?: string | null
+  returned?: number
+  available?: number
+  complete?: boolean
+  next_offset?: number | null
   rows: KnowledgeAuditRow[]
+  measures?: Record<string, KnowledgeAuditRow> | null
   assertions?: number | null
   passages?: number | null
   documents_with_discoveries?: number | null

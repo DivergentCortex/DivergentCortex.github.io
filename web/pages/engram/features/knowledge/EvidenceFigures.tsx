@@ -34,16 +34,17 @@ export function useKnowledgeAudit() {
 }
 
 export function EvidenceFigures({ audit }: { audit: OverviewAudit }) {
+  const measures = audit.measures ?? {}
   return <FigureCardGrid label="Stored evidence figures" density="compact">
     <FigureCard hero label="Assertions" value={formatCount(audit.assertions)} detail="source assertions"
-      valueState={servedValueState(audit.assertions_state)} tone={audit.assertions == null ? 'quiet' : 'violet'} />
+      valueState={servedValueState(measures['Assertions']?.count_state)} tone={audit.assertions == null ? 'quiet' : 'violet'} />
     <FigureCard label="Passages" value={formatCount(audit.passages)} detail="searchable passages"
-      valueState={servedValueState(audit.passages_state)} tone={audit.passages == null ? 'quiet' : 'violet'} />
+      valueState={servedValueState(measures['Passages']?.count_state)} tone={audit.passages == null ? 'quiet' : 'violet'} />
     <FigureCard label="Documents with discoveries" value={formatCount(audit.documents_with_discoveries)}
       detail={`of ${formatCount(audit.active_indexed_documents)} active indexed documents`}
-      valueState={servedValueState(audit.documents_with_discoveries_state)} tone={audit.documents_with_discoveries == null ? 'quiet' : 'violet'} />
+      valueState={servedValueState(measures['Documents with discoveries']?.count_state)} tone={audit.documents_with_discoveries == null ? 'quiet' : 'violet'} />
     <FigureCard label="Linked relationships" value={formatCount(audit.linked_relationships)} detail="extracted mention links"
-      valueState={servedValueState(audit.linked_relationships_state)} tone={audit.linked_relationships == null ? 'quiet' : 'violet'} />
+      valueState={servedValueState(measures['Linked relationships']?.count_state)} tone={audit.linked_relationships == null ? 'quiet' : 'violet'} />
     <FigureCard label="Unresolved mentions" value={formatCount(audit.unresolved_mentions)}
       detail={`identity pending · threshold ${formatCount(audit.unresolved_mentions_threshold)}`}
       valueState={servedValueState(audit.unresolved_mentions_state)} tone="quiet" />
