@@ -41,8 +41,8 @@ export function PipelineSummary() {
   })
   const data = processing.data
   const state = data?.state ?? null
-  const pipelineStages = data?.stages?.filter(stage => stage.stage_kind !== 'telemetry') ?? []
-  const requestRows = data?.stages?.filter(stage => stage.stage_kind === 'telemetry') ?? []
+  const pipelineStages = data?.pipeline_stages ?? []
+  const requestRows = data?.request_stages ?? []
   return <ServedQueryState pending={processing.isPending} error={processing.error} retry={() => void processing.refetch()}>
     {data && <WorkspaceBand columns="governance">
       <WorkspaceSection title="Pipeline progress" surface="atmospheric" caption={state?.explanation ?? undefined}

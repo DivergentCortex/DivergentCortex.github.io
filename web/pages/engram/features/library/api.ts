@@ -1,5 +1,4 @@
 import { log } from '@modules/tslogger/browser'
-import { apiRequest, apiRequestMethod, type ApiRequestParams } from '@/core/runtime/apiRequests'
 import { readShowcaseResponse, writeShowcaseResponse } from '@/core/runtime/showcaseTransport'
 
 export interface Envelope<T> {
@@ -8,6 +7,7 @@ export interface Envelope<T> {
   available: number
   complete: boolean
   next_offset?: number | null
+  latest_run?: T | null
   service_version: string | null
   view_version?: string | null
 }
@@ -34,6 +34,7 @@ export interface Collection {
   sources_count_state?: string | null
   documents_count_state?: string | null
   passages_count_state?: string | null
+  latest_run?: IndexRun | null
 }
 
 export interface SemanticRun {
@@ -546,66 +547,18 @@ export function isRouteUnavailable(error: Error | null): boolean {
   return error instanceof KnowledgeRequestError && error.code === 'route_unavailable'
 }
 
-async function readKnowledgeResponse<T>(response: Response): Promise<T> {
-  try {
-    return await response.json() as T
-  } catch {
-    throw new Error('Knowledge service returned an invalid response.')
-  }
-}
-
-const SHOWCASE_NAMED_REQUESTS: Readonly<Record<string, { method: 'GET' | 'POST'; path: string }>> = {
-  'engram.collections.index-runs': { method: 'GET', path: '/api/engram/collections/{collection_id}/index-runs' },
-  'engram.collections.index-runs.start': { method: 'POST', path: '/api/engram/collections/{collection_id}/index-runs' },
-  'engram.collections.index-runs.cancel': { method: 'POST', path: '/api/engram/collections/{collection_id}/index-runs/{index_run_id}/cancel' },
-}
-
-function resolveShowcaseNamed(name: string, params: ApiRequestParams): { method: 'GET' | 'POST'; path: string } {
-  const entry = SHOWCASE_NAMED_REQUESTS[name]
-  if (!entry) throw new Error(`Unknown showcase API request: ${name}`)
-  const resolved = entry.path.replace(/\{([^}]+)\}/g, (_, key: string) => {
-    const value = params[key]
-    if (value == null) throw new Error(`Missing showcase request parameter: ${key}`)
-    return encodeURIComponent(String(value))
-  })
-  return { method: entry.method, path: resolved }
-}
-
 async function performKnowledgeRequest<T>(path: string, signal: AbortSignal, init: RequestInit): Promise<T> {
-  if (import.meta.env.VITE_SHOWCASE) {
-    try {
-      if (signal.aborted) throw new DOMException('The request was aborted.', 'AbortError')
-      const method = init.method ?? 'GET'
-      if (method === 'GET') return await readShowcaseResponse(path) as T
-      const parsedBody = typeof init.body === 'string' ? JSON.parse(init.body) as object : {}
-      return await writeShowcaseResponse(path, parsedBody, method as 'POST' | 'PATCH' | 'PUT') as T
-    } catch (error) {
-      if (!signal.aborted) {
-        const detail = error instanceof Error ? error.message : 'unknown error'
-        log(`Knowledge Library demo request failed: ${path.split('?')[0]} (${detail})`, 'error')
-      }
-      throw error
-    }
-  }
   try {
-    const response = await fetch(path, { signal, ...init })
-    if (!response.ok) {
-      const data = await response.json().catch(() => null) as { error?: { code?: string; message?: string } } | null
-      const message = data?.error?.message || (response.status >= 500
-        ? `Knowledge service unavailable (HTTP ${response.status}).`
-        : `Knowledge request failed (HTTP ${response.status}).`)
-      const code = data?.error?.code ?? (data?.error?.message === 'route not available' ? 'route_unavailable' : `http_${response.status}`)
-      throw new KnowledgeRequestError(message, response.status, code)
-    }
-    return await readKnowledgeResponse<T>(response)
+    if (signal.aborted) throw new DOMException('The request was aborted.', 'AbortError')
+    const method = init.method ?? 'GET'
+    if (method === 'GET') return await readShowcaseResponse(path) as T
+    const parsedBody = typeof init.body === 'string' ? JSON.parse(init.body) as object : {}
+    return await writeShowcaseResponse(path, parsedBody, method as 'POST' | 'PATCH' | 'PUT') as T
   } catch (error) {
     if (!signal.aborted) {
-      const detail = error instanceof KnowledgeRequestError
-        ? `HTTP ${error.status} ${error.code}`
-        : error instanceof Error ? error.message : 'unknown error'
-      log(`Knowledge Library request failed: ${path.split('?')[0]} (${detail})`, 'error')
+      const detail = error instanceof Error ? error.message : 'unknown error'
+      log(`Knowledge Library demo request failed: ${path.split('?')[0]} (${detail})`, 'error')
     }
-    if (!signal.aborted && error instanceof TypeError) throw new Error('Knowledge service unavailable. Check that the Library service is running.')
     throw error
   }
 }
@@ -618,12 +571,4 @@ function jsonInit(method: string, body: unknown): RequestInit {
 
 export async function request<T>(path: string, signal: AbortSignal, body?: unknown, method: 'POST' | 'PUT' = 'POST'): Promise<T> {
   return performKnowledgeRequest<T>(path.replace(/^\/api\//, '/api/engram/'), signal, jsonInit(body === undefined ? 'GET' : method, body))
-}
-
-export async function requestNamed<T>(name: string, params: ApiRequestParams, signal: AbortSignal, body?: unknown): Promise<T> {
-  if (import.meta.env.VITE_SHOWCASE) {
-    const { method, path } = resolveShowcaseNamed(name, params)
-    return performKnowledgeRequest<T>(path, signal, jsonInit(method, body))
-  }
-  return performKnowledgeRequest<T>(apiRequest(name, params), signal, jsonInit(apiRequestMethod(name), body))
 }

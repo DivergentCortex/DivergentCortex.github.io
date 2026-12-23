@@ -184,7 +184,7 @@ export async function readEngramShowcase(url: URL): Promise<unknown> {
   if (match) {
     const cid = Number(match[1])
     const runs = state.index_runs.filter(r => r.collection_id === cid)
-    return { service_version: sv, ...paginate(runs, url, 10) }
+    return { service_version: sv, latest_run: runs[0] ?? null, ...paginate(runs, url, 10) }
   }
 
   match = /^\/collections\/(\d+)\/index-runs\/(\d+)\/documents$/.exec(route)
@@ -314,14 +314,24 @@ export async function readEngramShowcase(url: URL): Promise<unknown> {
     }
   }
 
-  if (route === '/knowledge-audit') return state.knowledge_audit
+  if (route === '/knowledge-audit') {
+    const section = url.searchParams.get('section')
+    if (!section) return state.knowledge_audit
+    const rows = (state.knowledge_audit.rows as Row[]).filter(r => r.section === section)
+    return { ...state.knowledge_audit, rows }
+  }
 
   if (route === '/processing') {
+    const stageKind = url.searchParams.get('stage_kind')
+    const stages = stageKind
+      ? (state.processing.stages as Row[]).filter(s => s.stage_kind === stageKind)
+      : state.processing.stages
     const retryPage = paginate(state.processing.retries, url, 50, 'retries_')
     const failurePage = paginate(state.processing.failures, url, 50, 'failures_')
     const workPage = paginate(state.processing.rows, url, 50)
     return {
       ...state.processing,
+      stages,
       retries: retryPage.rows,
       retries_returned: retryPage.returned,
       retries_available: retryPage.available,
@@ -429,6 +439,8 @@ export async function sendEngramShowcase(path: string, method: string, body: unk
       reindex_required: false,
     }
     state.index_runs.unshift(run)
+    const collection = state.collections.find(c => c.collection_id === cid)
+    if (collection) collection.latest_run = run
     return { service_version: state.service_version, index_run_id, collection_id: cid, status: 'completed', status_state: 'good' }
   }
 

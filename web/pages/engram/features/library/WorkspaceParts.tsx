@@ -8,7 +8,7 @@ import { Select } from '@/core/components/FormControls'
 import { RecessedWell, type ValueState } from '@/core/components/RecessedWell'
 import { ControlRow, Workspace } from '@/core/layout/Workspace'
 import { WorkspaceFrame } from '@/core/layout/WorkspaceFrame'
-import { request, requestNamed, type Collection, type Envelope, type Health, type IndexRun } from './api'
+import { request, type Collection, type Envelope, type Health, type IndexRun } from './api'
 
 export function LibraryWorkspace({ title, description, children, dashboard = false }: {
   title: string
@@ -121,14 +121,14 @@ export function useSharedLibraryIndexRun() {
     queryKey: ['engram', 'index-run', collectionId],
     queryFn: ({ signal }) => {
       if (collectionId === undefined) throw new Error('The shared library is not reported by this service.')
-      return requestNamed<Envelope<IndexRun>>('engram.collections.index-runs', { collection_id: collectionId }, signal)
+      return request<Envelope<IndexRun>>(`/api/collections/${collectionId}/index-runs`, signal)
     },
     enabled: collectionId !== undefined,
     placeholderData: keepPreviousData,
     refetchInterval: 5000,
     retry: false,
   })
-  return { library, runs, latestRun: runs.data?.rows[0] }
+  return { library, runs, latestRun: runs.data?.latest_run ?? library.data?.latest_run ?? undefined }
 }
 
 export function QueryState({ pending, error, empty, children, retry }: {

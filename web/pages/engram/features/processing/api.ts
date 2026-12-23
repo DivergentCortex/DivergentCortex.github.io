@@ -7,12 +7,24 @@ export interface ProcessingState {
   log_target: string | null
 }
 
+export interface StageCounter {
+  key: string
+  label: string
+  value: number | null
+  state: string | null
+  threshold: number | null
+}
+
 export interface ProcessingStage {
   stage_label: string | null
   stage_state?: string | null
   stage_answer?: string | null
   unit_label?: string | null
   stage_kind?: 'pipeline' | 'telemetry' | null
+  has_work?: boolean
+  lead_counter_label?: string | null
+  lead_counter_value?: number | null
+  attention_counters?: StageCounter[] | null
   not_started_total?: number | null
   not_started_total_state?: string | null
   not_started_total_threshold?: number | null
@@ -256,6 +268,10 @@ export interface ProcessingResponse {
   collection_id: number | null
   state: ProcessingState
   stages: ProcessingStage[] | null
+  pipeline_stages?: ProcessingStage[] | null
+  request_stages?: ProcessingStage[] | null
+  active_stages?: ProcessingStage[] | null
+  quiet_stages?: ProcessingStage[] | null
   workers: ProcessingWorker[] | null
   providers: ProcessingProvider[] | null
   provider_execution: ProviderExecution | null

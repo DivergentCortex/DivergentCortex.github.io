@@ -13,7 +13,7 @@ import { ControlRow, WorkspaceSection } from '@/core/layout/Workspace'
 import { formatCount } from '../knowledge/parts'
 import { Status } from './WorkspaceParts'
 import {
-  requestNamed,
+  request,
   type Envelope,
   type IndexCancelResult,
   type IndexRun,
@@ -64,12 +64,12 @@ export function ReindexControl({ collectionId }: { collectionId: number }) {
 
   const runs = useQuery({
     queryKey: ['engram', 'index-run', collectionId],
-    queryFn: ({ signal }) => requestNamed<Envelope<IndexRun>>('engram.collections.index-runs', { collection_id: collectionId }, signal),
+    queryFn: ({ signal }) => request<Envelope<IndexRun>>(`/api/collections/${collectionId}/index-runs`, signal),
     placeholderData: keepPreviousData,
     refetchInterval: 5000,
     retry: false,
   })
-  const latest = runs.data?.rows[0]
+  const latest = runs.data?.latest_run ?? undefined
   const running = latest?.is_running === true
 
   async function refreshRun() {
@@ -79,17 +79,18 @@ export function ReindexControl({ collectionId }: { collectionId: number }) {
     ])
   }
   const start = useMutation({
-    mutationFn: () => requestNamed<IndexStartResult>('engram.collections.index-runs.start', { collection_id: collectionId }, freshSignal()),
+    mutationFn: () => request<IndexStartResult>(`/api/collections/${collectionId}/index-runs`, freshSignal(), {}),
     onSuccess: async () => {
       setConfirmOpen(false)
       await refreshRun()
     },
   })
   const cancel = useMutation({
-    mutationFn: (indexRunId: number) => requestNamed<IndexCancelResult>('engram.collections.index-runs.cancel', {
-      collection_id: collectionId,
-      index_run_id: indexRunId,
-    }, freshSignal()),
+    mutationFn: (indexRunId: number) => request<IndexCancelResult>(
+      `/api/collections/${collectionId}/index-runs/${indexRunId}/cancel`,
+      freshSignal(),
+      {},
+    ),
     onSuccess: refreshRun,
   })
 

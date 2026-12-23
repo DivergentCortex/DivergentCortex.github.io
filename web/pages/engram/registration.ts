@@ -2,7 +2,7 @@ import { lazy } from 'react'
 import type { AreaRegistration } from '../../features/areas/registration'
 import { engramPages } from './routes'
 
-const EngramSummary = lazy(async () => ({ default: (await import('./EngramSummary')).EngramSummary }))
+const EngramSummary = lazy(async () => ({ default: (await import('./features/library/WorkspaceParts')).ServiceStatus }))
 const EngramWorkspace = lazy(async () => ({ default: (await import('./EngramWorkspace')).EngramWorkspace }))
 
 export function registerEngram(area: Pick<AreaRegistration, 'id' | 'display_name' | 'route_namespace'>): AreaRegistration {

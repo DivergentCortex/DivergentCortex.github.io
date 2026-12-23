@@ -9,7 +9,7 @@ import { ControlRow, WorkspaceSection } from '@/core/layout/Workspace'
 import { formatCount } from '../knowledge/parts'
 import { PageButtons, QueryState, Status } from './WorkspaceParts'
 import { EmbeddingUsage } from './EmbeddingUsage'
-import { request, requestNamed, type Envelope, type IndexRun, type IndexRunDocument } from './api'
+import { request, type Envelope, type IndexRun, type IndexRunDocument } from './api'
 
 function RunFailures({ collectionId, indexRunId }: { collectionId: number; indexRunId: number }) {
   const [offset, setOffset] = useState(0)
@@ -38,7 +38,7 @@ export function RunProgress({ collectionId }: { collectionId: number }) {
   const [details, setDetails] = useState<IndexRun | null>(null)
   const runs = useQuery({
     queryKey: ['engram', 'index-run', collectionId],
-    queryFn: ({ signal }) => requestNamed<Envelope<IndexRun>>('engram.collections.index-runs', { collection_id: collectionId }, signal),
+    queryFn: ({ signal }) => request<Envelope<IndexRun>>(`/api/collections/${collectionId}/index-runs`, signal),
     placeholderData: keepPreviousData,
     refetchInterval: 5000,
   })

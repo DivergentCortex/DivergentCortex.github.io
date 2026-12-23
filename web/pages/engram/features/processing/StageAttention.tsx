@@ -17,15 +17,7 @@ import { formatStoredTimestamp } from '@/core/format/timestamp'
 import { Status } from '../library/WorkspaceParts'
 import { formatCount } from '../knowledge/parts'
 import { NOT_REPORTED } from './display'
-import type { ProcessingStage } from './api'
-
-interface StageCounter {
-  key: string
-  label: string
-  value: number | null
-  state: string | null
-  threshold: number | null
-}
+import type { ProcessingStage, StageCounter } from './api'
 
 function Counter({ counter }: { counter: StageCounter }) {
   return <RecessedWell stacked valueState={servedValueState(counter.state)}
@@ -51,43 +43,22 @@ function counters(stage: ProcessingStage): StageCounter[] {
   ]
 }
 
-const LEAD_ORDER = ['Failures', 'Failed', 'Exhausted', 'Interrupted', 'Retrying', 'Deferred', 'Running', 'Outstanding', 'Queued', 'Pending', 'Disabled']
-
-function leadCounter(stage: ProcessingStage): StageCounter | null {
-  const active = counters(stage).filter(counter => counter.value != null && counter.value > 0)
-  for (const label of LEAD_ORDER) {
-    const found = active.find(counter => counter.label === label)
-    if (found) return found
-  }
-  return active[0] ?? null
-}
-
-function stageHasWork(stage: ProcessingStage): boolean {
-  return counters(stage).some(counter => counter.value != null && counter.value > 0)
-}
-
-function interestingCounters(stage: ProcessingStage): StageCounter[] {
-  return counters(stage).filter(counter =>
-    (counter.value != null && counter.value > 0) ||
-    counter.state === 'warning' || counter.state === 'critical')
-}
-
 function StageCard({ stage, onHelp }: { stage: ProcessingStage; onHelp: () => void }) {
-  const lead = leadCounter(stage)
-  const cardState = servedValueState(stage.stage_state) ?? servedValueState(lead?.state) ?? 'missing'
-  const interesting = interestingCounters(stage)
+  const cardState = servedValueState(stage.stage_state) ?? 'missing'
+  const attention = stage.attention_counters ?? []
+  const hasLead = stage.lead_counter_label != null || stage.lead_counter_value != null
   return <BalancedCardGridItem size="compact">
     <VerdictCard title={stage.stage_label ?? stage.stage}
       state={cardState}
       answer={stage.stage_answer ?? undefined}
-      value={lead ? formatCount(lead.value) : NOT_REPORTED}
-      valueLabel={lead ? lead.label + ' in this stage' : 'No active work reported'}
+      value={hasLead ? formatCount(stage.lead_counter_value) : NOT_REPORTED}
+      valueLabel={stage.lead_counter_label ? stage.lead_counter_label + ' in this stage' : 'No active work reported'}
       actions={<HelpButton subject={(stage.stage_label ?? stage.stage) + ' stage counters'} onClick={onHelp} />}>
       {stage.show_completion_meter && <Meter percent={stage.completed_total} max={stage.eligible_total}
         valueState={servedValueState(stage.completed_total_state)}
         label={(stage.stage_label ?? stage.stage) + ' completed ' + (stage.completed_total ?? NOT_REPORTED) + ' of ' + (stage.eligible_total ?? NOT_REPORTED) + ' eligible'} />}
-      {interesting.length > 0 && <DataCardStatsGrid>
-        {interesting.map(counter => <Counter key={counter.key} counter={counter} />)}
+      {attention.length > 0 && <DataCardStatsGrid>
+        {attention.map(counter => <Counter key={counter.key} counter={counter} />)}
       </DataCardStatsGrid>}
       <ControlRow>
         <RecessedWell>Completed {formatCount(stage.completed_total)} of {formatCount(stage.eligible_total)} eligible</RecessedWell>
@@ -102,14 +73,23 @@ function StageCard({ stage, onHelp }: { stage: ProcessingStage; onHelp: () => vo
   </BalancedCardGridItem>
 }
 
-export function StageAttention({ stages }: { stages: ProcessingStage[] | null }) {
+export function StageAttention({
+  stages,
+  activeStages: servedActive,
+  quietStages: servedQuiet,
+}: {
+  stages: ProcessingStage[] | null
+  activeStages?: ProcessingStage[] | null
+  quietStages?: ProcessingStage[] | null
+}) {
   const [helpStage, setHelpStage] = useState<string | null>(null)
   const [quietOpen, setQuietOpen] = useState(false)
-  const help = stages?.find(stage => stage.stage === helpStage)
-  const activeStages = stages?.filter(stageHasWork) ?? []
-  const quietStages = stages?.filter(stage => !stageHasWork(stage)) ?? []
+  const activeStages = servedActive ?? []
+  const quietStages = servedQuiet ?? []
+  const help = (stages ?? activeStages.concat(quietStages)).find(stage => stage.stage === helpStage)
+  const hasStages = (stages?.length ?? 0) > 0 || activeStages.length > 0 || quietStages.length > 0
   return <WorkspaceSection title="Failures and holds by stage" surface="atmospheric">
-    {stages && stages.length > 0
+    {hasStages
       ? <>
         {activeStages.length > 0
           ? <BalancedCardGrid>
