@@ -8,7 +8,9 @@ import { providerColor } from '@/core/components/ProviderName'
 
 let swatch: HTMLCanvasElement | null = null
 
+/* A build-time render has no document and draws no canvas, so its colors stay unresolved. */
 function resolve(name: string): string {
+  if (typeof document === 'undefined') return ''
   const style = getComputedStyle(document.documentElement)
   return paint(style.getPropertyValue('--cortex-' + name).trim())
 }
@@ -72,6 +74,7 @@ export function laneColor(tokens: ChartTokens, name: string, index: number): str
 
 /** A CSS colour, `var()` token references included, as the rgba a canvas can draw. */
 export function paintColor(value: string): string {
+  if (typeof document === 'undefined') return value
   const token = /^var\((--[a-z0-9-]+)(?:,\s*(.+))?\)$/i.exec(value)
   return paint(token ? getComputedStyle(document.documentElement).getPropertyValue(token[1]).trim() || token[2] : value)
 }
