@@ -23,6 +23,8 @@ The frontend below describes the website-owned Vite entry and shared TypeScript 
 | paths.site_root | .. | Enclosing project root, including _modules and logs |
 | paths.runtime | .runtime | Site-owned runtime/cache anchor |
 | paths.endpoints | api/endpoints | Website-selected endpoint directory |
+| paths.changelog | ../docs/CHANGELOG.md | Changelog the API reads its version from; without it `site_settings.py` uses `<site_root>/docs/CHANGELOG.md` |
+| areas[].endpoints | `api/endpoints/<area id>` | Optional. An area with no API routes omits it and loads with `endpoints_dir=None` |
 | api.service_name | visage-foundation-backend | API identity and process title; launcher adds -launcher |
 | portal.doors[].href, pages[].href | `/synapse/`, `/synapse/?open=fleet` | In-app links, always the directory form with the trailing slash. A static host answers the form without it with a 301, so a crawler indexes a redirect; `ops/audit-pages.py` fails the build on one. `areas[].route_namespace` stays without the slash: each area's page path is built from it, `Runtime` matches that path with the current path from `usePath`, which strips trailing slashes, and `area_routers.py` mounts the area API under `/api/<route_namespace>` |
 
@@ -54,7 +56,7 @@ The python3 launcher needs canonical pyprocess's naming dependencies, including 
 
 - `api/endpoints/*.py`: every website HTTP endpoint, including health.py. Each exports an APIRouter named router.
 - `api/endpoints/<area id>/*.py`: an application area's endpoints, mounted under `/api/<area id>`.
-- `sql/*.sql`: site tables, seed rows and views. No database connector or data route is built until the site adopts canonical pypostgres.
+- `sql/*.sql`: site tables, seed rows and views; no route reads them. The API's database reads are the three Synapse direct reads through canonical pypostgres ([API index](api/index.md#site-response-envelope-contract)).
 - `config/root/`: root-file payload installed by create-site without overwriting existing files. It carries .gitignore and logs/README.md.
 - Root `logs/`: resolved only by site_settings.py from paths.site_root. API and process diagnostics share srv.api.log; launcher and process diagnostics share srv.launcher.log. Canonical pylogger adds date suffixes and lock sidecars, as disclosed by the inventory.
 - `.runtime/`: the configured site runtime/cache anchor, ignored by git. Backend logs are at the project root, outside this directory.
@@ -63,7 +65,7 @@ The template ships no changelog. A registered site's own `<site_root>/docs/CHANG
 
 The website factory supplies its resolved endpoint directory to Foundation's generic loader. It scans direct Python files in filename order, skips underscore-prefixed files, imports by file path and returns valid routers. The engine mounts only what the website supplies. Endpoint changes require an API restart; import failures stop startup. See [API index](api/index.md) for routes, errors and endpoint rules, and [SQL index](sql/index.md) for view columns.
 
-Reusable FastAPI infrastructure belongs in Foundation; general utilities belong in Modules. SQL computes all derived data; response keys and values preserve view columns unchanged. No local connector, logger, configuration reader or path resolver substitutes for the shared owner. The status-cards SQL example remains, but GET /api/status/cards is unavailable pending pypostgres adoption.
+Reusable FastAPI infrastructure belongs in Foundation; general utilities belong in Modules. SQL computes all derived data; response keys and values preserve view columns unchanged. No local connector, logger, configuration reader or path resolver substitutes for the shared owner. The status-cards SQL example remains; GET /api/status/cards has no route.
 
 ## Backend verification
 
@@ -71,7 +73,7 @@ Reusable FastAPI infrastructure belongs in Foundation; general utilities belong 
 bash $VISAGE_SITES/web/tests/run_site_tests.sh $VISAGE_SITES/web $VISAGE_SITES/foundation $VISAGE_SITES/_modules/py -s
 ```
 
-The suite starts two generated sites on fresh free ports against one Foundation, with only foundation.dir changed for the relocated copy. Each generated site gets its own api, frontend and area provider addresses because create-site copies no `site.local.json`; the unit suite pins the overlay merge in `web/tests/unit/test_site_settings_overlay.py`. It checks endpoint ownership, one served health route, the OpenAPI route families (`/health`, `/api/client-log`, `/api/palimpsest/*`, `/api/synapse/*`), that each copy loads the site and Palimpsest area endpoint directories, site-specific versions, Decision 364 errors, logs and API/launcher comm and cmdline. Never stop or reuse another seat's listener. Fixture runtime uptake does not prove an existing daemon was restarted.
+The suite starts two generated sites on fresh free ports against one Foundation, with only foundation.dir changed for the relocated copy. Each generated site gets its own api, frontend and area provider addresses because create-site copies no `site.local.json`; the unit suite pins the overlay merge in `web/tests/unit/test_site_settings_overlay.py` and static-only areas in `web/tests/unit/test_areas.py`. The live suite checks endpoint ownership, one served health route, the OpenAPI route families (`/health`, `/api/client-log`, `/api/palimpsest/*`, `/api/synapse/*`, `/api/telemetry/*`), that each copy loads the site and Palimpsest area endpoint directories, site-specific versions, Decision 364 errors, logs and API/launcher comm and cmdline. Never stop or reuse another seat's listener. Fixture runtime uptake does not prove an existing daemon was restarted.
 
 Read [Architecture](../docs/ARCHITECTURE.md#pages-and-data) and [DESIGN.md](../docs/DESIGN.md) before changing a site. The Glimpses reference feature remains specified, not built.
 

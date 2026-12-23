@@ -40,16 +40,16 @@ Each direct endpoint module exports an APIRouter named router. The baseline heal
 
 | Method | Path | Endpoint file | Function | Views read | Response keys |
 |---|---|---|---|---|---|
-| GET | /health | endpoints/health.py | read_health | None | status, service, version |
+| GET | /health | endpoints/health.py | read_health | None | status, service, version, service_version |
 | POST | /api/client-log | endpoints/client_log.py | receive_client_log | None | no body (204) |
 
 `POST /api/client-log` accepts one JSON record from tslogger's beacon sink per request. The record contains `level`, `context`, `component`, `source`, `line`, `target`, `message` and optional `data`. The route buffers and parses the body before pylogger checks Origin against Host, the 180000-byte body limit, object shape and level. Pylogger passes accepted records to the API log, where the level gate can suppress verbose and debug records. Malformed JSON returns 400 `client_log_invalid_json`; oversized, non-object or invalid-level records return 400 with pylogger's refusal code; cross-origin records return 403 `client_log_cross_origin`. Each refusal uses the fleet error envelope. Unexpected ingestion failures return 500 `internal_error`.
 
-Health returns status "ok", the service name and the version stored on application state during assembly. The baseline supplies `<site_root>/docs/CHANGELOG.md` to canonical pyversion. A registered site reports its own slot; a copy without a readable changelog reports unavailable. The template ships no changelog. Health checks no database and does not report Foundation's package version.
+Health returns status "ok", the service name, and the version stored on application state during assembly as both `version` and `service_version`. The site supplies the changelog named by `paths.changelog`, or `<site_root>/docs/CHANGELOG.md` without it, to canonical pyversion. A registered site reports its own slot; a copy without a readable changelog reports unavailable. The template ships no changelog. Health checks no database and does not report Foundation's package version.
 
 ### Area endpoints
 
-A project area named in `config/site.json` `areas` keeps its endpoint modules in `endpoints/<area id>/`, named by its `endpoints` setting, and its pages in `pages/<area id>/`. It is mounted under `/api/<area id>`. Area endpoints transport the area backend's payload unchanged: same keys, same rows, same completeness fields. An unreachable backend returns 503 `backend_unavailable`; a backend refusal keeps its HTTP status. An area relay adds `relay_service_version` to an object body only when absent and sends `X-Relay-Service-Version` on every response; the backend's own keys and values stay unchanged.
+A project area named in `config/site.json` `areas` keeps its pages in `pages/<area id>/`. An area with an `endpoints` setting keeps its modules in `endpoints/<area id>/` and is mounted under `/api/<area id>`; the `myelindrite` directory holds only `__init__.py`, so it serves no route. `axon`, `library` and `engram` declare no `endpoints`: `site_settings.py` loads them with `endpoints_dir=None` and `area_routers.py` mounts nothing for them. Area endpoints transport the area backend's payload unchanged: same keys, same rows, same completeness fields. An unreachable backend returns 503 `backend_unavailable`; a backend refusal keeps its HTTP status. An area relay adds `relay_service_version` to an object body only when absent and sends `X-Relay-Service-Version` on every response; the backend's own keys and values stay unchanged.
 
 | Method | Path | Endpoint file | Function | Upstream | Response keys |
 |---|---|---|---|---|---|
@@ -208,14 +208,14 @@ Checked against `web/main.py`, `site_settings.py` and Foundation's `visage_found
 
 ## Error contract
 
-Foundation installs Decision 364 handlers. Errors preserve the HTTP status and return `{"error": {"code": ..., "message": ...}}`. A relay route refuses a parameter the read does not accept with 400 `InvalidArgument`, naming the refused parameter and the accepted set, before the upstream is called.
+Foundation installs Decision 364 handlers. Errors preserve the HTTP status and return `{"service_version": ..., "error": {"code": ..., "message": ...}}`; the handlers omit `service_version` when a route set `request.state.relayed`. Errors a relay route builds itself carry `relay_service_version`, as in the [envelope contract](#site-response-envelope-contract). A relay route refuses a parameter the read does not accept with 400 `InvalidArgument`, naming the refused parameter and the accepted set, before the upstream is called.
 
 | Status | Code |
 |---|---|
-| 404 | not_found |
-| 422 | invalid_request |
+| 400, including failed request validation | InvalidArgument |
 | 500 | internal_error |
-| Other HTTP errors | http_<status> |
+| Other registered HTTP statuses | The status name in lower case, such as `not_found` |
+| Unregistered statuses | http_error |
 
 Each handler records one Error diagnostic through canonical pylogger. Response bodies carry no traceback, headers or environment dump. Request logs share the site's root API timeline, target srv.api.log, with startup and process diagnostics.
 
@@ -231,14 +231,14 @@ Each handler records one Error diagnostic through canonical pylogger. Response b
 
 ## Add and validate an endpoint
 
-1. Read the loader and recorded route contract. For a data route, establish its view and completeness fields first; implementation waits on this site adopting `pypostgres`.
+1. Read the loader and recorded route contract. For a data route, establish its view and completeness fields first, and read it through canonical `pypostgres` as the Synapse direct reads do.
 2. Add endpoints/<resource>.py exporting router. Shared API machinery stays in Foundation.
 3. Update the route table with exact response keys and view names.
 4. Run both the website and Foundation suites from [Backend index](../../foundation/backend/index.md).
 5. Use a fresh server on a free port, leaving other seats' listeners untouched. Confirm the loader's endpoint file, response, served endpoint ownership and OpenAPI path.
 6. For data endpoints, compare payload keys and values to the view and exercise error and completeness paths.
 
-The website suite starts two independent copies consuming one Foundation. It checks one served health endpoint from each site's endpoints/health.py, site-specific versions, process names and log inventory. Foundation's no-website suite separately checks 404, 422, 500 and other HTTP errors and their single Error records.
+The website suite starts two independent copies consuming one Foundation. It checks one served health endpoint from each site's endpoints/health.py, site-specific versions, process names and log inventory. Foundation's no-website suite separately checks failed validation (400, never 422), 404, 500 and other HTTP errors and their single Error records.
 ## Host socket inventory
 
 `GET /api/synapse/operator/network-sockets` requires the existing Visage operator session and accepts no parameters. The API reads `ss -H -a -t -u -n -p -O` in its own network namespace. It groups peer-connected TCP and UDP sockets by the process names visible to the service and includes loopback. Each application has a `connection_count` and a `sockets` list with `pid`, `local`, `remote`, `protocol` and `state`. A socket shared by two PIDs appears under each owner, and counts once per application. `unattributed` counts eligible sockets with no visible owner. The response is a private, uncached snapshot. It supplies ownership and endpoints. Netdata remains the source for throughput and historical charts.

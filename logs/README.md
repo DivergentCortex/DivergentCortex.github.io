@@ -9,8 +9,11 @@ Every log this repository writes sits directly in this folder. The fleet logger 
 | `divergentcortex.reboot_YYYYMMDD.log` | The root reboot: build check, staged builds, the site server, health checks, Synapse announcement | `reboot.sh` and `ops/reboot/*.sh` through shlogger; `ops/reboot/read_manifest_version.cjs` through jslogger; the pyversion slot read through pylogger. All three write the same file |
 | `divergentcortex.site.server_YYYYMMDD.log` | The site's own `python3 -m http.server 8000`: its start, every request line, errors and its exit | `ops/reboot/site_server.sh`, started at boot by `divergentcortex-site.service` or by the reboot, through shlogger |
 | `divergentcortex.reboot.log.lock` | The shlogger write lock for the reboot log | shlogger. It is not a log and holds nothing to read |
+| `cfg.frontend.log` (date-suffixed) | Frontend configuration for the dev server and generated-site builds | `web/vite.config.ts` and Foundation configuration tooling through tslogger |
+| `srv.api.log` (date-suffixed) | The site API: startup, requests, `/api/client-log` records and process diagnostics | `web/main.py`, the endpoints and pyprocess, only while that API runs |
+| `srv.launcher.log` (date-suffixed) | The site API launcher | `web/run.py` and pyprocess |
 
-The pages write no file here. Their browser loggers post to `/api/client-log`, which the static demo does not serve, so on the demo those records go nowhere (see Known gaps).
+The showcase demo pages write no file here. `web/site.config.ts` starts the browser logger's `/api/client-log` sink only in builds without `VITE_SHOWCASE`, and the demo builds set it.
 
 ## Reading a reboot
 
@@ -40,10 +43,4 @@ The receipt of every announcement attempt, delivered or not, is `.runtime/reboot
 
 ## Known gaps
 
-These are logging gaps found in the pages. None is fixed by the reboot work; each needs its own change.
-
-1. **The root page drops its site.json failure.** `index.html` loads `web/config/site.json`, and its `.catch(() => ...)` shows a notice but logs nothing, so a broken configuration leaves no record of why.
-2. **Palimpsest's capture failure is not logged.** When a capture request in `web/pages/palimpsest/src/data/captureLoader.ts` fails (the `promise.catch` at line 89), the page shows the failed state and no log line records which capture failed or why.
-3. **`support.js` writes to the console only.** The generated `support.js` at the root and under each page's `mockup/` reports through `console`, not the fleet logger.
-4. **Axon logs as `mockup.app-shell`.** `web/pages/axon/index.html` runs through `web/mockup/app-shell.js`, which initializes the browser logger with context `mockup.app-shell`, so Axon's records do not name Axon.
-5. **The browser loggers post to an endpoint the demo does not serve.** Every page's `config/client-log.json` names `/api/client-log`. On the static demo nothing answers there, so page records are lost. Visage has that route (`sites/web/api/endpoints/client_log.py`); the demo needs a decision on where page records go.
+**Demo page records reach no file.** The static demo serves no `/api/client-log`, and showcase builds do not start the sink, so a page failure on the demo leaves no record here. Where those records should go is undecided.

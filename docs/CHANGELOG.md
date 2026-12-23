@@ -205,6 +205,13 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1593] - Reconcile the site configuration, API and demo data check documentation
+Reconcile the site configuration, API and demo data check documentation
+
+- web/index.md and web/api/index.md: `paths.changelog` and optional `areas[].endpoints`, static-only areas, `/health` returning `service_version`, the Foundation error envelope and codes, the `/api/telemetry/*` route family, and the database reads that exist.
+- docs/ARCHITECTURE.md and docs/INDEX.md: what the demo data check fails on, and entries for web/area_routers.py, web/main.py, web/run.py and ops/demo-data-gaps.json.
+- logs/README.md: the frontend and API log files, and one current logging gap in place of five that cited removed pages or files.
+
 ## [2026.12.22.1592] - Add structured router assembly logs, static-area unit coverage, and doc updates
 Add structured router assembly logs, static-area unit coverage, and doc updates
 
