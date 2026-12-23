@@ -1,7 +1,7 @@
 import { Pill } from '@/core/components/DataSurfaces'
 import { SectionHeader } from '@/core/components/SectionHeader'
 import { Card } from '@/core/components/Surface'
-import type { ReferenceModel, ReferenceStage, ReferenceStep } from './flowReference.js'
+import type { ReferenceCard, ReferenceModel, ReferenceStage, ReferenceStep } from './flowReference.js'
 import './LibraryWorkspace.css'
 
 /** The HTML the reference model carries, rendered from the config's own text. */
@@ -23,6 +23,15 @@ function Step({ step, accent }: { step: ReferenceStep; accent?: string }) {
   </Card>
 }
 
+/** Titled texts side by side, one card each. */
+function TitledCards({ cards, accent, treatment }: { cards: ReferenceCard[]; accent?: string; treatment?: 'elevated' }) {
+  return cards.length > 0 && <div className="cortex-article-topics cortex-library-cards">
+    {cards.map((card, at) => <Card key={at} headingLevel={3} headingTreatment={treatment} accent={accent} title={card.title}>
+      <Prose html={card.html} />
+    </Card>)}
+  </div>
+}
+
 /** One stage of a flow: its introduction, its steps in the order they run, then its longer account. */
 export function FlowStage({ stage, headingLevel = 2 }: { stage: ReferenceStage; headingLevel?: 2 | 3 }) {
   const [only, ...rest] = stage.groups
@@ -38,12 +47,9 @@ export function FlowStage({ stage, headingLevel = 2 }: { stage: ReferenceStage; 
         {group.steps.map(step => <Step key={step.anchor} step={step} accent={stage.accent} />)}
       </div>
     </div>)}
-    {stage.notes.length > 0 && <div className="cortex-article-topics cortex-library-cards">
-      {stage.notes.map((note, at) => <Card key={at} headingLevel={3} headingTreatment="elevated" accent={stage.accent} title={note.title}>
-        <Prose html={note.html} />
-      </Card>)}
-    </div>}
+    <TitledCards cards={stage.notes} accent={stage.accent} treatment="elevated" />
     <Prose html={stage.background} />
+    <TitledCards cards={stage.sections} accent={stage.accent} />
   </Card>
 }
 
@@ -53,14 +59,11 @@ export function FlowReference({ model, lead }: { model: ReferenceModel; lead: st
     <Card title="Overview" titleMeta={model.overview?.meta && <Pill>{model.overview.meta}</Pill>}>
       <p>{lead}</p>
       <Prose html={model.overview?.html ?? ''} />
+      <TitledCards cards={model.overview?.sections ?? []} />
     </Card>
     {model.stages.map(stage => <FlowStage key={stage.anchor} stage={stage} />)}
     {model.scenarios.length > 0 && <Card title="Scenarios">
-      <div className="cortex-article-topics cortex-library-cards">
-        {model.scenarios.map(scenario => <Card key={scenario.label} headingLevel={3} title={scenario.label}>
-          <Prose html={scenario.html} />
-        </Card>)}
-      </div>
+      <TitledCards cards={model.scenarios.map(scenario => ({ title: scenario.label, html: scenario.html }))} />
     </Card>}
   </div>
 }

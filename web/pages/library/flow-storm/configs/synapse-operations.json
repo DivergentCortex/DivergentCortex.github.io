@@ -3,7 +3,7 @@
   "title": "How Synapse runs an engineering fleet",
   "lead": "The whole operating loop: who may act, how work is admitted and built, how messages reach live terminals, how context is kept healthy, how independent review and close-out gate a task, and how agent behavior is repaired. Every step comes from the Synapse source documentation. Select any step for its rule, or play a scenario.",
   "ariaLabel": "Synapse operational workflow flowchart",
-  "caption": "Task states: open, claimed, in_progress, review, reviewing, documentation, sync, resolved. Scenarios replay the authored overnight demo.",
+  "caption": "Task states: open, claimed, in progress, review, reviewing, documentation, sync, resolved. Scenarios replay the authored overnight demo.",
   "select": "operator",
   "stepMs": 2600,
   "legend": {
@@ -87,7 +87,7 @@
             "body": "Every assignment is a structured ledger anchored to numbered specification revisions (R0, R1 and up) rather than a mutable Kanban card.",
             "list": [
               "create_task runs full-history title similarity admission against the project's tasks, requiring explicit get_task read receipts and written distinctness justification before overlapping work can be opened.",
-              "Tasks progress through open, claimed, in_progress, review, reviewing, documentation, sync, and resolved, binding work receipts, handoffs, specification revisions, verdicts, and rework records to their active revision.",
+              "Tasks progress through open, claimed, in progress, review, reviewing, documentation, sync, and resolved, binding work receipts, handoffs, specification revisions, verdicts, and rework records to their active revision.",
               "Implementing engineers cannot resolve their own tasks; after review, a Documentation stage (Mimir) and a Sync stage (Saga) follow, and the Sync stage verifies the commit set against remote publication through Memexon before resolution."
             ]
           },
@@ -425,7 +425,7 @@
           },
           {
             "title": "Advisor oversight and intervention",
-            "body": "An advisor holds up to 12 operator-controlled capabilities, which fail closed. A fleet-scope advisor can create, assign and hand off tasks and launch or close agents in any project, but cannot claim a review or cast a verdict."
+            "body": "A fleet-scope advisor cannot claim a review or cast a verdict."
           },
           {
             "title": "Advisor authority, cross-project routing, and Axon evidence",
@@ -683,7 +683,7 @@
       "sub": "specialist takes responsibility",
       "icon": "user-check",
       "detail": {
-        "meta": "states: claimed, in_progress",
+        "meta": "states: claimed, in progress",
         "body": "The agent claiming the task acts under the identity its launcher recorded.",
         "sections": [
           {
@@ -691,7 +691,7 @@
             "collapsible": true,
             "open": true,
             "article": "coordination.0",
-            "body": "Tasks progress through open, claimed, in_progress, review, reviewing, documentation, sync, and resolved, binding work receipts, handoffs, specification revisions, verdicts, and rework records to their active revision."
+            "body": "Tasks progress through open, claimed, in progress, review, reviewing, documentation, sync, and resolved, binding work receipts, handoffs, specification revisions, verdicts, and rework records to their active revision."
           }
         ]
       }
@@ -703,7 +703,7 @@
       "sub": "record work evidence",
       "icon": "code",
       "detail": {
-        "meta": "state: in_progress",
+        "meta": "state: in progress",
         "body": "Work receipts attach to the revision they belong to, so the record shows what was built against which specification."
       }
     },
@@ -1239,7 +1239,7 @@
       "kind": "gate",
       "label": "provider available?",
       "detail": {
-        "body": "At least one Palimpsest-eligible provider must pass its adapter probe. If none is available, Proving Grounds refuses admission with PROVIDER_LIMITED."
+        "body": "At least one Palimpsest-eligible provider must pass its adapter probe. If none is available, Proving Grounds refuses admission as provider limited."
       },
       "group": "review"
     },

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { referenceModel } from '../web/pages/library/workspace/flowReference.js'
-import { publicationHtml, publicationPages } from './library-publication.mjs'
+import { publicationPages } from './library-publication.mjs'
 
 const library = JSON.parse(readFileSync(new URL('../web/pages/library/library.json', import.meta.url), 'utf8'))
 // The Flow Storm engine attaches itself to globalThis; its markdown renders the configs' text.
@@ -92,7 +92,6 @@ export function libraryPages() {
     pages[articleRoute(page)] = {
       title: page.kind === 'article' ? `${page.name} | Divergent Cortex` : `${page.name} | ${page.subtitle} | Divergent Cortex`,
       description: page.intro,
-      html: publicationHtml(page, breadcrumbHtml(crumbs)),
       author: library.author.name,
       schema: page.kind === 'article'
         ? { type: 'TechArticle', name: page.name, about: page.subtitle, sections: page.sections.map(s => s.title) }

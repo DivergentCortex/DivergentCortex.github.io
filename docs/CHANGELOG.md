@@ -205,6 +205,35 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.23.1630] - Library pages draw code spans that hold backticks
+Library pages draw code spans that hold backticks
+
+The Markdown renderer in ops/library-publication.mjs closes a code span on as many backticks as opened it, so the Flow Storm configuration reference reads its list of supported Markdown marks correctly instead of splitting that sentence into stray code fragments.
+
+## [2026.12.23.1629] - Flow Storm reference tables keep whole words
+### Flow Storm reference tables keep whole words
+On the Flow Storm Library page the schema tables no longer split field names across lines in narrow columns. Table cells in Library publications keep whole words, as the flow reference tables already did.
+
+## [2026.12.23.1628] - Task lifecycle flow: state words read as ordinary words
+### Task lifecycle flow: state words read as ordinary words
+
+The claim and work steps of the task lifecycle flow write the in progress state as words, in the step facts and the chart panel.
+
+## [2026.12.23.1627] - Library flows: stage introductions for Axon, Palimpsest and Telemetry; state words and one repeated sentence
+### Library flows: stage introductions for Axon, Palimpsest and Telemetry; state words and one repeated sentence
+
+The nine Axon, Palimpsest and Telemetry stages carry an introduction taken word for word from each product's Library sections. Task states read as ordinary words wherever a visitor sees them, the chart panel included. The advisor card states the capability limit once.
+
+## [2026.12.23.1626] - Library publication build: remove the unread publication body writer
+### Library publication build: remove the unread publication body writer
+
+`publicationHtml` and the `html` field that called it are deleted; the published body of each Library publication is the prerendered React page.
+
+## [2026.12.23.1625] - Library reference: titled parts on cards, reading measure, plain state words
+### Library reference: titled parts on cards, reading measure, plain state words
+
+The longer account under each flow stage and the product overview draws every titled part as its own card; running text keeps a 90ch reading measure; a lone titled card takes one column. A publication section that mixes a flow stage with other sources fails the build. Dead crawlable-body generation for publications is removed. Task state names in flow captions and prose read as ordinary words.
+
 ## [2026.12.23.1624] - Library reference: worked examples use both columns
 ### Library reference: worked examples use both columns
 

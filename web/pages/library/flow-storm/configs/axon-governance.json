@@ -5,9 +5,9 @@
   "lead": "Axon checks governed operations before they run and records what actually happened.",
   "overview": { "title": "Policy before effect", "body": "Warden decides policy; the Daemon owns execution. Some policy boundaries are still moving into centralized enforcement. The public demo displays captured evidence and cannot execute operations." },
   "domains": {
-    "admission": { "label": "Admission", "tone": "sodium" },
-    "execution": { "label": "Execution", "tone": "frost" },
-    "evidence": { "label": "Evidence", "tone": "verdant" }
+    "admission": { "label": "Admission", "tone": "sodium", "description": "Policy evaluation determines whether governed operations may be admitted." },
+    "execution": { "label": "Execution", "tone": "frost", "description": "A persistent execution host coordinates admitted operations and mutations." },
+    "evidence": { "label": "Evidence", "tone": "verdant", "description": "Durable records attribute governed operations to their responsible agents and connect actions to engineering work." }
   },
   "groups": [
     { "id": "admit", "label": "MCP and Warden", "domain": "admission" },

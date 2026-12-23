@@ -5,9 +5,9 @@
   "lead": "Provider records remain traceable from source file to the views that serve them.",
   "overview": { "title": "From source to evidence", "body": "The current collector and PostgreSQL store are operational. Existing full-text search still uses the first-generation system; evidence-linked memory and context retrieval are planned." },
   "domains": {
-    "collect": { "label": "Collection", "tone": "frost" },
-    "preserve": { "label": "Preservation", "tone": "verdant" },
-    "serve": { "label": "Serving", "tone": "threshold" }
+    "collect": { "label": "Collection", "tone": "frost", "description": "Provider-specific adapters collect transcripts, usage and quota observations without rewriting provider source files." },
+    "preserve": { "label": "Preservation", "tone": "verdant", "description": "The PostgreSQL collection architecture retains original records alongside normalized fields, allowing measurements to be traced to their sources." },
+    "serve": { "label": "Serving", "tone": "threshold", "description": "Synapse reads the HTTP API. Agents read the same views through a read-only MCP server with four families: context, usage, operations and corpus." }
   },
   "groups": [
     { "id": "sources", "label": "Provider sources", "domain": "collect" },

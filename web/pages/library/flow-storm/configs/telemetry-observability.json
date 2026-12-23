@@ -5,9 +5,9 @@
   "lead": "Live observations and the public snapshot take separate paths to the dashboard.",
   "overview": { "title": "Measure first, then present", "body": "Live coverage depends on installed hardware and network instrumentation. Public Telemetry uses a scrubbed 15-minute capture and has no access to the host." },
   "domains": {
-    "host": { "label": "Host measurement", "tone": "frost" },
-    "network": { "label": "Network accounting", "tone": "verdant" },
-    "presentation": { "label": "Live and showcase presentation", "tone": "nebula" }
+    "host": { "label": "Host measurement", "tone": "frost", "description": "CPU, GPU and memory observations help distinguish hardware pressure from agent-side delays." },
+    "network": { "label": "Network accounting", "tone": "verdant", "description": "Live network monitoring and route diagnostics help operators understand traffic, subject to host configuration." },
+    "presentation": { "label": "Live and showcase presentation", "tone": "nebula", "description": "Representative captured data explains the monitoring surfaces without exposing live infrastructure." }
   },
   "groups": [
     { "id": "inventory", "label": "Netdata", "domain": "host" },

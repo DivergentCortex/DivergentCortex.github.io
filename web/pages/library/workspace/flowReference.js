@@ -99,7 +99,17 @@ export function referenceModel(config, { markdown }) {
     }))
   }
 
+  /* A longer account: each titled section is drawn as its own card, the rest reads as prose. */
+  function account(detail) {
+    const titled = (detail.sections ?? []).filter(sec => !sec.article && sec.title && sec.title !== HIDDEN_SECTION)
+    return {
+      html: content({ ...detail, sections: (detail.sections ?? []).filter(sec => !titled.includes(sec)) }, 3),
+      sections: titled.map(sec => ({ title: sec.title, html: content(sec, 4) })),
+    }
+  }
+
   function stage(id, domain) {
+    const longer = account(domain.detail ?? {})
     const notes = new Map()
     let number = 0
     const stageGroups = groups.filter(group => group.domain === id).map(group => {
@@ -130,7 +140,8 @@ export function referenceModel(config, { markdown }) {
       meta: domain.detail?.meta ?? '',
       // One sentence leads the stage; the longer account follows its steps.
       intro: domain.description ? `<p>${escape(domain.description)}</p>` : '',
-      background: domain.detail ? content(domain.detail, 3) : '',
+      background: longer.html,
+      sections: longer.sections,
       groups: stageGroups,
       notes: [...notes.values()].map(sec => ({ title: sec.title, html: content(sec, 4) })),
     }
@@ -138,7 +149,7 @@ export function referenceModel(config, { markdown }) {
 
   const overview = config.overview
   return {
-    overview: overview ? { meta: overview.meta ?? '', html: content(overview, 3) } : null,
+    overview: overview ? { meta: overview.meta ?? '', ...account(overview) } : null,
     stages: Object.entries(config.domains ?? {}).map(([id, domain]) => stage(id, domain)),
     scenarios: (config.scenarios ?? []).map(s => ({
       label: sentence(s.label),

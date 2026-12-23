@@ -4,7 +4,7 @@
   "title": "How a Synapse task gets to resolved",
   "lead": "A task moves from admission through build, independent review and close-out. Every stage writes to the revision ledger, and no implementing engineer can approve its own work. Select any step for the rule behind it, or play a scenario.",
   "ariaLabel": "Synapse task lifecycle and review flowchart",
-  "caption": "States follow the Synapse task lifecycle: open, claimed, in_progress, review, reviewing, documentation, sync, resolved.",
+  "caption": "States follow the Synapse task lifecycle: open, claimed, in progress, review, reviewing, documentation, sync, resolved.",
   "select": "create",
   "stepMs": 2600,
   "legend": {
@@ -172,12 +172,12 @@
       "sub": "specialist takes responsibility",
       "icon": "user-check",
       "detail": {
-        "meta": "states: claimed, in_progress",
+        "meta": "states: claimed, in progress",
         "body": "The agent claiming the task acts under the identity its launcher recorded. An agent never supplies who it is, and a process with no admitted agent is refused.",
         "sections": [
           {
             "title": "Implementation terminology",
-            "body": "Implementing engineer claims — claimed → in_progress",
+            "body": "Implementing engineer claims — claimed → in progress",
             "collapsible": true
           }
         ]
@@ -190,7 +190,7 @@
       "sub": "record work evidence",
       "icon": "code",
       "detail": {
-        "meta": "state: in_progress",
+        "meta": "state: in progress",
         "body": "Work receipts, handoffs and verdicts attach to the revision they belong to. File changes go through Axon, which reports each operation against the task revision."
       }
     },
@@ -309,7 +309,7 @@
       "kind": "gate",
       "label": "provider available?",
       "detail": {
-        "body": "At least one Palimpsest-eligible provider must pass its adapter probe. If none is available, Proving Grounds refuses admission with PROVIDER_LIMITED."
+        "body": "At least one Palimpsest-eligible provider must pass its adapter probe. If none is available, Proving Grounds refuses admission as provider limited."
       },
       "group": "review"
     },

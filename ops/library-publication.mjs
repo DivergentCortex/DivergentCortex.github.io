@@ -44,7 +44,8 @@ function docLink(href) {
 
 function inline(text) {
   const codes = []
-  let out = text.replace(/`([^`]+)`/g, (_, code) => `\u0000${codes.push(code) - 1}\u0000`)
+  /* A code span closes on as many backticks as opened it, so a span can hold backticks. */
+  let out = text.replace(/(?<!`)(`+)(?!`)([\s\S]*?[^`])\1(?!`)/g, (_, _ticks, code) => `\u0000${codes.push(code.replace(/^ ([\s\S]*[^ ][\s\S]*) $/, '$1')) - 1}\u0000`)
   out = escape(out)
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
     const target = docLink(href.replaceAll('&amp;', '&'))
@@ -266,7 +267,7 @@ function linkSteps(sections, sources) {
   const page = flow && referencePage(flow)
   const href = id => anchors.has(id) || !page ? `#${id}` : `/library/${page.id}/#${id}`
   const relink = html => html.replace(/<a href="#(ref-[^"]+)">/g, (_, id) => `<a href="${href(id)}">`)
-  for (const item of [...sections, ...steps, ...stages.flatMap(stage => stage.notes)]) item.html = relink(item.html)
+  for (const item of [...sections, ...steps, ...stages.flatMap(stage => [...stage.notes, ...stage.sections])]) item.html = relink(item.html)
   for (const stage of stages) {
     stage.intro = relink(stage.intro)
     stage.background = relink(stage.background)
@@ -301,13 +302,3 @@ export function publicationPages() {
   })
 }
 
-/** A publication as the crawlable page body: the same sections, in the same order, as the React page. */
-export function publicationHtml(page, breadcrumb) {
-  const link = (href, text) => `<a href="${escape(href)}">${escape(text)}</a>`
-  const entry = page.demo ?? page.workspace?.demo
-  const demo = entry ? `<p>${link(entry.href, entry.label)}</p>` : ''
-  const embed = page.embed ? `<p>${link(page.embed.src, page.embed.label)}</p>` : ''
-  const sections = page.sections.map(s => `<section id="${escape(s.id)}"><h2>${escape(s.title)}</h2>${s.html}</section>`).join('')
-  const related = page.related.length ? `<section><h2>Related</h2><ul>${page.related.map(r => `<li>${link(r.href, r.title)}: ${escape(r.text)}</li>`).join('')}</ul></section>` : ''
-  return `<main>${breadcrumb}<h1>${escape(page.name)}</h1><p>${escape(page.subtitle)}</p><p>${escape(page.intro)}</p>${demo}${embed}${sections}${related}<p>Created and engineered by ${escape(library.author.name)}.</p><p>${link('/library/', 'Library home')}</p></main>`
-}
