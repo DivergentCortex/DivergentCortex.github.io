@@ -24,17 +24,19 @@ function collectSizes(node: ReactNode, out: string[]): void {
   })
 }
 
-export function BalancedCardGrid({ children }: { children: ReactNode }) {
-  const { frame, grid, probe } = useBalancedColumns([children])
+export function BalancedCardGrid({ children, flow = 'grid' }: { children: ReactNode; flow?: 'grid' | 'column' }) {
+  const { frame, grid, probe } = useBalancedColumns([children, flow])
   const gridId = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const sizes: string[] = []
-  collectSizes(children, sizes)
+  if (flow !== 'column') collectSizes(children, sizes)
   const weights = sizes.map((size) => (size === 'wide' ? 2 : 1))
-  const { capVars, spanCss } = buildBalancedPreStyle(weights, CAP_RANGE, 'cortex-balanced-card-grid', gridId)
+  const { capVars, spanCss } = flow === 'column'
+    ? { capVars: undefined, spanCss: '' }
+    : buildBalancedPreStyle(weights, CAP_RANGE, 'cortex-balanced-card-grid', gridId)
 
   return <div ref={frame} className="cortex-balanced-card-frame" data-balanced-id={gridId}>
     {spanCss && <style>{spanCss}</style>}
     <div ref={probe} className="cortex-balanced-card-probe" aria-hidden="true" />
-    <div ref={grid} className="cortex-balanced-card-grid" style={capVars as CSSProperties}>{children}</div>
+    <div ref={grid} className="cortex-balanced-card-grid" data-flow={flow === 'column' ? 'column' : undefined} style={capVars as CSSProperties | undefined}>{children}</div>
   </div>
 }

@@ -110,6 +110,14 @@ export function useBalancedColumns(deps: DependencyList) {
     const surface = grid.current
     const measure = probe.current
     if (!container || !surface || !measure) return
+    if (surface.dataset.flow === 'column') {
+      surface.style.removeProperty('--balanced-columns')
+      delete surface.dataset.wideEnabled
+      Array.from(surface.children).forEach((item) => {
+        ;(item as HTMLElement).style.gridColumn = ''
+      })
+      return
+    }
     const update = () => {
       const tracks = getComputedStyle(measure).gridTemplateColumns.trim().split(/\s+/).length
       const items = Array.from(surface.children)

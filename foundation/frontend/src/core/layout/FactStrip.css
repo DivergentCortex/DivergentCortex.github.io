@@ -28,52 +28,53 @@
 }
 
 @container fact-strip (min-width: 268px) {
-  .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-2, 2), minmax(0, 1fr)); }
-  .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-2, 1); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-2, 2), minmax(0, 1fr)); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-2, 1); }
 }
 @container fact-strip (min-width: 406px) {
-  .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-3, 3), minmax(0, 1fr)); }
-  .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-3, 1); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-3, 3), minmax(0, 1fr)); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-3, 1); }
 }
 @container fact-strip (min-width: 544px) {
-  .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-4, 4), minmax(0, 1fr)); }
-  .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-4, 1); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-4, 4), minmax(0, 1fr)); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-4, 1); }
 }
 @container fact-strip (min-width: 682px) {
-  .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-5, 5), minmax(0, 1fr)); }
-  .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-5, 1); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-5, 5), minmax(0, 1fr)); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-5, 1); }
 }
 @container fact-strip (min-width: 820px) {
-  .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-6, 6), minmax(0, 1fr)); }
-  .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-6, 1); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-6, 6), minmax(0, 1fr)); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-6, 1); }
 }
 @container fact-strip (min-width: 958px) {
-  .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-7, 7), minmax(0, 1fr)); }
-  .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-7, 1); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-7, 7), minmax(0, 1fr)); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-7, 1); }
 }
 @container fact-strip (min-width: 1096px) {
-  .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-8, 8), minmax(0, 1fr)); }
-  .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-8, 1); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-8, 8), minmax(0, 1fr)); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-8, 1); }
 }
 @container fact-strip (min-width: 1234px) {
-  .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-9, 9), minmax(0, 1fr)); }
-  .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-9, 1); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-9, 9), minmax(0, 1fr)); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-9, 1); }
 }
 @container fact-strip (min-width: 1372px) {
-  .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-10, 10), minmax(0, 1fr)); }
-  .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-10, 1); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-10, 10), minmax(0, 1fr)); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-10, 1); }
 }
 @container fact-strip (min-width: 1510px) {
-  .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-11, 11), minmax(0, 1fr)); }
-  .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-11, 1); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-11, 11), minmax(0, 1fr)); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-11, 1); }
 }
 @container fact-strip (min-width: 1648px) {
-  .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-12, 12), minmax(0, 1fr)); }
-  .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-12, 1); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-12, 12), minmax(0, 1fr)); }
+  .cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy']) > .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span var(--balanced-span-12, 1); }
 }
 
 @container fact-strip (min-width: 160px) {
   .cortex-fact-strip-frame[data-size='wide'] > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: 1fr; }
+  .cortex-fact-strip-frame[data-size='wide'] > .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span 1; }
 }
 @container fact-strip (min-width: 328px) {
   .cortex-fact-strip-frame[data-size='wide'] > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-2, 2), minmax(0, 1fr)); }
@@ -114,6 +115,7 @@
 
 @container fact-strip (min-width: 200px) {
   .cortex-fact-strip-frame[data-size='roomy'] > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: 1fr; }
+  .cortex-fact-strip-frame[data-size='roomy'] > .cortex-fact-strip:not([data-wide-enabled]) > * { grid-column: span 1; }
 }
 @container fact-strip (min-width: 408px) {
   .cortex-fact-strip-frame[data-size='roomy'] > .cortex-fact-strip:not([data-wide-enabled]) { grid-template-columns: repeat(var(--balanced-cap-2, 2), minmax(0, 1fr)); }

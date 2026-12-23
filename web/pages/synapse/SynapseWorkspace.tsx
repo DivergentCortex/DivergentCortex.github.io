@@ -451,7 +451,7 @@ export function SynapseWorkspace() {
               <Button variant="secondary" size="small" data-walkthrough-target="all-systems" aria-pressed={project_path === null} onClick={() => setProjectPath(null)}>All Systems</Button>
               <span className="cortex-watch-overview__scope" role="status"><span className="cortex-watch-overview__scope-mark" />{projectLabel ? `Viewing ${projectLabel}` : 'Viewing all projects'}</span>
             </div>
-            <BalancedCardGrid>{projects.map(project => (
+            <BalancedCardGrid flow="column">{projects.map(project => (
               <BalancedCardGridItem key={project.project_path} size="dense">
                 <PlexusProjectCard project={project} selected={project_path === project.project_path} onSelect={setProjectPath}
                   onOpenGroup={(path, activity) => openProjectFleet({ project_path: path, activity }, null)}

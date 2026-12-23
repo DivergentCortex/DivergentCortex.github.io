@@ -205,6 +205,23 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1620] - Scope FactStrip compact container rules away from wide and roomy modes
+Scope FactStrip compact container rules away from wide and roomy modes
+
+Address #4497 R2 finding 2: in `foundation/frontend/src/core/layout/FactStrip.css`, scope compact container-query rules with `.cortex-fact-strip-frame:not([data-size='wide']):not([data-size='roomy'])` and explicitly reset child `grid-column: span 1` in the one-column `wide` and `roomy` blocks so `--balanced-span-2` never creates an implicit second column before hydration.
+
+## [2026.12.22.1619] - Add column-flow opt-out to BalancedCardGrid and restrict Select SSR label to controlled inputs
+Add column-flow opt-out to BalancedCardGrid and restrict Select SSR label to controlled inputs
+
+Address #4497 R2 findings 1 and 3:
+- `BalancedCardGrid.tsx`, `BalancedCardGrid.css`, `balancedColumns.ts`, `Lanes.css`, and `SynapseWorkspace.tsx`: add `flow?: 'grid' | 'column'` (`data-flow="column"`) so horizontal project strips in Plexus skip dense grid pre-hydration overrides before and after JS hydration (`375px` and no-JS readability).
+- `FormControls.tsx`: resolve the SSR placeholder label only when `props.value !== undefined` so uncontrolled `Select` components using `defaultValue` can update freely after selection.
+
+## [2026.12.22.1618] - Library technical reference reads in sentence case with one callout per decision
+Library technical reference reads in sentence case with one callout per decision
+
+The reference merges the engineering-decision notes recorded by several steps into one callout per decision, writes group names and yes or no outcomes in sentence case, and leaves out a stage pill that repeats the title or another pill. The Synapse flow configs and Library scenario names are corrected for grammar ("An agent", "An implementing engineer", "AI").
+
 ## [2026.12.22.1617] - Extract shared pre-hydration grid helper buildBalancedPreStyle for BalancedCardGrid and FactStrip
 Extract shared pre-hydration grid helper buildBalancedPreStyle for BalancedCardGrid and FactStrip
 

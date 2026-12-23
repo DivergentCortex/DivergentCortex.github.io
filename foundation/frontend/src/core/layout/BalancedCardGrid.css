@@ -12,8 +12,10 @@
 }
 .cortex-balanced-card-grid {
   display: grid;
-  grid-template-columns: repeat(var(--balanced-columns, 1), minmax(0, 1fr));
   gap: var(--cortex-space-sm);
+}
+.cortex-balanced-card-grid:not([data-flow='column']) {
+  grid-template-columns: repeat(var(--balanced-columns, 1), minmax(0, 1fr));
 }
 .cortex-balanced-card-grid > * {
   display: flex;
@@ -27,99 +29,99 @@
   .cortex-balanced-card-probe {
     grid-template-columns: repeat(auto-fill, minmax(18.125rem, 1fr));
   }
-  .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-2, 2), minmax(0, 1fr));
   }
-  .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-2, 1);
   }
   .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-probe {
     grid-template-columns: repeat(auto-fill, minmax(13.125rem, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-2, 2), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-2, 1);
   }
 }
 @container balanced-cards (min-width: 55.375rem) {
-  .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-3, 3), minmax(0, 1fr));
   }
-  .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-3, 1);
   }
 }
 @container balanced-cards (min-width: 74rem) {
-  .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-4, 4), minmax(0, 1fr));
   }
-  .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-4, 1);
   }
 }
 @container balanced-cards (min-width: 92.625rem) {
-  .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-5, 5), minmax(0, 1fr));
   }
-  .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-5, 1);
   }
 }
 @container balanced-cards (min-width: 111.25rem) {
-  .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-6, 6), minmax(0, 1fr));
   }
-  .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-6, 1);
   }
 }
 @container balanced-cards (min-width: 40.375rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-3, 3), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-3, 1);
   }
 }
 @container balanced-cards (min-width: 54rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-4, 4), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-4, 1);
   }
 }
 @container balanced-cards (min-width: 67.625rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-5, 5), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-5, 1);
   }
 }
 @container balanced-cards (min-width: 81.25rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-6, 6), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-6, 1);
   }
 }
 @container balanced-cards (min-width: 94.875rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-7, 7), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-7, 1);
   }
 }
 @container balanced-cards (min-width: 108.5rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-8, 8), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='compact']):not(:has(> .cortex-balanced-card-grid > :not([data-size='compact']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-8, 1);
   }
 }
@@ -127,58 +129,58 @@
   .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-probe {
     grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-2, 2), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-2, 1);
   }
 }
 @container balanced-cards (min-width: 34rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-3, 3), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-3, 1);
   }
 }
 @container balanced-cards (min-width: 45rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-4, 4), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-4, 1);
   }
 }
 @container balanced-cards (min-width: 56rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-5, 5), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-5, 1);
   }
 }
 @container balanced-cards (min-width: 67rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-6, 6), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-6, 1);
   }
 }
 @container balanced-cards (min-width: 80rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-7, 7), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-7, 1);
   }
 }
 @container balanced-cards (min-width: 91.5rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-8, 8), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='dense']):not(:has(> .cortex-balanced-card-grid > :not([data-size='dense']))) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-8, 1);
   }
 }
@@ -186,39 +188,39 @@
   .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-probe {
     grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-2, 2), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-2, 1);
   }
 }
 @container balanced-cards (min-width: 41.5rem) and (max-width: 74rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-3, 3), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-3, 1);
   }
 }
 @container balanced-cards (min-width: 55.5rem) and (max-width: 74rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-4, 4), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-4, 1);
   }
 }
 @container balanced-cards (min-width: 69.5rem) and (max-width: 74rem) {
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]) {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) {
     grid-template-columns: repeat(var(--balanced-cap-5, 5), minmax(0, 1fr));
   }
-  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]) > * {
+  .cortex-balanced-card-frame:has(> .cortex-balanced-card-grid > [data-size='wide']) .cortex-balanced-card-grid:not([data-wide-enabled]):not([data-flow='column']) > * {
     grid-column: span var(--balanced-span-5, 1);
   }
 }
 @container balanced-cards (min-width: 37rem) {
-  .cortex-balanced-card-grid[data-wide-enabled='true'] > [data-size='wide'] {
+  .cortex-balanced-card-grid[data-wide-enabled='true']:not([data-flow='column']) > [data-size='wide'] {
     grid-column: span 2;
   }
 }

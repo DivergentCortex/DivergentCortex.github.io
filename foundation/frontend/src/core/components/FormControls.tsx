@@ -42,8 +42,7 @@ interface SelectProps extends ComponentProps<typeof SelectPrimitive.Root> {
 
 export function Select({ label, options, placeholder = 'Select', pending = false, compact = false, fitTrigger = false,
   id, 'aria-invalid': invalid, 'aria-describedby': describedBy, ...props }: SelectProps) {
-  const current = props.value ?? props.defaultValue
-  const selected = current !== undefined ? options.find((option) => option.value === current) : undefined
+  const selected = props.value !== undefined ? options.find((option) => option.value === props.value) : undefined
   return (
     <SelectPrimitive.Root {...props} disabled={props.disabled || pending}>
       <SelectPrimitive.Trigger id={id} className="cortex-select" aria-label={label}
