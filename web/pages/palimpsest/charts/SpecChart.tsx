@@ -96,7 +96,7 @@ function AreaSpecChart({ spec, mini, compactTrend, label, onPointClick }: { spec
     }),
   }), [mini, cats, series, resolved.units, resolved.max, tokens])
   return <ChartCanvas option={option} rows={rows} columns={spec.usageLaneRows ? laneColumns : longColumns} label={label ?? resolved.title} sizing={compactTrend ? 'compactTrend' : 'trend'}
-    units={resolved.units} observationsInDrill={compactTrend}
+    units={resolved.units} observationsInDrill
     onSelect={onPointClick ? (_row, _origin, meta) => onPointClick(fromMeta(meta, cats)) : undefined} />
 }
 
@@ -120,7 +120,7 @@ function RoseSpecChart({ spec, mini, label, onPointClick }: { spec: ChartOrModal
       emphasis: { focus: 'self', scale: false },
     }],
   }), [mini, items, spec.units, tokens])
-  return <ChartCanvas option={option} rows={rows} columns={headedColumns(spec.categoryHeading)} label={label ?? spec.title} sizing="composition" units={spec.units}
+  return <ChartCanvas option={option} rows={rows} columns={headedColumns(spec.categoryHeading)} label={label ?? spec.title} sizing="composition" units={spec.units} observationsInDrill
     onSelect={onPointClick ? (row, _origin, meta) => onPointClick({ name: meta.name ?? row.category, data: row.value, dataIndex: meta.dataIndex }) : undefined} />
 }
 
@@ -145,7 +145,7 @@ function HbarsSpecChart({ spec, mini, label, onPointClick }: { spec: ChartOrModa
         formatter: ({ value }) => observationReading(value, spec.units) },
       emphasis: { focus: 'series' } }],
   }), [mini, cats, rows, color, spec.units, tokens])
-  return <ChartCanvas option={option} rows={rows} columns={headedColumns(spec.categoryHeading)} label={label ?? spec.title} sizing="ranked" units={spec.units}
+  return <ChartCanvas option={option} rows={rows} columns={headedColumns(spec.categoryHeading)} label={label ?? spec.title} sizing="ranked" units={spec.units} observationsInDrill
     framed={mini} minHeight={mini ? rows.length * MINI_ROW_PX : undefined}
     onSelect={onPointClick ? (row, _origin, meta) => onPointClick({ name: meta.name ?? row.category, data: row.value, dataIndex: meta.dataIndex }) : undefined} />
 }
@@ -169,7 +169,7 @@ function HstackSpecChart({ spec, mini, label, onPointClick }: { spec: ChartOrMod
       : { ...base, series: drawn }
   }, [rows, seriesConfig, resolved.units, mini, tokens])
   return <ChartCanvas option={option} rows={rows} columns={spec.usageLaneRows ? laneColumns : longColumns} label={label ?? resolved.title} sizing="ranked"
-    units={resolved.units}
+    units={resolved.units} observationsInDrill
     onSelect={onPointClick ? (row, _origin, meta) => onPointClick({ name: meta.name ?? row.category, series: row.series, data: row.value, dataIndex: meta.dataIndex }) : undefined} />
 }
 
@@ -177,7 +177,7 @@ function HstackSpecChart({ spec, mini, label, onPointClick }: { spec: ChartOrMod
  * sankey: every node and link wears its provider's colour. A node that serves several providers, such as one
  * tool used with two of them, stays neutral.
  */
-function SankeySpecChart({ spec, label, onPointClick }: { spec: ChartOrModalSpec; label?: string; onPointClick?: (point: ChartPoint) => void }) {
+function SankeySpecChart({ spec, mini, label, onPointClick }: { spec: ChartOrModalSpec; mini: boolean; label?: string; onPointClick?: (point: ChartPoint) => void }) {
   const tokens = useMemo(() => chartTokens(), [])
   // A source is a served id; it reads as words on the nodes, the links and the connections table alike.
   const nodes = useMemo(() => (spec.flowNodeRows ?? []).map(node => node.kind === 'source' ? { ...node, name: formatLabel(node.name) } : node), [spec.flowNodeRows])
@@ -189,7 +189,7 @@ function SankeySpecChart({ spec, label, onPointClick }: { spec: ChartOrModalSpec
   }, [links, tokens])
   const linkColor = useCallback((link: UsageFlowRow) => link.provider ? laneColor(tokens, link.provider, 0) : undefined, [tokens])
   return <Sankey rows={nodes} links={links} columns={flowColumns} label={label ?? spec.title}
-    nodeColor={nodeColor} linkColor={linkColor}
+    nodeColor={nodeColor} linkColor={linkColor} observations={false} dense={mini}
     onSelect={onPointClick ? (row, _origin) => onPointClick({ name: row.name ?? undefined }) : undefined} />
 }
 
@@ -212,8 +212,8 @@ export function SpecChart({ spec, mini = false, compactTrend = false, label, onP
     const points = (spec.points ?? []) as CalendarPoint[]
     const range = (spec.calRange ?? ['', '']) as [string, string]
     return <CalendarHeatmap rows={points} range={range} maximum={spec.max ?? 4} label={label ?? spec.title} observationDimension="2"
-      legend={!mini} onSelect={onPointClick ? (row, _origin) => onPointClick({ name: row[0], data: row[1] }) : undefined} />
+      legend={!mini} observations={false} onSelect={onPointClick ? (row, _origin) => onPointClick({ name: row[0], data: row[1] }) : undefined} />
   }
-  if (spec.kind === 'sankey') return <SankeySpecChart spec={spec} label={label} onPointClick={onPointClick} />
+  if (spec.kind === 'sankey') return <SankeySpecChart spec={spec} mini={mini} label={label} onPointClick={onPointClick} />
   return <ContentState status="unavailable" detail="This chart cannot be drawn here." />
 }

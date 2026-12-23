@@ -17,24 +17,24 @@
   font-family: var(--cortex-font-display, var(--cortex-font-sans));
 }
 
-/* The portal's own header: a centred lockup, mark - name - mirrored mark, with the tagline beneath. */
+/* The portal's own header keeps to the corners so the doorways stand clear: name and tagline at the left, the site link at the right. */
 .portal__header {
   position: absolute;
   z-index: 5;
   top: 0;
   left: 0;
   right: 0;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 5px;
-  padding: var(--cortex-space-xl) var(--cortex-space-xl) 0;
+  padding: var(--cortex-space-xl) var(--cortex-space-lg) 0;
   pointer-events: none;
   transition: opacity 500ms ease;
 }
 .portal__lockup { display: flex; align-items: center; gap: var(--cortex-space-md); }
 /* The header lets the pointer through to the doorways; its link takes the pointer back. */
-.portal__header .cortex-button { pointer-events: auto; }
+.portal__header .cortex-button { grid-area: 1 / 2; justify-self: end; pointer-events: auto; }
 .portal__mark { display: block; flex: none; width: 34px; height: 34px; opacity: 0.85; filter: drop-shadow(0 0 8px var(--portal-light)); transition: filter 1100ms ease; }
 .portal__mark--mirror { transform: scaleX(-1); }
 .portal__brand {
@@ -49,6 +49,8 @@
   transition: color 1100ms ease, text-shadow 1100ms ease;
 }
 .portal__tagline {
+  grid-column: 1;
+  justify-self: center;
   font-size: var(--cortex-text-body);
   letter-spacing: 0.1em;
   color: color-mix(in srgb, var(--portal-light) 20%, var(--cortex-steel-bright));
@@ -279,6 +281,16 @@
   .portal__panel { overflow: visible; }
   .portal__showcase { min-block-size: auto; }
   .portal__caption { grid-row: 2; }
+}
+
+/* No free corners at this width: the header takes its own row above the doorways. */
+@media (max-width: 72rem) {
+  .portal:has(.portal__showcase) { grid-template-rows: auto minmax(25rem, 58vh) auto auto; }
+  .portal__header { position: relative; grid-row: 1; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .portal__header .cortex-button { grid-area: auto; justify-self: center; }
+  .portal__stage { grid-row: 2; }
+  .portal__caption { grid-row: 3; }
+  .portal__showcase { grid-row: 4; }
 }
 
 @media (max-width: 42rem) {

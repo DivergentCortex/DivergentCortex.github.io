@@ -63,5 +63,5 @@ export function CostProviderChart({ title, units, data, mini = false, onSelect }
       }
     : undefined
 
-  return <ChartCanvas option={option} rows={rows} columns={longColumns} label={title} sizing="trend" units={units} onSelect={handleSelect} />
+  return <ChartCanvas option={option} rows={rows} columns={longColumns} label={title} sizing="trend" units={units} observationsInDrill onSelect={handleSelect} />
 }
