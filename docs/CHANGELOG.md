@@ -205,6 +205,11 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.23.1634] - Correct Library ownership, callers and walkthrough statements
+Correct Library ownership, callers and walkthrough statements
+
+INDEX.md states that `ops/build-showcase.sh` passes `--tools` itself, that the installer stages the Library tools before adding their metadata, and names the Library as a consumer of the Foundation `ContentState`, `DataSurfaces`, `FormControls` and `SectionHeader` components, with the full list of `library.json` callers. ARCHITECTURE.md separates Synapse's workspace article from the four products that keep their chapters. VISITOR_WALKTHROUGHS.md gives a presenter path that matches both article layouts. The Library README describes the prerendered route body. DESIGN.md records the operator's rejection of the one-column reference as the reason for the cards. Final release slot for the Library technical reference change in cortex-ui (#4498).
+
 ## [2026.12.23.1633] - Record the Library technical reference as stage sections and step cards
 Record the Library technical reference as stage sections and step cards
 

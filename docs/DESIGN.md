@@ -928,7 +928,7 @@ No operator approval or rejection of the Engram pages is recorded here; rendered
 
 ## Library technical reference
 
-The technical reference of a product article (`web/pages/library/workspace/FlowReference.tsx`, model from `flowReference.js`) composes Foundation `Card`, `Pill` and `SectionHeader`. The reader follows a flow stage by stage, so it is cards down the page and not one column of chart notes:
+The technical reference of a product article (`web/pages/library/workspace/FlowReference.tsx`, model from `flowReference.js`) composes Foundation `Card`, `Pill` and `SectionHeader`. The operator rejected the earlier form, every chart note printed down one narrow column (Dec 22): "It almost looks like we're supposed to be showing a conversation, but it doesn't read that way at all. Just a bunch of text on the screen." A reader follows the flow stage by stage, in cards:
 
 - An Overview card, one card per flow domain (a stage), then a Scenarios card.
 - A stage card takes its domain's tone as accent and reads in this order: the one-sentence introduction, step cards in run order, engineering decisions as cards with the elevated heading, then the longer account and its titled parts as cards. A stage with more than one group heads each with a `SectionHeader`.
@@ -945,7 +945,7 @@ Observed departures, none of them approved design:
 - `.cortex-card__title` sets the `font` shorthand, which re-enables Almendra ligatures in card titles against [Typography](#typography). The fix belongs to Visage Foundation.
 - `web/pages/library/workspace/LibraryWorkspace.css` sets gap, margin, type, color, padding and border for the reference and publication prose, page-owned appearance that [Page code carries no appearance](#cinematic-depth-with-transparent-data-surfaces-specified) does not allow and no approved exception lists.
 
-No operator approval or rejection of the Library pages is recorded here.
+No operator approval of the Library pages is recorded here.
 
 ## Walkthrough timing recorder
 

@@ -81,7 +81,7 @@ The page calls no endpoint. The diagram states its own limit: conceptual respons
 
 ### Workflow workspaces and the technical reference
 
-A product with a `workspace` tells its article from one Flow Storm config in `web/pages/library/flow-storm/configs/`. `workspace/LibraryWorkspace.tsx` draws the workflows as tabs over that config (`?workflow=<id>`) with its own scenario selector and playback keys (`?scenario=N`), `focusConfig.ts` narrows the config to a workflow's domains, and `chartPanel.ts` adds domain and product text to the selected step's panel.
+A Library entry or publication with a `workspace` draws its workflows from one Flow Storm config in `web/pages/library/flow-storm/configs/`. Synapse's whole article is that workspace and its reference; the four products with `placement: "article"` keep their `library.json` chapters beside them. `workspace/LibraryWorkspace.tsx` draws the workflows as tabs over that config (`?workflow=<id>`) with its own scenario selector and playback keys (`?scenario=N`), `focusConfig.ts` narrows the config to a workflow's domains, and `chartPanel.ts` adds domain and product text to the selected step's panel.
 
 `workspace/flowReference.js` reads the same config as the technical reference model, in Node at build time (`libraryReferences()`, passed to the page as `__LIBRARY_REFERENCE__`) and in the browser when no build supplied it. `workspace/FlowReference.tsx` draws the model: an overview card, one stage per config domain, then the scenarios. [Design](DESIGN.md#library-technical-reference) records the composition.
 

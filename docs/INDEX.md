@@ -38,7 +38,7 @@ Synapse status values come from the source data, and formula wording lives in pa
 | [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) | Builds and audits source on push or PR; publishes successful main builds to Pages. | GitHub Actions |
 | [`ops/check-demo-data.py`](../ops/check-demo-data.py) | Fails the public build when demo data has an empty name field, an empty Palimpsest column or a Telemetry reading the capture does not hold that the gap list does not name, or when the gap list names a gap that no longer exists. | `ops/build-pages.sh` |
 | [`ops/demo-data-gaps.json`](../ops/demo-data-gaps.json) | The areas the demo data check reads (`areas`), those also checked for empty columns (`empty_columns_in`), the name fields and the known gaps with their reasons. | `ops/check-demo-data.py` |
-| [`ops/build-showcase.sh`](../ops/build-showcase.sh) | Builds the local showcase into `.runtime/showcase/site` and installs the entry pages and, with `--tools`, the Library tools. | Developer; see [Setup](SETUP.md) |
+| [`ops/build-showcase.sh`](../ops/build-showcase.sh) | Builds the local showcase into `.runtime/showcase/site`, then installs the entry pages and the Library tools (it passes `--tools` to the installer). | Developer; see [Setup](SETUP.md) |
 | [`ops/build-pages.sh`](../ops/build-pages.sh) | Builds and audits disposable public output under `.runtime/pages-site/`. | GitHub Actions, developer |
 | [`ops/scrub-pages.py`](../ops/scrub-pages.py) | Removes private labels and project tokens from generated public output. | `ops/build-pages.sh` |
 | [`ops/install-analytics.py`](../ops/install-analytics.py) | Adds the one analytics beacon, kept in `ops/cloudflare-web-analytics.html`, to every generated or copied HTML page; framed Library embeds load it only as the top window. | `ops/build-pages.sh` |
@@ -102,7 +102,7 @@ Public engineering articles at `/library/` and `/library/<id>/`; the [area guide
 | [`LibraryPage.tsx`](../web/pages/library/LibraryPage.tsx) | Index and article reader; sets the document title. | Default export | `registration.tsx` |
 | [`EcosystemDiagram.tsx`](../web/pages/library/EcosystemDiagram.tsx) | Rail of system cards from the operator down, each with its statement; peers share one titled card. | `EcosystemDiagram` | `LibraryPage.tsx` |
 | [`doorIdentity.tsx`](../web/pages/library/doorIdentity.tsx) | A product card's title mark and accent in its portal door light. | `doorIdentity` | `LibraryPage.tsx`, `EcosystemDiagram.tsx` |
-| [`library.json`](../web/pages/library/library.json) | Title, description, author, `diagram`, `products[]` (each with a diagram `statement`), `articles[]` and `publications[]`. | Top-level keys | `registration.tsx`, `LibraryPage.tsx`, `EcosystemDiagram.tsx`, `ops/install-library-entrypoints.mjs` |
+| [`library.json`](../web/pages/library/library.json) | Title, description, author, `diagram`, `products[]` (each with a diagram `statement`), `articles[]` and `publications[]`. | Top-level keys | `registration.tsx`, `LibraryPage.tsx`, `PublicationArticle.tsx`, `EcosystemDiagram.tsx`, `web/routeAssets.ts`, `ops/install-library-entrypoints.mjs`, `ops/library-publication.mjs`, `ops/install-showcase-entrypoints.mjs` |
 | [`ops/install-library-entrypoints.mjs`](../ops/install-library-entrypoints.mjs) | Library route metadata, the reference models and publications the build passes to React, the staged Library tools (Synapse chart, Flow Storm builder, Mind Storm, downloads) and `robots.txt` contents. | `libraryPages`, `libraryReferences`, `libraryPublications`, `installLibraryTools`, `discoveryFiles` | `ops/install-showcase-entrypoints.mjs`, `web/vite.showcase.config.mts` |
 | [`FlowStormFigure.tsx`](../web/pages/library/FlowStormFigure.tsx) | Mounts a Flow Storm chart in React and loads the engine once on first use. | `FlowStormFigure`, `loadEngine` | `workspace/LibraryWorkspace.tsx` |
 | [`workspace/LibraryWorkspace.tsx`](../web/pages/library/workspace/LibraryWorkspace.tsx) | Workflow tabs and scenario playback over one config, and the folded technical reference. | `LibraryWorkspace`, `LibraryReference`, `openReference` | `LibraryPage.tsx`, `PublicationArticle.tsx` |
@@ -119,7 +119,7 @@ Public engineering articles at `/library/` and `/library/<id>/`; the [area guide
 | [`ops/library-publication.mjs`](../ops/library-publication.mjs) | Resolves `library.json` `publications[]` from their sources (Mindmap docs, Flow Storm configs, product details, schemas) to prose sections or a flow stage; markdown renderer. | `publicationPages`, `renderMarkdown`, `docSection`, `leadText` | `ops/install-library-entrypoints.mjs` |
 | [`ops/sync-mindmap.sh`](../ops/sync-mindmap.sh) | Copies the Mindmap docs, Flow Storm builder and Mind Storm files into `web/pages/library/mindmap/`. | Script | Run by hand after a Mindmap change |
 | [`mindmap/`](../web/pages/library/mindmap/) | Copy of the Mindmap docs and pages the technology pages are built from. | Files | `ops/library-publication.mjs`, `ops/install-library-entrypoints.mjs` |
-| [`ops/install-showcase-entrypoints.mjs`](../ops/install-showcase-entrypoints.mjs) | Writes each route's entry document from the Vite client entry head assets, the route's prerendered markup and `headLinks`, and metadata from `showcase-metadata.json` and `library.json`; adds per-route stylesheet, font and modulepreload links, the `<noscript>` dialog hide and the dehydrated query state. The `--tools` option also adds metadata to staged Library tools. Takes an optional source entry and destination. | Script | `ops/build-showcase.sh`, `ops/build-pages.sh`, `reboot.json` `post_swap` |
+| [`ops/install-showcase-entrypoints.mjs`](../ops/install-showcase-entrypoints.mjs) | Writes each route's entry document from the Vite client entry head assets, the route's prerendered markup and `headLinks`, and metadata from `showcase-metadata.json` and `library.json`; adds per-route stylesheet, font and modulepreload links, the `<noscript>` dialog hide and the dehydrated query state. The `--tools` option also stages the Library tools (`installLibraryTools`) and adds their metadata. Takes an optional source entry and destination. | Script | `ops/build-showcase.sh`, `ops/build-pages.sh`, `reboot.json` `post_swap` |
 
 ## Synapse Watch and Fleet code
 
@@ -401,16 +401,16 @@ Files are under `foundation/frontend/src/core/components/`; each is imported by 
 | `ColumnHeading.tsx` | Raised label in a column header | `MessageRow`, engram, synapse |
 | `Composer.tsx` | Mode switch, targets, inputs and one send button | examples |
 | `ConnectionCard.tsx` | Two served statements and the connection between them | engram |
-| `ContentState.tsx` | Loading, empty, error, unavailable, stale and unknown states | Foundation charts, engram, examples, palimpsest, synapse, telemetry |
+| `ContentState.tsx` | Loading, empty, error, unavailable, stale and unknown states | Foundation charts, engram, examples, library, palimpsest, synapse, telemetry |
 | `DataCard.tsx` | Data card with help and open controls | palimpsest, synapse, telemetry |
 | `DataCardRows.tsx` | Rows, stats, notes, example mark and chart slot inside a `DataCard` | engram, palimpsest, synapse, telemetry |
-| `DataSurfaces.tsx` | Icon badge, pills, table, feed and table skeleton | Foundation, area summaries, engram, examples, synapse |
+| `DataSurfaces.tsx` | Icon badge, pills, table, feed and table skeleton | Foundation, area summaries, engram, examples, library, synapse |
 | `Dialog.tsx` | Dialog, its heading and close key; optional `portal` (default true; false keeps a standard dialog inline for server prerendering) | Foundation, axon, engram, examples, myelindrite, palimpsest, portal, synapse, telemetry |
 | `ErrorBoundary.tsx` | Keeps one panel's render failure inside the panel | engram, synapse |
 | `ErrorNotice.tsx` | The failure surface: what failed and why | Foundation, engram, overview, examples, test pages |
 | `FigureCard.tsx` | A figure with its label, and the grid that holds a set of them | axon, engram |
 | `FiguresDialog.tsx` | Key in a chart panel's head that opens the figures behind the chart | axon |
-| `FormControls.tsx` | Input, textarea, select (label resolved only for a controlled `value`), toggle, checkbox, radio group, combobox, input group, action toolbar | Foundation, axon, engram, examples, myelindrite, palimpsest, synapse, telemetry |
+| `FormControls.tsx` | Input, textarea, select (label resolved only for a controlled `value`), toggle, checkbox, radio group, combobox, input group, action toolbar | Foundation, axon, engram, examples, library, myelindrite, palimpsest, synapse, telemetry |
 | `FormattedText.tsx` | Served text with its paragraphs and lists | `DataSurfaces`, engram, synapse |
 | `HelpDisclosure.tsx` | Expandable help text | Foundation charts |
 | `IconTip.tsx` | Icon-only well with the wording as its tooltip and name | none |
@@ -432,7 +432,7 @@ Files are under `foundation/frontend/src/core/components/`; each is imported by 
 | `ProviderQuotaCard.tsx` | One provider quota bucket on a `Card` | palimpsest |
 | `RecessedWell.tsx` | The inset readout, with tones and served value states | Foundation, axon, engram, library, myelindrite, palimpsest, portal, synapse, telemetry |
 | `RecordBlock.tsx` | Labeled block of a record in a well | engram, palimpsest, synapse |
-| `SectionHeader.tsx` | Section title with help and actions | `Page`, axon, engram, synapse, telemetry |
+| `SectionHeader.tsx` | Section title with help and actions | `Page`, axon, engram, library, synapse, telemetry |
 | `SegmentedButtons.tsx` | Segmented single choice | engram, palimpsest, synapse, telemetry |
 | `SelectBox.tsx` | Tri-state box and its mark | Foundation, examples, synapse |
 | `SelectionList.tsx` | The items an action will go to | none |

@@ -56,7 +56,7 @@ Engram has no guided tour. Its eight pages sit in one Engram door. Every value i
 
 | Page | What it shows and why | First control and visible result |
 | --- | --- | --- |
-| Library | How the systems fit together, with an article per system and one on engineering methodology. | Click **Read article** on a system. Show its sections and **Current scope**, then **Explore demonstration** on a product article. |
+| Library | How the systems fit together, with an article per system and one on engineering methodology, then technology pages and engineering articles. | Click **Read article** on a system. On Synapse, pick a workflow tab, open **Technical reference** to show a stage's step cards, then **Explore demonstration**. On another product article, show **Engineering workflows** and **Current scope**, then **Explore demonstration**. |
 
 ## Telemetry
 
