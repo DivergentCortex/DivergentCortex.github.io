@@ -270,7 +270,7 @@ Paths are under `web/pages/palimpsest/`.
 | --- | --- | --- |
 | `boards/UsageBoard.tsx`, `QuotasBoard.tsx`, `ArchiveBoard.tsx`, `PipelineBoard.tsx`, `SystemBoard.tsx` | The five board areas. | `PalimpsestWorkspace.tsx` |
 | `boards/system/SystemAlerts.tsx`, `SystemLights.tsx`, `SystemServices.tsx`, `SystemLog.tsx`, `SystemDialogs.tsx`, `systemFace.ts` | The System board's alerts, status lights, service, source and collector groups, service log and record dialog. | `boards/SystemBoard.tsx` |
-| `data/useServiceActions.ts` | `useServiceActions`: acknowledge and resolve change page state only; restart and stop confirm and change nothing. `useServiceLog`: the last 20 source-file changes or engine runs. | `boards/SystemBoard.tsx` |
+| `data/useServiceActions.ts` | `useServiceActions`: acknowledge and resolve change page state only; restart and stop confirm and change nothing. `useServiceLog`: the last 20 source-file changes or engine runs. | `boards/SystemBoard.tsx`, `boards/system/SystemLog.tsx` |
 
 No Forensics board exists. `web/config/site.json` registers its tray entry and `config/paths.json` names its capture selectors, but `PalimpsestWorkspace.tsx` accepts only the five areas above. The served `config/forensics.json` also feeds reads the other boards make, such as `cap-forensics-weekly`.
 
