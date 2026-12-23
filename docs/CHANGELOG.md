@@ -205,6 +205,16 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1583] - Restore real Engram SQL/API fixture shapes and seed provider_execution telemetry stage
+Restore real Engram SQL/API fixture shapes and seed provider_execution telemetry stage
+
+Remove invented `latest_run`, `has_work`, `lead_counter_*`, `attention_counters`, `pipeline_stages`, `request_stages`, `active_stages`, `quiet_stages`, `has_findings`, `metric_definitions`, and `relationship_examples` keys from `web/pages/engram/config/engram.json` and `showcase.ts`, convert `knowledge_audit.sections` to the keyed object served by `knowledge.audit_overview` alongside `measures` and `findings`, and seed a `provider_execution` telemetry stage matching `knowledge.processing_stages`.
+
+## [2026.12.22.1582] - Align Engram showcase transport, stage, pipeline, and audit consumers with live Engram API shapes
+Align Engram showcase transport, stage, pipeline, and audit consumers with live Engram API shapes
+
+Move `demo-skills.json` registration into `web/area_registry.ts`, remove invented `latest_run` and pre-split stage fields from Engram library and processing types/components, render `stages` unsplit in `StageAttention.tsx` and `PipelineSummary.tsx`, and consume served `audit_overview.sections`, `measures`, and `findings` objects in `AuditPage.tsx`.
+
 ## [2026.12.22.1581] - Refresh post-remediation Engram captures and clean temporary build artifacts
 Refresh post-remediation Engram captures and clean temporary build artifacts
 

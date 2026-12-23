@@ -69,7 +69,7 @@ export function ReindexControl({ collectionId }: { collectionId: number }) {
     refetchInterval: 5000,
     retry: false,
   })
-  const latest = runs.data?.latest_run ?? undefined
+  const latest = runs.data?.rows[0]
   const running = latest?.is_running === true
 
   async function refreshRun() {

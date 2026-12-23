@@ -1,5 +1,4 @@
 import paths from '../../../../../config/paths.json'
-import demoSkills from '../../../../../web/pages/synapse/config/demo-skills.json'
 import { createCaptureReader, readViewFromFile, viewAnswers, type ViewParams } from '../data/captureSource.ts'
 import { rememberMessageTimes, replayCursor, replayTime, statusAsOf, type StatusChange, type TimedMessage } from './showcaseReplay'
 
@@ -8,11 +7,22 @@ export interface ShowcaseHandler {
   write?: (path: string, method: 'POST' | 'PATCH' | 'PUT', body: object) => Promise<unknown>
 }
 
+export interface ShowcaseSkill {
+  skill_id: string
+  [key: string]: unknown
+}
+
 const areaHandlers = new Map<string, ShowcaseHandler>()
+let demoSkills: readonly ShowcaseSkill[] = []
 
 /** Register a showcase route prefix from the web layer without Foundation importing page modules. */
 export function registerShowcaseTransport(prefix: string, handler: ShowcaseHandler): void {
   areaHandlers.set(prefix, handler)
+}
+
+/** Register demo skills catalog from the web layer so Foundation imports no page config. */
+export function registerShowcaseSkills(skills: readonly ShowcaseSkill[]): void {
+  demoSkills = skills
 }
 
 function findAreaHandler(pathname: string): ShowcaseHandler | undefined {

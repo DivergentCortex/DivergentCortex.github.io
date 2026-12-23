@@ -1,5 +1,6 @@
 import site from './config/site.json'
-import { registerShowcaseTransport } from '@/core/runtime/showcaseTransport'
+import demoSkills from './pages/synapse/config/demo-skills.json'
+import { registerShowcaseSkills, registerShowcaseTransport } from '@/core/runtime/showcaseTransport'
 import { readEngramShowcase, sendEngramShowcase } from './pages/engram/data/showcase'
 import { readPalimpsestShowcase } from './pages/palimpsest/data/showcase'
 import { registerSynapse } from './pages/synapse/registration'
@@ -14,6 +15,7 @@ import type { AreaRegistration } from './features/areas/registration'
 type ConfiguredArea = Pick<AreaRegistration, 'id' | 'display_name' | 'route_namespace'>
 const settings: { site: { name: string }; areas?: ConfiguredArea[] } = site
 
+registerShowcaseSkills(demoSkills)
 registerShowcaseTransport('/upstream/palimpsest/', { read: readPalimpsestShowcase })
 registerShowcaseTransport('/api/engram/', { read: readEngramShowcase, write: sendEngramShowcase })
 

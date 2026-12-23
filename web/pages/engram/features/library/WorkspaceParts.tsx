@@ -128,7 +128,7 @@ export function useSharedLibraryIndexRun() {
     refetchInterval: 5000,
     retry: false,
   })
-  return { library, runs, latestRun: runs.data?.latest_run ?? library.data?.latest_run ?? undefined }
+  return { library, runs, latestRun: runs.data?.rows[0] }
 }
 
 export function QueryState({ pending, error, empty, children, retry }: {

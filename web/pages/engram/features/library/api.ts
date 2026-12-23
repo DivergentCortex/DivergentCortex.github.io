@@ -7,7 +7,6 @@ export interface Envelope<T> {
   available: number
   complete: boolean
   next_offset?: number | null
-  latest_run?: T | null
   service_version: string | null
   view_version?: string | null
 }
@@ -34,7 +33,6 @@ export interface Collection {
   sources_count_state?: string | null
   documents_count_state?: string | null
   passages_count_state?: string | null
-  latest_run?: IndexRun | null
 }
 
 export interface SemanticRun {

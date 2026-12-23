@@ -41,13 +41,12 @@ export function PipelineSummary() {
   })
   const data = processing.data
   const state = data?.state ?? null
-  const pipelineStages = data?.pipeline_stages ?? []
-  const requestRows = data?.request_stages ?? []
+  const stages = data?.stages ?? []
   return <ServedQueryState pending={processing.isPending} error={processing.error} retry={() => void processing.refetch()}>
     {data && <WorkspaceBand columns="governance">
       <WorkspaceSection title="Pipeline progress" surface="atmospheric" caption={state?.explanation ?? undefined}
         actions={<>{state ? <PipelineKind state={state} /> : <Status tone="missing">Pipeline state not reported</Status>}<CardHelp spec={pipelineHelp} /></>}>
-        {pipelineStages.length ? <Table caption="Processing stages across readable collections">
+        {stages.length ? <Table caption="Processing stages across readable collections">
           <thead><tr>
             <th scope="col"><ColumnHeading>Stage</ColumnHeading></th>
             <th scope="col"><ColumnHeading>Done / eligible</ColumnHeading></th>
@@ -55,7 +54,7 @@ export function PipelineSummary() {
             <th scope="col"><ColumnHeading>Not started</ColumnHeading></th>
             <th scope="col"><ColumnHeading>Failures</ColumnHeading></th>
           </tr></thead>
-          <tbody>{pipelineStages.map(stage => <tr key={stage.stage}>
+          <tbody>{stages.map(stage => <tr key={stage.stage}>
             <th scope="row"><ServedState value={(stage.stage_label ?? stage.stage) + (stage.stage_answer ? ': ' + stage.stage_answer : '')} state={stage.stage_state ?? null} /></th>
             <td>
               <ControlRow>
@@ -86,22 +85,6 @@ export function PipelineSummary() {
             </ControlRow></td>
           </tr>)}</tbody>
         </Table> : <Status tone="missing">{data.providers ? 'No providers returned' : 'Providers not reported'}</Status>}
-        {requestRows.length ? <Table caption="All model requests across extraction and integration">
-          <thead><tr>
-            <th scope="col"><ColumnHeading>Requests</ColumnHeading></th>
-            <th scope="col"><ColumnHeading>Completed</ColumnHeading></th>
-            <th scope="col"><ColumnHeading>Running</ColumnHeading></th>
-            <th scope="col"><ColumnHeading>Failed</ColumnHeading></th>
-            <th scope="col"><ColumnHeading>Interrupted</ColumnHeading></th>
-          </tr></thead>
-          <tbody>{requestRows.map(row => <tr key={row.stage}>
-            <th scope="row"><ServedState value={formatCount(row.eligible_total)} state={row.stage_state ?? null} /></th>
-            <ServedStateCount value={row.completed_count} state={row.completed_total_state} threshold={row.completed_total_threshold} />
-            <ServedStateCount value={row.running_count} state={row.running_count_state} threshold={row.running_count_threshold} />
-            <ServedStateCount value={row.failed_count} state={row.failed_count_state} threshold={row.failed_count_threshold} />
-            <ServedStateCount value={row.interrupted_count} state={row.interrupted_count_state} threshold={row.interrupted_count_threshold} />
-          </tr>)}</tbody>
-        </Table> : <Status tone="missing">Provider requests not reported</Status>}
       </WorkspaceSection>
     </WorkspaceBand>}
     {data && <ModelUsagePanel usage={data.provider_activity?.usage} />}

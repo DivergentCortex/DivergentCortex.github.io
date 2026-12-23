@@ -40,54 +40,33 @@ interface AuditRow {
   count_threshold?: number | null
 }
 
-interface AuditSection {
-  section: string
-  help_fields?: { name: string; meaning: string }[]
-  rows: AuditRow[]
-}
-
 interface AuditResponse {
   service_version: string | null
   view_version?: string | null
-  has_findings?: boolean | null
   confirmed_mentions_pct?: string | number | null
   confirmed_mentions?: number | null
   pending_proposal_objects?: number | null
-  pending_proposal_objects_state?: string | null
-  pending_proposal_objects_threshold?: number | null
   conflicting_pending_objects?: number | null
-  conflicting_pending_objects_state?: string | null
-  conflicting_pending_objects_threshold?: number | null
-  linked_objects?: number | null
-  linked_objects_state?: string | null
-  linked_objects_threshold?: number | null
-  passage_only_attribution?: number | null
-  passage_only_attribution_state?: string | null
-  passage_only_attribution_threshold?: number | null
-  invalid_assertion_offsets?: number | null
-  invalid_assertion_offsets_state?: string | null
-  invalid_assertion_offsets_threshold?: number | null
   linked_relationships?: number | null
-  linked_relationships_state?: string | null
   unresolved_mentions?: number | null
   unresolved_mentions_state?: string | null
+  unresolved_mentions_threshold?: number | null
   uncertain_attribution?: number | null
   uncertain_attribution_state?: string | null
+  uncertain_attribution_threshold?: number | null
   assertions?: number | null
-  assertions_state?: string | null
   mentions?: number | null
-  metric_definitions?: Record<string, string> | null
-  sections?: AuditSection[] | null
-  relationship_examples?: AuditRow[] | null
+  sections?: Record<string, AuditRow[]> | null
+  measures?: Record<string, AuditRow> | null
+  findings?: Record<string, AuditRow[]> | null
   rows: AuditRow[]
 }
 
-function helpSpec(
+function findingHelp(
   subject: string,
   shows: string,
   read: string,
-  definitions: Record<string, string> | null | undefined,
-  labels: readonly string[],
+  rows: readonly AuditRow[] | undefined,
 ): HelpSpec {
   return {
     subject,
@@ -95,22 +74,22 @@ function helpSpec(
     read,
     request: 'GET /api/knowledge-audit',
     sqlView: 'knowledge.knowledge_audit',
-    fields: labels.map(label => ({
-      name: label,
-      meaning: definitions?.[label] ?? 'Definition not reported by this service.',
+    fields: (rows ?? []).map(row => ({
+      name: row.label,
+      meaning: row.detail,
     })),
     filters: 'Active document revisions in readable collections; counts come from published extraction attempts and active integration decisions.',
   }
 }
 
-function sectionHelp(group: AuditSection): HelpSpec {
+function sectionHelp(section: string, sectionRows: readonly AuditRow[]): HelpSpec {
   return {
-    subject: group.section + ' measures',
-    shows: 'The ' + group.section + ' measures the audit reports, with each measured count as served.',
+    subject: section + ' measures',
+    shows: 'The ' + section + ' measures the audit reports, with each measured count as served.',
     read: 'These measures support the answers above. They are operating evidence, not a measure of factual accuracy.',
     request: 'GET /api/knowledge-audit',
     sqlView: 'knowledge.knowledge_audit',
-    fields: group.help_fields ?? group.rows.map(row => ({ name: row.label, meaning: row.detail })),
+    fields: sectionRows.map(row => ({ name: row.label, meaning: row.detail })),
     filters: 'Active document revisions in readable collections; counts come from published extraction attempts and active integration decisions.',
   }
 }
@@ -139,39 +118,43 @@ function AuditReport({ audit, emptyDetail }: { audit: AuditResponse; emptyDetail
   const [examplesOpen, setExamplesOpen] = useState(false)
   const [sourceOpen, setSourceOpen] = useState(false)
 
-  const identityState = servedValueState(audit.unresolved_mentions_state)
-    ?? servedValueState(audit.pending_proposal_objects_state)
-    ?? servedValueState(audit.conflicting_pending_objects_state)
-    ?? 'missing'
+  const measures = audit.measures ?? {}
+  const sections = audit.sections ?? {}
+  const sectionEntries = Object.entries(sections)
+  const examples = sections['Relationship examples'] ?? []
+
+  const pendingRow = measures['Pending proposal objects']
+  const conflictingRow = measures['Conflicting pending objects']
+  const linkedObjectsRow = measures['Linked objects']
+  const passageOnlyRow = measures['Passage-only attribution']
+  const assertionsRow = measures['Assertions']
+  const relationshipsRow = measures['Linked relationships']
+  const invalidOffsetsRow = measures['Invalid assertion offsets']
+
+  const identityState = servedValueState(audit.unresolved_mentions_state) ?? 'missing'
   const attributionState = servedValueState(audit.uncertain_attribution_state) ?? 'missing'
-  const relationshipState = servedValueState(audit.linked_relationships_state) ?? 'missing'
+  const relationshipState = servedValueState(relationshipsRow?.count_state) ?? 'missing'
 
-  const hasFindings = audit.has_findings === true
+  const hasFindings = audit.rows.length > 0
   const emptySummary = hasFindings ? undefined : emptyDetail
-  const definitions = audit.metric_definitions
-  const sections = audit.sections ?? []
-  const examples = audit.relationship_examples ?? []
 
-  const identityHelp = helpSpec(
+  const identityHelp = findingHelp(
     'Matching names across documents',
     'How mentions have been linked to canonical identities, how many proposals await resolution, and how many conflict.',
     'Engram assigns provisional IDs to individual mentions. Confirmed links group mentions that refer to the same thing. Pending matches are model proposals awaiting resolution; conflicts have more than one proposed target.',
-    definitions,
-    ['Mentions', 'Unresolved mentions', 'Linked objects', 'Provisional local objects', 'Objects shared across documents', 'Conflicting mention proposals', 'Pending proposal objects', 'Confirmed proposal objects', 'Conflicting pending objects'],
+    audit.findings?.identity,
   )
-  const attributionHelp = helpSpec(
+  const attributionHelp = findingHelp(
     'Checking who did what',
     'How many stored assertions have uncertain attribution or passage-only attribution.',
     'Actor uncertainty and passage-only source attribution are tracked separately. A passage can support an observation even when it does not establish who acted.',
-    definitions,
-    ['Assertions', 'Uncertain attribution', 'Passage-only attribution'],
+    audit.findings?.attribution,
   )
-  const relationshipHelp = helpSpec(
+  const relationshipHelp = findingHelp(
     'Relationships extracted',
     'How many assertions link two extracted mentions.',
     'These are statements that link one extracted mention to another. Verify individual relationships in their source passages.',
-    definitions,
-    ['Linked relationships', 'Assertions'],
+    audit.findings?.relationships,
   )
 
   return <>
@@ -183,16 +166,17 @@ function AuditReport({ audit, emptyDetail }: { audit: AuditResponse; emptyDetail
           summary={emptySummary ?? 'Pending matches await your resolution; conflicts have more than one proposed target.'}
           actions={<CardHelp spec={identityHelp} />}>
           <ControlRow>
-            <RecessedWell valueState={servedValueState(audit.pending_proposal_objects_state) ?? 'missing'}
-              valueThreshold={audit.pending_proposal_objects_threshold?.toString()}>
+            <RecessedWell valueState={servedValueState(pendingRow?.count_state) ?? 'missing'}
+              valueThreshold={pendingRow?.count_threshold?.toString()}>
               Pending matches: {formatCount(audit.pending_proposal_objects)}
             </RecessedWell>
-            <RecessedWell valueState={servedValueState(audit.conflicting_pending_objects_state) ?? 'missing'}
-              valueThreshold={audit.conflicting_pending_objects_threshold?.toString()}>
+            <RecessedWell valueState={servedValueState(conflictingRow?.count_state) ?? 'missing'}
+              valueThreshold={conflictingRow?.count_threshold?.toString()}>
               Conflicting matches: {formatCount(audit.conflicting_pending_objects)}
             </RecessedWell>
-            <RecessedWell valueState={servedValueState(audit.linked_objects_state) ?? 'missing'} valueThreshold={audit.linked_objects_threshold?.toString()}>
-              Linked objects: {formatCount(audit.linked_objects)}
+            <RecessedWell valueState={servedValueState(linkedObjectsRow?.count_state) ?? 'missing'}
+              valueThreshold={linkedObjectsRow?.count_threshold?.toString()}>
+              Linked objects: {formatCount(linkedObjectsRow?.count)}
             </RecessedWell>
             <RecessedWell>
               {`Resolved mentions: ${formatCount(audit.confirmed_mentions)} · confirmed identities ${audit.confirmed_mentions_pct == null ? 'not reported' : audit.confirmed_mentions_pct + '%'}`}
@@ -204,10 +188,11 @@ function AuditReport({ audit, emptyDetail }: { audit: AuditResponse; emptyDetail
           summary={emptySummary ?? 'Actor uncertainty and passage-only source attribution are tracked separately.'}
           actions={<CardHelp spec={attributionHelp} />}>
           <ControlRow>
-            <RecessedWell valueState={servedValueState(audit.passage_only_attribution_state) ?? 'missing'} valueThreshold={audit.passage_only_attribution_threshold?.toString()}>
-              Passage-only attribution: {formatCount(audit.passage_only_attribution)}
+            <RecessedWell valueState={servedValueState(passageOnlyRow?.count_state) ?? 'missing'}
+              valueThreshold={passageOnlyRow?.count_threshold?.toString()}>
+              Passage-only attribution: {formatCount(passageOnlyRow?.count)}
             </RecessedWell>
-            <RecessedWell valueState={servedValueState(audit.assertions_state) ?? 'missing'}>Assertions: {formatCount(audit.assertions)}</RecessedWell>
+            <RecessedWell valueState={servedValueState(assertionsRow?.count_state) ?? 'missing'}>Assertions: {formatCount(audit.assertions)}</RecessedWell>
           </ControlRow>
         </VerdictCard>
         <VerdictCard title="Relationships extracted" state={relationshipState}
@@ -216,10 +201,10 @@ function AuditReport({ audit, emptyDetail }: { audit: AuditResponse; emptyDetail
           actions={<CardHelp spec={relationshipHelp} />}
           onValueAction={() => navigate('/engram/relationships')} valueActionLabel="Open relationships">
           <ControlRow>
-            <RecessedWell valueState={relationshipState}>
+            <RecessedWell valueState={relationshipState} valueThreshold={relationshipsRow?.count_threshold?.toString()}>
               Linked relationships: {formatCount(audit.linked_relationships)}
             </RecessedWell>
-            <RecessedWell valueState={servedValueState(audit.assertions_state) ?? 'missing'}>Assertions: {formatCount(audit.assertions)}</RecessedWell>
+            <RecessedWell valueState={servedValueState(assertionsRow?.count_state) ?? 'missing'}>Assertions: {formatCount(audit.assertions)}</RecessedWell>
           </ControlRow>
         </VerdictCard>
       </WorkspaceBand>
@@ -233,10 +218,12 @@ function AuditReport({ audit, emptyDetail }: { audit: AuditResponse; emptyDetail
     </>} />
     <div id="audit-support" hidden={!supportOpen}>
       {supportOpen && <WorkspaceBand columns={2}>
-        {sections.map(group => <WorkspaceSection key={group.section} title={group.section} surface="contained"
-          actions={<CardHelp spec={sectionHelp(group)} />}>
-          <AuditTable rows={group.rows} section={group.section} />
-        </WorkspaceSection>)}
+        {sectionEntries.map(([section, sectionRows]) => section === 'Relationship examples'
+          ? null
+          : <WorkspaceSection key={section} title={section} surface="contained"
+              actions={<CardHelp spec={sectionHelp(section, sectionRows)} />}>
+              <AuditTable rows={sectionRows} section={section} />
+            </WorkspaceSection>)}
       </WorkspaceBand>}
     </div>
     {examples.length > 0 && <WorkspaceSection title="Examples from your documents" surface="atmospheric"
@@ -259,8 +246,8 @@ function AuditReport({ audit, emptyDetail }: { audit: AuditResponse; emptyDetail
       </WorkspaceBand>}
     </WorkspaceSection>}
     <ControlRow>
-      <Status tone={servedValueState(audit.invalid_assertion_offsets_state) ?? 'missing'}>
-        {`Invalid assertion offsets: ${formatCount(audit.invalid_assertion_offsets)}`}
+      <Status tone={servedValueState(invalidOffsetsRow?.count_state) ?? 'missing'}>
+        {`Invalid assertion offsets: ${formatCount(invalidOffsetsRow?.count)}`}
       </Status>
       <Button compact variant="quiet" onClick={() => navigate('/engram/search')}>Search source passages</Button>
     </ControlRow>

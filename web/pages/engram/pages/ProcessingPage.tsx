@@ -60,11 +60,7 @@ export default function ProcessingPage() {
         : processing.data
           ? <>
               {processing.data.state && <PipelineState state={processing.data.state} serviceVersion={processing.data.service_version} viewVersion={processing.data.view_version} />}
-              <StageAttention
-                stages={processing.data.stages}
-                activeStages={processing.data.active_stages}
-                quietStages={processing.data.quiet_stages}
-              />
+              <StageAttention stages={processing.data.stages} />
               <ActiveWork workers={processing.data.workers} />
               <WorkspaceBand columns={2}>
                 <FailureLog
