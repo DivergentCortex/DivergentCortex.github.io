@@ -2,6 +2,7 @@
   "palimpsest": {
     "usage": "See how much each AI provider used. Open Daily breakdown to inspect the usage behind the totals.",
     "quotas": "See how much of each provider's allowance is left and when it resets.",
+    "forensics": "See when a provider's quota accounting changed. Open any row to read the evidence behind it.",
     "archive": "Find recorded AI work sessions. Open a conversation to read what the agent did.",
     "pipeline": "Follow recorded sessions as they are collected and made searchable.",
     "system": "Check the health of the services that collect and organize session records."

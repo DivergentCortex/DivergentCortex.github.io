@@ -41,6 +41,18 @@ function cell(text: string, align: 'left' | 'right', color: string): ModalCell {
   return { t: text, color, align, bg: 'transparent', pad: '0' }
 }
 
+/**
+ * The column tracks of an investigation table. They are sized in rem because the header and the rows
+ * set different font sizes, so a character unit would give each its own column widths. Below the
+ * minimum width the table scrolls sideways.
+ */
+export function forensicsTracks(columnCount: number): { grid: string; gridMinWidth: string } {
+  return {
+    grid: `7rem repeat(${columnCount}, minmax(0, 1fr))`,
+    gridMinWidth: `calc(7rem + ${columnCount} * 7rem)`,
+  }
+}
+
 interface TableSpecInput {
   id: string
   title: string
@@ -80,7 +92,7 @@ export function forensicsTableSpec(input: TableSpecInput): ChartOrModalSpec {
     returned: envelope?.returned ?? null,
     available: envelope?.available ?? null,
     complete: envelope?.complete ?? null,
-    grid: `minmax(60px,0.4fr) repeat(${columns.length}, minmax(20ch,1fr))`,
+    ...forensicsTracks(columns.length),
     cols: [{ label: 'detail', align: 'left' }, ...columns.map(column => ({ label: column.key, align: column.align ?? 'left' }))],
     rows,
   }

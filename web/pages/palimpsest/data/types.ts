@@ -1,8 +1,8 @@
 import type { ValueState } from '@/core/components/StateValue'
 import type { ReactNode } from 'react'
-import type { PreparedPoint } from '@/core/charts/shared/chartTypes'
+import type { ChartFace, PreparedPoint } from '@/core/charts/shared/chartTypes'
 
-export type AreaId = 'usage' | 'quotas' | 'archive' | 'pipeline' | 'system'
+export type AreaId = 'usage' | 'quotas' | 'forensics' | 'archive' | 'pipeline' | 'system'
 
 export interface CaptureEnvelope<T = Record<string, unknown>> {
   ok?: boolean
@@ -794,7 +794,9 @@ export interface UsageLaneSeriesRow {
 }
 
 export interface ChartOrModalSpec {
-  kind: 'area' | 'hstack' | 'hbars' | 'sankey' | 'calendar' | 'rose' | 'gauges' | 'weeks' | 'dual' | 'table' | 'fields'
+  kind: 'area' | 'hstack' | 'hbars' | 'sankey' | 'calendar' | 'rose' | 'gauges' | 'weeks' | 'dual' | 'table' | 'fields' | 'chart'
+  /** The Foundation chart over a card's served rows, drawn on the face asked for. */
+  chart?: (face: ChartFace) => ReactNode
   sig: string
   title: string
   units: string
@@ -819,6 +821,8 @@ export interface ChartOrModalSpec {
   calRange?: string[]
   items?: Array<{ name: string; value: number | null; color?: string }>
   grid?: string
+  /** The narrowest a table's columns stay readable; a narrower dialog scrolls the table sideways. */
+  gridMinWidth?: string
   cols?: Array<{ label: string; align: 'left' | 'right' | 'center' }>
   rows?: ModalRow[]
   fields?: ModalField[]

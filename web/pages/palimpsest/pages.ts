@@ -7,6 +7,7 @@ const screens = pageText.screens as Record<string, { title: string }>
 export const palimpsestPages: readonly SiteShellPage[] = [
   { id: 'usage', title: screens.usage?.title ?? 'Usage' },
   { id: 'quotas', title: screens.quotas?.title ?? 'Quotas' },
+  { id: 'forensics', title: screens.forensics?.title ?? 'Forensics' },
   { id: 'archive', title: screens.archive?.title ?? 'Archive' },
   { id: 'pipeline', title: screens.pipeline?.title ?? 'Pipeline' },
   { id: 'system', title: screens.system?.title ?? 'System' },

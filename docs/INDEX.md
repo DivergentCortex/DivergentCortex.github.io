@@ -188,7 +188,7 @@ The tour exists only in the showcase build (`import.meta.env.VITE_SHOWCASE`). Th
 
 | Area (`web/pages/<id>/`) | What it does | Entry point |
 | --- | --- | --- |
-| `palimpsest` | Usage, quotas, archive, pipeline and system boards over projected fixtures. Forensics is registered and not built (see [Palimpsest code](#palimpsest-code)). | `registerPalimpsest` (`registration.ts`), `PalimpsestWorkspace.tsx` |
+| `palimpsest` | Usage, quotas, forensics, archive, pipeline and system boards over projected fixtures (see [Palimpsest code](#palimpsest-code)). | `registerPalimpsest` (`registration.ts`), `PalimpsestWorkspace.tsx` |
 | `synapse` | Watch page and its Fleet, Tasks and other pop-outs. | `registerSynapse` (`registration.ts`), `SynapseWorkspace.tsx` |
 | `myelindrite` | Launch preview over example launcher data. | `registerMyelinDrite` (`registration.ts`), `MyelinDriteWorkspace.tsx` |
 | `axon` | Governed-operations figures and ledger over `config/axon.json`. | `registerAxon` (`registration.ts`), `AxonWorkspace.tsx` |
@@ -285,11 +285,14 @@ Paths are under `web/pages/palimpsest/`.
 
 | File | What it does | Callers |
 | --- | --- | --- |
-| `boards/UsageBoard.tsx`, `QuotasBoard.tsx`, `ArchiveBoard.tsx`, `PipelineBoard.tsx`, `SystemBoard.tsx` | The five board areas. | `PalimpsestWorkspace.tsx` |
+| `boards/UsageBoard.tsx`, `QuotasBoard.tsx`, `ForensicsBoard.tsx`, `ArchiveBoard.tsx`, `PipelineBoard.tsx`, `SystemBoard.tsx` | The six board areas. | `PalimpsestWorkspace.tsx` |
+| `controls/ForensicsFindings.tsx`, `ForensicsReads.tsx`, `ForensicsTable.tsx`, `ForensicsChart.tsx` | The Forensics board's newest finding, table and chart reads, and their cards. | `boards/ForensicsBoard.tsx` |
+| `controls/forensicsSpecs.ts`, `forensicsColumns.ts`, `forensicsContext.ts` | Forensics cell text and state ink, the full table dialog, the served columns of each table and the context the reads share. | The Forensics board and controls |
+| `data/useForensics.ts` | `useForensics`: the Forensics selectors, read while that area is open. | `PalimpsestWorkspace.tsx` |
 | `boards/system/SystemAlerts.tsx`, `SystemLights.tsx`, `SystemServices.tsx`, `SystemLog.tsx`, `SystemDialogs.tsx`, `systemFace.ts` | The System board's alerts, status lights, service, source and collector groups, service log and record dialog. | `boards/SystemBoard.tsx` |
 | `data/useServiceActions.ts` | `useServiceActions`: acknowledge and resolve change page state only; restart and stop confirm and change nothing. `useServiceLog`: the last 20 source-file changes or engine runs. | `boards/SystemBoard.tsx`, `boards/system/SystemLog.tsx` |
 
-No Forensics board exists. `web/config/site.json` registers its tray entry and `config/paths.json` names its capture selectors, but `PalimpsestWorkspace.tsx` accepts only the five areas above. The served `config/forensics.json` also feeds reads the other boards make, such as `cap-forensics-weekly`.
+The served `config/forensics.json` feeds the Forensics board and reads the other boards make, such as `cap-forensics-weekly`.
 
 ## Area configuration
 

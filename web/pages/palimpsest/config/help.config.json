@@ -1044,6 +1044,528 @@
     "dbTables": "Row counts per table in the Palimpsest database."
   },
   "$showcase_cards": {
+    "fxAccountingFindings": {
+      "title": "Detected accounting changes",
+      "status": "live",
+      "wired": true,
+      "route": "quota-accounting-findings",
+      "sql_view": "api.claude_quota_accounting_findings",
+      "shows": "One finding per run of consecutive gauge cycles whose level moved against its earlier cycles: when it began, how many cycles it spans, and how far it moved.",
+      "read": "The headline states the newest finding in its served words, when it began and how many cycles support it. The table below lists every detected change, and the charts mark where each began. Each change is read against two baselines, each at two price bases: the level just before the run (the preceding regime) and the first four measured cycles, each at dated list prices and at frozen price weights. A negative percent means one gauge point stood for less counted usage. A percent that is not reported means that comparison does not exist for the finding. A finding that includes the cycle still filling is marked as provisional.",
+      "fields": [
+        {
+          "name": "change_percent",
+          "meaning": "Percent against the level just before the run, at dated list prices."
+        },
+        {
+          "name": "frozen_change_percent",
+          "meaning": "Percent against the level just before the run, at frozen price weights."
+        },
+        {
+          "name": "reference_change_percent",
+          "meaning": "Percent against the first four measured cycles at dated list prices; not reported when the run starts inside them."
+        },
+        {
+          "name": "frozen_reference_change_percent",
+          "meaning": "Percent against the first four measured cycles at frozen price weights; not reported when the run starts inside them or a cycle has no frozen value."
+        },
+        {
+          "name": "finding_state",
+          "meaning": "sustained, unconfirmed or isolated."
+        },
+        {
+          "name": "has_open_cycle",
+          "meaning": "The run includes the cycle still filling."
+        },
+        {
+          "name": "first_cycle_frozen_change_ratio",
+          "meaning": "The first cycle's change ratio at frozen price weights, to tell a gauge change from a price change."
+        }
+      ],
+      "formula": "No calculation on the page. Each percent is a served column with its operands in the same row.",
+      "filters": "None.",
+      "freshness": "As captured.",
+      "caveats": [
+        "A different baseline gives a different percent; the card shows both baselines the view serves, each at both price bases, and the evidence table carries both medians and their cycle counts.",
+        "Dated and frozen-weight figures are distinct measures and are labelled as such."
+      ],
+      "sql_file": "views/usage/73_claude_quota_accounting.sql"
+    },
+    "fxStepState": {
+      "title": "Quota-step store freshness",
+      "status": "live",
+      "wired": true,
+      "route": "quota-step-usage-state",
+      "sql_view": "api.claude_quota_step_usage_state",
+      "shows": "Whether the stored counted usage behind the cycle figures is current, how long its last refresh took and what it covers.",
+      "read": "store_state is computed, current or stale. The evidence list holds every served column of the one state row, including the last error when a refresh failed.",
+      "fields": [
+        {
+          "name": "store_state",
+          "meaning": "computed, current or stale."
+        },
+        {
+          "name": "refreshed_age_seconds",
+          "meaning": "Seconds since the last refresh."
+        },
+        {
+          "name": "refresh_duration_ms",
+          "meaning": "How long the last refresh took."
+        },
+        {
+          "name": "uncovered_steps",
+          "meaning": "Quota steps the store has not read yet; they are left out of the cycle figures, never served as zero."
+        }
+      ],
+      "formula": "No calculation on the page.",
+      "filters": "None.",
+      "freshness": "As captured.",
+      "caveats": [],
+      "sql_file": "views/usage/76_claude_quota_step_store.sql"
+    },
+    "fxChanges": {
+      "title": "Dollars per gauge point, every cycle",
+      "status": "live",
+      "wired": true,
+      "route": "quota-accounting-changes",
+      "sql_view": "api.claude_quota_accounting_changes",
+      "shows": "What one point of Anthropic's weekly gauge corresponded to in counted usage, cycle by cycle, at dated list prices and at frozen price weights.",
+      "read": "One point per measured gauge cycle, joined by straight lines because each cycle is a separate measurement and nothing is measured between them. A dashed line marks the first cycle of each detected accounting change. A fall in the line means a point now corresponds to less counted usage. The evidence table behind the chart lists every cycle with its served change_state.",
+      "fields": [
+        {
+          "name": "cycle_started_local_date",
+          "meaning": "Local date the cycle began, from the capture where the gauge fell."
+        },
+        {
+          "name": "api_list_usd_per_point",
+          "meaning": "Counted usage at dated API list prices per gauge point gained."
+        },
+        {
+          "name": "frozen_weight_usd_per_point",
+          "meaning": "The same usage at one fixed weight per model, so a price change is not read as a gauge change."
+        },
+        {
+          "name": "change_state",
+          "meaning": "lower, higher, within_range or baseline_building, as served."
+        },
+        {
+          "name": "change_persistence",
+          "meaning": "sustained, isolated or unconfirmed, as served."
+        }
+      ],
+      "formula": "No calculation on the page. Every figure is a served column; the view takes each cycle's dollars per point against the median of earlier measured cycles.",
+      "filters": "None. The whole measured history is served.",
+      "freshness": "As captured.",
+      "caveats": [
+        "A dollar figure here is a weighting of counted tokens, not what a subscription charges.",
+        "The newest cycle may be incomplete; its measurable points are in the evidence table."
+      ],
+      "sql_file": "views/usage/73_claude_quota_accounting.sql"
+    },
+    "fxChangeRatios": {
+      "title": "Change against each baseline, every cycle",
+      "status": "live",
+      "wired": true,
+      "route": "quota-accounting-changes",
+      "sql_view": "api.claude_quota_accounting_changes",
+      "shows": "How far each cycle's dollars per point stood from the level just before it and from the first four cycles, at dated list prices and at frozen weights.",
+      "read": "Four lines, one point per cycle. Zero means unchanged against that baseline and a negative percent means a gauge point stood for less counted usage. The preceding-regime lines follow each cycle's own recent past; the first-four-cycles lines do not move with a slow drift. Dashed lines mark where each detected change began. Cycles with no comparison are left as gaps.",
+      "fields": [
+        {
+          "name": "change_percent",
+          "meaning": "Percent against the median of up to 4 earlier measured cycles, at dated list prices."
+        },
+        {
+          "name": "frozen_change_percent",
+          "meaning": "The same at frozen price weights."
+        },
+        {
+          "name": "reference_change_percent",
+          "meaning": "Percent against the median of the first 4 measured cycles, at dated list prices; not reported inside them."
+        },
+        {
+          "name": "frozen_reference_change_percent",
+          "meaning": "The same at frozen price weights."
+        }
+      ],
+      "formula": "No calculation on the page. Percents are served with their operands in the same row and drawn as served.",
+      "filters": "None.",
+      "freshness": "As captured.",
+      "caveats": [
+        "When the dated and frozen lines disagree, the difference is a price effect, not a gauge effect."
+      ],
+      "sql_file": "views/usage/73_claude_quota_accounting.sql"
+    },
+    "fxCycles": {
+      "title": "Counted tokens per gauge point",
+      "status": "live",
+      "wired": true,
+      "route": "quota-cycles",
+      "sql_view": "api.claude_quota_cycles",
+      "shows": "Counted tokens per gauge point for each gauge cycle, from one fall of the gauge to the next.",
+      "read": "One row per cycle, newest first; the reading is the newest cycle. A rate is served only when efficiency_state is measured; otherwise the card shows the served reason.",
+      "fields": [
+        {
+          "name": "tokens_per_point",
+          "meaning": "Counted tokens in measurable steps per gauge point gained in them."
+        },
+        {
+          "name": "efficiency_state",
+          "meaning": "measured, too_few_points, no_counted_usage or unpriced_usage."
+        },
+        {
+          "name": "measurable_points",
+          "meaning": "Gauge points gained in measurable steps."
+        },
+        {
+          "name": "cycle_start_kind",
+          "meaning": "How the cycle opened: scheduled_reset, unscheduled_reset, partial_drop, fall_in_capture_gap or read_start."
+        }
+      ],
+      "formula": "No calculation on the page.",
+      "filters": "None.",
+      "freshness": "As captured.",
+      "caveats": [
+        "Tokens spent at a full gauge or across capture gaps are served beside the rate and never enter it."
+      ],
+      "sql_file": "views/usage/73_claude_quota_accounting.sql"
+    },
+    "fxCyclePoints": {
+      "title": "Measurable points per cycle",
+      "status": "live",
+      "wired": true,
+      "route": "quota-cycles",
+      "sql_view": "api.claude_quota_cycles",
+      "shows": "How many gauge points each cycle gained in steps where a rate can be measured. This is the evidence behind every rate.",
+      "read": "A short bar means few points were measurable and its rate is withheld below the served minimum.",
+      "fields": [
+        {
+          "name": "measurable_points",
+          "meaning": "Gauge points gained in measurable steps."
+        },
+        {
+          "name": "points_gained",
+          "meaning": "All gauge points gained in the cycle."
+        },
+        {
+          "name": "measurable_point_share",
+          "meaning": "Share of the cycle's gain the rate covers."
+        }
+      ],
+      "formula": "No calculation on the page.",
+      "filters": "None.",
+      "freshness": "As captured.",
+      "caveats": [],
+      "sql_file": "views/usage/73_claude_quota_accounting.sql"
+    },
+    "fxFalls": {
+      "title": "Gauge falls",
+      "status": "live",
+      "wired": true,
+      "route": "quota-falls",
+      "sql_view": "api.claude_quota_falls",
+      "shows": "Every time the weekly gauge fell, with its kind: a scheduled reset, an unscheduled reset, a partial drop, or a fall hidden inside a capture gap.",
+      "read": "Each row is one fall with the gauge before and after and the span between the two captures. The card shows the first four served rows; open all rows lists every one.",
+      "fields": [
+        {
+          "name": "step_kind",
+          "meaning": "scheduled_reset, unscheduled_reset, partial_drop or fall_in_capture_gap."
+        },
+        {
+          "name": "start_week_percent",
+          "meaning": "Gauge reading before the fall."
+        },
+        {
+          "name": "end_week_percent",
+          "meaning": "Gauge reading after the fall."
+        },
+        {
+          "name": "span_minutes",
+          "meaning": "Minutes between the two captures."
+        }
+      ],
+      "formula": "No calculation on the page.",
+      "filters": "None.",
+      "freshness": "As captured.",
+      "caveats": [
+        "An unscheduled reset or partial drop with the CLI's own request counters running on is a provider-side change, not a change of account."
+      ],
+      "sql_file": "views/usage/73_claude_quota_accounting.sql"
+    },
+    "fxTiers": {
+      "title": "Falls against the plan tier",
+      "status": "live",
+      "wired": true,
+      "route": "quota-fall-tiers",
+      "sql_view": "api.claude_quota_fall_tiers",
+      "shows": "Each fall set beside the newest plan observation before it and the oldest after it, so a tier change can be seen or ruled out.",
+      "read": "The tier_state says what the evidence supports. observed_before_only means a plan was recorded before the fall and none after, so a change cannot be confirmed or excluded. The card shows the first four served rows; open all rows lists every one.",
+      "fields": [
+        {
+          "name": "tier_state",
+          "meaning": "same_tier, tier_changed, observed_before_only, observed_after_only, unobserved or not_comparable."
+        },
+        {
+          "name": "plan_name_before",
+          "meaning": "Plan named by the newest observation before the fall."
+        },
+        {
+          "name": "plan_name_after",
+          "meaning": "Plan named by the oldest observation after the fall."
+        }
+      ],
+      "formula": "No calculation on the page.",
+      "filters": "None.",
+      "freshness": "As captured.",
+      "caveats": [
+        "same_tier says two observations agree; it does not say the plan was unchanged between them."
+      ],
+      "sql_file": "views/usage/73_claude_quota_accounting.sql"
+    },
+    "fxFindings": {
+      "title": "Token-count findings",
+      "status": "live",
+      "wired": true,
+      "route": "token-check-findings",
+      "sql_view": "api.claude_token_check_findings",
+      "shows": "Runs of weeks where Palimpsest's own token count of a model's output moved against its reference, or exceeded what the provider reported.",
+      "read": "Each row says what kind of finding it is, the model, the weeks it spans and whether it is sustained, unconfirmed or isolated. The card shows the first four served rows; open all rows lists every one.",
+      "fields": [
+        {
+          "name": "finding_kind",
+          "meaning": "text_frame_shift, tool_call_overhead_shift, thinking_exceeds_provider, thinking_evidence_lost or unsplit_output_exceeds_provider."
+        },
+        {
+          "name": "finding_state",
+          "meaning": "sustained, unconfirmed or isolated."
+        },
+        {
+          "name": "weeks",
+          "meaning": "Consecutive weeks the finding holds."
+        },
+        {
+          "name": "local_over_provider_ratio",
+          "meaning": "Local count over the provider's count, for the ratio kinds."
+        }
+      ],
+      "formula": "No calculation on the page.",
+      "filters": "None.",
+      "freshness": "As captured.",
+      "caveats": [
+        "The local count covers assistant output only and uses an unofficial offline reconstruction of the Claude tokenizer."
+      ],
+      "sql_file": "views/usage/80_token_checks.sql"
+    },
+    "fxTokenWeekly": {
+      "title": "Token checks by week and model",
+      "status": "live",
+      "wired": true,
+      "route": "token-check-weekly",
+      "sql_view": "api.claude_token_check_weekly",
+      "shows": "Each week and model with its text-only and tool-call measurements against a fixed reference week.",
+      "read": "The evidence table holds one row per Monday-start week and model. A state of insufficient_sample means too few messages to judge. The card shows the first four served rows; open all rows lists every one.",
+      "fields": [
+        {
+          "name": "text_only_state",
+          "meaning": "insufficient_sample, reference, stable or shifted."
+        },
+        {
+          "name": "tool_call_state",
+          "meaning": "insufficient_sample, reference, stable or shifted."
+        },
+        {
+          "name": "text_only_median_delta_tokens",
+          "meaning": "Median difference between local and provider count on text-only messages."
+        },
+        {
+          "name": "tool_call_median_overhead_tokens",
+          "meaning": "Median call syntax the provider bills beyond the JSON."
+        }
+      ],
+      "formula": "No calculation on the page.",
+      "filters": "None.",
+      "freshness": "As captured.",
+      "caveats": [],
+      "sql_file": "views/usage/80_token_checks.sql"
+    },
+    "fxCycleModels": {
+      "title": "Usage by model in each cycle",
+      "status": "live",
+      "wired": true,
+      "route": "quota-cycle-models",
+      "sql_view": "api.claude_quota_cycle_models",
+      "shows": "The counted usage of each model inside each gauge cycle: measurable tokens, list-price weight, unpriced tokens and the unmeasurable remainder.",
+      "read": "The gauge is account-wide, so no row attributes gauge movement to a model. The rows show which models carried the counted usage in a cycle. The card shows the first four served rows; open all rows lists every one.",
+      "fields": [
+        {
+          "name": "exact_model",
+          "meaning": "Model string as the provider reported it."
+        },
+        {
+          "name": "measurable_total_tokens",
+          "meaning": "Counted tokens in measurable steps."
+        },
+        {
+          "name": "measurable_api_list_usd_share",
+          "meaning": "Share of the cycle's list-price weight."
+        },
+        {
+          "name": "measurable_unpriced_tokens",
+          "meaning": "Measurable tokens of a model with no price row."
+        }
+      ],
+      "formula": "No calculation on the page.",
+      "filters": "None.",
+      "freshness": "As captured.",
+      "caveats": [],
+      "sql_file": "views/usage/73_claude_quota_accounting.sql"
+    },
+    "fxPrices": {
+      "title": "Frozen price weights",
+      "status": "live",
+      "wired": true,
+      "route": "frozen-price-weights",
+      "sql_view": "api.claude_frozen_price_weights",
+      "shows": "The one fixed weight per Anthropic model that frozen figures use: its earliest price row.",
+      "read": "is_price_changed says a later price row differs from the weight; price_gap_days counts days no row covers. The card shows the first four served rows; open all rows lists every one.",
+      "fields": [
+        {
+          "name": "exact_model",
+          "meaning": "Model string."
+        },
+        {
+          "name": "weight_effective_from",
+          "meaning": "Date of the price row used as the weight."
+        },
+        {
+          "name": "is_price_changed",
+          "meaning": "A later row differs from the weight."
+        },
+        {
+          "name": "price_gap_days",
+          "meaning": "Days between two rows that no row covers."
+        }
+      ],
+      "formula": "No calculation on the page.",
+      "filters": "None.",
+      "freshness": "As captured.",
+      "caveats": [
+        "A weighting, not a bill."
+      ],
+      "sql_file": "views/usage/71_frozen_price_weights.sql"
+    },
+    "fxGaps": {
+      "title": "Capture gaps",
+      "status": "live",
+      "wired": true,
+      "route": "quota-capture-gaps-ledger",
+      "sql_view": "api.provider_quota_capture_gaps",
+      "shows": "Stretches where a provider's quota capture was silent for longer than its cadence allows.",
+      "read": "Each row is one gap. Usage across a gap is never used in a rate. The card shows the first four served rows; open all rows lists every one.",
+      "fields": [
+        {
+          "name": "provider",
+          "meaning": "Provider whose capture was silent."
+        },
+        {
+          "name": "gap_started_local",
+          "meaning": "Local time of the last capture before the gap."
+        },
+        {
+          "name": "gap_ended_local",
+          "meaning": "Local time of the first capture after it."
+        },
+        {
+          "name": "gap_seconds",
+          "meaning": "Length of the silence in seconds."
+        }
+      ],
+      "formula": "No calculation on the page.",
+      "filters": "None.",
+      "freshness": "As captured.",
+      "caveats": [],
+      "sql_file": "views/usage/70_cap_forensics.sql"
+    },
+    "fxWeekly": {
+      "title": "Weekly capacity",
+      "status": "live",
+      "wired": true,
+      "route": "cap-forensics-weekly-ledger",
+      "sql_view": "api.claude_cap_forensics_weekly",
+      "shows": "Each Anthropic week with the capacity its tokens imply.",
+      "read": "A week whose capacity is not reported has none served. The card shows the first four served rows; open all rows lists every one.",
+      "fields": [
+        {
+          "name": "implied_week_capacity_tokens",
+          "meaning": "Week tokens scaled to 100 gauge points, when measured."
+        },
+        {
+          "name": "days_collector_outage",
+          "meaning": "Days with no capture."
+        }
+      ],
+      "formula": "No calculation on the page.",
+      "filters": "None.",
+      "freshness": "As captured.",
+      "caveats": [
+        "A week with two runs of the gauge is measured by its cycles, not by this row."
+      ],
+      "sql_file": "views/usage/70_cap_forensics.sql"
+    },
+    "fxObservations": {
+      "title": "Account observations",
+      "status": "live",
+      "wired": true,
+      "route": "account-observations",
+      "sql_view": "api.provider_account_observations",
+      "shows": "Each recorded observation of the plan the account was on, with the evidence that named it.",
+      "read": "The automatic captures record the plan only as subscription, so these dated observations are the only record of the tier.",
+      "fields": [
+        {
+          "name": "plan_name",
+          "meaning": "Plan as the provider names it."
+        },
+        {
+          "name": "observed_local_date",
+          "meaning": "Date the evidence shows."
+        },
+        {
+          "name": "evidence_kind",
+          "meaning": "account_screen, provider_capture, billing_record or operator_statement."
+        },
+        {
+          "name": "evidence_reference",
+          "meaning": "Where the evidence can be read."
+        }
+      ],
+      "formula": "No calculation on the page.",
+      "filters": "None.",
+      "freshness": "As captured. Rows are loaded by a numbered migration from a reviewed source.",
+      "caveats": [
+        "A field the evidence did not show is not reported."
+      ],
+      "sql_file": "ops/sql/0067"
+    },
+    "fxEntitlements": {
+      "title": "Account entitlements",
+      "status": "live",
+      "wired": true,
+      "route": "account-entitlements",
+      "sql_view": "api.provider_account_entitlements",
+      "shows": "What the same evidence stated the plan allowed.",
+      "read": "No rows served means no evidence has been loaded, not that the plan allows nothing.",
+      "fields": [
+        {
+          "name": "provider",
+          "meaning": "Provider."
+        }
+      ],
+      "formula": "No calculation on the page.",
+      "filters": "None.",
+      "freshness": "As captured.",
+      "caveats": [],
+      "sql_file": "ops/sql/0067"
+    },
     "legacy": {
       "title": "Legacy imports",
       "status": "illustrative",

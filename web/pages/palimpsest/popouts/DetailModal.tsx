@@ -204,6 +204,7 @@ function DetailModalPanel({ chain, spec, onClose, onBack, onDrill }: DetailModal
               onPointClick={spec.next ? point => { const next = spec.next?.(point); if (next) onDrill(next) } : undefined}
             />
           ))}
+          {spec.chart?.('open')}
           {spec.servedNotes && spec.servedNotes.length > 0 && (
             <FactStrip size="roomy">
               {spec.servedNotes.map(note => (
@@ -217,6 +218,7 @@ function DetailModalPanel({ chain, spec, onClose, onBack, onDrill }: DetailModal
               columns={spec.cols ?? []}
               rows={spec.rows ?? []}
               grid={spec.grid}
+              minWidth={spec.gridMinWidth}
               rowKey={rowIdx => `${spec.sig}-row-${rowIdx}`}
               onOpenDetail={onDrill}
             />

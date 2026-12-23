@@ -13,12 +13,14 @@ import site from '../../config/site.json'
 import visitorPages from '../../config/visitor-pages.json'
 import { palimpsestPages } from './pages'
 import { ArchiveArea } from './boards/ArchiveBoard'
+import { ForensicsArea } from './boards/ForensicsBoard'
 import { PipelineArea } from './boards/PipelineBoard'
 import { QuotasArea } from './boards/QuotasBoard'
 import { SystemArea } from './boards/SystemBoard'
 import { UsageArea } from './boards/UsageBoard'
 import { agentActivityRequest, AREA_ROUTES, COMMON_REQUESTS, type AreaId } from './data/liveRequests'
 import { useBoardSnapshots } from './data/useBoardSnapshots'
+import { useForensics } from './data/useForensics'
 import { useOperations } from './data/useOperations'
 import { appendUsageFilters, type UsageRange } from './data/usageRequests'
 import { useUsageRange } from './data/useUsageRange'
@@ -30,7 +32,7 @@ import type { CaptureEnvelope, ChartOrModalSpec, HealthCapture, UsageDailyStateR
 const LABELS: LabelMap = (strings as unknown as { labels?: LabelMap }).labels ?? {}
 const wellTips = (helpConfig as unknown as { $well_tooltips?: Record<string, string> }).$well_tooltips ?? {}
 
-const VALID_AREAS: readonly AreaId[] = ['usage', 'quotas', 'archive', 'pipeline', 'system']
+const VALID_AREAS: readonly AreaId[] = ['usage', 'quotas', 'forensics', 'archive', 'pipeline', 'system']
 const doors = site.portal.doors
 
 function readInitialArea(): AreaId {
@@ -49,6 +51,7 @@ export function PalimpsestWorkspace() {
   const usageActive = area === 'usage'
   const operations = useOperations(AREA_ROUTES[area])
   const snapshots = useBoardSnapshots(area)
+  const forensics = useForensics(area === 'forensics')
   const [from, setFrom] = useState(import.meta.env.VITE_SHOWCASE ? showcaseRange.from : '')
   const [to, setTo] = useState(import.meta.env.VITE_SHOWCASE ? showcaseRange.to : '')
   const [preset, setPreset] = useState('')
@@ -146,6 +149,7 @@ export function PalimpsestWorkspace() {
   const apiData: Record<string, unknown> = {
     ...operations.data,
     ...snapshots.data,
+    ...forensics.data,
     'cap-forensics-weekly': weeks.isError || weeks.data?.ok === false ? undefined : weeks.data,
     ...usageRange.data,
     'block-composition': liveBlocks.isError || liveBlocks.data?.ok === false ? undefined : liveBlocks.data,
@@ -270,7 +274,7 @@ export function PalimpsestWorkspace() {
             {usageRange.errorText}
           </RecessedWell>
         )}
-        {[operations.errorText, snapshots.errorText].filter(Boolean).map(error => (
+        {[operations.errorText, snapshots.errorText, forensics.errorText].filter(Boolean).map(error => (
           <RecessedWell key={error} tone="critical" role="alert">{error}</RecessedWell>
         ))}
         <StatusStrip actions={
@@ -356,6 +360,15 @@ export function PalimpsestWorkspace() {
           />
         )}
 
+        {area === 'forensics' && (
+          <ForensicsArea
+            apiData={apiData}
+            pending={forensics.pending}
+            onOpenSource={openSource}
+            onOpenModal={openModal}
+          />
+        )}
+
         {area === 'archive' && (
           <ArchiveArea
             apiData={apiData}
@@ -402,6 +415,7 @@ export function PalimpsestWorkspace() {
             ...usageRange.pending,
             ...operations.pending,
             ...snapshots.pending,
+            ...forensics.pending,
             'cap-forensics-weekly': weeks.isPending,
             'block-composition': Boolean(from && to) && liveBlocks.isPending,
             'activity-by-agent': liveActivity.isPending,

@@ -9,6 +9,21 @@
       "title": "Quotas",
       "description": "Provider-reported quota windows, as each provider reports them (used or remaining), and the forensics behind the Anthropic weekly cap."
     },
+    "forensics": {
+      "title": "Forensics",
+      "description": "What the provider's quota accounting did, when it changed and the evidence behind each finding: gauge cycles, falls, token counts, models and account history.",
+      "headline_cause": "Cause: subscription changes versus provider accounting changes remain unresolved.",
+      "headline_critical_note": "A critical state marks a significant anomaly that warrants investigation. It is not proof of provider misconduct.",
+      "sections": {
+        "changes": "Accounting changes",
+        "cycles": "Gauge cycles",
+        "anomalies": "Quota anomalies",
+        "tokens": "Token verification",
+        "models": "Model accounting",
+        "evidence": "Evidence quality",
+        "account": "Account history"
+      }
+    },
     "archive": {
       "title": "Archive",
       "description": "Browse, search and read every indexed conversation in one place. Type to search; clear the box to browse by most recent."

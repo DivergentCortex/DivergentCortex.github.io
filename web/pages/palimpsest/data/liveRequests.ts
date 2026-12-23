@@ -1,7 +1,39 @@
 import { LIVE_OPERATIONS_ROUTES, operationsRequest } from './useOperations'
 import { appendUsageFilters, USAGE_RANGE_ROUTES, usageRangeRequest, type UsageRange, type UsageRangeRoute } from './usageRequests'
 
-export type AreaId = 'usage' | 'quotas' | 'archive' | 'pipeline' | 'system'
+export type AreaId = 'usage' | 'quotas' | 'forensics' | 'archive' | 'pipeline' | 'system'
+
+const FORENSICS = '/upstream/palimpsest/api/forensics?view='
+
+/** The Forensics board's provider reads: each selector whole, and the long ones again under the limit their card draws. */
+export const FORENSICS_REQUESTS = {
+  'quota-accounting-findings': `${FORENSICS}quota-accounting-findings&limit=500`,
+  'quota-step-usage-state': `${FORENSICS}quota-step-usage-state`,
+  'quota-accounting-changes': `${FORENSICS}quota-accounting-changes&limit=500`,
+  'quota-cycles': `${FORENSICS}quota-cycles&limit=500`,
+  'quota-cycle-models': `${FORENSICS}quota-cycle-models&limit=500`,
+  'quota-cycle-models-preview': `${FORENSICS}quota-cycle-models&limit=4`,
+  'quota-falls': `${FORENSICS}quota-falls&limit=500`,
+  'quota-falls-preview': `${FORENSICS}quota-falls&limit=4`,
+  'quota-fall-tiers': `${FORENSICS}quota-fall-tiers&limit=500`,
+  'quota-fall-tiers-preview': `${FORENSICS}quota-fall-tiers&limit=4`,
+  'token-check-findings': `${FORENSICS}token-check-findings&limit=500`,
+  'token-check-findings-preview': `${FORENSICS}token-check-findings&limit=4`,
+  'token-check-weekly': `${FORENSICS}token-check-weekly&limit=500`,
+  'token-check-weekly-preview': `${FORENSICS}token-check-weekly&limit=4`,
+  'frozen-price-weights': `${FORENSICS}frozen-price-weights&limit=500`,
+  'frozen-price-weights-preview': `${FORENSICS}frozen-price-weights&limit=4`,
+  'quota-capture-gaps-ledger': `${FORENSICS}quota-capture-gaps&limit=500`,
+  'quota-capture-gaps-ledger-preview': `${FORENSICS}quota-capture-gaps&limit=4`,
+  'cap-forensics-weekly-ledger': `${FORENSICS}cap-forensics-weekly&limit=500`,
+  'cap-forensics-weekly-ledger-preview': `${FORENSICS}cap-forensics-weekly&limit=4`,
+  'account-observations': `${FORENSICS}account-observations&limit=500`,
+  'account-entitlements': `${FORENSICS}account-entitlements&limit=500`,
+} as const
+
+export type ForensicsRoute = keyof typeof FORENSICS_REQUESTS
+
+export const FORENSICS_ROUTES = Object.keys(FORENSICS_REQUESTS) as ForensicsRoute[]
 
 /** Route identifiers used by the board layouts and source dialogs. */
 export const ROUTE_IDS = [
@@ -100,6 +132,12 @@ export const AREA_ROUTES: Record<AreaId, readonly RouteId[]> = {
     'cap-forensics-intervals-preview',
     'quota-capture-gaps',
     'claude-usage-latest',
+    'claude-alerts',
+    'claude-token-check-alerts',
+  ],
+  forensics: [
+    'health',
+    'usage-daily-state',
     'claude-alerts',
     'claude-token-check-alerts',
   ],
@@ -214,5 +252,6 @@ export function formatRequestLine(route: string, project: string, range?: UsageR
   const operationsRoute = LIVE_OPERATIONS_ROUTES.find(candidate => candidate === route)
   if (operationsRoute) return operationsRequest(operationsRoute)
   if (Object.hasOwn(SNAPSHOT_REQUESTS, route)) return snapshotRequest(route as SnapshotRoute)
+  if (Object.hasOwn(FORENSICS_REQUESTS, route)) return FORENSICS_REQUESTS[route as ForensicsRoute]
   return COMMON_REQUESTS[route as keyof typeof COMMON_REQUESTS]
 }
