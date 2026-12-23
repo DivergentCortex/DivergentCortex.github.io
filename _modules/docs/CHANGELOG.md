@@ -1,5 +1,140 @@
 # Changelog
 
+## [2026.12.22.2245] - Logger docs: finalize client-log intake target rule and verification record
+Logger docs: finalize client-log intake target rule and verification record
+
+docs/architecture/logger-contract.md: the Client log intake unknown-target rule now matches tslogger isTargetKnown: a target that is not opened, declared or delivery-configured raises or throws; the default-target fallback stays scoped to non-intake calls.
+Verification of the documented contract: ts/tslogger npm test passed 180 of 180 tests; js/jslogger npm test passed 167 of 171 tests with the 4 retained startup-cleanup failures recorded in the family changelog; py/pylogger tests/test_client_log.py and test_client_log_parity.py passed 132 cases, and the full pylogger suite passed 322 of 326 with the same 4 retained cleanup failures. The 79 shared cases in ts/tslogger/tests/client_log_cases.json drive the pylogger, tslogger and jslogger suites.
+No source code changed.
+
+## [2026.12.22.2244] - Repository and logger docs: align family rosters, jsdates entry and logger contract with current source
+Repository and logger docs: align family rosters, jsdates entry and logger contract with current source
+
+- docs/architecture/logger-contract.md: safe exception recording covers tslogger and jslogger logError alongside pylogger and shell; redaction scope names the PowerShell Witness shape-only rule; intake unknown-target wording matches tslogger isTargetKnown (opened, declared or delivery-configured) and scopes the default-target fallback to non-intake calls.
+- docs/INDEX.md: adds the ts-consumer-matrix.md link; jslogger and jsdates entries match current entries.
+- js/INDEX.md: jslogger and jsdates rows match source; removes the stale logs/cmlog.log fallback claim.
+- ts/INDEX.md: tslogger family entry, source-backed status roster, tsidentity and tsmcp contract links; removes error contracts from later expansion.
+- py/INDEX.md: pylogger entry describes rotation, daily ZIP publication, redaction, error recording and client log intake; removes the stale pending rotation/archive gap claim.
+- docs/architecture/portable-module-layout.md: jsdates index.js entry and jslogger export surface.
+- docs/ARCHITECTURE.md: PowerShell tree label names the native ps* families.
+- js/jslogger/docs/README.md: console scan line and file field match pylogger; removes the stale divergence claim.
+- ts/tslogger/docs/README.md and ARCHITECTURE.md: intake target rule includes delivery-configured targets.
+No source code changed.
+
+## [2026.12.22.2243] - Logger family docs: reconcile client-log intake, redaction and family indexes with current source
+Logger family docs: reconcile client-log intake, redaction and family indexes with current source
+
+- py/pylogger/docs/README.md: the 180000-byte limit rationale matches the code (60000 UTF-16 code units are at most 180000 UTF-8 bytes); redaction parity names jslogger and records that the PowerShell Witness has no key=value pattern.
+- py/pylogger/docs/ARCHITECTURE.md: Browser Log Ingestion covers check_client_log_request, the JSON-quoted line fields and the shared client_log_cases.json suite.
+- py/pylogger/docs/INDEX.md: adds the key=value and shared redaction parity tests, and archive.py now describes the daily ZIP sweep used by logger rotation.
+- ts/tslogger/docs/INDEX.md: full file map including client-log.ts, sanitize.ts, redaction.ts, error-recording.ts, dist entries and tests.
+- ts/tslogger/docs/ARCHITECTURE.md: names archive.ts, redaction.ts, sanitize.ts, error-recording.ts and client-log.ts; Browser entry names both Node and Python receivers; adds the Client log intake section.
+- ts/tslogger/docs/README.md: documents logError, the added Node exports, both intake receivers, the shared redaction cases across pylogger, tslogger, jslogger and shlogger, and the test script scope.
+- js/jslogger/docs/README.md: documents logError, browser.js, index.js exports and npm test scope.
+- js/jslogger/docs/ARCHITECTURE.md: components and behavior cover redaction, sanitize, client-log, error-recording and browser.js; boundaries name jsdates, jspaths, lazy adm-zip and lazy jserrors.
+- js/jslogger/docs/INDEX.md: adds error-recording.js and every test suite.
+- docs/architecture/logger-contract.md: records that intake compares the Origin authority without a request scheme.
+No source code changed.
+
+## [2026.12.22.2242] - shlogger docs: align redaction, error recording and release text with current source
+shlogger docs: align redaction, error recording and release text with current source
+
+Documentation pass for task 3524 (shlogger conditional redaction); no source code changed.
+- sh/shlogger/docs/README.md: Secret redaction describes the trigger prefilter, the key=value pattern, the gated PEM branch and the about 0.8 s private-key-header cost (the stale "Each log call spawns one extra sed" claim is removed); documents log_error VALUE [TARGET] [KEY...], path templates without an extension, undeclared versus declared target behavior, the archive and sherrors dependencies, test_file_level.sh and the 40-call cost bound.
+- sh/shlogger/docs/ARCHITECTURE.md: lists error_recording.sh, the index.sh source set, the file level gate, the private-key-header cost, log_error behavior, every test suite and the sherrors dependency.
+- sh/shlogger/docs/INDEX.md: adds error_recording.sh, test_file_level.sh, test_log_name.sh, test_targets.sh and the fixtures that were missing from the index.
+- docs/architecture/logger-contract.md: records Shell log_error and Shell's conditional sed and private-key-header cost.
+- docs/architecture/paths-contract.md and docs/architecture/language-consumption-rules.md: correct the stale TypeScript and JavaScript name-only parity note and the Shell source example to shlogger/index.sh.
+- docs/ARCHITECTURE.md, docs/README.md and sh/INDEX.md: replace stale logger defect claims with the gaps logger-contract records, name the full shlogger entrypoint source set and remove sherrors from the Bash later-expansion list.
+Verification: shlogger suites pass through axon_run_script: test_logger.sh 72 assertions, test_file_level.sh 22, test_targets.sh 18, test_log_name.sh 24, test_redaction.sh 32. No native manifest exists for sh/shlogger or the modules repository, so this slot is the release identifier.
+
+## [2026.12.22.2241] - docs(pyprocess): scope the managed log target wording to log_target.py
+docs(pyprocess): scope the managed log target wording to log_target.py
+
+Documentation follow-up for task 2792 (py/pyprocess spawn_detached): py/pyprocess/docs/ARCHITECTURE.md now states that the managed modules share the pyprocess pylogger target through LOG_TARGET in log_target.py, instead of claiming the target is declared once there; detached.py and procname.py keep their own declare_target calls. Verification: pytest py/pyprocess/tests with pythonpath=py passed 158 tests and 25 subtests. No source code changed; no native manifest exists for pyprocess or the modules tree, so this changelog slot is the release identifier.
+
+## [2026.12.22.2240] - docs: finish family roster reconciliation across master and language indexes
+docs: finish family roster reconciliation across master and language indexes
+
+Follow-up documentation pass for task 2792 (py/pyprocess spawn_detached):
+- docs/architecture/portable-module-layout.md activation lists now include js/jserrors, pyannounce, pynetspeed, the TypeScript errors, secrets and PostgreSQL entries, Shell errors and the PowerShell families; the pydb status is corrected to awaiting archival.
+- docs/README.md names the Shell error implementation and the PowerShell families.
+- docs/INDEX.md lists sh/sherrors.
+- docs/ARCHITECTURE.md scopes the TypeScript process mirror to tmux and process-tree inventory.
+Verification: pytest py/pyprocess/tests with pythonpath=py passed 158 tests and 25 subtests. No source code changed; no native manifest exists for pyprocess or the modules tree, so this changelog slot is the release identifier.
+
+## [2026.12.22.2239] - docs(pyprocess): reconcile process family docs and repository rosters with current source
+docs(pyprocess): reconcile process family docs and repository rosters with current source
+
+Documentation reconciliation for task 2792 (py/pyprocess spawn_detached) across the pyprocess family and the source-backed rosters:
+- py/pyprocess/docs/ARCHITECTURE.md now covers command execution, inherited and detached launches, streamed managed processes, process naming, process identity, stdio attribution, inventory readers and module boundaries; verified against detached.py, inherited.py, process.py, managed.py, managed_io.py, managed_group.py, managed_types.py, procname.py, process_identity.py, stdio_peer.py, inventory.py, session_bus.py, result_text.py and log_target.py.
+- py/pyprocess/docs/README.md adds inspect_process_link, the ProcessInspectionError/ProcessNotRunning hierarchy, pre-launch validation, Debug-level inventory logging, UTF-8 replacement in read_process_environ, the empty/string/bytes argv rejection rule and the current tsprocess and jsprocess parity surface; removed the stale TypeScript mirror placement and stale "unchanged" wording.
+- py/pyprocess/docs/INDEX.md and docs/managed-process.md add missing entries for log_target.py, test_inherited.py, test_managed_logging.py, CONTRACT.md and OWNERSHIP.md, correct the wait deadline ValueError rule and remove the unverified claim that TypeScript spawnManaged follows the Python managed contract.
+- py/INDEX.md updates the pyprocess roster to its exported surface, records pynetspeed as a live family without docs, and corrects the pydb status; docs/INDEX.md, docs/README.md and docs/ARCHITECTURE.md bring the Python, TypeScript, JavaScript, Shell and PowerShell family rosters and the process family description in line with the code; docs/architecture/process-contract.md adds the managed-process and process-evidence contract lines; js/INDEX.md, sh/INDEX.md, ts/INDEX.md and ps/INDEX.md add the missing jserrors, sherrors, tserrors and pserrors entries.
+No source code changed; no native manifest exists for pyprocess or the modules tree, so this changelog slot is the release identifier.
+
+## [2026.12.20.2238] - psrunspaces: intent logging at Verbose, registration status quiet, tests and docs follow the DivergentCortex.Invoke-Runspaces rename
+psrunspaces: intent logging at Verbose, registration status quiet, tests and docs follow the DivergentCortex.Invoke-Runspaces rename
+- Register-RunspaceFunction logs its routine registration status at Verbose, so importing a consumer no longer prints one Success line per registered worker.
+- Start-RunspacePoolJob and Receive-RunspacePoolJob log the BeginInvoke, EndInvoke, Streams.Error drain and Dispose attempts at Verbose; Close-RunspacePoolSession logs the verified close at Success.
+- The manifest RootModule now names DivergentCortex.Invoke-Runspaces.psm1, matching the renamed root module file, so the module loads again.
+- tests/psrunspaces.Tests.ps1 imports DivergentCortex.Invoke-Runspaces.psd1 and mocks Write-Progress in that module; 32 of 32 tests pass.
+- README names the manifest path, states that ThreadCount does not resize the pool, and keeps its wrapping.
+
+## [2026.12.20.2237] - psrunspaces: review rework for the drain, registration records, pool open gating and bounded dispatch
+psrunspaces: review rework for the drain, registration records, pool open gating and bounded dispatch
+
+Wait-RunspacePoolJob no longer wraps the drain in one umbrella catch: the log relay result is read, Write-Progress and the final -Completed call each have their own boundary, a Write-Progress failure is recorded as a Drain error and stops further progress calls for that run, and the ETA is shown as soon as one item is processed. Receive-RunspacePoolJob marks a chunk Failed when its worker wrote to the error stream. Get-RunspacePoolSession logs Success and records the PoolOpen step only when the pool reached the Opened state, otherwise it records an OpenPool error. Register-RunspaceFunction logs a Verbose intent line and always emits a record, with Status Refused for a module-owned name and Failed when storing the definition failed. Close-RunspacePoolSession logs Verbose intent lines for Close and Dispose. Invoke-RunspacePool raises the chunk size so a run never dispatches more than 256 chunks. Tests grow from 29 to 32: Write-Progress arguments and failure, a second run replacing the first run's keys, the exported SyncHash variable in the importing scope, the chunk cap, and Failed status on stream errors. README and CONTRACT describe the new records, ETA and cap.
+
+## [2026.12.20.2236] - PowerShell runspace pool family ps/psrunspaces
+PowerShell runspace pool family ps/psrunspaces
+
+- New family ps/psrunspaces: one shared RunspacePool built once through RunspaceFactory from an InitialSessionState, reused by every call and closed in OnRemove. Worker functions reach the pool as SessionStateFunctionEntry definitions and are dispatched with AddCommand and AddParameter.
+- Exports Invoke-RunspacePool, Register-RunspaceFunction and the variable SyncHash. The SyncHash carries the InvokeRunspacePool_Input, _Steps, _Results, _Errors, _Progress and _WorkerStatus keys plus LogQueue, all concurrent collections, reset per run and kept after it.
+- Workers never call Write-Log; the main thread relays LogQueue to Write-Log and renders Write-Progress with percent, status and an ETA. Success is decided from recorded errors, chunk statuses and the processed count. Nothing throws.
+- Pester suite tests/psrunspaces.Tests.ps1 (29 tests) passes. ps/INDEX.md lists the family.
+
+## [2026.12.17.2235] - Harden pysecrets backend construction against OSError and concurrent environment changes
+Harden pysecrets backend construction against OSError and concurrent environment changes
+
+SecretServiceBackend translates OSError from secretstorage dbus_init into BackendUnavailable alongside SecretStorageException, and serializes the temporary DBUS_SESSION_BUS_ADDRESS window and dbus_init with a construction lock so concurrent first use cannot observe or restore a sibling's derived bus address. Tests cover PermissionError translation and two-thread construction serialization.
+
+## [2026.12.17.2234] - Add pyannounce, the shared fleet announcement module
+Add pyannounce, the shared fleet announcement module
+
+New Python family py/pyannounce. One implementation replaces the announce_text shell function that every project's ops/reboot.sh and ops/deploy.sh carried in its own copy.
+
+- announce() posts one notice to the thread of every project that holds agents, through Synapse's own announcer. The module does not open Synapse's database.
+- The notice body is built from the caller's own CMTrace run log (read_run_records selects the run by process id), so a notice cannot state what the caller did not record.
+- A reconnect instruction is written only when the caller names the MCP server whose adapter code changed.
+- Delivery failures are returned and logged, never raised.
+- Shell callers use python3 -m pyannounce; exit 0 delivered, 1 not delivered, 2 bad arguments.
+- Tests: 10 passed (record selection, composition rules, delivery outcomes).
+- py/INDEX.md lists the family. Docs: README, ARCHITECTURE, INDEX, OWNERSHIP.
+A temporary proof runner (py/pyannounce_check.py) was created for the test run and archived.
+
+## [2026.12.17.2233] - Derive the session bus for pysecrets and keep credential backend errors distinct in pypostgres
+Derive the session bus for pysecrets and keep credential backend errors distinct in pypostgres
+
+pysecrets SecretServiceBackend derives unix:path=<XDG_RUNTIME_DIR or /run/user/<uid>>/bus when DBUS_SESSION_BUS_ADDRESS is unset, applying it only while secretstorage initializes and restoring the environment afterward. pypostgres resolves the stored credential before opening any pool or connection so pysecrets VaultError failures such as BackendUnavailable propagate unchanged instead of being reported as DatabaseConnectError; other setup failures stay sanitized. Tests cover the fallback, environment restoration, and credential failures across query, connection and identity hosts.
+
+## [2026.12.15.2232] - Restore lazy dependency loading in tslogger and jslogger and merge existing cleanup manifests during loose-folder retirement
+Restore lazy dependency loading in tslogger and jslogger and merge existing cleanup manifests during loose-folder retirement
+
+Changes:
+- Replaced eager top-level imports of tserrors/jserrors in ts/tslogger/src/error-recording.ts and js/jslogger/error-recording.js with lazy loading inside logError().
+- Replaced eager top-level import of tspaths loadProjectPathsSync in ts/tslogger/src/logger.ts with lazy loading inside namedLogPath().
+- Updated retireLooseFolders and _retire_loose_folders across py/pylogger/archive.py, ts/tslogger/src/archive.ts, and js/jslogger/archive.js to append unseen non-empty lines from .archives/.cleanup_manifest.jsonl into an existing .archive/.cleanup_manifest.jsonl before unlinking the legacy file and removing .archives/.
+- Added regression tests in ts/tslogger/tests/error-recording.test.mjs, ts/tslogger/tests/cleanup.test.ts, js/jslogger/tests/error-recording.test.js, js/jslogger/tests/archive.test.js, and py/pylogger/tests/test_archive.py.
+
+Verification:
+- Rebuilt tslogger and ran tests: 180/180 passing in ts/tslogger; 15/15 passing in py/pylogger/tests/test_archive.py (322/326 in pylogger/tests overall, 4 retained archive-pruning failures); 167/171 passing in js/jslogger (4 retained startup-cleanup failures); sh/shlogger smoke test exit 0.
+
+## [2026.12.15.2231] - Exercise a recorded host above a socket broker in tsidentity tests
+Exercise a recorded host above a socket broker in tsidentity tests
+
+The fixture uses real process and socket evidence with scripted binding and listener results. Two failing assertions expose the difference between bootstrap and retained connection admission. Test changes only. No runtime or package changes.
+
 ## [2026.12.14.2230] - jslogger archives closed logs when jspaths is loaded before the logger
 jslogger archives closed logs when jspaths is loaded before the logger
 

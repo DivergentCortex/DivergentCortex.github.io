@@ -72,6 +72,8 @@ defect.
 - **Same-origin rule**: an absent or empty Origin passes. A present Origin must be exactly
   `scheme://authority` with a printable-ASCII authority holding no `/ ? # @`, equal to the Host
   header (spaces and tabs trimmed) without regard to ASCII case. A non-ASCII Host is refused.
+  The comparison uses the Origin authority only; the check receives no request scheme, so
+  scheme equality is not tested.
 - **Line text**: identical in all three families.
   - The accepted line is `client log record context="..." source="...":LINE client_target="..."
     message="..." [data={...}]`, written at the record's level with the client's component reduced
@@ -82,8 +84,9 @@ defect.
   - Short fields pass through `scrub`; message and data are redacted before they are bounded
     (1000 and 4000 characters).
   - Lengths count characters (code points) in every language.
-- **Unknown target**: a target never opened or declared raises or throws in every family. The
-  TypeScript default-target fallback does not apply to intake.
+- **Unknown target**: a target that is not opened, declared or (in TypeScript) provided by the
+  delivery configuration raises or throws in every family. The default-target fallback does not
+  apply to intake.
 - **Shared cases**: `ts/tslogger/tests/client_log_cases.json` drives
   `py/pylogger/tests/test_client_log_parity.py`, `ts/tslogger/tests/client-log.test.mjs` and
   `js/jslogger/tests/client-log.test.js`.
@@ -227,12 +230,23 @@ pylogger, tslogger, jslogger and shlogger implement this section.
   `[HH:MM:SS.fff]::[component]::[message]::[file:line]`, colored whole by
   severity, only when console echo is enabled. The CMTrace `file` field is the
   same `file:line` in all four.
-- Safe Python exception recording is `pylogger.log_error`, using pyerrors
-  reports without exception/context values. `log()` redacts GitHub, AWS and Slack
+- Safe exception recording is `pylogger.log_error` in Python (pyerrors report),
+  `logError` in TypeScript (tslogger, tserrors report) and JavaScript (jslogger,
+  jserrors report), and `log_error VALUE [TARGET] [KEY...]` in Shell through
+  `shlogger/index.sh` (sherrors report). Each writes `Operation failed; report=<JSON>`
+  with the error code, exception type, frames and context field names at error
+  severity, attributes the record to the caller, and omits every exception and
+  context value.
+- The Python, TypeScript, JavaScript and Shell loggers redact GitHub, AWS and Slack
   token shapes, PEM keys, bearer headers, URL credentials and key=value credential
-  assignments (password, passwd, pwd, secret, token, api_key) from every message, but
-  it is pattern based and not a general secret scrubber: a secret with no
+  assignments (password, passwd, pwd, secret, token, api_key) from every message; the
+  PowerShell Witness applies the same shape patterns without the key=value form.
+  Redaction is pattern based and not a general secret scrubber: a secret with no
   recognizable shape passes through.
+- Shell redaction starts GNU `sed` only for a message holding a credential trigger
+  (URL scheme, token prefix, private-key header, `Bearer` or `=`), and includes the
+  bounded private-key branch only when the message holds a private key header; a
+  private-key-header message still takes about 0.8 s per call.
 
 Structured diagnostics are allowed only through an explicitly safe formatter;
 neither arbitrary JSON nor raw exception strings become safe by being logged.
@@ -240,7 +254,7 @@ Follow `secrets-standards` and the error technical contract.
 
 ## Implementation gaps and acceptance
 
-TypeScript and JavaScript route an unknown
+Outside client log intake, TypeScript and JavaScript route an unknown
 target to the default target where Python raises.
 
 The module implementation task must prove size rotation, first-write rollover,

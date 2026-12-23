@@ -70,7 +70,7 @@ modules/
   js/
     INDEX.md
     jslogger/
-    jsdates/        dates.js entry, no index.js
+    jsdates/        index.js entry; dates.js, jobclock.js, resetclock.js
     jspaths/
     jsprocess/
     jsversion/
@@ -109,14 +109,15 @@ modules/
 
 ### JavaScript implementation entries
 
-- `js/jslogger/index.js` exports the logger implementation.
-- `js/jsdates/dates.js` exports dates directly; no index.js exists.
+- `js/jslogger/index.js` exports the logger, redaction, scrub, client log intake and error recording; `js/jslogger/browser.js` is the standalone browser transport.
+- `js/jsdates/index.js` exports dates, job clock and reset clock; `dates.js` alone carries the ingestion helpers.
 - `js/jspaths/index.js` exports paths.
 - `js/jsprocess/index.js` exports subprocess operations.
 - `js/jsversion/index.js` exports version reading.
 - `js/jsconfig/index.js` exports readEnv, requireEnv, getEnvInteger and coerceInteger.
 - `js/jsvalidate/index.js` exports requirePositiveInteger without coercion and
   validateMessageSchema for shallow declared fields/enums and fresh projection.
+- `js/jserrors/index.js` exports public errors and diagnostic reports.
 
 These initial config and validation surfaces live at the
 canonical JavaScript root for local-commit's _modules/js consumption.
@@ -128,23 +129,25 @@ are not dependencies of the production entries.
 
 The core logger, dates, paths, config, validation and process packages have
 `__init__.py` entries. So do pysecrets, pyerrors, pyidentity, pymcp, pypostgres,
-pysqlite and pyversion. pypostgres is cleared for service adoption;
+pysqlite, pyversion, pyannounce and pynetspeed. pypostgres is cleared for service adoption;
 pysqlite is a candidate whose native proof is blocked on the operator's choice of authorized runner;
-pydb is a superseded bundle awaiting archival once both modules land.
+pydb is a superseded bundle awaiting archival.
 A code entry is not approval to deploy it.
 
 ### TypeScript implementation entries
 
-Logger, dates, paths, config, process, identity and MCP families have implementation
-entries. tsvalidate/index.ts and dist/index.js expose requireAbsolutePath and
-requireAbsolutePaths; this initial surface is not full validation parity.
+Logger, dates, paths, config, process, identity, MCP, errors, secrets and PostgreSQL
+families have implementation entries. tsvalidate/index.ts and dist/index.js expose
+requireAbsolutePath and requireAbsolutePaths; this initial surface is not full
+validation parity.
 
 ### Capability and adoption status
 
-Shell implements logger, dates, paths and config; shvalidate and shprocess
+Shell implements logger, dates, paths, config and errors; shvalidate and shprocess
 remain contract-only. PowerShell logging uses `ps/DivergentCortex.Witness`,
-an intentional existing name outside the generic prefix pattern below, and
-Get-ProjectVersion.ps1 supplies its version reader. Confirm each public entry,
+an intentional existing name outside the generic prefix pattern below,
+Get-ProjectVersion.ps1 supplies its version reader, and psdates, pserrors, pspaths
+and psrunspaces are native families listed in ps/INDEX.md. Confirm each public entry,
 exported capability, runtime compatibility, tests and ownership record before
 consumption. Presence is neither full cross-language parity nor adoption or
 running-process proof. Missing parity remains Modules-owned implementation

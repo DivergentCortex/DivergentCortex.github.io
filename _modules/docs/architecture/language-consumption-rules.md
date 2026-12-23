@@ -113,7 +113,7 @@ materialized-package behavior. This is a CommonJS mechanism, not an ESM loader.
 ### Shell
 
 Source families through the project root anchor, for example
-`source "<root>/_modules/sh/shlogger/logger.sh"`.
+`source "<root>/_modules/sh/shlogger/index.sh"`.
 
 `sh/sh_logger.sh` and `sh/sh_cleanup.sh` remain thin shims sourcing canonical
 `shlogger/` implementations. Those paths are an external compatibility contract.

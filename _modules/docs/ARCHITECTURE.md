@@ -14,7 +14,7 @@ The repository is partitioned into language-specific root trees:
   ts/                   TypeScript implementations mirroring py/
   js/                   JavaScript implementations mirroring py/
   sh/                   Bash implementations of Python-reference capabilities
-  ps/                   PowerShell automation modules (DivergentCortex.Witness)
+  ps/                   PowerShell automation modules (DivergentCortex.Witness and native ps* families)
   docs/                 Module technical contracts, architecture and project governance
 ```
 
@@ -54,9 +54,10 @@ contract across all five families; application migrations remain with their owne
 
 The [logger technical contract](architecture/logger-contract.md) records public
 APIs, CMTrace/console observations, target initialization and current gaps.
-Adjacent rotation, daily ZIPs, missing severity gates and unconditional console
-banners are observed defects to repair, not alternative standards. Source tests,
-module adoption clearance and each consumer's live uptake are distinct proofs.
+The contract records observed differences, including the TypeScript and
+JavaScript unknown-target fallback, PowerShell Witness level gating and session
+banner behavior, and the Shell private-key redaction cost. Source tests, module
+adoption clearance and each consumer's live uptake are distinct proofs.
 
 ### 4. config (`pyconfig`, `tsconfig`, `jsconfig`, `shconfig`)
 - Ingests environment variables with uppercase normalization and whitespace trimming.
@@ -69,14 +70,16 @@ module adoption clearance and each consumer's live uptake are distinct proofs.
 - Rejects invalid inputs with explicit exceptions rather than silent defaulting.
 
 ### 6. process (`pyprocess`, `tsprocess`, `jsprocess`, `shprocess`)
-- Executes subprocesses under strict POSIX process group controls (`start_new_session=True`).
-- Enforces monotonic deadlines and combined stdout/stderr byte limits.
-- Kills process groups with `SIGKILL` on timeout, cancellation, or buffer overflow.
+- Executes commands without a shell, with an explicit environment and optional stdin.
+- Enforces monotonic deadlines and combined stdout/stderr byte limits where output is captured; `run_command` and `jsprocess.runCommand` kill the POSIX process group on timeout or output overflow.
+- Runs inherited-stdio commands (`run_inherited`), detached workers that outlive the caller (`spawn_detached`), streamed supervised provider processes (`spawn_managed` in Python, `spawnManaged` in TypeScript) and long-running service self-naming (`set_process_name`).
+- Python adds Linux process-instance evidence, stdio-client attribution and read-only tmux, ps and `/proc` inventory readers; TypeScript mirrors the identity, stdio, tmux and process-tree inventory and session-bus surfaces.
 - Sanitizes error messages to protect credentials from leaking.
+- The [process contract](architecture/process-contract.md) and [managed process contract](../py/pyprocess/docs/managed-process.md) carry the full lifecycle rules.
 
 ### 7. Specialized Modules
 The language indexes own the complete specialized-family inventory:
-[py/INDEX.md](../py/INDEX.md), [ts/INDEX.md](../ts/INDEX.md) and [js/INDEX.md](../js/INDEX.md).
+[py/INDEX.md](../py/INDEX.md), [ts/INDEX.md](../ts/INDEX.md), [js/INDEX.md](../js/INDEX.md), [sh/INDEX.md](../sh/INDEX.md) and [ps/INDEX.md](../ps/INDEX.md).
 Shared boundaries and adoption limits live in the matching technical contracts:
 [secrets](architecture/secrets-contract.md), [errors](architecture/errors-contract.md),
 [identity](architecture/identity-contract.md), [MCP](architecture/mcp-contract.md)

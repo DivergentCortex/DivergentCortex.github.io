@@ -61,8 +61,10 @@ That means process modules should:
 - define how timeouts are surfaced
 - avoid hidden shell-specific surprises
 - define how a detached worker is launched: no shell, a new session, stdin, stdout and stderr closed to the null device, an explicit environment only, the pid returned and the child never waited on, a fixed launch-failure message that omits the command, and no deadline in the launcher because the worker enforces its own
-- define how a long-running service names itself: one call sets both the kernel process name (limited to 15 bytes on Linux, truncation reported) and the title `ps` shows, rejects anything but printable ASCII, and fails with a fixed message before changing anything
+- define how a streamed managed process is supervised: a direct child without a shell, explicit environment and optional stdin, bounded combined output capture or callbacks, the pid returned at once, TERM then a configured grace then KILL with one-second reap and drain bounds, cleanup limited to the managed POSIX group or Windows direct child, and descendants that leave that group outside scope
+- define how a long-running service names itself: one call sets both the kernel process name (limited to 15 bytes on Linux, truncation reported) and the title `ps` shows, rejects non-printable ASCII and names with edge spaces before changing anything, and uses fixed failure messages for platform, dependency, comm and title failures
 - define how standard input is supplied: an optional stdin value (text or bytes) is written to the child, then closed under the same deadline, and its content never appears in a log line or an error; with no stdin value, standard input is closed at launch
+- define how process evidence is provided: read-only OS evidence (process instance and ancestry, stdio peer ownership, tmux, ps and /proc inventory) that never substitutes for caller authorization or identity policy
 
 ## What Process Should Influence
 

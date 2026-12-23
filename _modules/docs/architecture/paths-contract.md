@@ -100,8 +100,9 @@ Every language resolves roots this way. Python implements it in `py/pypaths/proj
    The TypeScript and JavaScript loaders are separate entries because a file imported at
    run time cannot be scanned ahead of execution.
 5. A logger takes a log name and asks the paths family for the project's log folder.
-   `pylogger` and `shlogger` implement this through `load_project_paths`; TypeScript and
-   JavaScript remain open parity work.
+   `pylogger` uses `pypaths.load_project_paths`, `shlogger` uses `shpaths load_project_paths`,
+   `tslogger` uses `tspaths.loadProjectPathsSync` and `jslogger` uses `jspaths`
+   `load-project-paths.js`.
 
 The Python API, scoring and failure types are in the
 [pypaths API](../../py/pypaths/docs/README.md).

@@ -40,11 +40,11 @@ equivalent capabilities through native APIs rather than fictitious package parit
 
 Current entries and contract-only gaps are listed in the
 [activation inventory](architecture/portable-module-layout.md#current-activation-model):
-- JavaScript implements logger, dates, paths, process and version, plus the initial canonical-root config and validation exports documented in js/INDEX.md.
-- Python has entries for the six foundation families plus secrets, errors, identity, MCP, database and version. Database service adoption remains restricted by its ownership record.
-- TypeScript has logger, dates, paths, config, process, identity and MCP entries; validation initially exports requireAbsolutePath and requireAbsolutePaths.
-- Shell has logger, dates, paths and config implementations; validation and process are contract-only.
-- PowerShell logging uses DivergentCortex.Witness and its native automation model.
+- JavaScript implements logger, dates, paths, process, version, config, validation and error contracts.
+- Python has entries for the six foundation families plus secrets, errors, identity, MCP, database, version, announcements and network speed. pypostgres is cleared for adoption; pysqlite is a candidate and pydb is superseded.
+- TypeScript has logger, dates, paths, config, process, identity, MCP, errors, secrets and PostgreSQL entries; validation initially exports requireAbsolutePath and requireAbsolutePaths.
+- Shell has logger, dates, paths, config and error implementations; validation and process are contract-only.
+- PowerShell has DivergentCortex.Witness for logging plus native psdates, pserrors, pspaths and psrunspaces families; ps/INDEX.md lists the entries.
 
 An entry is source evidence, not full parity, service-adoption clearance or running
 uptake. Read the public API, tests and ownership record before consumption.
@@ -151,7 +151,7 @@ language indexes own the family inventory; this map names only repository homes.
 
 - Current source entries and contract-only gaps are documented in the activation inventory, not inferred from historical phase labels.
 - Python is the reference; specialized Python and TypeScript families extend beyond the original six-family foundation.
-- Logger implementations exist in all five runtimes, but naming, rotation, severity and archive gaps remain Modules-owned repairs recorded in `logger-contract.md`.
+- Logger implementations exist in all five runtimes; the remaining cross-language differences and gaps are recorded in `logger-contract.md`.
 - Missing capabilities are implemented upstream. A source entry or checked roadmap box is not service-adoption clearance or proof of live uptake.
 
 See `CHANGELOG.md` for the running project history.
