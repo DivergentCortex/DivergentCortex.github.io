@@ -67,7 +67,12 @@ function enclosing(rects: readonly TourRect[]): TourRect {
  * preview), no target is scrolled or marked.
  */
 export function useTourAnchors(cue: TourCue, id: string, inDialog: boolean, active: boolean, panel: HTMLElement | null) {
+  const [host, setHost] = useState<HTMLElement | null>(null)
   const [anchors, setAnchors] = useState<TourAnchors | null>(null)
+  useEffect(() => {
+    setHost(document.body)
+    return () => setHost(null)
+  }, [])
 
   useEffect(() => {
     if (!active) {
@@ -184,5 +189,5 @@ export function useTourAnchors(cue: TourCue, id: string, inDialog: boolean, acti
     }
   }, [cue, id, inDialog, active, panel])
 
-  return { host: document.body, anchors }
+  return { host, anchors }
 }

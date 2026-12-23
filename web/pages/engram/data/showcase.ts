@@ -417,7 +417,8 @@ export async function readEngramShowcase(url: URL): Promise<unknown> {
 let nextDemoRunId = 510
 
 export async function sendEngramShowcase(path: string, method: string, body: unknown): Promise<unknown> {
-  const url = new URL(path, window.location.origin)
+  const origin = typeof window === 'undefined' ? 'http://127.0.0.1' : window.location.origin
+  const url = new URL(path, origin)
   const route = url.pathname.slice('/api/engram'.length)
   const state = await loadFixture(url.origin)
   const payload = (body && typeof body === 'object' ? body : {}) as Row

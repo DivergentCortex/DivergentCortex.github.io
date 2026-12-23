@@ -30,6 +30,7 @@ const timeRanges = [
 ] as const
 
 function readInitialArea(): AreaId {
+  if (typeof window === 'undefined') return 'overview'
   const param = new URLSearchParams(window.location.search).get('area')
   return param && (VALID_AREAS as readonly string[]).includes(param) ? param as AreaId : 'overview'
 }

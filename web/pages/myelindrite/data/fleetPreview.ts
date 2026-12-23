@@ -18,6 +18,7 @@ export function rememberPreviewSeats(sessions: Launcher['sessions']) {
 export function readPreviewSeats(): Array<{
   agent_id: string; name_agent: string; project_path: string; provider: string; model: string; effort: string; resumed: boolean
 }> {
+  if (typeof window === 'undefined') return []
   const params = new URLSearchParams(window.location.search)
   if (!import.meta.env.VITE_SHOWCASE || params.get('from') !== 'myelindrite' || params.get('open') !== 'fleet') return []
   try {

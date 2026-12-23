@@ -114,6 +114,7 @@ export function WalkthroughCallout({
   const asksForClick = presented && !playing && !advance.ready && !cue.manual
   const promptAt = legendAt + (copy.legend ? (copy.legend.length + 2) * LEGEND_STAGGER * pace : 0)
   const actionableTarget = Boolean(anchors?.actionable || (!expanded && !advance.ready && !cue.legend))
+  if (!host) return null
 
   return createPortal(
     <div className="synapse-tour-layer" data-tour-layer data-tour-phase={phase}>

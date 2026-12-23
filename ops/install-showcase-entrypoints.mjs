@@ -1,7 +1,7 @@
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { discoveryFiles, highlights, libraryPages } from './install-library-entrypoints.mjs'
+import { discoveryFiles, libraryPages } from './install-library-entrypoints.mjs'
 
 const root = new URL('../', import.meta.url)
 const [sourcePath = '.runtime/showcase/site/index.html', destination = '.'] = process.argv.slice(2)
@@ -10,41 +10,30 @@ const output = pathToFileURL(resolve(destination) + '/')
 if (!source.includes('<title></title>')) throw new Error('Build entry HTML has no title placeholder.')
 if (!source.includes('<div id="root"></div>')) throw new Error('Build entry HTML has no root element.')
 
+const ssrDir = new URL('.runtime/showcase/ssr/', root)
+const prerendered = JSON.parse(readFileSync(new URL('prerendered.json', ssrDir), 'utf8'))
+
 const metadata = JSON.parse(readFileSync(new URL('web/config/showcase-metadata.json', root), 'utf8'))
-const { overview, ...products } = JSON.parse(readFileSync(new URL('web/pages/portal/showcase.json', root), 'utf8'))
 const library = JSON.parse(readFileSync(new URL('web/pages/library/library.json', root), 'utf8'))
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
-// Preserve Vite's exact stylesheet, preload and script links for both local and Pages builds.
+// Preserve Vite's exact entry stylesheet, preload and script links for both local and Pages builds.
 const assets = source.match(/<head>([\s\S]*?)<\/head>/)?.[1]
   .replace(/<meta (?:charset|name="viewport")[^>]*>|<title><\/title>|<link rel="icon"[^>]*>/g, '').trim()
 if (!assets?.includes('type="module"')) throw new Error('Missing Vite application entry')
+
+const FALLBACK_GUARD = `<script>(function(){var r=document.getElementById('root');if(r.dataset.route!==location.pathname.replace(/(.)\\/$/,'$1'))r.replaceChildren()})()</script>`
 
 const previewPath = '/brand-media/brand_artwork/divergent-cortex-portal-preview.png'
 const previewAlt = 'Divergent Cortex violet doorway reflected on a dark floor'
 const pages = { ...metadata.pages, ...libraryPages() }
 const author = escape(library.author.name)
-const templates = {
-  '/': { file: 'portal/index.html', values: {
-    intro: escape(overview.text), author, image: previewPath, alt: previewAlt,
-    products: overview.pieces.map(({ title, href }) => {
-      const product = products[href.split('/')[1]]
-      return `<section><h2><a href="${escape(href)}">${escape(title)}</a></h2>
-        <p>${escape(product.purpose)} ${escape(product.fits)}</p>
-        <a href="/library${escape(href)}">Read about ${escape(title)}</a></section>`
-    }).join('\n'),
-  } },
-}
 /* Structured data for each route: the site, the trail back to it, and what the page is. */
 const person = { '@type': 'Person', name: library.author.name }
 const website = { '@type': 'WebSite', name: 'Divergent Cortex', url: new URL('/', metadata.public_origin).href, author: person }
 for (const product of library.products) {
   const route = '/' + product.id + '/'
   if (!pages[route]) throw new Error('Missing product metadata: ' + route)
-  templates[route] = { file: product.id + '/index.html', values: {
-    name: escape(product.name), subtitle: escape(product.subtitle), intro: escape(product.intro), author,
-    highlights: highlights(product).map(({ title, html }) => `<section><h3>${escape(title)}</h3>${html}</section>`).join(''),
-  } }
   pages[route] = { ...pages[route], schema: { type: 'WebPage', name: `${product.name}: ${product.subtitle}`, about: product.intro }, breadcrumbs: [{ name: 'Divergent Cortex', route: '/' }, { name: product.name, route }] }
 }
 const siteConfig = JSON.parse(readFileSync(new URL('web/config/site.json', root), 'utf8'))
@@ -53,10 +42,6 @@ if (engramProduct) {
   for (const sub of siteConfig.pages.filter(item => item.door === 'engram' && item.href !== '/engram/')) {
     const subRoute = sub.href
     if (!pages[subRoute]) throw new Error('Missing subpage metadata: ' + subRoute)
-    templates[subRoute] = { file: 'engram/index.html', values: {
-      name: escape(`${engramProduct.name} · ${sub.title}`), subtitle: escape(engramProduct.subtitle), intro: escape(pages[subRoute].description), author,
-      highlights: highlights(engramProduct).map(({ title, html }) => `<section><h3>${escape(title)}</h3>${html}</section>`).join(''),
-    } }
     pages[subRoute] = { ...pages[subRoute], schema: { type: 'WebPage', name: `${engramProduct.name}: ${sub.title}`, about: pages[subRoute].description }, breadcrumbs: [{ name: 'Divergent Cortex', route: '/' }, { name: engramProduct.name, route: '/engram/' }, { name: sub.title, route: subRoute }] }
   }
 }
@@ -113,19 +98,14 @@ function pageMetadata(route, page) {
 }
 
 for (const [route, page] of Object.entries(pages)) {
-  const template = templates[route] ?? {
-    file: route === '/library/' ? 'library/index.html' : 'library/article.html',
-    values: { content: page.html },
-  }
-  const fields = { ...template.values, assets, metadata: pageMetadata(route, page) }
-  const input = readFileSync(new URL('web/pages/' + template.file, root), 'utf8')
-  for (const key of ['metadata', 'assets']) {
-    if (!input.includes(`{{${key}}}`)) throw new Error(`Missing ${key} slot in ${template.file}`)
-  }
-  const document = input.replace(/\{\{(\w+)\}\}/g, (_, key) => {
-    if (!Object.hasOwn(fields, key) || !fields[key]) throw new Error(`Missing ${key} for ${route}`)
-    return fields[key]
-  })
+  const routePath = route === '/' ? '/' : route.replace(/\/$/, '')
+  const entry = prerendered.routes[routePath]
+  if (!entry) throw new Error(`Missing prerendered output for route ${routePath}.`)
+  const headAssets = [assets, entry.headLinks].filter(Boolean).join('\n    ')
+  const stateScript = entry.dehydratedState === undefined
+    ? ''
+    : `\n    <script id="__CORTEX_QUERY_STATE__" type="application/json">${JSON.stringify(entry.dehydratedState).replaceAll('<', '\\u003c')}</script>`
+  const document = `<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    ${pageMetadata(route, page)}\n    ${headAssets}\n  </head>\n  <body>\n    <div id="root" data-route="${escape(routePath)}">${entry.html}</div>\n    ${FALLBACK_GUARD}${stateScript}\n  </body>\n</html>\n`
   const dir = new URL('.' + route, output)
   mkdirSync(dir, { recursive: true })
   writeFileSync(new URL('index.html', dir), document)

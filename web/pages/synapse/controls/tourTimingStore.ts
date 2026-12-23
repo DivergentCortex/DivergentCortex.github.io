@@ -7,7 +7,7 @@ const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\]|divergentcortex\.demo|.+\.l
 
 /** Recording and saved recordings exist only on this machine's own copy of the site, never on a public host. */
 function localHost(): boolean {
-  return LOCAL_HOST.test(window.location.hostname)
+  return typeof window !== 'undefined' && LOCAL_HOST.test(window.location.hostname)
 }
 
 /** The authoring switch: a local host and `?author` in the address. */

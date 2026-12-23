@@ -73,7 +73,8 @@ interface ShowcaseModel { slug: string; display_name: string; efforts: string[] 
 let modelCatalog: Promise<{ models: ShowcaseModel[] }> | undefined
 
 function showcaseModels(): Promise<{ models: ShowcaseModel[] }> {
-  return modelCatalog ??= fetch(new URL('/web/pages/synapse/config/showcase-models.json', window.location.origin)).then(response => {
+  const origin = typeof window === 'undefined' ? 'http://127.0.0.1' : window.location.origin
+  return modelCatalog ??= fetch(new URL('/web/pages/synapse/config/showcase-models.json', origin)).then(response => {
     if (!response.ok) throw new Error('The demo model catalog is unavailable.')
     return response.json()
   })
@@ -83,8 +84,9 @@ function showcaseModels(): Promise<{ models: ShowcaseModel[] }> {
 let axonReader: ReturnType<typeof createCaptureReader> | undefined
 /** Each page reads only its own config folder: Axon's captures live with Axon, every other route with Synapse. */
 function captures(route?: string) {
-  if (route === 'axon') return axonReader ??= createCaptureReader({ source: 'json', json: new URL(`/${paths.pages.axon.post_api}`, window.location.origin).href })
-  return reader ??= createCaptureReader({ source: 'json', json: new URL(directory, window.location.origin).href })
+  const origin = typeof window === 'undefined' ? 'http://127.0.0.1' : window.location.origin
+  if (route === 'axon') return axonReader ??= createCaptureReader({ source: 'json', json: new URL(`/${paths.pages.axon.post_api}`, origin).href })
+  return reader ??= createCaptureReader({ source: 'json', json: new URL(directory, origin).href })
 }
 
 async function read<T>(route: string, view: string, params: ViewParams) {
@@ -199,7 +201,8 @@ async function primary<T>(route: string, view: string, params: Record<string, st
 }
 
 export async function readShowcaseResponse(path: string): Promise<unknown> {
-  const url = new URL(path, window.location.origin)
+  const origin = typeof window === 'undefined' ? 'http://127.0.0.1' : window.location.origin
+  const url = new URL(path, origin)
   const handler = findAreaHandler(url.pathname)
   if (handler) return handler.read(url)
   if (url.pathname === '/api/synapse/mcp-servers') return { servers: demoMcpServers, complete: true }
@@ -373,7 +376,8 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
 }
 
 export async function writeShowcaseResponse(path: string, payload: object, method: 'POST' | 'PATCH' | 'PUT'): Promise<unknown> {
-  const url = new URL(path, window.location.origin)
+  const origin = typeof window === 'undefined' ? 'http://127.0.0.1' : window.location.origin
+  const url = new URL(path, origin)
   const handler = findAreaHandler(url.pathname)
   if (handler?.write) return handler.write(path, method, payload)
   if (path === operatorSession + '/refresh' && method === 'POST') return { csrf_token: 'local-showcase' }

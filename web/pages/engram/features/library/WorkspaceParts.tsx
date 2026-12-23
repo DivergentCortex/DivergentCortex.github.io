@@ -38,7 +38,7 @@ export async function findLibrary(signal: AbortSignal): Promise<Collection | nul
 
 export function useCollections({ global = false, remember = true } = {}) {
   const key = global ? 'engram.search.scope' : selectionKey
-  const [selected, setSelected] = useState(() => (remember ? sessionStorage.getItem(key) : null) ?? (global ? 'all' : ''))
+  const [selected, setSelected] = useState(() => (remember && typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(key) : null) ?? (global ? 'all' : ''))
   const [offset, setOffset] = useState(0)
   const collections = useQuery({
     queryKey: ['engram', 'collections', offset],

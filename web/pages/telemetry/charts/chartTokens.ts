@@ -47,6 +47,12 @@ export interface ChartTokens {
 
 /** Reads the handful of named tokens the spec chart option builders draw from. Cheap; call once per render. */
 export function chartTokens(): ChartTokens {
+  if (typeof document === 'undefined') {
+    return {
+      palette: ['', '', '', ''], sodium: '', luminous: '', bloom: '', text: '',
+      steelBright: '', steel: '', slate: '', edge: '', elevated: '', ok: '', warning: '', critical: '',
+    }
+  }
   const palette = [resolve('series-1'), resolve('series-2'), resolve('series-3'), resolve('series-4')]
   return {
     palette,

@@ -205,6 +205,31 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1610] - Keep hydrated SSR query state fresh during Engram startup and align Overview quality cards
+Keep hydrated SSR query state fresh during Engram startup and align Overview quality cards
+
+Seeded Engram retrieval quality queries on /engram SSR prerender, configured SSR QueryClient with infinite staleTime so Overview does not render a refreshing status banner on first paint, refreshed dehydrated dataUpdatedAt timestamps in main.tsx and gave Runtime client queries a 30s staleTime so Engram toolbars hydrate without immediate refetch mismatches.
+
+## [2026.12.22.1609] - Prerender workspace showcase routes with SSR browser guards and card-grid fallback
+Prerender workspace showcase routes with SSR browser guards and card-grid fallback
+
+Guarded SSR-unsafe browser API reads across Foundation chart series measurement, Synapse tour timing and callout portals, Telemetry workspace URL and token helpers, and showcase transport origin resolution. Added CSS container-query column fallbacks to BalancedCardGrid before hydration sets dynamic spans, and pre-seeded showcase TanStack Query state during SSR prerendering so workspace first paint renders populated layout without unstyled or single-column flashes.
+
+## [2026.12.22.1608] - Palimpsest chart colors are read only when a document exists
+Palimpsest chart colors are read only when a document exists
+
+The chart color readers return without touching the document at build time, so the Palimpsest page can be rendered there.
+
+## [2026.12.22.1607] - Route-level SSR context, prerendered.json emitter, and stylesheet coverage check
+Route-level SSR context, prerendered.json emitter, and stylesheet coverage check
+
+Completed `ServerPathContext` propagation through `navigation.ts` and `Runtime.tsx` so nested `usePath()` readers resolve cleanly during SSR, added `DehydratedState` typing in `App.tsx`, `main.tsx`, and `Runtime.tsx`, added `assertRouteStyled` in `web/routeAssets.ts`, moved route HTML prerendering into `web/vite.showcase.config.mts` emitting `.runtime/showcase/ssr/prerendered.json`, and updated `ops/install-showcase-entrypoints.mjs` to assemble each route document from that output.
+
+## [2026.12.22.1606] - Showcase route assets, SSR query seeding, and Vite builder wiring
+Showcase route assets, SSR query seeding, and Vite builder wiring
+
+Added `web/routeAssets.ts` and `web/features/ssr/prerenderShowcase.ts` to resolve per-route fonts, stylesheets, modulepreloads, and initial showcase query caches, updated remaining SSR `window` guards in `showcaseTransport.ts`, `SynapseWorkspace.tsx`, and `fleetPreview.ts`, and started wiring `web/vite.showcase.config.mts` and `ops/install-showcase-entrypoints.mjs`.
+
 ## [2026.12.22.1605] - Palimpsest and Library pages render without a browser window
 Palimpsest and Library pages render without a browser window
 

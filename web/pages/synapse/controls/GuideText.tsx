@@ -18,7 +18,7 @@ export function GuideText({ text, delay = 0, pace = typingPace(1), active = true
 }
 
 function GuideLine({ text, delay, pace, active }: Required<GuideTextProps>) {
-  const instant = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const instant = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const [shown, setShown] = useState(instant && active ? text.length : 0)
 
   useEffect(() => {

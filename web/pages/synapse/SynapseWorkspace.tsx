@@ -75,6 +75,7 @@ interface TourStop {
 }
 
 function initialModal(): string | null {
+  if (typeof window === 'undefined') return null
   const params = new URLSearchParams(window.location.search)
   const target = params.get('open') ?? params.get('p')
   if (!target || target === 'watch') return null
@@ -128,7 +129,7 @@ export function SynapseWorkspace() {
   const health = healthRead.isError || !healthRead.data?.ok ? null : healthRead.data.health_status?.overall ?? null
   // The launcher hands visitors directly to Fleet.
   const fleetEntry = Boolean(import.meta.env.VITE_SHOWCASE) && initialModal() === 'fleet'
-    && new URLSearchParams(window.location.search).get('from') === 'myelindrite'
+    && (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('from') === 'myelindrite')
   const tourRequested = Boolean(import.meta.env.VITE_SHOWCASE) && !fleetEntry
   const [overview, setOverview] = useState<OverviewEntry[]>(() => {
     if (fleetEntry) return [{ page: 'fleet' }]

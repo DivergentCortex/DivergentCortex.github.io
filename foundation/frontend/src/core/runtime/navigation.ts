@@ -1,4 +1,6 @@
-import { useSyncExternalStore } from 'react'
+import { createContext, useContext, useSyncExternalStore } from 'react'
+
+export const ServerPathContext = createContext<string | undefined>(undefined)
 
 function subscribe(onChange: () => void): () => void {
   const ac = new AbortController()
@@ -6,7 +8,7 @@ function subscribe(onChange: () => void): () => void {
   return () => ac.abort()
 }
 
-function readPath(): string {
+export function readPath(): string {
   // The static server adds a trailing slash to directory URLs.
   return window.location.pathname.replace(/\/+$/, '') || '/'
 }
@@ -38,6 +40,8 @@ export function replace(path: string): void {
   window.dispatchEvent(new PopStateEvent('popstate'))
 }
 
-export function usePath(): string {
-  return useSyncExternalStore(subscribe, readPath)
+/** The current route. `serverPath` is the route a prerender is drawing; in the browser the route is read from the address. */
+export function usePath(serverPath?: string): string {
+  const contextPath = useContext(ServerPathContext)
+  return useSyncExternalStore(subscribe, readPath, () => serverPath ?? contextPath ?? readPath())
 }

@@ -19,6 +19,7 @@ const LABEL_MAX = 200
 
 /** The room the widest series name takes beside the plot, measured in the chart theme's type. */
 function widestName(names: readonly string[]): number {
+  if (typeof document === 'undefined') return LABEL_MAX
   const context = document.createElement('canvas').getContext('2d')
   if (!context) return LABEL_MAX
   const probe = document.body.appendChild(document.createElement('span'))
