@@ -1,10 +1,12 @@
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { discoveryFiles, libraryPages } from './install-library-entrypoints.mjs'
+import { discoveryFiles, installLibraryTools, libraryPages } from './install-library-entrypoints.mjs'
 
 const root = new URL('../', import.meta.url)
-const [sourcePath = '.runtime/showcase/site/index.html', destination = '.'] = process.argv.slice(2)
+const rawArgs = process.argv.slice(2)
+const installTools = rawArgs.includes('--tools')
+const [sourcePath = '.runtime/showcase/site/index.html', destination = '.'] = rawArgs.filter(arg => !arg.startsWith('--'))
 const source = readFileSync(new URL(sourcePath, root), 'utf8')
 const output = pathToFileURL(resolve(destination) + '/')
 if (!source.includes('<title></title>')) throw new Error('Build entry HTML has no title placeholder.')
@@ -113,7 +115,8 @@ for (const [route, page] of Object.entries(pages)) {
 }
 
 // Apply shared metadata only to staged tool copies. Their source files also run independently.
-if (process.argv.includes('--tools')) {
+if (installTools) {
+  installLibraryTools(root, output)
   for (const [route, tool] of Object.entries(metadata.tools)) {
     const target = new URL('.' + route, output)
     const parent = pages[tool.parent]

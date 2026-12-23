@@ -54,7 +54,10 @@
       ],
       "post_swap": [
         "node",
-        "ops/install-showcase-entrypoints.mjs"
+        "ops/install-showcase-entrypoints.mjs",
+        ".runtime/showcase/site/index.html",
+        ".",
+        "--tools"
       ]
     }
   ],

@@ -1,5 +1,8 @@
-import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { basename, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { referenceModel } from '../web/pages/library/workspace/flowReference.js'
 import { publicationPages } from './library-publication.mjs'
 
@@ -100,6 +103,58 @@ export function libraryPages() {
     }
   }
   return pages
+}
+
+export function installLibraryTools(rootUrl, outputUrl) {
+  const copy = (srcRel, dstRel) => {
+    const dst = fileURLToPath(new URL(dstRel, outputUrl))
+    mkdirSync(dirname(dst), { recursive: true })
+    copyFileSync(fileURLToPath(new URL(srcRel, rootUrl)), dst)
+    return dst
+  }
+  const sharedCss = [
+    ['foundation/frontend/src/core/theme/tokens.css', 'flow-tokens.css'],
+    ['foundation/frontend/src/core/theme/fonts/Almendra-Regular.woff2', 'Almendra-Regular.woff2'],
+    ['foundation/frontend/src/core/components/Button.css', 'flow-button.css'],
+    ['foundation/frontend/src/core/components/FormControls.css', 'flow-controls.css'],
+  ]
+  const engineCore = ['flow-storm.js', 'flow-storm.css', 'flow-storm-icons.js', 'vendor/elk.bundled.js', 'vendor/ELK-LICENSE.md']
+
+  const flowHtmlPath = copy('web/pages/library/synapse-flow.html', 'library/synapse/flow.html')
+  for (const [src, name] of sharedCss) copy(src, `library/synapse/${name}`)
+  for (const asset of [...engineCore, 'flow-storm.schema.json', 'configs/synapse-operations.json', 'configs/synapse-review.json', 'configs/deploy-example.json']) {
+    copy(`web/pages/library/flow-storm/${asset}`, `library/synapse/${asset}`)
+  }
+  let flowHtml = readFileSync(flowHtmlPath, 'utf8')
+  for (const asset of ['flow-storm.js', 'flow-storm.css', 'flow-storm-icons.js', 'vendor/elk.bundled.js', 'configs/synapse-operations.json', 'configs/synapse-review.json', 'configs/deploy-example.json']) {
+    const digest = createHash('sha256').update(readFileSync(fileURLToPath(new URL(`library/synapse/${asset}`, outputUrl)))).digest('hex').slice(0, 10)
+    flowHtml = flowHtml.replaceAll(`"./${asset}"`, `"./${asset}?v=${digest}"`)
+  }
+  writeFileSync(flowHtmlPath, flowHtml)
+
+  const builderHtmlPath = copy('web/pages/library/mindmap/flow-storm/flow-storm.html', 'library/flow-storm/builder/flow-storm.html')
+  copy('web/pages/library/mindmap/flow-storm/flow-storm-builder.js', 'library/flow-storm/builder/flow-storm-builder.js')
+  for (const asset of engineCore) copy(`web/pages/library/flow-storm/${asset}`, `library/flow-storm/builder/${asset}`)
+  for (const [src, name] of sharedCss) copy(src, `library/flow-storm/builder/${name}`)
+  let builderHtml = readFileSync(builderHtmlPath, 'utf8')
+  const example = JSON.stringify(JSON.parse(readFileSync(new URL('web/pages/library/flow-storm/configs/deploy-example.json', rootUrl), 'utf8')), null, 2).replaceAll('</', '<\\/')
+  const opening = '<script type="application/json" id="flow-config">'
+  const start = builderHtml.indexOf(opening)
+  if (start < 0) throw new Error('Missing inline flow-config in flow-storm builder HTML.')
+  const bodyStart = start + opening.length
+  const end = builderHtml.indexOf('</script>', bodyStart)
+  if (end < 0) throw new Error('Unterminated inline flow-config in flow-storm builder HTML.')
+  builderHtml = (builderHtml.slice(0, bodyStart) + `\n${example}\n` + builderHtml.slice(end))
+    .replaceAll('?config=examples/deploy-pipeline.json', '?config=../files/synapse-operations.json')
+  writeFileSync(builderHtmlPath, builderHtml)
+
+  copy('web/pages/library/flow-storm/configs/deploy-example.json', 'library/flow-storm/files/deploy-pipeline.json')
+  for (const asset of ['configs/synapse-operations.json', 'configs/synapse-review.json', 'flow-storm.schema.json', 'flow-storm.d.ts']) {
+    copy(`web/pages/library/flow-storm/${asset}`, `library/flow-storm/files/${basename(asset)}`)
+  }
+  copy('web/pages/library/mindmap/mind-storm/mind-storm.html', 'library/mind-storm/demo/mind-storm.html')
+  copy('web/pages/library/mindmap/mind-storm/mind-storm.schema.json', 'library/mind-storm/files/mind-storm.schema.json')
+  copy('web/pages/library/mindmap/mind-storm/examples/myelindrite-v2.json', 'library/mind-storm/files/myelindrite-v2.json')
 }
 
 export function discoveryFiles(origin) {

@@ -205,6 +205,11 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.23.1631] - Install Library interactive tools, builder, and downloads during local showcase builds
+Install Library interactive tools, builder, and downloads during local showcase builds
+
+Address #4504: move static Library tool staging (`library/synapse/flow.html`, `library/flow-storm/builder/`, `library/flow-storm/files/`, `library/mind-storm/demo/mind-storm.html`, and `library/mind-storm/files/`) into shared `installLibraryTools` in `ops/install-library-entrypoints.mjs`, invoked by `ops/install-showcase-entrypoints.mjs --tools`. Pass `--tools` in `ops/build-showcase.sh` and `reboot.json` `post_swap`, replace the duplicated bash/python block in `ops/build-pages.sh`, and update `docs/SETUP.md` and `docs/ARCHITECTURE.md` so the local repo-root demo and `.runtime/pages-site/` serve identical Mind Storm, Flow Storm, builder, and download files.
+
 ## [2026.12.23.1630] - Library pages draw code spans that hold backticks
 Library pages draw code spans that hold backticks
 

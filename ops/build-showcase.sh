@@ -8,4 +8,4 @@ foundation/frontend/node_modules/.bin/vite build \
   --config web/vite.showcase.config.mts \
   --outDir "$root/.runtime/showcase/site" \
   --emptyOutDir false
-node ops/install-showcase-entrypoints.mjs
+node ops/install-showcase-entrypoints.mjs .runtime/showcase/site/index.html . --tools
