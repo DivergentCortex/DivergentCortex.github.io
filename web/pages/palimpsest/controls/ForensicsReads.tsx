@@ -19,6 +19,7 @@ interface ReadBase {
 
 interface ReadTableProps extends ReadBase {
   columns: readonly ForensicsColumn[]
+  cardColumns?: readonly ForensicsColumn[]
   /** The request name of the same read under a small limit; a long read draws it and keeps the rest behind its full table. */
   previewRoute?: string
 }
@@ -48,7 +49,7 @@ export function ReadCard({ context, id, route, units, columns, rowTitleKey, stat
 }
 
 /** One served read as an investigation table, titled and explained from the page help configuration. */
-export function ReadTable({ context, id, route, previewRoute, units, columns, rowTitleKey }: ReadTableProps) {
+export function ReadTable({ context, id, route, previewRoute, units, columns, cardColumns, rowTitleKey }: ReadTableProps) {
   const card = showcase[id]
   return (
     <ForensicsTable id={id} title={card?.title ?? id} units={units} help={card?.shows ?? ''}
@@ -56,7 +57,7 @@ export function ReadTable({ context, id, route, previewRoute, units, columns, ro
       previewed={previewRoute !== undefined}
       preview={previewRoute ? envelopeOf(context, previewRoute) : undefined}
       previewSettling={previewRoute ? settlingOf(context, previewRoute) : false}
-      columns={columns} rowTitleKey={rowTitleKey}
+      columns={columns} cardColumns={cardColumns} rowTitleKey={rowTitleKey}
       onInfo={() => context.onOpenSource(id)} onOpenModal={context.onOpenModal} />
   )
 }

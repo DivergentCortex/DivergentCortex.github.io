@@ -158,3 +158,20 @@ export const STEP_STATE_COLUMNS: readonly ForensicsColumn[] = [
   { key: 'pending_dates', kind: 'count', align: 'right' },
   { key: 'refresh_error' },
 ]
+
+/** The named columns of one list, in the order a card draws them, each keeping its definition. */
+function cardOf(columns: readonly ForensicsColumn[], keys: readonly string[]): readonly ForensicsColumn[] {
+  return keys.flatMap(key => columns.filter(column => column.key === key))
+}
+
+/** The nine columns the accounting-change card has room for, finding first. Its row and full-table dialogs keep every column. */
+export const FINDINGS_CARD_COLUMNS = cardOf(FINDINGS_COLUMNS, [
+  'first_cycle_started_local_date', 'direction', 'finding_state', 'frozen_change_percent', 'frozen_reference_change_percent',
+  'change_percent', 'reference_change_percent', 'cycles', 'last_cycle_started_local_date',
+])
+
+/** The nine columns the token-finding card has room for, finding first. Its row and full-table dialogs keep every column. */
+export const TOKEN_FINDINGS_CARD_COLUMNS = cardOf(TOKEN_FINDINGS_COLUMNS, [
+  'finding_kind', 'exact_model', 'direction', 'finding_state', 'local_over_provider_ratio',
+  'reference_tokens', 'last_observed_tokens', 'weeks', 'last_week_start_local_date',
+])

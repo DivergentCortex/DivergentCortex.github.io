@@ -8,7 +8,7 @@ import { Card } from '@/core/components/Surface'
 import { UnservedNotice } from '@/core/components/UnservedNotice'
 import { BalancedCardGrid, BalancedCardGridItem } from '@/core/layout/BalancedCardGrid'
 import strings from '../config/page-text.json'
-import { CHANGES_COLUMNS, FINDINGS_COLUMNS, TOKEN_FINDINGS_COLUMNS } from './forensicsColumns'
+import { CHANGES_COLUMNS, FINDINGS_CARD_COLUMNS, FINDINGS_COLUMNS, TOKEN_FINDINGS_CARD_COLUMNS, TOKEN_FINDINGS_COLUMNS } from './forensicsColumns'
 import { envelopeOf, settlingOf, type ForensicsContext } from './forensicsContext'
 import { servedText } from './forensicsSpecs'
 import { ForensicsChart } from './ForensicsChart'
@@ -89,10 +89,10 @@ export function ForensicsFindings({ context }: { context: ForensicsContext }) {
       <FindingHeadline context={context} />
       <ForensicsTable id="fxAccountingFindings" title="Detected accounting changes" units="one finding per run of gauge cycles, newest first"
         help="Every detected accounting change." envelope={findings} settling={settlingOf(context, FINDINGS_ROUTE)}
-        columns={FINDINGS_COLUMNS} rowTitleKey="first_cycle_started_local_date"
+        columns={FINDINGS_COLUMNS} cardColumns={FINDINGS_CARD_COLUMNS} rowTitleKey="first_cycle_started_local_date"
         onInfo={() => context.onOpenSource(FINDINGS_HELP)} onOpenModal={context.onOpenModal} />
       <ReadTable context={context} id="fxFindings" route="token-check-findings" previewRoute="token-check-findings-preview"
-        units="one finding per model and kind" columns={TOKEN_FINDINGS_COLUMNS} rowTitleKey="exact_model" />
+        units="one finding per model and kind" columns={TOKEN_FINDINGS_COLUMNS} cardColumns={TOKEN_FINDINGS_CARD_COLUMNS} rowTitleKey="exact_model" />
       <BalancedCardGrid>
         <BalancedCardGridItem>
           <ForensicsChart id="fxChanges" title="Dollars per gauge point, every cycle" units="USD per quota point, dated list price and frozen weights"

@@ -37,7 +37,10 @@ interface ForensicsTableProps {
   previewSettling?: boolean
   /** This card asks for a preview, so it never draws the whole read inline. */
   previewed?: boolean
+  /** Every column of the full table. */
   columns: readonly ForensicsColumn[]
+  /** The columns drawn on the card when the full list is wider than the card. */
+  cardColumns?: readonly ForensicsColumn[]
   /** The served column whose value names a row in its detail dialog. */
   rowTitleKey: string
   onInfo: () => void
@@ -45,13 +48,13 @@ interface ForensicsTableProps {
 }
 
 /** One served read as an investigation table: state columns coloured only by their served value state, each row opening every column the view served, the whole read one press away. */
-export function ForensicsTable({ id, title, units, help, envelope, settling, preview, previewSettling, previewed, columns, rowTitleKey, onInfo, onOpenModal }: ForensicsTableProps) {
+export function ForensicsTable({ id, title, units, help, envelope, settling, preview, previewSettling, previewed, columns, cardColumns = columns, rowTitleKey, onInfo, onOpenModal }: ForensicsTableProps) {
   const shown = previewed ? preview : envelope
   const loading = previewed ? Boolean(previewSettling) : settling
   const served = shown && Array.isArray(shown.rows) ? shown.rows : []
   const full = envelope && Array.isArray(envelope.rows) ? envelope.rows : []
   const range = previewed ? previewRange(shown) : servedRange(shown)
-  const { grid, gridMinWidth } = forensicsTracks(columns.length)
+  const { grid, gridMinWidth } = forensicsTracks(cardColumns.length)
   const rows: ServedTableRow<ChartOrModalSpec>[] = served.map((row, index) => ({
     openName: `Open ${title} row ${index + 1}`,
     detail: {
@@ -62,7 +65,7 @@ export function ForensicsTable({ id, title, units, help, envelope, settling, pre
       help: 'Every column the view served for this row, exactly as served.',
       fields: rowFields(row),
     },
-    cells: columns.map(column => ({ t: servedText(row[column.key], column.kind), align: column.align ?? 'left', color: stateInk(row, column) })),
+    cells: cardColumns.map(column => ({ t: servedText(row[column.key], column.kind), align: column.align ?? 'left', color: stateInk(row, column) })),
   }))
   return (
     <Card aria-label={title} title={title} headingLevel={3}
@@ -74,7 +77,7 @@ export function ForensicsTable({ id, title, units, help, envelope, settling, pre
       {shown && served.length === 0 && <RecessedWell tone="quiet"><span>No rows served for this read.</span></RecessedWell>}
       {rows.length > 0 && (
         <ServedTable label={title} contained
-          columns={[{ label: 'evidence' }, ...columns.map(column => ({ label: column.key, align: column.align }))]}
+          columns={[{ label: 'evidence' }, ...cardColumns.map(column => ({ label: column.key, align: column.align }))]}
           rows={rows} grid={grid} minWidth={gridMinWidth}
           rowKey={index => `${id}:${index}`} onOpenDetail={detail => onOpenModal(detail)} openLabel="evidence" />
       )}
