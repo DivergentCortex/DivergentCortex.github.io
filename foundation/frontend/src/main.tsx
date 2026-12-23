@@ -7,7 +7,7 @@ import { readPath } from '@/core/runtime/navigation'
 import { App } from './App'
 
 const root = document.getElementById('root') as HTMLElement
-const hasQueryView = /[?&](?:area|scenario|workflow|open)=/.test(window.location.search)
+const hasQueryView = /[?&](?:area|scenario|workflow|open|p)=/.test(window.location.search)
 const matchesRoute = !hasQueryView && root.hasChildNodes() && root.dataset.route === readPath()
 const stateNode = matchesRoute ? document.getElementById('__CORTEX_QUERY_STATE__') : null
 const dehydratedState = stateNode?.textContent ? JSON.parse(stateNode.textContent) as DehydratedState : undefined

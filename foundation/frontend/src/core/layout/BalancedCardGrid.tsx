@@ -1,6 +1,8 @@
-import { Children, Fragment, isValidElement, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
-import { columnsForWeights, useBalancedColumns } from './balancedColumns'
+import { Children, Fragment, isValidElement, useId, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
+import { buildBalancedPreStyle, useBalancedColumns } from './balancedColumns'
 import './BalancedCardGrid.css'
+
+const CAP_RANGE = [2, 3, 4, 5, 6, 7, 8] as const
 
 interface BalancedCardGridItemProps extends ComponentProps<'div'> {
   size?: 'normal' | 'wide' | 'compact' | 'dense'
@@ -24,21 +26,15 @@ function collectSizes(node: ReactNode, out: string[]): void {
 
 export function BalancedCardGrid({ children }: { children: ReactNode }) {
   const { frame, grid, probe } = useBalancedColumns([children])
+  const gridId = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const sizes: string[] = []
   collectSizes(children, sizes)
   const weights = sizes.map((size) => (size === 'wide' ? 2 : 1))
-  const preStyle = {
-    '--balanced-cap-2': String(columnsForWeights(weights, 2)),
-    '--balanced-cap-3': String(columnsForWeights(weights, 3)),
-    '--balanced-cap-4': String(columnsForWeights(weights, 4)),
-    '--balanced-cap-5': String(columnsForWeights(weights, 5)),
-    '--balanced-cap-6': String(columnsForWeights(weights, 6)),
-    '--balanced-cap-7': String(columnsForWeights(weights, 7)),
-    '--balanced-cap-8': String(columnsForWeights(weights, 8)),
-  } as CSSProperties
+  const { capVars, spanCss } = buildBalancedPreStyle(weights, CAP_RANGE, 'cortex-balanced-card-grid', gridId)
 
-  return <div ref={frame} className="cortex-balanced-card-frame">
+  return <div ref={frame} className="cortex-balanced-card-frame" data-balanced-id={gridId}>
+    {spanCss && <style>{spanCss}</style>}
     <div ref={probe} className="cortex-balanced-card-probe" aria-hidden="true" />
-    <div ref={grid} className="cortex-balanced-card-grid" style={preStyle}>{children}</div>
+    <div ref={grid} className="cortex-balanced-card-grid" style={capVars as CSSProperties}>{children}</div>
   </div>
 }

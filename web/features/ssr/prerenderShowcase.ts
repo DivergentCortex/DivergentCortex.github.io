@@ -117,8 +117,14 @@ async function seedRouteQueries(route: string, client: QueryClient): Promise<boo
   }
   if (route === '/myelindrite') {
     await Promise.all([
+      prefetchApi(client, OPERATOR_SESSION_PATH),
       prefetchApi(client, synapseRequest('projects', 'list')),
       prefetchApi(client, synapseRequest('agents', 'roster', { project_path: null, activity_group: null, only_online: true, page_size: 100 })),
+      prefetchApi(client, synapseRequest('fleet', 'terminal-frames', { project_path: null })),
+      prefetchApi(client, synapseRequest('fleet', 'terminal-inventory', undefined)),
+      prefetchApi(client, synapseRequest('fleet', 'terminal-history', { project_path: null, limit: 8 })),
+      prefetchApi(client, synapseRequest('fleet', 'terminal-panes', { project_path: null })),
+      prefetchApi(client, synapseRequest('fleet', 'summary', { project_path: null })),
     ])
     return true
   }

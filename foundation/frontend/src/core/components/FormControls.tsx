@@ -42,11 +42,13 @@ interface SelectProps extends ComponentProps<typeof SelectPrimitive.Root> {
 
 export function Select({ label, options, placeholder = 'Select', pending = false, compact = false, fitTrigger = false,
   id, 'aria-invalid': invalid, 'aria-describedby': describedBy, ...props }: SelectProps) {
+  const current = props.value ?? props.defaultValue
+  const selected = current !== undefined ? options.find((option) => option.value === current) : undefined
   return (
     <SelectPrimitive.Root {...props} disabled={props.disabled || pending}>
       <SelectPrimitive.Trigger id={id} className="cortex-select" aria-label={label}
         aria-invalid={invalid} aria-describedby={describedBy} aria-busy={pending || undefined} data-compact={compact || undefined}>
-        <SelectPrimitive.Value placeholder={placeholder} />
+        <SelectPrimitive.Value placeholder={placeholder}>{selected?.label}</SelectPrimitive.Value>
         <SelectPrimitive.Icon><ChevronDown aria-hidden="true" /></SelectPrimitive.Icon>
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal>

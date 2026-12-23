@@ -205,6 +205,21 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1617] - Extract shared pre-hydration grid helper buildBalancedPreStyle for BalancedCardGrid and FactStrip
+Extract shared pre-hydration grid helper buildBalancedPreStyle for BalancedCardGrid and FactStrip
+
+Consolidated pre-hydration container-query custom property and item span generation into `buildBalancedPreStyle` in `foundation/frontend/src/core/layout/balancedColumns.ts`, consumed by both `BalancedCardGrid.tsx` and `FactStrip.tsx`.
+
+## [2026.12.22.1616] - Close #4497 R1 rework: noscript dialog override, BalancedCardGrid & FactStrip row-span SSR parity, Select SSR value, tspaths import, query guard ?p=, and MyelinDrite seat signals
+Close #4497 R1 rework: noscript dialog override, BalancedCardGrid & FactStrip row-span SSR parity, Select SSR value, tspaths import, query guard ?p=, and MyelinDrite seat signals
+
+Addressed all findings from Muninn review 7219:
+- `ops/install-showcase-entrypoints.mjs`: injected `<noscript><style>.cortex-dialog-overlay,.cortex-dialog{display:none}</style></noscript>` in `<head>` so `/synapse/` remains readable without JavaScript; added `p` to `FALLBACK_GUARD` and `foundation/frontend/src/main.tsx`.
+- Foundation `balancedColumns.ts`, `BalancedCardGrid.tsx`/`css`, `FactStrip.tsx`/`css`: exported `spansForWeights`, emitted container-query `--balanced-cap-*` and `--balanced-span-*` rules so short-row card stretching and Telemetry KPI FactStrip columns match hydrated layout on first paint.
+- Foundation `FormControls.tsx`: passed matched option label to `SelectPrimitive.Value` so `/engram/settings` selects show configured values during SSR.
+- `web/vite.showcase.config.mts`: replaced `node:path` import with `_modules/ts/tspaths/dist/index.js` (`CVX-CON-004`).
+- `web/features/ssr/prerenderShowcase.ts` & `docs/ARCHITECTURE.md`: seeded `/myelindrite` seat-signal endpoints and updated showcase SSR documentation.
+
 ## [2026.12.22.1615] - Await engram index-run seed on search routes and extend BalancedCardGrid SSR capacity to 8 columns
 Await engram index-run seed on search routes and extend BalancedCardGrid SSR capacity to 8 columns
 

@@ -47,8 +47,8 @@ export function columnsFor(items: Element[], capacity: number): number {
  * The tracks each item spans once its row is packed. A wide item takes two; the last item
  * of a row that leaves tracks free takes them too, so no row ends in an empty slot.
  */
-export function spansFor(items: Element[], columns: number): number[] {
-  const spans = items.map(item => (columns >= 2 && item.getAttribute('data-size') === 'wide' ? 2 : 1))
+export function spansForWeights(weights: readonly number[], columns: number): number[] {
+  const spans = weights.map(weight => (columns >= 2 && weight >= 2 ? 2 : 1))
   if (columns < 2) return spans
   let occupied = 0
   let lastInRow = -1
@@ -65,6 +65,34 @@ export function spansFor(items: Element[], columns: number): number[] {
   })
   closeRow()
   return spans
+}
+
+export function spansFor(items: Element[], columns: number): number[] {
+  return spansForWeights(items.map(item => (item.getAttribute('data-size') === 'wide' ? 2 : 1)), columns)
+}
+
+export function buildBalancedPreStyle(
+  weights: readonly number[],
+  caps: readonly number[],
+  gridClass: string,
+  gridId: string,
+): { capVars: Record<string, string>; spanCss: string } {
+  const capVars: Record<string, string> = {}
+  const itemVars = weights.map(() => [] as string[])
+  for (const cap of caps) {
+    const cols = columnsForWeights(weights, cap)
+    capVars[`--balanced-cap-${cap}`] = String(cols)
+    spansForWeights(weights, cols).forEach((span, idx) => {
+      if (span > 1) itemVars[idx].push(`--balanced-span-${cap}:${span}`)
+    })
+  }
+  const spanCss = itemVars
+    .map((vars, idx) => (vars.length
+      ? `[data-balanced-id="${gridId}"]>.${gridClass}:not([data-wide-enabled])>:nth-child(${idx + 1}){${vars.join(';')}}`
+      : ''))
+    .filter(Boolean)
+    .join('')
+  return { capVars, spanCss }
 }
 
 /**

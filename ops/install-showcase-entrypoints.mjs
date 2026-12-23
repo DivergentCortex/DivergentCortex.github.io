@@ -22,7 +22,8 @@ const assets = source.match(/<head>([\s\S]*?)<\/head>/)?.[1]
   .replace(/<meta (?:charset|name="viewport")[^>]*>|<title><\/title>|<link rel="icon"[^>]*>/g, '').trim()
 if (!assets?.includes('type="module"')) throw new Error('Missing Vite application entry')
 
-const FALLBACK_GUARD = `<script>(function(){var r=document.getElementById('root');if(r.dataset.route!==location.pathname.replace(/(.)\\/$/,'$1')||/[?&](?:area|scenario|workflow|open)=/.test(location.search))r.replaceChildren()})()</script>`
+const FALLBACK_GUARD = `<script>(function(){var r=document.getElementById('root');if(r.dataset.route!==location.pathname.replace(/(.)\\/$/,'$1')||/[?&](?:area|scenario|workflow|open|p)=/.test(location.search))r.replaceChildren()})()</script>`
+const NOSCRIPT_MODAL_HIDE = '<noscript><style>.cortex-dialog-overlay,.cortex-dialog{display:none}</style></noscript>'
 
 const previewPath = '/brand-media/brand_artwork/divergent-cortex-portal-preview.png'
 const previewAlt = 'Divergent Cortex violet doorway reflected on a dark floor'
@@ -101,7 +102,7 @@ for (const [route, page] of Object.entries(pages)) {
   const routePath = route === '/' ? '/' : route.replace(/\/$/, '')
   const entry = prerendered.routes[routePath]
   if (!entry) throw new Error(`Missing prerendered output for route ${routePath}.`)
-  const headAssets = [assets, entry.headLinks].filter(Boolean).join('\n    ')
+  const headAssets = [assets, entry.headLinks, NOSCRIPT_MODAL_HIDE].filter(Boolean).join('\n    ')
   const stateScript = entry.dehydratedState === undefined
     ? ''
     : `\n    <script id="__CORTEX_QUERY_STATE__" type="application/json">${JSON.stringify(entry.dehydratedState).replaceAll('<', '\\u003c')}</script>`

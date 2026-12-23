@@ -1,7 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
-import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { Plugin, UserConfig } from 'vite'
 import foundation from '../foundation/frontend/createViteConfig.ts'
@@ -11,6 +10,7 @@ import { assertRouteStyled, collectShowcaseRouteAssets, type ClientOutput } from
 
 const requireHere = createRequire(import.meta.url)
 const { init_log, log } = requireHere('../_modules/ts/tslogger/dist/index.js') as typeof import('../_modules/ts/tslogger/dist/index.js')
+const { joinPath: join, resolvePath: resolve } = requireHere('../_modules/ts/tspaths/dist/index.js') as typeof import('../_modules/ts/tspaths/dist/index.js')
 
 async function withShowcaseFetch<T>(repoRoot: string, run: () => Promise<T>): Promise<T> {
   const originalFetch = globalThis.fetch
