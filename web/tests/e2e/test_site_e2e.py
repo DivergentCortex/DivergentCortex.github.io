@@ -150,7 +150,7 @@ def test_copied_site_starts_and_serves_health_from_its_own_endpoints(
             "/api/palimpsest/component-health", "/api/palimpsest/adapter-status",
             "/api/synapse/agents"} <= paths
     assert all(path == "/health" or path == "/api/client-log"
-               or path.startswith(("/api/palimpsest/", "/api/synapse/")) for path in paths)
+               or path.startswith(("/api/palimpsest/", "/api/synapse/", "/api/telemetry/")) for path in paths)
     assert list(schema["paths"]["/health"]) == ["get"]
     loaded = [
         line

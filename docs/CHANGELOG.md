@@ -205,6 +205,13 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1592] - Add structured router assembly logs, static-area unit coverage, and doc updates
+Add structured router assembly logs, static-area unit coverage, and doc updates
+
+- Name requested areas and mounted/static counts in web/area_routers.py logs using one served list
+- Add static-only area unit test in web/tests/unit/test_areas.py and allow /api/telemetry/ in web/tests/e2e/test_site_e2e.py
+- Update web/index.md and docs/ARCHITECTURE.md to reflect optional endpoints, ../docs/CHANGELOG.md, and Engram demo-data validation
+
 ## [2026.12.22.1591] - Fix showcase site.json paths, optional area endpoints, and Engram demo-data validation
 Fix showcase site.json paths, optional area endpoints, and Engram demo-data validation
 

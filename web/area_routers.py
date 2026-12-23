@@ -9,7 +9,8 @@ from visage_foundation import load_site_routers
 
 def discover_routers(settings: WebSettings) -> list[APIRouter]:
     """Validate registration before importing or mounting any area endpoints."""
-    log("Website router assembly requested", "info")
+    area_ids = [area.id for area in settings.areas]
+    log(f"Website router assembly requested (areas={area_ids})", "info")
     ids: set[str] = set()
     namespaces: set[str] = set()
     for area in settings.areas:
@@ -21,15 +22,18 @@ def discover_routers(settings: WebSettings) -> list[APIRouter]:
             raise ValueError("Area route namespace must match /<area_id>.")
         ids.add(area.id)
         namespaces.add(area.route_namespace)
-        if area.endpoints_dir is not None:
-            require_directory(area.endpoints_dir)
+    served = [area for area in settings.areas if area.endpoints_dir is not None]
+    static = [area.id for area in settings.areas if area.endpoints_dir is None]
+    for area in served:
+        require_directory(area.endpoints_dir)
     routers = load_site_routers(settings.endpoints_dir)
-    for area in settings.areas:
-        if area.endpoints_dir is None:
-            continue
+    for area in served:
         router = APIRouter(prefix=f"/api{area.route_namespace}", tags=[area.id])
         for contribution in load_site_routers(area.endpoints_dir):
             router.include_router(contribution)
         routers.append(router)
-    log("Website router assembly completed", "success")
+    log(
+        f"Website router assembly completed (mounted={[area.id for area in served]}, static={static}, routers={len(routers)})",
+        "success",
+    )
     return routers

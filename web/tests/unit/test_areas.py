@@ -211,3 +211,20 @@ def test_synapse_topics_relay_preserves_query_and_envelope(real_settings, app_se
     assert response.status_code == 200
     assert response.json() == {**payload, "relay_service_version": app.state.version}
     assert upstream.call_args.args[1] == "/api/thread/topics?project_path=%2Ftmp%2Fa+%26+b&limit=3"
+
+
+def test_static_only_areas_load_and_assemble_without_endpoints(area_settings, app_settings):
+    loaded = site_settings.load_settings()
+    by_id = {area.id: area for area in loaded.areas}
+    assert {area_id: by_id[area_id].endpoints_dir for area_id in ("axon", "library", "engram")} == {
+        "axon": None, "library": None, "engram": None,
+    }
+    static_area = site_settings.AreaSettings(id="engram", display_name="Engram", route_namespace="/engram")
+    settings = replace(area_settings, areas=(area_settings.areas[0], static_area))
+    with patch("area_routers.log") as diagnostic:
+        app = area_app(settings, app_settings)
+    paths = set(app.openapi()["paths"])
+    assert not any(path.startswith("/api/engram") for path in paths)
+    assert "/api/palimpsest/summary" in paths
+    completed = [call.args[0] for call in diagnostic.call_args_list if call.args[1] == "success"]
+    assert completed and "static=['engram']" in completed[0]
