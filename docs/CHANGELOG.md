@@ -205,6 +205,11 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.23.1638] - Remove shell marker walk and verify staged Library links
+Remove shell marker walk and verify staged Library links
+
+Replace the upward marker walk in `ops/build-showcase.sh` and `ops/build-pages.sh` with direct root-anchor loading through `_modules/sh/shpaths/paths.sh` and `load_project_paths`. Add `ensureShowcaseBuildLog` and in-process staged `library.json` link verification to `installLibraryTools` in `ops/install-library-entrypoints.mjs`.
+
 ## [2026.12.23.1637] - Fail the Library build on a publication section that mixes a flow stage with other sources
 Fail the Library build on a publication section that mixes a flow stage with other sources
 

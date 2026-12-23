@@ -1,16 +1,16 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
-import { discoveryFiles, installLibraryTools, libraryPages } from './install-library-entrypoints.mjs'
+import { discoveryFiles, ensureShowcaseBuildLog, installLibraryTools, libraryPages } from './install-library-entrypoints.mjs'
 
 const requireFromScript = createRequire(import.meta.url)
 const { ensureDirectory, joinPath, resolvePath } = requireFromScript('../_modules/js/jspaths')
 const { loadProjectPaths } = requireFromScript('../_modules/js/jspaths/load-project-paths')
-const { initLog, log } = requireFromScript('../_modules/js/jslogger')
+const { log } = requireFromScript('../_modules/js/jslogger')
 
 const scriptPath = fileURLToPath(import.meta.url)
 const { PROJECT_ROOT, RUNTIME, WEB } = loadProjectPaths(scriptPath)
-initLog('divergentcortex.showcase.build', false, 'default', { start: scriptPath })
+ensureShowcaseBuildLog(scriptPath)
 
 const rawArgs = process.argv.slice(2)
 const flags = rawArgs.filter(arg => arg.startsWith('--'))

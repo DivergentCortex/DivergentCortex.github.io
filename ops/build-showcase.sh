@@ -2,20 +2,14 @@
 # Build and install the integrated showcase served by the local static server.
 set -euo pipefail
 
-script_path="${BASH_SOURCE[0]}"
-probe_dir="$(cd -- "$(dirname -- "$script_path")" && pwd -P)"
-while [[ "$probe_dir" != "/" && ! -f "$probe_dir/_modules/sh/shpaths/paths.sh" ]]; do
-  probe_dir="${probe_dir%/*}"
-  [[ -n "$probe_dir" ]] || probe_dir="/"
-done
-if [[ ! -f "$probe_dir/_modules/sh/shpaths/paths.sh" ]]; then
-  printf 'Missing _modules/sh/shpaths/paths.sh above %s\n' "$script_path" >&2
+if [[ ! -f "project_paths.sh" || ! -f "_modules/sh/shpaths/paths.sh" ]]; then
+  printf 'Run ops/build-showcase.sh from the repository root (missing project_paths.sh or _modules/sh/shpaths/paths.sh).\n' >&2
   exit 1
 fi
-source "$probe_dir/_modules/sh/shpaths/paths.sh"
-source "$probe_dir/_modules/sh/shlogger/logger.sh"
-load_project_paths "$script_path"
-init_log "divergentcortex.showcase.build"
+source "_modules/sh/shpaths/paths.sh"
+source "_modules/sh/shlogger/logger.sh"
+load_project_paths "${BASH_SOURCE[0]}" || { printf 'Failed to load project_paths.sh for ops/build-showcase.sh.\n' >&2; exit 1; }
+init_log "divergentcortex.showcase.build" || { printf 'Failed to initialize showcase build log.\n' >&2; exit 1; }
 
 start_ms="$(date +%s%3N)"
 on_error() {

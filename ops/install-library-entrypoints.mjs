@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { copyFileSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -9,9 +9,19 @@ import { publicationPages } from './library-publication.mjs'
 const requireFromScript = createRequire(import.meta.url)
 const { ensureDirectory, joinPath, resolvePath } = requireFromScript('../_modules/js/jspaths')
 const { loadProjectPaths } = requireFromScript('../_modules/js/jspaths/load-project-paths')
-const { log } = requireFromScript('../_modules/js/jslogger')
+const { initLog, log } = requireFromScript('../_modules/js/jslogger')
 const { PROJECT_ROOT, WEB } = loadProjectPaths(fileURLToPath(import.meta.url))
 const libraryRoot = joinPath(WEB, 'pages', 'library')
+const SHOWCASE_LOG_NAME = 'divergentcortex.showcase.build'
+const LOG_INITIALIZED_SYMBOL = Symbol.for('divergentcortex.showcase.build.log_initialized')
+
+/** Initialize the canonical showcase build logger once per process when an entrypoint or tool installer runs. */
+export function ensureShowcaseBuildLog(startPath = fileURLToPath(import.meta.url)) {
+  if (!globalThis[LOG_INITIALIZED_SYMBOL]) {
+    initLog(SHOWCASE_LOG_NAME, false, 'default', { start: startPath })
+    globalThis[LOG_INITIALIZED_SYMBOL] = true
+  }
+}
 
 const library = JSON.parse(readFileSync(joinPath(libraryRoot, 'library.json'), 'utf8'))
 // The Flow Storm engine attaches itself to globalThis; its markdown renders the configs' text.
@@ -113,6 +123,7 @@ export function libraryPages() {
 }
 
 export function installLibraryTools(outputDir = PROJECT_ROOT) {
+  ensureShowcaseBuildLog()
   const startedAt = process.hrtime.bigint()
   const destination = typeof outputDir === 'string' ? resolvePath(PROJECT_ROOT, outputDir) : fileURLToPath(outputDir)
   let copied = 0
@@ -168,6 +179,22 @@ export function installLibraryTools(outputDir = PROJECT_ROOT) {
   copy('web/pages/library/mindmap/mind-storm/mind-storm.html', 'library/mind-storm/demo/mind-storm.html')
   copy('web/pages/library/mindmap/mind-storm/mind-storm.schema.json', 'library/mind-storm/files/mind-storm.schema.json')
   copy('web/pages/library/mindmap/mind-storm/examples/myelindrite-v2.json', 'library/mind-storm/files/myelindrite-v2.json')
+  for (const item of library.publications ?? []) {
+    const embedSrc = item.embed?.src ?? ''
+    if (embedSrc.startsWith('/library/') && !existsSync(joinPath(destination, embedSrc.replace(/^\/+/, '')))) {
+      throw new Error(`Missing staged embedded library tool: ${embedSrc}`)
+    }
+    for (const section of item.sections ?? []) {
+      for (const entry of section.from ?? []) {
+        for (const download of entry.files ?? []) {
+          const href = download.href ?? ''
+          if (href.startsWith('/library/') && !existsSync(joinPath(destination, href.replace(/^\/+/, '')))) {
+            throw new Error(`Missing staged library download file: ${href}`)
+          }
+        }
+      }
+    }
+  }
   const durationMs = Number((process.hrtime.bigint() - startedAt) / 1000000n)
   log(`Library tools staged (destination=${destination}, copied_files=${copied}, duration_ms=${durationMs})`, 'success')
   return copied
