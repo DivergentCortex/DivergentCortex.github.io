@@ -21,9 +21,12 @@ def discover_routers(settings: WebSettings) -> list[APIRouter]:
             raise ValueError("Area route namespace must match /<area_id>.")
         ids.add(area.id)
         namespaces.add(area.route_namespace)
-        require_directory(area.endpoints_dir)
+        if area.endpoints_dir is not None:
+            require_directory(area.endpoints_dir)
     routers = load_site_routers(settings.endpoints_dir)
     for area in settings.areas:
+        if area.endpoints_dir is None:
+            continue
         router = APIRouter(prefix=f"/api{area.route_namespace}", tags=[area.id])
         for contribution in load_site_routers(area.endpoints_dir):
             router.include_router(contribution)

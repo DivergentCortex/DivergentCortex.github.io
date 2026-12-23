@@ -38,7 +38,7 @@ class AreaSettings:
     id: str
     display_name: str
     route_namespace: str
-    endpoints_dir: str
+    endpoints_dir: str | None = None
     backend_url: str | None = None
     reader_secret: str | None = None
     # Where an area that reconnects MCP servers finds them: the user-level Claude configuration file and the directory of plugin projects.
@@ -121,7 +121,7 @@ def load_settings(web_dir: str | None = None) -> WebSettings:
             id=required(area["id"]),
             display_name=required(area["display_name"]),
             route_namespace=required(area["route_namespace"]),
-            endpoints_dir=resolve_path(root, required(area["endpoints"])),
+            endpoints_dir=resolve_path(root, required(area["endpoints"])) if "endpoints" in area else None,
             backend_url=http_url(area["backend_url"]) if "backend_url" in area else None,
             grouped_backend_url=http_url(area["grouped_backend_url"]) if "grouped_backend_url" in area else None,
             reader_secret=required(area["reader_secret"]) if "reader_secret" in area else None,

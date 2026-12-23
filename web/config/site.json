@@ -1,7 +1,7 @@
 {
   "site": { "name": "Divergent Cortex", "context": "Foundation" },
   "foundation": { "dir": "../foundation" },
-  "paths": { "site_root": "..", "runtime": ".runtime", "endpoints": "api/endpoints", "changelog": "../../docs/CHANGELOG.md" },
+  "paths": { "site_root": "..", "runtime": ".runtime", "endpoints": "api/endpoints", "changelog": "../docs/CHANGELOG.md" },
   "api": {
     "service_name": "visage-foundation-backend"
   },
@@ -46,8 +46,7 @@
     {
       "id": "engram",
       "display_name": "Engram",
-      "route_namespace": "/engram",
-      "endpoints": "api/endpoints/engram"
+      "route_namespace": "/engram"
     },
     { "id": "library", "display_name": "Library", "route_namespace": "/library" }
   ],
