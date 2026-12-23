@@ -205,6 +205,17 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1622] - Document showcase SSR prerender, route assets and pre-hydration grid parity
+Document showcase SSR prerender, route assets and pre-hydration grid parity
+Aligned the maintained docs with the first-paint build. docs/ARCHITECTURE.md now records the hand-kept STATIC_ROUTE_MODULES map and dynamic Library routes in web/routeAssets.ts, the client and SSR environments in web/vite.showcase.config.mts (fixture fetch logging through tslogger, strict query seeds, .runtime/showcase/ssr/prerendered.json), the installer's per-route asset links, noscript dialog hide and query-state guard, main.tsx hydration, and the shared pre-hydration grid variables (BalancedCardGrid flow="column", FactStrip scoping and Select controlled-only label). docs/DESIGN.md states the finished-first-paint contract and the column-flow opt-out. docs/SETUP.md and docs/INDEX.md replace stale per-area HTML template instructions and map the new build, SSR and Foundation runtime files. foundation/frontend/index.md records the component contract changes.
+
+## [2026.12.22.1621] - Library step links read as their card titles, and tables keep whole words
+Library step links read as their card titles, and tables keep whole words
+
+- Worked-example step links use the same sentence-case title as the card they link to.
+- A decision that asks who or which shows each path's own words, with no yes or no in front.
+- Table cells keep whole words and scroll sideways; a narrow screen stacks a field under its name.
+
 ## [2026.12.22.1620] - Scope FactStrip compact container rules away from wide and roomy modes
 Scope FactStrip compact container rules away from wide and roomy modes
 
