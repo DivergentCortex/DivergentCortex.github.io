@@ -18,6 +18,8 @@ The checkout contains local JSON, demonstration data and projected captures. Non
 
 Every page reads only its own `config/` folder. The one registry of those paths is [`config/paths.json`](../config/paths.json): each page lists its config files under `pages.<page>`, and the loaders and build scripts read the paths from it, so a path changes in one place.
 
+The repository directory anchors (`PROJECT_ROOT`, `LOGS`, `RUNTIME`, `WEB`, `FOUNDATION`) are defined once in [`project_paths.js`](../project_paths.js) and [`project_paths.sh`](../project_paths.sh), loaded through `jspaths` and `shpaths` by the build scripts, installers and reboot.
+
 ## Synapse response files
 
 The showcase transport reads Synapse route files from `web/pages/synapse/config/` as requests need them. See the [Synapse config guide](../web/pages/synapse/config/README.md) for the response layout.

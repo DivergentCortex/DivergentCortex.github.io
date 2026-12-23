@@ -37,4 +37,4 @@ Technology pages and engineering articles are `publications[]` in `library.json`
 2. Name related Library pages by id in `related[]`.
 3. Build. A heading, domain, scenario or item that does not exist stops the build, and the audit checks the page exists with its structured data.
 
-Give a flow domain a section of its own. A section with a `{ flow, domain }` source renders only that stage; other sources listed beside it are not shown, and the build does not check for this.
+Give a flow domain a section of its own. A section with a `{ flow, domain }` source renders only that stage; the build fails, naming the section and entry, when a section mixes a flow stage with any other source.
