@@ -2225,39 +2225,43 @@
       "sql_file": "views/usage/60_claude_monitoring.sql"
     },
     "services": {
-      "title": "Services",
+      "title": "Collectors",
       "status": "live",
-      "route": "component-health",
-      "sql_view": "api.component_health",
-      "shows": "The engine's running components and services, their state and last activity, with Log, Restart and Stop.",
-      "read": "Green = running, amber = degraded, red = down; the state is the server's. Restart and Stop ask twice.",
+      "route": "collector-status",
+      "sql_view": "api.collector_status",
+      "shows": "Every collector, its state and the age of its last reading.",
+      "read": "A collector that needs attention is coloured and shows its state; a healthy one shows the age of its last reading. Open it for its served record. Restart and Stop ask twice.",
       "fields": [
         {
-          "name": "component",
+          "name": "collector",
           "meaning": ""
         },
         {
-          "name": "kind",
+          "name": "collector_state",
           "meaning": ""
         },
         {
-          "name": "state",
+          "name": "freshness",
           "meaning": ""
         },
         {
-          "name": "detail",
+          "name": "since_capture_seconds",
           "meaning": ""
         },
         {
-          "name": "last_activity_at",
+          "name": "consecutive_no_readings",
+          "meaning": ""
+        },
+        {
+          "name": "last_error",
           "meaning": ""
         }
       ],
-      "formula": "No calculation. state values seen in the samples: idle, processing, ok, running.",
+      "formula": "No calculation. From api.collector_status.",
       "filters": "None.",
-      "freshness": "last_activity_at.",
+      "freshness": "since_capture_seconds.",
       "caveats": [
-        "Restart and Stop need command routes (engine-commands shows the queue; no POST route captured)."
+        "In this demo, Restart and Stop change nothing."
       ],
       "sql_file": "views/ops/20_operations.sql"
     },
@@ -2678,12 +2682,82 @@
     "sys_services": {
       "status": "live",
       "wired": true,
-      "filters": "None. Whole corpus.",
-      "title": "Components",
+      "filters": "None.",
+      "title": "Engine",
+      "route": "health",
+      "sql_view": "api.health",
+      "shows": "The Palimpsest engine: its state, mode and last heartbeat.",
+      "read": "The light takes the engine's state as the server reports it.",
+      "fields": [
+        {
+          "name": "engine_state",
+          "meaning": ""
+        },
+        {
+          "name": "engine_mode",
+          "meaning": ""
+        },
+        {
+          "name": "engine_heartbeat_age_seconds",
+          "meaning": ""
+        },
+        {
+          "name": "engine_started_at",
+          "meaning": ""
+        }
+      ],
+      "formula": "No calculation. Read from api.health.",
+      "freshness": "engine_heartbeat_age_seconds.",
+      "caveats": [],
+      "sql_file": "views/ops/20_operations.sql"
+    },
+    "sys_sources": {
+      "status": "live",
+      "wired": true,
+      "filters": "None.",
+      "title": "Sources",
+      "route": "adapter-status",
+      "sql_view": "api.adapter_status",
+      "shows": "Every source Palimpsest reads, with the age of its last successful sweep.",
+      "read": "A source is coloured and names its state only when it needs attention. Open it for its served record and its recent file changes.",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": ""
+        },
+        {
+          "name": "adapter_state",
+          "meaning": ""
+        },
+        {
+          "name": "freshness",
+          "meaning": ""
+        },
+        {
+          "name": "since_success_seconds",
+          "meaning": ""
+        },
+        {
+          "name": "last_error",
+          "meaning": ""
+        }
+      ],
+      "formula": "No calculation. From api.adapter_status.",
+      "freshness": "since_success_seconds.",
+      "caveats": [
+        "In this demo, Restart and Stop change nothing."
+      ],
+      "sql_file": "views/ops/20_operations.sql"
+    },
+    "sys_core": {
+      "status": "live",
+      "wired": true,
+      "filters": "The api component only.",
+      "title": "Core services",
       "route": "component-health",
       "sql_view": "api.component_health",
-      "shows": "How many engine services are healthy, and the state of each.",
-      "read": "Green when every service is healthy; the note lists each service's state.",
+      "shows": "The engine and the API, each with its state.",
+      "read": "A core service is coloured only when it needs attention. Open it for its served record.",
       "fields": [
         {
           "name": "component",
@@ -2694,7 +2768,7 @@
           "meaning": ""
         },
         {
-          "name": "kind",
+          "name": "detail",
           "meaning": ""
         },
         {
@@ -2702,12 +2776,10 @@
           "meaning": ""
         }
       ],
-      "formula": "No calculation. One row per component (api, engine, every adapter, every collector), each with its own state.",
+      "formula": "No calculation. The engine chip reads api.health; the API chip reads its row in api.component_health.",
       "freshness": "last_activity_at.",
       "caveats": [
-        "Show each component's state as a row or light. There is no \"N of M healthy\" count; don't compute one.",
-        "The number on the card is a placeholder from the old screens until this card is wired.",
-        "component-health sends rows only; the two counts must be added to the view."
+        "In this demo, Restart and Stop change nothing."
       ],
       "sql_file": "views/ops/20_operations.sql"
     },

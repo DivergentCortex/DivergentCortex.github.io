@@ -138,6 +138,8 @@ export const AREA_ROUTES: Record<AreaId, readonly RouteId[]> = {
     'health',
     'usage-daily-state',
     'component-health',
+    'adapter-status',
+    'collector-status',
     'claude-alerts',
     'claude-token-check-alerts',
     'engine-runs',

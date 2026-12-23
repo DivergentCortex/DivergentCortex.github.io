@@ -32,6 +32,14 @@ function page(response: unknown, limit: number): unknown {
   return { ...response, rows: response.rows.slice(0, limit), returned: limit, complete: false, next_offset: limit }
 }
 
+/** The rows of one source, as the API serves them for source=. The capture holds only the newest rows of every source
+ *  together, so how many the source has in all is not known here. */
+function ofSource(response: unknown, source: string | null): unknown {
+  if (!source || !response || typeof response !== 'object' || !('rows' in response) || !Array.isArray(response.rows)) return response
+  const rows = (response.rows as { source?: string }[]).filter(row => row.source === source)
+  return { ...response, rows, returned: rows.length, available: null, next_offset: null }
+}
+
 export async function readPalimpsestShowcase(url: URL): Promise<unknown> {
   const prefix = '/upstream/palimpsest/api/'
   const family = url.pathname.slice(prefix.length)
@@ -65,5 +73,6 @@ export async function readPalimpsestShowcase(url: URL): Promise<unknown> {
     throw new Error('This demo has fleet-wide agent activity only.')
   }
   if (response === undefined) throw new Error('This Palimpsest request has no demo response.')
+  if (family === 'operations' && view === 'source-file-changes') response = ofSource(response, url.searchParams.get('source'))
   return page(response, Number(url.searchParams.get('limit')))
 }

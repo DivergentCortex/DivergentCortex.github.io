@@ -336,6 +336,7 @@ export interface CollectorStatusRow {
   last_run_state?: string | null
   since_capture_seconds?: number | null
   consecutive_failures?: number | null
+  consecutive_no_readings?: number | null
   collector_state?: string | null
   freshness?: string | null
 }
@@ -516,6 +517,7 @@ export interface AdapterStatusRow {
   last_error?: string | null
   last_failure_at?: string | null
   current_file_path?: string | null
+  since_success_seconds?: number | null
   adapter_state?: string | null
   freshness?: string | null
   freshness_value_state?: string | null

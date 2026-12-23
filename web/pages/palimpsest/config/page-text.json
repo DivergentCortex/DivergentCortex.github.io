@@ -15,7 +15,7 @@
     },
     "pipeline": {
       "title": "Pipeline",
-      "description": "The indexer, its source adapters and the integrity of what it wrote. Click an adapter or an audit result for its detail and repair."
+      "description": "The collection engine, the sources it reads and the integrity of what it stored. Click a source or an audit result for its detail and repair."
     },
     "system": {
       "title": "System",
@@ -66,10 +66,12 @@
       "dbTables": "Table rows"
     },
     "sections": {
-      "adapters": "Source adapters",
+      "adapters": "Sources",
       "audit": "Audit",
       "alerts": "Alerts",
       "services": "Services",
+      "collectors": "Collectors",
+      "core": "Core",
       "legacy": "Legacy imports"
     },
     "flow_records": "source-to-model records",

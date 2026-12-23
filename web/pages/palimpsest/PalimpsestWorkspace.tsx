@@ -375,8 +375,14 @@ export function PalimpsestWorkspace() {
         {area === 'system' && (
           <SystemArea
             apiData={apiData}
+            pending={{
+              ...operations.pending,
+              health: liveHealth.isPending,
+              'component-health': liveComponentHealth.isPending,
+              'claude-alerts': liveClaudeAlerts.isPending,
+              'claude-token-check-alerts': liveTokenAlerts.isPending,
+            }}
             onOpenSource={openSource}
-            onOpenModal={openModal}
           />
         )}
 

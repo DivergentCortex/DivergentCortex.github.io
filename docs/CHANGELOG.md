@@ -205,6 +205,31 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1580] - Palimpsest demo System and Pipeline wording and help
+Palimpsest demo System and Pipeline wording and help
+
+The collector and source help cards, the source-change filter for each source's Log, the collector reading count type and the Pipeline page description match the Visage System and Pipeline pages.
+
+## [2026.12.22.1579] - Add pre-grouped Engram processing/audit fixture fields and archive stray root captures
+Add pre-grouped Engram processing/audit fixture fields and archive stray root captures
+
+Populate served `has_work`, `lead_counter_label`, `lead_counter_value`, `attention_counters`, `pipeline_stages`, `request_stages`, `active_stages`, `quiet_stages`, `sections`, `relationship_examples`, `metric_definitions`, and `has_findings` in `web/pages/engram/config/engram.json`, update `web/pages/engram/features/processing/{api.ts,StageAttention.tsx}`, and archive duplicate root `before-*.png` captures already stored in `.playwright-mcp/`.
+
+## [2026.12.22.1578] - Palimpsest demo System page follows the Visage redesign
+Palimpsest demo System page follows the Visage redesign
+
+The System page is one compact view: four health lights, open alerts beside collector tiles, one chip per source and two core chips. Each chip opens a dialog with the served record and its Restart, Stop, Log, Acknowledge and Resolve controls; the open and resolved tabs keep working. The demo reader now honors source= on source-file-changes. The database panel that showed only "not reported" and the two alert count wells are gone; the counts stay in the light and the header. Source adapters is titled Sources and the Pipeline description matches Visage.
+
+## [2026.12.22.1577] - Remove client-side derivations in Engram library, processing and audit pages
+Remove client-side derivations in Engram library, processing and audit pages
+
+Remove dead live-fetch and requestNamed helpers from `web/pages/engram/features/library/api.ts`, consume served `latest_run`, `pipeline_stages`, `request_stages`, `active_stages`, `quiet_stages`, and pre-grouped audit fields/definitions instead of client-side filtering and fallback lookups.
+
+## [2026.12.22.1576] - Invert showcase transport registration and remove duplicate Engram summary loader
+Invert showcase transport registration and remove duplicate Engram summary loader
+
+Move area transport handlers out of `foundation/frontend/src/core/runtime/showcaseTransport.ts` into a registry initialized by `web/area_registry.ts`, inline lazy `ServiceStatus` loading into `web/pages/engram/registration.ts`, archive `web/pages/engram/EngramSummary.tsx`, and begin removing `requestNamed` imports from Engram library modules.
+
 ## [2026.12.22.1575] - Register Palimpsest Forensics capture selectors and site tray navigation
 Register Palimpsest Forensics capture selectors and site tray navigation
 
