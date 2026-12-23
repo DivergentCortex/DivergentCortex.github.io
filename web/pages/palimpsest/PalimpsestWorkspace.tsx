@@ -36,6 +36,7 @@ const VALID_AREAS: readonly AreaId[] = ['usage', 'quotas', 'forensics', 'archive
 const doors = site.portal.doors
 
 function readInitialArea(): AreaId {
+  if (typeof window === 'undefined') return 'usage'
   const param = new URLSearchParams(window.location.search).get('area')
   if (param && (VALID_AREAS as readonly string[]).includes(param)) {
     return param as AreaId

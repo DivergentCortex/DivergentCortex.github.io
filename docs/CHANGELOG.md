@@ -205,6 +205,16 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1605] - Palimpsest and Library pages render without a browser window
+Palimpsest and Library pages render without a browser window
+
+The initial area, workflow and scenario readers return their first choice when there is no window, so both pages can be rendered at build time.
+
+## [2026.12.22.1604] - Foundation SSR runtime and browser global guards
+Foundation SSR runtime and browser global guards
+
+Added server-side prerender entry (`foundation/frontend/src/core/runtime/prerender.tsx`), optional server path and dehydrated query state support in `navigation.ts`, `Runtime.tsx`, `App.tsx`, and `main.tsx`, and `typeof window` / `sessionStorage` / `document` SSR guards across `showcaseTransport.ts`, `web/pages/engram/data/showcase.ts`, `web/pages/engram/features/library/WorkspaceParts.tsx`, `web/pages/synapse/SynapseWorkspace.tsx`, `web/pages/telemetry/TelemetryWorkspace.tsx`, and `web/pages/telemetry/charts/chartTokens.ts`.
+
 ## [2026.12.22.1603] - Forensics harness map describes the compact evidence cards
 Forensics harness map describes the compact evidence cards
 

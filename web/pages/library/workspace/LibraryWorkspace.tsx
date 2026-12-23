@@ -27,6 +27,7 @@ const SCENARIOS_READY = true
 const showScenarios = () => SCENARIOS_READY || new URLSearchParams(window.location.search).has('scenarios')
 /** `?scenario=N` opens on that scenario (counted from 1), so a link can point at one. */
 const startScenario = (count: number) => {
+  if (typeof window === 'undefined') return 0
   const n = Number(new URLSearchParams(window.location.search).get('scenario')) - 1
   return Number.isInteger(n) && n >= 0 && n < count ? n : 0
 }
@@ -73,6 +74,7 @@ function useProductConfig(file: string) {
 }
 
 function workflowFromUrl(workflows: readonly Workflow[]) {
+  if (typeof window === 'undefined') return workflows[0].id
   const id = new URLSearchParams(window.location.search).get('workflow')
   return workflows.find(w => w.id === id)?.id ?? workflows[0].id
 }
