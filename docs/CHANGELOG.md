@@ -205,6 +205,15 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.23.1643] - Engram is off the demo, and browser tabs use the Visage door icons
+Engram is off the demo, and browser tabs use the Visage door icons
+
+Engram no longer appears on the front page, in the navigation, in the Library or in the published build. Its pages, code and data stay in web/pages/engram, and its listing text is in git at 3894cb45. The generated engram/ entry pages are archived.
+
+Each product area now shows its own door in the browser tab and every other page shows the silver door, matching Visage. The icons are in brand-media/site/icons, and web/config/showcase-metadata.json says which set each area uses.
+
+Checked locally: the showcase build passes, the demo data check passes with 49 known gaps, and the front page, Library and Synapse load without Engram. The public Pages build has not been run.
+
 ## [2026.12.23.1642] - Library: a link back to divergentcortex.com on every page
 Library: a link back to divergentcortex.com on every page
 
