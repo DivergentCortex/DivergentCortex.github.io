@@ -258,6 +258,24 @@ class DailyArchiveTests(unittest.TestCase):
             self.assertIn("BadZipFile", active.read_text())
             close_log()
 
+    def test_sweep_merges_cleanup_manifests_when_retiring_loose_folders(self):
+        from pydates import coerce_date
+        from pylogger.archive import sweep_logs
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            loose = root / ".archives"
+            zip_root = root / ".archive"
+            (loose / "20261006").mkdir(parents=True)
+            zip_root.mkdir(parents=True)
+            (loose / "20261006" / "api_20261006.log").write_bytes(b"legacy")
+            (loose / ".cleanup_manifest.jsonl").write_text('{"day":"2026-10-06"}\n{"day":"2026-10-07"}\n', encoding="utf-8")
+            (zip_root / ".cleanup_manifest.jsonl").write_text('{"day":"2026-10-06"}\n{"day":"2026-10-08"}\n', encoding="utf-8")
+            self.assertEqual(sweep_logs(directory, coerce_date("2026-10-09").date()), 1)
+            self.assertFalse(loose.exists())
+            lines = (zip_root / ".cleanup_manifest.jsonl").read_text(encoding="utf-8").splitlines()
+            self.assertEqual(lines, ['{"day":"2026-10-06"}', '{"day":"2026-10-08"}', '{"day":"2026-10-07"}'])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -94,9 +94,37 @@ def _retire_loose_folders(log_dir: str, folders: list[str]) -> None:
     """Remove the emptied .archives/ folders, carrying the cleanup manifest into .archive/."""
     manifest = os.path.join(log_dir, _LOOSE_DIR, _MANIFEST_NAME)
     kept = join_path(log_dir, _ARCHIVE_DIR, _MANIFEST_NAME)
-    if os.path.isfile(manifest) and not os.path.exists(kept):
+    if os.path.isfile(manifest):
         ensure_directory(os.path.dirname(kept))
-        os.replace(manifest, kept)
+        lock_dir = kept + ".lock"
+        _acquire(lock_dir)
+        try:
+            if os.path.isfile(manifest):
+                if not os.path.exists(kept):
+                    os.replace(manifest, kept)
+                elif os.path.isfile(kept):
+                    with open(kept, "r", encoding="utf-8") as existing_file:
+                        seen = {line for line in existing_file.read().splitlines() if line}
+                    with open(manifest, "r", encoding="utf-8") as pending_file:
+                        additions = [line for line in pending_file.read().splitlines() if line and line not in seen]
+                    if additions:
+                        size = os.path.getsize(kept)
+                        prefix = ""
+                        if size > 0:
+                            with open(kept, "rb") as tail_file:
+                                tail_file.seek(size - 1)
+                                if tail_file.read(1) != b"\n":
+                                    prefix = "\n"
+                        with open(kept, "a", encoding="utf-8") as out_file:
+                            out_file.write(prefix + "\n".join(additions) + "\n")
+                    os.unlink(manifest)
+        except FileNotFoundError:
+            pass  # another writer finished migrating the manifest under lock
+        finally:
+            try:
+                os.rmdir(lock_dir)
+            except FileNotFoundError:
+                pass
     for folder in sorted(folders, key=len, reverse=True):
         try:
             os.rmdir(folder)
