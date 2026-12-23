@@ -216,8 +216,8 @@ def test_synapse_topics_relay_preserves_query_and_envelope(real_settings, app_se
 def test_static_only_areas_load_and_assemble_without_endpoints(area_settings, app_settings):
     loaded = site_settings.load_settings()
     by_id = {area.id: area for area in loaded.areas}
-    assert {area_id: by_id[area_id].endpoints_dir for area_id in ("axon", "library", "engram")} == {
-        "axon": None, "library": None, "engram": None,
+    assert {area_id: by_id[area_id].endpoints_dir for area_id in ("axon", "library")} == {
+        "axon": None, "library": None,
     }
     static_area = site_settings.AreaSettings(id="engram", display_name="Engram", route_namespace="/engram")
     settings = replace(area_settings, areas=(area_settings.areas[0], static_area))

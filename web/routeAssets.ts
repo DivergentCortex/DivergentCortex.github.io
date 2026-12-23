@@ -9,14 +9,6 @@ const STATIC_ROUTE_MODULES: Readonly<Record<string, readonly string[]>> = {
   '/myelindrite': ['pages/myelindrite/MyelinDriteWorkspace.tsx'],
   '/axon': ['pages/axon/AxonWorkspace.tsx'],
   '/telemetry': ['pages/telemetry/TelemetryWorkspace.tsx'],
-  '/engram': ['pages/engram/EngramWorkspace.tsx', 'pages/engram/pages/OverviewPage.tsx'],
-  '/engram/library': ['pages/engram/EngramWorkspace.tsx', 'pages/engram/pages/LibraryPage.tsx'],
-  '/engram/knowledge': ['pages/engram/EngramWorkspace.tsx', 'pages/engram/pages/KnowledgePage.tsx'],
-  '/engram/relationships': ['pages/engram/EngramWorkspace.tsx', 'pages/engram/pages/RelationshipsPage.tsx'],
-  '/engram/processing': ['pages/engram/EngramWorkspace.tsx', 'pages/engram/pages/ProcessingPage.tsx'],
-  '/engram/audit': ['pages/engram/EngramWorkspace.tsx', 'pages/engram/pages/AuditPage.tsx'],
-  '/engram/search': ['pages/engram/EngramWorkspace.tsx', 'pages/engram/pages/SearchPage.tsx'],
-  '/engram/settings': ['pages/engram/EngramWorkspace.tsx', 'pages/engram/pages/SettingsPage.tsx'],
 }
 
 interface ClientChunk {
