@@ -205,6 +205,11 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.23.1637] - Fail the Library build on a publication section that mixes a flow stage with other sources
+Fail the Library build on a publication section that mixes a flow stage with other sources
+
+`publicationPages()` in `ops/library-publication.mjs` now throws, naming the section and the article, when a section's `from` list holds a flow stage beside any other source; the page draws the stage in place of the prose, so the other sources would be lost. This adds the check that 2026.12.23.1625 described and 2026.12.23.1632 recorded as absent. The current `library.json` resolves to 10 pages, 47 sections and 8 stage sections (#4498).
+
 ## [2026.12.23.1636] - Audit staged Library tool routes and downloads in ops/audit-pages.py
 Audit staged Library tool routes and downloads in ops/audit-pages.py
 

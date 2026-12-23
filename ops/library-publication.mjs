@@ -285,7 +285,10 @@ export function publicationPages() {
     // A section is either prose (html) or one stage of a flow.
     const sections = entry.sections.map(section => {
       const parts = section.from.map(resolve)
-      return { id: section.id ?? slug(section.title), title: section.title, html: parts.filter(part => typeof part === 'string').join(''), stage: parts.find(part => typeof part !== 'string') }
+      const stage = parts.find(part => typeof part !== 'string')
+      // The page draws a stage in place of the section's prose, so anything beside it would be lost.
+      if (stage && parts.length > 1) throw new Error(`Section "${section.title}" in ${entry.id} mixes a flow stage with other sources`)
+      return { id: section.id ?? slug(section.title), title: section.title, html: stage ? '' : parts.join(''), stage }
     })
     linkSteps(sections, sources)
     const related = (entry.related ?? []).map(id => {
