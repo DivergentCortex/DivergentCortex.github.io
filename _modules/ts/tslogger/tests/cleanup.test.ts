@@ -2,6 +2,7 @@ import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
 import AdmZip from "adm-zip";
+import { sweepLogs } from "../dist/archive.js";
 import { cleanupLogs, cleanup_logs } from "../cleanup.js";
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "modules-ts-tslogger-cleanup-"));
@@ -79,6 +80,30 @@ if (!fs.existsSync(otherFile)) {
 // snake_case alias points at the same function.
 if (cleanup_logs !== cleanupLogs) {
   throw new Error("cleanup_logs must be an alias for cleanupLogs");
+}
+
+// Retiring .archives preserves pre-existing .archive/.cleanup_manifest.jsonl entries.
+const mergeDir = path.join(tmpDir, "merge-manifest");
+const legacyRoot = path.join(mergeDir, ".archives");
+const legacyDay = path.join(legacyRoot, "20200101");
+const zipRoot = path.join(mergeDir, ".archive");
+fs.mkdirSync(legacyDay, { recursive: true });
+fs.mkdirSync(zipRoot, { recursive: true });
+touchAt(path.join(legacyDay, "api_20200101.log"), LONG_AGO);
+fs.writeFileSync(path.join(legacyRoot, ".cleanup_manifest.jsonl"), '{"day":"2020-01-01"}\n{"day":"2020-01-02"}\n');
+fs.writeFileSync(path.join(zipRoot, ".cleanup_manifest.jsonl"), '{"day":"2020-01-01"}\n{"day":"2020-01-03"}\n');
+sweepLogs(mergeDir, "20200102");
+if (fs.existsSync(legacyRoot)) {
+  throw new Error(".archives should be removed after merging cleanup manifests");
+}
+const mergedLines = fs.readFileSync(path.join(zipRoot, ".cleanup_manifest.jsonl"), "utf8").trim().split("\n");
+if (
+  !mergedLines.includes('{"day":"2020-01-01"}') ||
+  !mergedLines.includes('{"day":"2020-01-02"}') ||
+  !mergedLines.includes('{"day":"2020-01-03"}') ||
+  mergedLines.length !== 3
+) {
+  throw new Error(`unexpected merged manifest contents: ${mergedLines.join(" | ")}`);
 }
 
 console.log("ts/tslogger cleanup smoke test passed");

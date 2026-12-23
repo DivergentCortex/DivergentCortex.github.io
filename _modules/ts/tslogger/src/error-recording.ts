@@ -1,6 +1,17 @@
 /** Safe error recording through the CMTrace logging path. Port of pylogger error_recording. */
-import { toReport } from "../../tserrors/dist/index.js";
+import { createRequire } from "node:module";
+import type { toReport as ToReport } from "../../tserrors/dist/index.js";
 import { log } from "./logger.js";
+
+const requireModule = createRequire(import.meta.url);
+let cachedToReport: typeof ToReport | undefined;
+
+function resolveToReport(): typeof ToReport {
+  if (!cachedToReport) {
+    cachedToReport = (requireModule("../../tserrors/dist/index.js") as { toReport: typeof ToReport }).toReport;
+  }
+  return cachedToReport;
+}
 
 export interface LogErrorOptions {
   target?: string;
@@ -28,7 +39,7 @@ function reportJson(value: unknown): string {
  * logger target before calling this function.
  */
 export function logError(error: unknown, options: LogErrorOptions = {}): void {
-  const report = toReport(error);
+  const report = resolveToReport()(error);
   const diagnostic = {
     code: report.definition.code,
     exception_type: report.exceptionType,

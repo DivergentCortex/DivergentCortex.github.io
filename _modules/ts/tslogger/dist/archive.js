@@ -248,9 +248,40 @@ function walkLoose(root, folders, logs) {
 function retireLooseFolders(logDir, folders) {
     const manifest = path.join(logDir, LOOSE_DIR, MANIFEST_NAME);
     const kept = path.join(logDir, ARCHIVE_DIR, MANIFEST_NAME);
-    if (fs.existsSync(manifest) && !fs.existsSync(kept)) {
+    if (fs.existsSync(manifest) && fs.statSync(manifest).isFile()) {
         fs.mkdirSync(path.dirname(kept), { recursive: true });
-        fs.renameSync(manifest, kept);
+        const lockDir = `${kept}.lock`;
+        acquireLock(lockDir);
+        try {
+            if (fs.existsSync(manifest) && fs.statSync(manifest).isFile()) {
+                if (!fs.existsSync(kept)) {
+                    fs.renameSync(manifest, kept);
+                }
+                else if (fs.statSync(kept).isFile()) {
+                    const existingText = fs.readFileSync(kept, "utf8");
+                    const seen = new Set(existingText.split(/\r?\n/).filter(Boolean));
+                    const additions = fs.readFileSync(manifest, "utf8").split(/\r?\n/).filter((line) => line && !seen.has(line));
+                    if (additions.length) {
+                        const prefix = existingText.length > 0 && !existingText.endsWith("\n") ? "\n" : "";
+                        fs.appendFileSync(kept, `${prefix}${additions.join("\n")}\n`, "utf8");
+                    }
+                    fs.unlinkSync(manifest);
+                }
+            }
+        }
+        catch (error) {
+            if (!hasCode(error, "ENOENT"))
+                throw error;
+        }
+        finally {
+            try {
+                fs.rmdirSync(lockDir);
+            }
+            catch (cleanupError) {
+                if (!hasCode(cleanupError, "ENOENT"))
+                    throw cleanupError;
+            }
+        }
     }
     for (const folder of [...folders].sort((a, b) => b.length - a.length)) {
         try {

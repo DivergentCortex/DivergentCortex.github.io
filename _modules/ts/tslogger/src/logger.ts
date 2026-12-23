@@ -27,8 +27,9 @@
 import * as fs from "fs";
 import * as path from "path";
 import * as os from "os";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { loadProjectPathsSync } from "../../tspaths/dist/load-project-paths.js";
+import type { loadProjectPathsSync as LoadProjectPathsSync } from "../../tspaths/dist/load-project-paths.js";
 // tsconfig/dist/index.js loads tslogger for its own diagnostics, so the environment reader is taken
 // from its leaf module: that keeps tslogger free of an import cycle through the tsconfig entry.
 import { getEnv } from "../../tsconfig/dist/env.js";
@@ -326,8 +327,13 @@ function callingFile(): string | undefined {
 }
 
 /** Join a log name onto the LOGS folder of the project that contains the calling file. */
+const requireModule = createRequire(import.meta.url);
+
 function namedLogPath(name: string, start: string | undefined): string {
   if (!start) throw new Error(`Log name '${name}' needs a calling file to find its project's LOGS folder.`);
+  const { loadProjectPathsSync } = requireModule("../../tspaths/dist/load-project-paths.js") as {
+    loadProjectPathsSync: typeof LoadProjectPathsSync;
+  };
   const { LOGS } = loadProjectPathsSync<{ LOGS?: unknown }>(start);
   if (typeof LOGS !== "string" || !LOGS) {
     throw new Error(`The path script of the project containing '${start}' exports no LOGS folder.`);

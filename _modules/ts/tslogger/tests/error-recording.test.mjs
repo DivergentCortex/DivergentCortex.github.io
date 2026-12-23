@@ -42,3 +42,23 @@ test("the record has frames and field names but no secret values", () => {
   closeLog("safe-error");
   closeLog("other-error");
 });
+
+test("importing tslogger and path-based initLog leaves tserrors and tspaths unloaded", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "tslogger-lazy-"));
+  const distIndex = new URL("../dist/index.js", import.meta.url).href;
+  const script = `
+    import { createRequire } from "node:module";
+    import * as path from "node:path";
+    import { closeLog, initLog, log } from ${JSON.stringify(distIndex)};
+    const req = createRequire(import.meta.url);
+    initLog(path.join(${JSON.stringify(directory)}, "app.log"), false);
+    log("ordinary message");
+    closeLog();
+    console.log(JSON.stringify(Object.keys(req.cache)));
+  `;
+  const stdout = execFileSync(process.execPath, ["--input-type=module", "-e", script], { encoding: "utf8" });
+  const loaded = JSON.parse(stdout);
+  assert.equal(loaded.some((p) => p.includes("tserrors")), false);
+  assert.equal(loaded.some((p) => p.includes("tspaths")), false);
+});
