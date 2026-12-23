@@ -105,13 +105,9 @@ Imports react and foundation components only. The website Vite entry supplies it
 - No calculation in a page. Counts, totals, filters and status bands come from a view through the API.
 - A new page: add `pages/<name>/<Name>Page.tsx` with a default export, then add `{ path, title, component: lazy(() => import(...)) }` to `pages` in `site.config.ts`.
 
-### Cinematic chart example
+### Chart examples
 
-The chart and component example pages (`/examples`, `/examples/charts`) are not part of this site; they were removed with `web/pages/examples/`. The [Foundation registry](../foundation/frontend/index.md#shared-component-registry) owns component contracts; its [cinematic verification section](../foundation/frontend/index.md#cinematic-depth-verification-and-activation) owns the runner, evidence and log inventory.
-
-`chartFixtures.ts` supplies authored display observations, aligned stream tuples, calendar range/maximum and Sankey nodes/links. They are not live API fallbacks. ChartExampleControls demonstrates local dates and filters: Apply retains the inputs, Clear empties them, and neither transforms the fixture data. The date-section heading remains the authored October range. The Fixture state select switches all five plots to an explicit Unavailable state. Acknowledge changes local text only; it sends no operation. Chart marks and keyboard-observation buttons expose the selected raw observation; Inspect opens the existing Dialog, and dismissal restores its trigger focus.
-
-The example is a disposable-browser reference, not production telemetry. W5/5053 records desktop/mobile state captures and four-width resting/a11y checks; both Raven PASS records retain independent-execution limits. Daily Breakdown remains governed by its separate fixture-only activation contract.
+The chart and component example pages (`/examples`, `/examples/charts`) and their fixtures are not part of this site; Visage keeps them. The [Foundation registry](../foundation/frontend/index.md#shared-component-registry) owns component contracts; its [cinematic verification section](../foundation/frontend/index.md#cinematic-depth-verification-and-activation) records the runner, evidence and log inventory.
 
 ### Validate
 

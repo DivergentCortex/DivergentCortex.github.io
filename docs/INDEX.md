@@ -58,6 +58,19 @@ Synapse status values come from the source data, and formula wording lives in pa
 | [`web/vite.config.ts`](../web/vite.config.ts) | Website Vite entry for dev and generated sites: reads the overlay through `tsconfig`, initializes `cfg.frontend.log`, passes host, port and `api.url` to Foundation's `createViteConfig.ts` (which proxies `/api` and `/health`) and adds `/api/client-log` and `/upstream/{palimpsest,synapse,telemetry}` proxies. | Default async config | `npm run dev -- --config`, `npm run build -- --config`, `web/tests/e2e/test_frontend_e2e.py` |
 | [`foundation/tools/scaffold.py`](../foundation/tools/scaffold.py) | `create-site` template copy: writes `site.name` and `foundation.dir`, installs `config/root/` payload files, links `_modules`, and excludes runtime, cache, build, compiled and `site.local.json` files. | `scaffold` | `foundation/tools/cli.py`, `foundation/tools/tests/test_create_site_e2e.py` |
 
+## Website tests
+
+| File | What it does | Entry point | Callers |
+| --- | --- | --- | --- |
+| [`run_site_tests.sh`](../web/tests/run_site_tests.sh) | Runs the unit suite and `e2e/test_site_e2e.py` on the Foundation virtual environment's pytest. | Web, Foundation and modules `py` directories, then pytest arguments | Developer; see [Web index](../web/index.md#backend-verification) |
+| [`conftest.py`](../web/tests/conftest.py) | Shared settings, test-log, app and two-site fixtures. | `real_settings`, `app_settings`, `area_settings`, `area_app`, `live_sites` | pytest suites |
+| [`unit/test_areas.py`](../web/tests/unit/test_areas.py) | Area registration, static-only area assembly and Palimpsest and Synapse relay transport. | pytest | `run_site_tests.sh` |
+| [`unit/test_site_settings_overlay.py`](../web/tests/unit/test_site_settings_overlay.py) | The `site.local.json` merge over `site.json`. | pytest | `run_site_tests.sh` |
+| [`unit/`](../web/tests/unit) `test_client_log.py`, `test_synapse_*.py`, `test_zeek_bandwidth.py`, `test_usage_daily.py`, `test_chart_failures.py` | Browser log ingestion, Synapse reads and relays, Zeek bandwidth accounting, chart transport and chart-runner failure paths. | pytest | `run_site_tests.sh` |
+| [`e2e/test_site_e2e.py`](../web/tests/e2e/test_site_e2e.py) | The site reads `site.json`, owns its endpoints and runs on Foundation, checked on two generated sites. | pytest | `run_site_tests.sh` |
+| [`run_chart_e2e.sh`](../web/tests/run_chart_e2e.sh) | Opt-in runner for `test_chart_e2e.py`, `test_areas_e2e.py` and `test_frontend_e2e.py`. Its `cinematic` mode names `test_cinematic_e2e.py`, which is not in this repository. | Web, Foundation, modules and evidence directories, then mode | Developer |
+| [`fixtures/`](../web/tests/fixtures) | Generated-site, V7, chart and frontend fixtures. | Imported modules | `conftest.py` and the suites |
+
 ## Portal
 
 | File | What it does | Entry point | Callers |

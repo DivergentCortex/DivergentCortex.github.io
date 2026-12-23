@@ -205,6 +205,13 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1596] - Index the website tests and remove chart example files the repository does not have
+Index the website tests and remove chart example files the repository does not have
+
+- web/index.md: drop the description of `chartFixtures.ts`, ChartExampleControls and their page behavior. The repository does not contain them; Visage keeps the chart examples.
+- foundation/frontend/index.md: `run_chart_e2e.sh` cannot run its `cinematic` mode here because `web/tests/e2e/test_cinematic_e2e.py` is absent.
+- docs/INDEX.md: add the website test runners, shared fixtures and suites.
+
 ## [2026.12.22.1595] - Finish the site version, database and static-area documentation
 Finish the site version, database and static-area documentation
 

@@ -253,7 +253,7 @@ These are builder fixture results; the reviewers did not rerun the browser or st
 
 Built under #3183 R1 (revision 4403), with Huginn V2337 and Muninn V2338 PASS after the direct-band-label and teardown remediation in candidate 94cc4cd6cbed46cc2968309581a1236ccdda71a3. AppShell owns the continuous static environment; WorkspaceSection and ChartCanvas expose it through transparent data regions. Contained sections and the global Dialog retain opaque detail surfaces. The shared theme owns axes, legends, tooltips, band labels, emphasis, reduced-motion and contrast guards; chartPresentation binds area falloff and title clearance while preserving data, datasets, encodings and axes.
 
-The site-owned development route `/examples/charts` is not registered in this site; Visage keeps it.
+The site-owned development route `/examples/charts` is not registered in this site; Visage keeps it. This repository also has no `web/tests/e2e/test_cinematic_e2e.py`, so `run_chart_e2e.sh` cannot run its `cinematic` mode here. The cinematic results in this section are records of Visage runs.
 
 The chart runner above accepts fifth argument `cinematic` and optional sixth argument pointing to the original #61165 reference image. A fresh evidence directory receives four-width resting captures (375/768/1024/1440), desktop/mobile hover, selected, drilldown, dismissal, unavailable and reduced-contrast captures and audit.json. The reference image is required for the side-by-side comparison. Each run uses its own free-port processes. Cinematic mode serves the disposable example and runs Lighthouse; run default chart mode separately for Foundation's standalone checks without a website.
 
