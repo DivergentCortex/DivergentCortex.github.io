@@ -212,7 +212,7 @@ function scenarioHtml(config, label) {
     const name = nodes.has(id) ? titleOf(nodes.get(id)) : id
     return `<li><a href="#ref-${escape(id)}">${escape(name)}</a>${caption ? ': ' + escape(caption) : ''}</li>`
   }).join('')
-  return `${scenario.description ? `<p>${escape(scenario.description)}</p>` : ''}${scenario.narrative ? `<p>${escape(scenario.narrative)}</p>` : ''}<ol>${steps}</ol>`
+  return `${scenario.description ? `<p>${escape(scenario.description)}</p>` : ''}${scenario.narrative ? `<p>${escape(scenario.narrative)}</p>` : ''}<ol class="cortex-library-sequence">${steps}</ol>`
 }
 
 function detailItem(entry, list, title) {

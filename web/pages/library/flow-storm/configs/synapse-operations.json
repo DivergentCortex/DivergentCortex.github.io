@@ -314,12 +314,12 @@
         ],
         "links": [
           {
-            "label": "synapse walkthrough",
+            "label": "Synapse walkthrough",
             "href": "https://divergentcortex.github.io/synapse/",
             "kind": "demo"
           },
           {
-            "label": "synapse in the library",
+            "label": "Synapse in the Library",
             "href": "https://divergentcortex.github.io/library/synapse/",
             "kind": "docs"
           }
@@ -1138,7 +1138,7 @@
       "group": "fleet",
       "label": "agent idle, work complete?",
       "detail": {
-        "body": "agent release is deterministic and depends on who launched the agent and what it is."
+        "body": "Agent release is deterministic and depends on who launched the agent and what it is."
       }
     },
     {

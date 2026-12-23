@@ -205,6 +205,13 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.23.1624] - Library reference: worked examples use both columns
+### Library reference: worked examples use both columns
+
+A worked example's numbered steps in a flow article now run in two columns where the card holds both, so the card no longer sits half empty at desktop width; its paragraphs keep the reading measure and phones show one column. The publication renderer marks the step list `cortex-library-sequence`, and `LibraryWorkspace.css` lifts the body's measure only for a card that holds one.
+
+`synapse-operations.json` capitalises one sentence ("Agent release is deterministic") and the two link labels on the Operator step ("Synapse walkthrough", "Synapse in the Library"). Link targets are unchanged.
+
 ## [2026.12.23.1623] - Library technical reference: each stage opens with its one-sentence introduction
 Library technical reference: each stage opens with its one-sentence introduction
 

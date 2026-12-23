@@ -58,6 +58,11 @@
   line-height: var(--cortex-leading-body);
   color: var(--cortex-ink-prose, var(--cortex-text-primary));
 }
+/* A worked example's steps take two columns where the card holds both; its paragraphs keep the reading measure. */
+.cortex-library-reference__body:has(> .cortex-library-sequence) { max-inline-size: none; }
+.cortex-library-reference__body:has(> .cortex-library-sequence) > p { max-inline-size: 90ch; }
+.cortex-library-sequence { columns: 30rem 2; column-gap: var(--cortex-space-xl); }
+.cortex-library-sequence > li { break-inside: avoid; }
 .cortex-library-reference__body :is(h3, h4, h5, h6), .cortex-library-prose :is(h3, h4, h5, h6) {
   font-family: var(--cortex-font-display);
   font-weight: 400;
