@@ -183,7 +183,10 @@ export default function LibraryPage() {
   return (
     <WorkspaceFrame>
       <Page>
-        <Breadcrumb name={page?.name ?? entry?.name} />
+        <ControlRow>
+          <Breadcrumb name={page?.name ?? entry?.name} />
+          <Button href="https://divergentcortex.com/" variant="secondary" size="small">divergentcortex.com</Button>
+        </ControlRow>
         {page ? <PublicationArticle page={page} /> : entry ? <Article entry={entry} /> : <Home />}
       </Page>
     </WorkspaceFrame>
