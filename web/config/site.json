@@ -13,7 +13,6 @@
       { "id": "myelindrite", "display_name": "MyelinDrite", "href": "/myelindrite/", "light": "verdant", "action": "Ignite" },
       { "id": "axon", "display_name": "Axon", "href": "/axon/", "light": "sodium", "action": "Converge" },
       { "id": "telemetry", "display_name": "Telemetry", "href": "/telemetry/", "light": "nebula", "action": "Kindle" },
-      { "id": "engram", "display_name": "Engram", "href": "/engram/", "light": "threshold", "action": "Recall" },
       { "id": "library", "display_name": "Library", "href": "/library/", "light": "threshold", "action": "Explore the Library" }
     ]
   },
@@ -43,11 +42,6 @@
       "route_namespace": "/myelindrite",
       "endpoints": "api/endpoints/myelindrite"
     },
-    {
-      "id": "engram",
-      "display_name": "Engram",
-      "route_namespace": "/engram"
-    },
     { "id": "library", "display_name": "Library", "route_namespace": "/library" }
   ],
   "home": "/",
@@ -76,14 +70,6 @@
     { "door": "telemetry", "id": "thermals", "title": "Thermals", "href": "/telemetry/?area=thermals" },
     { "door": "telemetry", "id": "network", "title": "Network", "href": "/telemetry/?area=network" },
     { "door": "telemetry", "id": "processes", "title": "Processes", "href": "/telemetry/?area=processes" },
-    { "door": "telemetry", "id": "lab", "title": "Model lab", "href": "/telemetry/?area=lab" },
-    { "door": "engram", "id": "overview", "title": "Overview", "href": "/engram/" },
-    { "door": "engram", "id": "library", "title": "Library", "href": "/engram/library/" },
-    { "door": "engram", "id": "knowledge", "title": "Knowledge", "href": "/engram/knowledge/" },
-    { "door": "engram", "id": "relationships", "title": "Relationships", "href": "/engram/relationships/" },
-    { "door": "engram", "id": "processing", "title": "Processing", "href": "/engram/processing/" },
-    { "door": "engram", "id": "audit", "title": "Knowledge Audit", "href": "/engram/audit/" },
-    { "door": "engram", "id": "search", "title": "Search", "href": "/engram/search/" },
-    { "door": "engram", "id": "settings", "title": "Settings", "href": "/engram/settings/" }
+    { "door": "telemetry", "id": "lab", "title": "Model lab", "href": "/telemetry/?area=lab" }
   ]
 }

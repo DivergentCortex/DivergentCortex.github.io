@@ -1,5 +1,10 @@
 {
   "public_origin": "https://divergentcortex.github.io",
+  "icons": {
+    "folder": "/brand-media/site/icons",
+    "public": "spare-silver",
+    "areas": ["palimpsest", "synapse", "myelindrite", "axon", "telemetry"]
+  },
   "pages": {
     "/": {
       "title": "Divergent Cortex | Multi-Agent Coordination Platform",
@@ -24,38 +29,6 @@
     "/telemetry/": {
       "title": "Telemetry | GPU, CPU and Network Monitoring for AI Workloads",
       "description": "Investigate slow AI workloads with per-thread CPU readings, GPU engines, memory pressure, temperatures, process activity and network traffic."
-    },
-    "/engram/": {
-      "title": "Engram | Knowledge Graph, Entity Memory and Retrieval Audit",
-      "description": "Explore how Engram turns indexed corpus passages into canonical entities, epistemic claims, relationships and verifiable evidence."
-    },
-    "/engram/library/": {
-      "title": "Engram Library | Document Indexing and Passage Extraction",
-      "description": "Inspect shared library collections, reindex runs, document extraction status and original passage evidence in the Engram demo."
-    },
-    "/engram/knowledge/": {
-      "title": "Engram Knowledge | Entities, Temporal Queries and Source Assertions",
-      "description": "Browse canonical entities, run temporal Ask queries across historical and contested standing, and inspect raw extracted assertions."
-    },
-    "/engram/relationships/": {
-      "title": "Engram Relationships | Observed and Inferred Knowledge Links",
-      "description": "Compare observed source connections with inferred knowledge relationships, decision rationale and lifecycle directives."
-    },
-    "/engram/processing/": {
-      "title": "Engram Processing | Pipeline Stages, Providers, Retries and Failures",
-      "description": "Monitor Engram extraction and integration stages, provider cooldowns, model token usage, retry queues and failed work items."
-    },
-    "/engram/audit/": {
-      "title": "Engram Knowledge Audit | Identity Resolution and Attribution Integrity",
-      "description": "Inspect unresolved entity mentions, conflicting identity proposals, attribution checks and extracted relationship examples."
-    },
-    "/engram/search/": {
-      "title": "Engram Search | Hybrid Retrieval and Passage Citations",
-      "description": "Search indexed library passages by natural language or keywords and trace every excerpt to its source document."
-    },
-    "/engram/settings/": {
-      "title": "Engram Settings | Models, Judges, Runtime Limits and Prompts",
-      "description": "Configure extraction and integration judge weights, weekly usage ceilings, cooldowns, concurrency and extraction prompts."
     }
   },
   "descriptions": {
@@ -64,8 +37,7 @@
     "/library/myelindrite/": "MyelinDrite builds each AI specialist’s working environment from its role, skills, project instructions and model settings. It launches the client and binds the specialist’s identity to that process.",
     "/library/axon/": "Axon checks an agent’s identity, task revision and permissions before a local operation runs. Its Warden evaluates policy and its daemon carries out approved work.",
     "/library/palimpsest/": "Palimpsest preserves original session records across AI providers. It lets you trace a cost, token count or quota reading back to the transcript or provider record it came from.",
-    "/library/telemetry/": "Telemetry shows what the workstation is doing when an agent slows down. Compare CPU threads, GPU engines, memory use and temperatures with running processes and local models.",
-    "/library/engram/": "Engram indexes documents into verifiable passages, extracts structured discoveries and integrates canonical entities, relationships and epistemic standing."
+    "/library/telemetry/": "Telemetry shows what the workstation is doing when an agent slows down. Compare CPU threads, GPU engines, memory use and temperatures with running processes and local models."
   },
   "tools": {
     "/library/synapse/flow.html": {
