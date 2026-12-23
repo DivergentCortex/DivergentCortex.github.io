@@ -13,6 +13,7 @@ The checkout contains local JSON, demonstration data and projected captures. Non
 | Palimpsest fixtures | `web/pages/palimpsest/config/` | Projected response bodies (`agent`, `cli`, `corpus`, `forensics`, `health`, `operations`, `provider-usage`, `usage`) read by `web/pages/palimpsest/data/showcase.ts`. |
 | Axon | `web/pages/axon/config/axon.json` | Demo responses for the Axon views, read through `showcaseTransport.ts`. |
 | Telemetry | `web/pages/telemetry/config/` | Panel help, page text and the showcase capture `showcase.json`. |
+| Engram | `web/pages/engram/config/engram.json` | The demonstration fixture for every Engram page, read by `web/pages/engram/data/showcase.ts`. Visitor changes stay in browser memory. |
 | Telemetry live source | `web/config/site.local.json` | `netdata_url` on the `telemetry` area, proxied by `web/vite.config.ts` outside the showcase build; see [Telemetry](ARCHITECTURE.md#telemetry). |
 
 Every page reads only its own `config/` folder. The one registry of those paths is [`config/paths.json`](../config/paths.json): each page lists its config files under `pages.<page>`, and the loaders and build scripts read the paths from it, so a path changes in one place.
@@ -33,13 +34,13 @@ The showcase transport reads Synapse route files from `web/pages/synapse/config/
 
 System health and service indicators are examples. The handoff calls for the source to provide each label, value, tone, and note, rather than the page counting services or alerts. Its example service tones classify running, idle, and scheduled as healthy, and failed or stopped as warning or critical.
 
-The `adapter-status` view in `post_api/operations.json` retains the API list envelope: `ok`, `rows`, `returned`, `available`, `offset`, `complete`, and `next_offset`. The November 17 capture had 16 source rows. Tile fields include `source`, `kind` (`tail` or `documents`), `adapter_state`, `freshness`, `percent_done`, `files_done`, `files_discovered`, `failures_since_success`, `last_error`, and `last_failure_at`. Detail adds `roots`, `indexed_lines`, `changes_24h`, `new_keys`, `missing_keys`, and `current_file_path`. The original handoff described a tone rule: failures since success indicate critical, non-current freshness indicates warning, and an older error with no failures since success is history rather than a current fault. This is a recorded design rule, not proof that the demo currently obtains the tone from its data source.
+The `adapter-status` view in `web/pages/palimpsest/config/operations.json` retains the API list envelope: `ok`, `rows`, `returned`, `available`, `offset`, `complete`, and `next_offset`. The November 17 capture had 16 source rows. Tile fields include `source`, `kind` (`tail` or `documents`), `adapter_state`, `freshness`, `percent_done`, `files_done`, `files_discovered`, `failures_since_success`, `last_error`, and `last_failure_at`. Detail adds `roots`, `indexed_lines`, `changes_24h`, `new_keys`, `missing_keys`, and `current_file_path`. The original handoff described a tone rule: failures since success indicate critical, non-current freshness indicates warning, and an older error with no failures since success is history rather than a current fault. This is a recorded design rule, not proof that the demo currently obtains the tone from its data source.
 
 The handoff recorded an adapter-status response taking 19.5 seconds on November 17. Its proposed behavior was to keep the last result visible during refresh and improve or cache the source. This measurement is historical, not a current performance claim. Public-facing paths and identifiers still need review; retain the captured numbers and timestamps.
 
 ### Sample provenance and privacy
 
-Palimpsest's fixture inventory is the `post_api/` directory itself. A captured response is not proof of a live provider response.
+Palimpsest's fixture inventory is `pages.palimpsest.served` in `config/paths.json`, held in `web/pages/palimpsest/config/`. A captured response is not proof of a live provider response.
 
 Earlier cleanup and capture notes do not establish that any particular response is present. Preserve the captured data unchanged during documentation work.
 

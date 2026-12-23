@@ -1,6 +1,6 @@
 # Divergent Cortex Showcase
 
-Interactive static showcase for the Divergent Cortex multi-agent engineering platform, letting visitors explore Synapse, Palimpsest, MyelinDrite, Axon, and Telemetry with local demonstration datasets, and read about their engineering in the Library.
+Interactive static showcase for the Divergent Cortex multi-agent engineering platform, letting visitors explore Synapse, Palimpsest, MyelinDrite, Axon, Telemetry, and Engram with local demonstration datasets, and read about their engineering in the Library.
 
 Public site: https://divergentcortex.github.io/. Every value shown is demonstration or sanitized captured data; [Architecture](docs/ARCHITECTURE.md#showcase-data-coverage) states why some panels show no value.
 
@@ -19,8 +19,9 @@ The local demonstration is this repository served on localhost:8000; [Setup](doc
 - **MyelinDrite**: multi-provider agent orchestration and process-bound seat identity.
 - **Axon**: governed execution and audited file mutations.
 - **Telemetry**: workstation CPU, GPU, thermal, network, and process observability.
+- **Engram**: knowledge built from indexed documents, with source passages, entities, relationships, and audit views. Changes made in the demonstration last until the page reloads.
 
-Each product doorway on the portal includes a "Go deeper" engineering depth view covering problem framing, architecture, engineering tradeoffs, differences, and current status.
+Each product doorway on the portal summarizes what the product is, what a visitor can do with it, and what to try, and its **Engineering article** button opens the matching Library article.
 
 ## Library
 

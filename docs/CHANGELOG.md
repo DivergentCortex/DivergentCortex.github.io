@@ -205,6 +205,30 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1589] - Release documentation for the Foundation sync and Engram demo
+### Release documentation for the Foundation sync and Engram demo
+
+- The showcase documentation matches the source at this release: a synchronized Foundation snapshot and an Engram demonstration area of eight routes that reads and writes one fixture and calls no live API. Changes a visitor makes last until the page reloads.
+- CARD_INFO names page-text.json as the page text file, ARCHITECTURE states that Engram reads and writes both go to the showcase transport, and a smart quote is removed from VISITOR_WALKTHROUGHS.
+- Verified by reading source. The site was not built or run for this documentation pass, and nothing here establishes that the published site serves it.
+
+## [2026.12.22.1588] - Documentation corrections found while verifying the Engram pass
+### Documentation corrections found while verifying the Engram pass
+
+- ARCHITECTURE and INDEX state that Synapse's Library entry is a Flow Storm workspace with no sections, status or detail, list every caller of showcaseTransport, and correct the Palimpsest reader registration.
+- DESIGN marks the Synapse System banner, Restart, Stop and bulk actions as specified and not built, and describes the Palimpsest System page as it is now.
+- The Library guide states that a push to main publishes the site. CARD_INFO lists the help and page-text files that exist.
+- The Foundation component registry adds VerdictCard, ConnectionCard, CheckboxFilterMenu, FiguresDialog, IntroLoopVideo and Hero.
+
+## [2026.12.22.1587] - Documentation reconciled with the Engram demo and the current portal
+### Documentation reconciled with the Engram demo and the current portal
+
+- README, ARCHITECTURE, INDEX, CONFIGURATION, DESIGN and VISITOR_WALKTHROUGHS describe the Engram area: eight routes, one fixture, session-only writes, its code files and its Foundation components.
+- The portal is described as it behaves now: side panels with an Engineering article button and no "Go deeper" view. The depth files are listed as unimported.
+- INDEX drops four Synapse task files that do not exist, adds the two that do, and adds Palimpsest, Foundation hook, format, data and chart tables.
+- ARCHITECTURE records that Palimpsest Forensics is registered and not built, that sitemap.xml lists no Engram route, and that the demo data check does not read the Engram fixture. Stale post_api paths are corrected.
+- web/index.md records that live backend startup is expected to fail on the current site.json: axon and library declare no endpoints and api/endpoints/engram does not exist. Read from source, not exercised.
+
 ## [2026.12.22.1586] - Show source problems and loading on the demo Pipeline page
 Show source problems and loading on the demo Pipeline page
 

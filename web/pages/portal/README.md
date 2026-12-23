@@ -9,15 +9,13 @@ The front page at `/`. Revolving doorways, one per application area, built from 
 | File | Role |
 |---|---|
 | `PortalPage.tsx` | Default export that `web/site.config.ts` lazy-loads for `/` (declared `bare: true`, no shell strip). |
-| `showcase.json` | Side-panel copy. `overview` (`title`, `text`, `pieces[]`) and one key per door id: `purpose`, `fits`, `capabilities[]`, `try`, optional `scenarios[]` (`title`, `text`, `featured`), `also`, `tour_href`, `capabilities_label`, `try_label` and `demo_label`, plus `depth` (every product entry; not `library`): `problem`, `architecture[]` and `engineering[]` (`title`, `text`, optional `points[]`), `differs`, `status`, `explore[]` (`title`, `href`, `text`). Read by `Portal.tsx`; `overview.pieces` is not rendered by it. |
-| `Portal.tsx` | The revolving doorways: wheel, key and Enter stepping, dwell, entry animation, reduced-motion path. Header is a centred mark-name-mirrored-mark lockup over a tagline; the bottom nav is one `Button` per door (primary for the current one, quiet otherwise). With `VITE_SHOWCASE`, a door whose entry has `depth` shows a "Go deeper" `Button` in its "What is X?" card that opens `DepthView`; a door without `depth` shows none. Door keys and the wheel are ignored while the view is open. |
-| `DepthView.tsx` | The engineering depth view: a Foundation `Dialog` of `Card`s (problem, architecture, engineering, how it differs, where it stands, explore links). Escape, the close key, the scrim and Back close it and focus returns to the opener. |
-| `DepthSection.tsx` | One architecture or engineering item: its title is a `Button` (`aria-expanded`, `aria-controls`) that opens its `text` and, when present, its `points` as a bulleted list. All sections start closed. |
-| `depthTypes.ts` | Types for the `depth` object as `showcase.json` serves it. |
-| `Portal.css` | Portal-only styling, including the depth dialog (`.portal__depth*`). Colours are `var(--cortex-*)` tokens. |
+| `showcase.json` | Side-panel copy. `overview` (`title`, `text`, `pieces[]`) and one key per door id: `purpose`, `fits`, `capabilities[]`, `try`, optional `scenarios[]` (`title`, `text`, `featured`), `also`, `tour_href`, `capabilities_label`, `try_label` and `demo_label`. Read by `Portal.tsx`, which does not render `overview.title`, `overview.pieces`, a scenario's `featured` flag or `demo_label`. |
+| `Portal.tsx` | The revolving doorways: wheel, key and Enter stepping, dwell, entry animation, reduced-motion path. Header is a centred mark-name-mirrored-mark lockup over a tagline; the bottom nav is one `Button` per door (primary for the current one, quiet otherwise). With `VITE_SHOWCASE`, the "What is X?" card carries an **Engineering article** `Button` linking to `/library/<id>/` (not on the Library door). |
+| `DepthView.tsx`, `DepthSection.tsx`, `depthTypes.ts` | An engineering depth dialog, its expandable items and their types. Nothing imports `DepthView.tsx`, and no `showcase.json` entry has a `depth` object; product detail is in the Library. |
+| `Portal.css` | Portal-only styling. Its `.portal__depth*` rules style the unmounted depth dialog. Colours are `var(--cortex-*)` tokens. |
 | `doors.ts` | The one reader of the `portal` key in `../../config/site.json`. Throws when `portal.doors` is empty. `web/site.config.ts` uses its `doors` for the shell's top-bar doors, and the Library's `doorIdentity.tsx` uses them for each product card's light. |
 
-It uses Foundation `Button`, `BrandMark`, `Backdrop`, `Card`, `RecessedWell` and `Dialog` (`@/core/components/*`, `@/core/layout/Backdrop`).
+The portal uses Foundation `Button`, `BrandMark`, `Backdrop` and `Card` (`@/core/components/*`, `@/core/layout/Backdrop`); the unmounted depth files also use `Dialog`.
 
 ## Configuration
 

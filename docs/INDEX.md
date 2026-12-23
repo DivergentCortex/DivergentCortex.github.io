@@ -16,7 +16,7 @@
 ## Visage and Foundation handoff
 
 - [Card information](CARD_INFO.md): the card-help contract retained for review.
-- [Foundation conformance report](FOUNDATION_CONFORMANCE_REPORT.md): the current census of which cards, wells, tables, dialogs, buttons and charts come from Foundation and which the page builds, recorded at `cc37619`. It is evidence of current state. Its findings describe the showcase at that revision. Route reusable gaps to Visage Foundation under [Architecture](ARCHITECTURE.md).
+- [Foundation conformance report](FOUNDATION_CONFORMANCE_REPORT.md): a census of which cards, wells, tables, dialogs, buttons and charts come from Foundation and which the page builds, recorded at `cc37619`. Its findings describe the showcase at that revision and predate later Foundation synchronizations. Route reusable gaps to Visage Foundation under [Architecture](ARCHITECTURE.md).
 - [Foundation harness mapping](FOUNDATION_HARNESS_MAPPING.md): historical migration assessment, including the per-element harness mapping, gap list and source comparison. Use [Architecture](ARCHITECTURE.md) for current ownership.
 - The #3667 Foundation drift map was retired into `.archive/` after the conformance report superseded its census; it remains in Git history.
 
@@ -59,15 +59,15 @@ Synapse status values come from the source data, and formula wording lives in pa
 | File | What it does | Entry point | Callers |
 | --- | --- | --- | --- |
 | [`PortalPage.tsx`](../web/pages/portal/PortalPage.tsx) | Default export for `/`. | `PortalPage` | The portal page entry |
-| [`Portal.tsx`](../web/pages/portal/Portal.tsx) | Revolving doorways and, when `VITE_SHOWCASE` is set, the side panels, the overview card and, for a door with `depth`, the "Go deeper" control that opens `DepthView`. | `Portal` | `PortalPage.tsx` |
-| [`DepthView.tsx`](../web/pages/portal/DepthView.tsx) | Foundation `Dialog` holding the door's engineering depth: problem, architecture and engineering sections, how it differs, where it stands, explore links. Escape, close key, scrim and Back close it. | `DepthView` | `Portal.tsx` |
-| [`DepthSection.tsx`](../web/pages/portal/DepthSection.tsx) | One architecture or engineering item: title button (`aria-expanded`, `aria-controls`) over a hidden-until-open region with `text` and optional `points` list. | `DepthSection` | `DepthView.tsx` |
-| [`depthTypes.ts`](../web/pages/portal/depthTypes.ts) | Types for the `depth` object as `showcase.json` serves it. | `DepthItem`, `DepthLink`, `ProductDepth` | `Portal.tsx`, `DepthView.tsx`, `DepthSection.tsx` |
+| [`Portal.tsx`](../web/pages/portal/Portal.tsx) | Revolving doorways and, when `VITE_SHOWCASE` is set, the side panels (with an **Engineering article** button) and the overview card. | `Portal` | `PortalPage.tsx` |
+| [`DepthView.tsx`](../web/pages/portal/DepthView.tsx) | Foundation `Dialog` for a door's engineering depth object. The portal does not mount it. | `DepthView` | No importer |
+| [`DepthSection.tsx`](../web/pages/portal/DepthSection.tsx) | One expandable architecture or engineering item inside `DepthView`. | `DepthSection` | `DepthView.tsx` |
+| [`depthTypes.ts`](../web/pages/portal/depthTypes.ts) | Types for the depth object `DepthView` takes. | `DepthItem`, `DepthLink`, `ProductDepth` | `DepthView.tsx`, `DepthSection.tsx` |
 | [`doors.ts`](../web/pages/portal/doors.ts) | Reads `portal` in `web/config/site.json`; throws when `portal.doors` is empty. | `doors`, `tagline`, `title`, `PortalDoor` | `Portal.tsx`, `web/site.config.ts`, `web/pages/library/doorIdentity.tsx` |
-| [`showcase.json`](../web/pages/portal/showcase.json) | Overview (title, text, one piece per product with its link) and per-product side-panel copy, Telemetry included: purpose, fit, scenarios, capabilities, what to try, tour link, and a `depth` object per product (`problem`, `architecture[]`, `engineering[]` with optional `points[]`, `differs`, `status`, `explore[]`), rendered by `DepthView.tsx`. The `library` entry has no `depth` and sets `capabilities_label`, `try_label` and `demo_label`. | Top-level keys `overview` and one per door id | `Portal.tsx` |
-| [`Portal.css`](../web/pages/portal/Portal.css) | Portal-only styling, including the depth dialog (`.portal__depth*`), lit by the current door's light. | n/a | `Portal.tsx`, `DepthView.tsx`, `DepthSection.tsx` |
+| [`showcase.json`](../web/pages/portal/showcase.json) | Overview (title, text, one piece per product with its link; the title and pieces are not rendered) and per-door side-panel copy: purpose, fit, scenarios, capabilities and what to try, with a tour link on Synapse. The `library` entry also sets `capabilities_label`, `try_label` and `demo_label`. | Top-level keys `overview` and one per door id | `Portal.tsx` |
+| [`Portal.css`](../web/pages/portal/Portal.css) | Portal-only styling. Its `.portal__depth*` rules style `DepthView`, which is not mounted. | n/a | `Portal.tsx` |
 | [`index.html`](../index.html) | Portal title, description, canonical and Open Graph tags, and the overview as static text with links to each product. | n/a | Static host |
-| [`synapse/`, `myelindrite/`, `palimpsest/`, `telemetry/`, `axon/` `index.html`](../synapse/index.html) | Built entry for each product, each with its own title, description, canonical and Open Graph tags. | n/a | Static host |
+| [`synapse/`, `myelindrite/`, `palimpsest/`, `telemetry/`, `axon/`, `engram/` `index.html`](../synapse/index.html) | Built entry for each product, each with its own title, description, canonical and Open Graph tags. Engram has one per route. | n/a | Static host |
 
 ## Library
 
@@ -171,11 +171,12 @@ The tour exists only in the showcase build (`import.meta.env.VITE_SHOWCASE`). Th
 
 | Area (`web/pages/<id>/`) | What it does | Entry point |
 | --- | --- | --- |
-| `palimpsest` | Usage, quotas, archive, pipeline and system boards over projected fixtures. | `registerPalimpsest` (`registration.ts`), `PalimpsestWorkspace.tsx` |
+| `palimpsest` | Usage, quotas, archive, pipeline and system boards over projected fixtures. Forensics is registered and not built (see [Palimpsest code](#palimpsest-code)). | `registerPalimpsest` (`registration.ts`), `PalimpsestWorkspace.tsx` |
 | `synapse` | Watch page and its Fleet, Tasks and other pop-outs. | `registerSynapse` (`registration.ts`), `SynapseWorkspace.tsx` |
 | `myelindrite` | Launch preview over example launcher data. | `registerMyelinDrite` (`registration.ts`), `MyelinDriteWorkspace.tsx` |
 | `axon` | Governed-operations figures and ledger over `config/axon.json`. | `registerAxon` (`registration.ts`), `AxonWorkspace.tsx` |
 | `telemetry` | Overview, CPU, GPU, thermals, network, processes and model lab boards (`areas/`), selected by `?area=`. The showcase reads `config/showcase.json` and shows a fixed 15 minute snapshot. | `registerTelemetry` (`registration.ts`), `TelemetryWorkspace.tsx` |
+| `engram` | Knowledge overview, library, knowledge, relationships, processing, audit, search and settings pages over `config/engram.json`; see [Engram code](#engram-code). | `registerEngram` (`registration.ts`), `EngramWorkspace.tsx` |
 | `library` | Engineering articles; see [Library](#library). | `registerLibrary` (`registration.tsx`), `LibraryPage.tsx` |
 
 ## Telemetry code
@@ -218,25 +219,81 @@ Paths are under `web/pages/telemetry/`. [Architecture](ARCHITECTURE.md#telemetry
 
 The site API side is `web/api/endpoints/telemetry/routing.py` (`GET /api/telemetry/routing`); the socket and Zeek routes are in [the API index](../web/api/index.md#host-socket-inventory).
 
+## Engram code
+
+Paths are under `web/pages/engram/`. [Architecture](ARCHITECTURE.md#pages-and-data) describes the data path. The pages have no API of their own: every read and write resolves in the browser against the fixture.
+
+| File | What it does | Callers |
+| --- | --- | --- |
+| `registration.ts` | `registerEngram`: eight immersive routes and the area summary (`ServiceStatus`). | `web/area_registry.ts` |
+| `routes.ts` | `engramPages`: route id, path, title and lazy page component. | `registration.ts`, `EngramWorkspace.tsx` |
+| `EngramWorkspace.tsx` | `SiteShell` with the Engram page tray and service status; renders the page for the current path. | `registration.ts` |
+| `index.html` | Entry template the showcase installer builds the Engram entry pages from. | `ops/install-showcase-entrypoints.mjs` |
+| `data/showcase.ts` | `readEngramShowcase` and `sendEngramShowcase`: simulated server over the fixture, with session-only writes. | `web/area_registry.ts` |
+| `config/engram.json` | The demonstration fixture. | `data/showcase.ts`, through `config/paths.json` |
+| `pages/OverviewPage.tsx` | Audit, retrieval problem, processing and integration summary. | `routes.ts` |
+| `pages/LibraryPage.tsx` | Collections, documents, import and reindex. | `routes.ts` |
+| `pages/KnowledgePage.tsx` | Entities, Ask and source assertions views. | `routes.ts` |
+| `pages/RelationshipsPage.tsx` | The relationship browser. | `routes.ts` |
+| `pages/ProcessingPage.tsx` | Pipeline state, stages, workers, providers, retries and failures. | `routes.ts` |
+| `pages/AuditPage.tsx` | Knowledge audit findings and measures. | `routes.ts` |
+| `pages/SearchPage.tsx` | Passage search. | `routes.ts` |
+| `pages/SettingsPage.tsx` | Extraction model, judges, runtime and prompt settings. | `routes.ts` |
+| `features/library/api.ts` | Response types and `request`, which maps `/api/` to `/api/engram/` on the showcase transport. | The Engram pages and features |
+| `features/library/WorkspaceParts.tsx` | Shared page frame, collection picker, pagers, status and query states, service status. | The Engram pages and features, `registration.ts`, `EngramWorkspace.tsx` |
+| `features/library/DocumentDialog.tsx` | One document's passages. | Library, Knowledge and Search pages; knowledge features |
+| `features/library/ExtractionDetails.tsx` | A document's extraction status and detail. | `pages/LibraryPage.tsx` |
+| `features/library/ReindexControl.tsx` | Starts, follows and cancels a reindex. | `pages/LibraryPage.tsx` |
+| `features/library/RunProgress.tsx` | Index run progress and its documents. | Library and Processing pages |
+| `features/library/EmbeddingUsage.tsx` | A run's embedding requests. | `RunProgress.tsx` |
+| `features/knowledge/EntityExplorer.tsx`, `entityKind.ts` | Entity list, profile and kind marks. | `pages/KnowledgePage.tsx` |
+| `features/knowledge/AskPanel.tsx` | Ask knowledge query and results. | `pages/KnowledgePage.tsx` |
+| `features/knowledge/ItemDetail.tsx` | A knowledge item's detail and provenance. | `EntityExplorer`, `AskPanel`, `RelationshipBrowser` |
+| `features/knowledge/RelationshipBrowser.tsx` | Relationship list, filters and lifecycle. | `pages/RelationshipsPage.tsx` |
+| `features/knowledge/KnowledgeQuality.tsx` | Audit quality cards and integration figures. | `pages/OverviewPage.tsx` |
+| `features/knowledge/EvidenceFigures.tsx` | Audit read, its help text and evidence figures. | Overview and Knowledge pages |
+| `features/knowledge/RetrievalFeedback.tsx` | Retrieval quality cards and problem queue. | `pages/OverviewPage.tsx`, `KnowledgeQuality.tsx` |
+| `features/knowledge/parts.tsx` | Count and list formatting, query state, card help and empty list. | The Engram pages and features |
+| `features/processing/PipelineSummary.tsx` | Processing summary card. | `pages/OverviewPage.tsx` |
+| `features/processing/PipelineState.tsx`, `StageAttention.tsx`, `ActiveWork.tsx`, `ProviderPanel.tsx`, `ModelUsagePanel.tsx`, `RetryQueue.tsx`, `FailureLog.tsx` | The Processing page's panels. | `pages/ProcessingPage.tsx`; `PipelineSummary.tsx` uses `PipelineState` and `ModelUsagePanel` |
+| `features/processing/WorkItemTable.tsx` | Paged work item table. | `pages/ProcessingPage.tsx` |
+| `features/processing/ProcessingDiagnostics.tsx`, `display.tsx`, `api.ts` | Work and provider records, served-value readouts and response types. | The processing panels |
+| `features/settings/ExtractionModelSection.tsx`, `JudgesSection.tsx`, `RuntimeSection.tsx`, `PromptSection.tsx`, `ProviderAvailability.tsx` | The Settings page's sections. | `pages/SettingsPage.tsx` |
+| `features/settings/ModelFields.tsx`, `LocalModelFields.tsx` | Model and local model form fields. | `ExtractionModelSection`, `JudgesSection` |
+| `features/settings/parts.tsx`, `useSettingsSave.ts`, `api.ts` | Save bar, origin and help marks, the save hook and settings types. | The settings sections |
+
+## Palimpsest code
+
+Paths are under `web/pages/palimpsest/`.
+
+| File | What it does | Callers |
+| --- | --- | --- |
+| `boards/UsageBoard.tsx`, `QuotasBoard.tsx`, `ArchiveBoard.tsx`, `PipelineBoard.tsx`, `SystemBoard.tsx` | The five board areas. | `PalimpsestWorkspace.tsx` |
+| `boards/system/SystemAlerts.tsx`, `SystemLights.tsx`, `SystemServices.tsx`, `SystemLog.tsx`, `SystemDialogs.tsx`, `systemFace.ts` | The System board's alerts, status lights, service, source and collector groups, service log and record dialog. | `boards/SystemBoard.tsx` |
+| `data/useServiceActions.ts` | `useServiceActions`: acknowledge and resolve change page state only; restart and stop confirm and change nothing. `useServiceLog`: the last 20 source-file changes or engine runs. | `boards/SystemBoard.tsx` |
+
+No Forensics board exists. `web/config/site.json` registers its tray entry and `config/paths.json` names its capture selectors, but `PalimpsestWorkspace.tsx` accepts only the five areas above. The served `config/forensics.json` also feeds reads the other boards make, such as `cap-forensics-weekly`.
+
 ## Area configuration
 
 - Telemetry (`web/pages/telemetry/config/`): `help.config.json`, `page-text.json` and the `showcase.json` capture.
-- Palimpsest (`web/pages/palimpsest/config/`): `help.config.json`, `page-text.json`, `showcase-range.json`, the projected fixtures beside them in `config/` and `build-showcase-fixtures.py` with its `public-vocabulary.json` and `illustrative-values.json`, the public-safety projection run by hand with a captures directory and an output directory. `data/showcase.ts` (`readPalimpsestShowcase`, called by `showcaseTransport.ts`) answers the page's reads from the fixtures.
+- Engram (`web/pages/engram/config/`): the `engram.json` fixture, read by `data/showcase.ts`.
+- Palimpsest (`web/pages/palimpsest/config/`): `help.config.json`, `page-text.json`, `showcase-range.json`, the projected fixtures beside them in `config/` and `build-showcase-fixtures.py` with its `public-vocabulary.json` and `illustrative-values.json`, the public-safety projection run by hand with a captures directory and an output directory. `data/showcase.ts` (`readPalimpsestShowcase`, registered with `showcaseTransport.ts` by `web/area_registry.ts`) answers the page's reads from the fixtures.
 - [Synapse](../web/pages/synapse/config/README.md): captured responses and page configuration. See also [configuration](CONFIGURATION.md#synapse-response-files).
 - [MyelinDrite](../web/pages/myelindrite/config/README.md): panel help, `config/launcher.json` and the `config/sessions.json` fixture.
 - Axon (`web/pages/axon/`): `AxonWorkspace.tsx` composes the Visage Axon page (headline, outcome, provider, tool, governance and script figures, and the operation ledger) from the `data/useAxonView.ts` and `data/useAxonLedger.ts` readers; `AxonSummary.tsx` is the summary table; `registration.ts` registers the area. In the showcase build both readers resolve against `config/axon.json` through `showcaseTransport.ts`; the path is `pages.axon.post_api` in `config/paths.json`. Called from the showcase area registry and the `axon/index.html` entry. The page [README](../web/pages/axon/README.md) describes the views.
 
 ## Synapse Tasks surface
 
-The entry point is [`boards/TaskBoard.tsx`](../web/pages/synapse/boards/TaskBoard.tsx), rendered by `SynapseWorkspace` as the Tasks pop-out. It holds the view, list request, selection and open task, steps between listed tasks with the left and right arrows, and opens the action and New task dialogs. Paths below are under `web/pages/synapse/`.
+The entry point is [`boards/TaskBoard.tsx`](../web/pages/synapse/boards/TaskBoard.tsx), rendered by `SynapseWorkspace` as the Tasks pop-out. It holds the view, list request, selection and open task, steps between listed tasks with the left and right arrows, and in the showcase build opens the New task dialog. While tasks are ticked a bar shows the count and **Clear selection**; it offers no bulk actions. Paths below are under `web/pages/synapse/`.
 
 | Component | What it does | Callers |
 |---|---|---|
 | `tasks/TaskFilters.tsx` | Status choice, search, tick shown, served lane and attention totals and the captured page line | `TaskBoard` |
 | `tasks/TaskListRow.tsx` | One list row: select box, status, project, owner, activity and context tags | `TaskBoard` |
 | `tasks/TaskEfficiencyView.tsx` | Served agent performance rows with a help dialog; a row's agent chip requests that project's task list | `TaskBoard` |
-| `tasks/TaskActionBar.tsx` | Actions for the selection and the result of the last one | `TaskBoard` |
-| `tasks/TaskActionDialog.tsx` | Status, reassign, release claim and remove dialog; a reason is required and remove takes a second click | `TaskBoard` |
+| `tasks/TaskRevisionDialog.tsx` | Adds a requirement to the task's current revision through the session-only `/api/synapse/tasks/demo-revision` route | `TaskDetailView` |
+| `tasks/TaskStatusChange.tsx` | Operator status override dialog posting to `/api/synapse/tasks/<id>/status/override`. Not rendered by the page | No importer |
 | `tasks/TaskCreateDialog.tsx` | New task dialog: project, title, lane, priority, assignee and specification; posts to the transport-only `/api/synapse/tasks/demo-create` route and refreshes the task list queries. The task exists in browser session state until reload | `TaskBoard` |
 | `tasks/TaskDetailView.tsx` | One task's header, panels and ledger | `TaskBoard` |
 | `tasks/TaskDetailHeader.tsx` | Back, identity flags, title and previous or next task | `TaskDetailView` |
@@ -245,11 +302,9 @@ The entry point is [`boards/TaskBoard.tsx`](../web/pages/synapse/boards/TaskBoar
 | `tasks/TaskSpecification.tsx` | Specification text and fields; revising it is a session-only action | `TaskDetailView` |
 | `tasks/TaskDetails.tsx` | Served task fields; lane and milestone editing is session-only | `TaskDetailView` |
 | `tasks/TaskLedger.tsx` | Ledger entries by type selection, and reviews | `TaskDetailView` |
-| `tasks/useShowcaseTasks.ts` | Lays session-only action results over captured records; writes nothing | `TaskBoard`; its types by `TaskActionBar`, `TaskActionDialog`, `TaskDetailView` and `TaskSpecification` |
-| `tasks/useEscapeLayer.ts` | Escape leaves an open task before the pop-out sees the key | `TaskBoard` |
-| `tasks/taskPresentation.ts` | Labels, status wording and glyphs, ledger type names | `TaskBoard`, `TaskActionBar`, `TaskActionDialog`, `TaskDetailHeader`, `TaskFilters`, `TaskLedger`, `TaskListRow`, `TaskStatusHistory`, `useShowcaseTasks` |
-| `tasks/types.ts` | Task request, response and row types | `TaskBoard`, the `tasks/` components and readers, `data/rosterViews.ts` |
-| `controls/RadioGroup.tsx` | Radio group with one tab stop and arrow-key selection | `TaskBoard`, `tasks/TaskFilters.tsx`, `popouts/RequestsView.tsx` |
+| `tasks/taskPresentation.ts` | Labels, status wording and glyphs, ledger type names | `TaskBoard`, `TaskDetailHeader`, `TaskFilters`, `TaskLedger`, `TaskListRow`, `TaskStatusHistory`, `TaskStatusChange` |
+| `tasks/types.ts` | Task request, response and row types | `TaskBoard`, the `tasks/` components and readers, `popouts/RequestsView.tsx`, `data/rosterViews.ts`, `data/fleetDetail.ts` |
+| `controls/RadioGroup.tsx` | Re-exports Foundation `SegmentedButtons` as `RadioGroup` | `TaskBoard`, `popouts/RequestsView.tsx` |
 
 Each reader in `tasks/readers/` returns captured data from `web/pages/synapse/config/`; the [configuration guide](../web/pages/synapse/config/README.md) lists the route files.
 
@@ -257,7 +312,7 @@ Each reader in `tasks/readers/` returns captured data from `web/pages/synapse/co
 |---|---|---|
 | `taskListReader.ts` | `tasks.list`, or the `tasks.list_views` response keyed by the request; null when none is supplied | `TaskBoard` |
 | `taskDetailReader.ts` | `tasks.detail` for a task ID, or null | `TaskBoard` |
-| `taskLedgerReader.ts` | The detail's `ledger_bundle.ledger`, or its `ledger_views` entry for a type | `TaskDetailView`; `TaskLedger` and `useShowcaseTasks` use its all-entries key |
+| `taskLedgerReader.ts` | The detail's `ledger_bundle.ledger`, or its `ledger_views` entry for a type | `TaskDetailView`; `TaskLedger` uses its all-entries key |
 | `taskAttentionReader.ts` | `tasks.attention` | `TaskFilters` |
 | `taskFilterOptionsReader.ts` | `tasks.filter_options` | `TaskFilters` |
 | `taskMatrixReader.ts` | `tasks.matrix`, or null | `TaskFilters` |
@@ -295,34 +350,41 @@ Files are under `foundation/frontend/src/core/components/`; each is imported by 
 | `ActionMenu.tsx` | Labeled menu of actions and action groups | synapse |
 | `ActivityStrip.tsx` | One bar per time slot, tall when there was activity | `AgentCard`, examples |
 | `AgentCard.tsx` | Compact agent card with terminal, tool and context readings | synapse |
+| `AttachmentField.tsx` | Staged screenshot picker for a composer | synapse |
 | `AttentionStrip.tsx` | Alert strip with message and action slots | examples |
 | `BatchActionBar.tsx` | One primary action and quieter siblings over many rows, each with its count | examples |
 | `BrandMark.tsx` | The Divergent Cortex door mark, decorative. Without `light` it fills the container's height; with a door light (`threshold`, `frost`, `verdant`, `sodium`, `nebula`) it is a tinted 26px inline mark | `AppShell`, `SiteShell`, portal, library (`doorIdentity.tsx`, the only `light` caller) |
 | `Breakdown.tsx` | Titled list of the parts of a total | palimpsest |
 | `Button.tsx` | The button; with `href` it renders a link with the button face | Foundation, areas, `web/features/`, test pages |
-| `CardButtons.tsx` | Help and open buttons for cards and section headings | Foundation, palimpsest, synapse, telemetry |
+| `CardButtons.tsx` | Help and open buttons for cards and section headings | Foundation, engram, palimpsest, synapse, telemetry |
+| `CheckboxFilterMenu.tsx` | Multi-select checkbox menu with All and None actions | palimpsest |
 | `ChipFilterBar.tsx` | Multi-select chips in a well | examples, palimpsest |
-| `ChoiceTile.tsx` | Large pressable choice keys, their artwork, sets and groups | myelindrite, synapse |
-| `CodeSurface.tsx` | Code and terminal surfaces | `TerminalStream` |
-| `ColumnHeading.tsx` | Raised label in a column header | `MessageRow`, synapse |
+| `ChoiceTile.tsx` | Large pressable choice keys, their artwork, sets and groups | engram, myelindrite, synapse |
+| `CodeSurface.tsx` | Code and terminal surfaces | `TerminalStream`, engram |
+| `ColumnHeading.tsx` | Raised label in a column header | `MessageRow`, engram, synapse |
 | `Composer.tsx` | Mode switch, targets, inputs and one send button | examples |
-| `ContentState.tsx` | Loading, empty, error, unavailable, stale and unknown states | Foundation charts, examples, palimpsest, synapse, telemetry |
+| `ConnectionCard.tsx` | Two served statements and the connection between them | engram |
+| `ContentState.tsx` | Loading, empty, error, unavailable, stale and unknown states | Foundation charts, engram, examples, palimpsest, synapse, telemetry |
 | `DataCard.tsx` | Data card with help and open controls | palimpsest, synapse, telemetry |
-| `DataCardRows.tsx` | Rows, stats, notes, example mark and chart slot inside a `DataCard` | palimpsest, synapse, telemetry |
-| `DataSurfaces.tsx` | Icon badge, pills, table, feed and table skeleton | Foundation, area summaries, examples, synapse |
-| `Dialog.tsx` | Dialog, its heading and close key | Foundation, axon, examples, myelindrite, palimpsest, portal, synapse, telemetry |
-| `ErrorBoundary.tsx` | Keeps one panel's render failure inside the panel | synapse |
-| `ErrorNotice.tsx` | The failure surface: what failed and why | Foundation, overview, examples, test pages |
-| `FormControls.tsx` | Input, textarea, select, toggle, checkbox, radio group, combobox, input group, action toolbar | Foundation, axon, examples, myelindrite, palimpsest, synapse, telemetry |
+| `DataCardRows.tsx` | Rows, stats, notes, example mark and chart slot inside a `DataCard` | engram, palimpsest, synapse, telemetry |
+| `DataSurfaces.tsx` | Icon badge, pills, table, feed and table skeleton | Foundation, area summaries, engram, examples, synapse |
+| `Dialog.tsx` | Dialog, its heading and close key | Foundation, axon, engram, examples, myelindrite, palimpsest, portal, synapse, telemetry |
+| `ErrorBoundary.tsx` | Keeps one panel's render failure inside the panel | engram, synapse |
+| `ErrorNotice.tsx` | The failure surface: what failed and why | Foundation, engram, overview, examples, test pages |
+| `FigureCard.tsx` | A figure with its label, and the grid that holds a set of them | axon, engram |
+| `FiguresDialog.tsx` | Key in a chart panel's head that opens the figures behind the chart | axon |
+| `FormControls.tsx` | Input, textarea, select, toggle, checkbox, radio group, combobox, input group, action toolbar | Foundation, axon, engram, examples, myelindrite, palimpsest, synapse, telemetry |
+| `FormattedText.tsx` | Served text with its paragraphs and lists | `DataSurfaces`, engram, synapse |
 | `HelpDisclosure.tsx` | Expandable help text | Foundation charts |
 | `IconTip.tsx` | Icon-only well with the wording as its tooltip and name | none |
 | `IdentityLabel.tsx` | Static identity strip with optional project or provider color | synapse |
-| `InfoButton.tsx` | Labeled information button | `MetricTile`, synapse |
+| `InfoButton.tsx` | Labeled information button | `MetricTile`, engram, synapse |
+| `IntroLoopVideo.tsx` | Background film that plays an intro and then loops | none |
 | `LimitGauge.tsx` | Served percentage as a dial gauge, and a row of them | palimpsest |
 | `MessageDialog.tsx` | Dialog layout for a message | synapse |
 | `MessageEditor.tsx` | Message text editor | `MessageRow`, synapse |
 | `MessageRow.tsx` | Message row, column header, inline editor and confirm | examples, synapse |
-| `Meter.tsx` | Served percentage track and a parts-of-one share bar | `AgentCard`, `Breakdown`, palimpsest, synapse |
+| `Meter.tsx` | Served percentage track and a parts-of-one share bar | `AgentCard`, `Breakdown`, engram, palimpsest, synapse |
 | `MetricTile.tsx` | Labeled metric with note, help and open controls | none |
 | `OverviewModal.tsx` | Grouped card grid with drill-down, its cards and fact wells | axon, examples, palimpsest, synapse, telemetry |
 | `PageHeader.tsx` | Page title, description and actions | axon, library, palimpsest, synapse, telemetry |
@@ -331,26 +393,29 @@ Files are under `foundation/frontend/src/core/components/`; each is imported by 
 | `ProjectMark.tsx` | Project color and swatch | Foundation, synapse |
 | `ProviderName.tsx` | Name in its provider's color beside the provider mark | Foundation, myelindrite, palimpsest, synapse |
 | `ProviderQuotaCard.tsx` | One provider quota bucket on a `Card` | palimpsest |
-| `RecessedWell.tsx` | The inset readout, with tones and served value states | Foundation, axon, library, myelindrite, palimpsest, portal, synapse, telemetry |
-| `RecordBlock.tsx` | Labeled block of a record in a well | palimpsest, synapse |
-| `SectionHeader.tsx` | Section title with help and actions | `Page`, axon, synapse, telemetry |
-| `SegmentedButtons.tsx` | Segmented single choice | palimpsest, synapse, telemetry |
+| `RecessedWell.tsx` | The inset readout, with tones and served value states | Foundation, axon, engram, library, myelindrite, palimpsest, portal, synapse, telemetry |
+| `RecordBlock.tsx` | Labeled block of a record in a well | engram, palimpsest, synapse |
+| `SectionHeader.tsx` | Section title with help and actions | `Page`, axon, engram, synapse, telemetry |
+| `SegmentedButtons.tsx` | Segmented single choice | engram, palimpsest, synapse, telemetry |
 | `SelectBox.tsx` | Tri-state box and its mark | Foundation, examples, synapse |
 | `SelectionList.tsx` | The items an action will go to | none |
 | `ServedTable.tsx` | One-grid table over served rows; `fill` scrolls within its section | axon, palimpsest, telemetry |
+| `SettingCell.tsx` | One setting with its value and control, and a titled group of them | engram, synapse |
 | `SnapshotStamp.tsx` | Served capture time and age | none |
-| `SourceDialog.tsx` | What a card shows and where it comes from | axon, myelindrite, palimpsest, synapse, telemetry |
+| `SourceDialog.tsx` | What a card shows and where it comes from | axon, engram, myelindrite, palimpsest, synapse, telemetry |
 | `StateMark.tsx` | Served state as one animated icon | `ProviderQuotaCard` |
-| `StateValue.tsx` | Number in its served state's color, and the state readers | Foundation, palimpsest, synapse, telemetry |
+| `StateValue.tsx` | Number in its served state's color, and the state readers | Foundation, engram, palimpsest, synapse, telemetry |
+| `SummaryReading.tsx` | One value of a summary card: loading, unavailable, not reported or served | myelindrite, palimpsest, synapse, telemetry |
 | `StatusCard.tsx`, `StatusCardGrid.tsx` | Status cards named by their view columns, and their grid | overview, examples |
 | `StatusGlyph.tsx` | Status as glyph, color and word | examples |
-| `Surface.tsx` | `Card` and `Well` | Foundation, examples, library, palimpsest, portal, synapse |
+| `Surface.tsx` | `Card` and `Well` | Foundation, engram, examples, library, palimpsest, portal, synapse |
 | `TerminalStream.tsx`, `useTerminalStream.ts` | Append-only terminal and its reader position | none outside the pair |
 | `TextAction.tsx` | Text-styled button. Rejected by the operator as a page control; a page does not add it | `BatchActionBar`, `MessageRow`, examples |
 | `Thumbnails.tsx` | Row of small removable images | none |
 | `Tooltip.tsx` | Tooltip and the chart tooltip surface | Foundation, synapse |
 | `UnservedNotice.tsx` | Names a missing, wrong-scope or wrong-meaning read | palimpsest, synapse |
 | `useEscapeLayer.ts` | Escape steps back one layer | none |
+| `VerdictCard.tsx` | A served verdict with its figures and one action | engram |
 | `icons.ts`, [`icons/`](../foundation/frontend/src/core/components/icons/README.md) | Shared Lucide exports and the Divergent Cortex icon set | examples; `RecessedWell`, `IconTip` |
 | `DataBoard.css`, `MetricList.css`, `Row.css`, `TaskBoard.css`, `Lanes.css`, `Fleet.css`, `Respond.css`, `Popouts.css`, `Launcher.css` | Stylesheets with no component file of their own | `core/foundation.css`; `Lanes.css` also `SynapseWorkspace.tsx` |
 
@@ -362,16 +427,18 @@ Files are under `foundation/frontend/src/core/layout/`.
 |---|---|---|
 | `AppShell.tsx` | Site shell: brand, project doors, strip, page sidebar. Links render through `directoryHref`; a door's `href` is matched with its trailing slash removed; a `redirect` page links straight to its target. The sidebar lists the current door's pages and the pages under no door, never a `bare` page | `core/runtime/Runtime.tsx` |
 | `app-shell.js` | The shell markup as a custom element for static mockups | none |
-| `SiteShell.tsx` | Shell for an area page: door bar, site sidebar, page tray; door, page and Portal links render through `directoryHref` | axon, myelindrite, palimpsest, synapse, telemetry |
+| `SiteShell.tsx` | Shell for an area page: door bar, site sidebar, page tray; door, page and Portal links render through `directoryHref` | axon, engram, myelindrite, palimpsest, synapse, telemetry |
 | `ArrivalVeil.tsx` | Finishes a portal crossing in the door's light | `AppShell` |
 | `Backdrop.tsx`, `useBackdropFilm.ts`, `backdropFilm.js`, `backdropFilm.d.ts` | The shared scene and its film lifecycle | `AppShell`, `SiteShell`, portal |
-| `BalancedCardGrid.tsx`, `balancedColumns.ts` | Card grid that chooses its own column count | `ChoiceTile`, `FactStrip`, library, myelindrite, palimpsest, synapse, telemetry |
-| `FactStrip.tsx` | Balanced row of small fact tiles | axon, myelindrite, palimpsest, synapse, telemetry |
+| `BalancedCardGrid.tsx`, `balancedColumns.ts` | Card grid that chooses its own column count | `ChoiceTile`, `FactStrip`, engram, library, myelindrite, palimpsest, synapse, telemetry |
+| `EngineeringArticle.css` | Article composition styles: chapters and paired topic cards | library |
+| `FactStrip.tsx` | Balanced row of small fact tiles | axon, engram, myelindrite, palimpsest, synapse, telemetry |
+| `Hero.tsx` | A page's opening scene with title, description, actions and optional media | `Workspace.tsx` |
 | `ListDetail.tsx` | List beside the chosen item's detail | palimpsest |
 | `Page.tsx`, `Page.css` | `Page`, `PageSection`; `cortex-page-row` with `data-flex` `tile`, `main`, `aside`, `rail` or `strip`; `data-fit` | axon, library, palimpsest, telemetry |
-| `PageToolbar.tsx` | Sticky page control bar | `WorkspaceFrame`, palimpsest |
-| `Workspace.tsx` | `Workspace`, `WorkspaceSection`, `ControlRow`, `Field` | Foundation charts, examples, library (`ControlRow`), overview, `web/features/`, test pages |
-| `WorkspaceFrame.tsx` | Full-height workspace column (`fit` for a one-viewport dashboard) and `StatusStrip` | axon, library, myelindrite, palimpsest, telemetry |
+| `PageToolbar.tsx` | Sticky page control bar | `WorkspaceFrame`, engram, palimpsest |
+| `Workspace.tsx` | `Workspace`, `WorkspaceSection`, `ControlRow`, `Field` | Foundation charts, engram, examples, library (`ControlRow`), overview, `web/features/`, test pages |
+| `WorkspaceFrame.tsx` | Full-height workspace column (`fit` for a one-viewport dashboard) and `StatusStrip` | axon, engram, library, myelindrite, palimpsest, telemetry |
 
 ## Foundation runtime files
 
@@ -382,7 +449,7 @@ Files are under `foundation/frontend/src/core/runtime/`.
 | [`navigation.ts`](../foundation/frontend/src/core/runtime/navigation.ts) | `directoryHref` gives a site path without a file extension its trailing slash, keeping a query or fragment after it and leaving a path naming a file or a non-site value unchanged. `navigate` and `replace` push or replace that form in browser history; `usePath` returns the current pathname with trailing slashes removed (or `/`). | `directoryHref`, `navigate`, `replace`, `usePath` | `layout/AppShell.tsx`, `layout/SiteShell.tsx`, `Runtime.tsx`, `web/features/areas/AreaSummary.tsx` |
 | [`Runtime.tsx`](../foundation/frontend/src/core/runtime/Runtime.tsx) | Bootstrap: sets up TanStack Query and the site config context, matches `usePath()` to a page path, follows a `redirect` entry with `replace`, renders the page in `AppShell` and applies the site name as title only when the document has none. | `Runtime` | `src/App.tsx` |
 | [`siteConfig.ts`](../foundation/frontend/src/core/runtime/siteConfig.ts) | `SiteConfig`, `SitePage` (`component`, `bare`, `group`, `immersive`, `redirect`) and `SiteDoor` types, `SiteConfigContext` and `useSiteConfig`; `virtual:cortex-site` resolves to a `SiteConfig`. | `SiteConfig`, `SitePage`, `SiteDoor`, `SiteConfigContext`, `useSiteConfig` | `Runtime.tsx`, `layout/AppShell.tsx`, `siteModule.d.ts`, `web/site.config.ts`, `web/features/areas/registration.ts` |
-| [`showcaseTransport.ts`](../foundation/frontend/src/core/runtime/showcaseTransport.ts) | Showcase-build responder for `/api/synapse/*`, `/upstream/synapse/*` and `/upstream/palimpsest/*` reads from the configured route files and `config/paths.json`; holds session-only writes (relief, MCP reconnect, task creation and revision, settings, skills, messages, thread posts and edits, advisor message) in browser memory and applies the replay clock. | `readShowcaseResponse`, `writeShowcaseResponse` | `useApiRows.ts` |
+| [`showcaseTransport.ts`](../foundation/frontend/src/core/runtime/showcaseTransport.ts) | Showcase-build responder for `/api/synapse/*`, `/upstream/synapse/*` and Axon reads from the configured route files and `config/paths.json`, and for the prefixes `web/area_registry.ts` registers with `registerShowcaseTransport` (`/upstream/palimpsest/`, `/api/engram/`); holds session-only writes (relief, MCP reconnect, task creation and revision, settings, skills, messages, thread posts and edits, advisor message) in browser memory and applies the replay clock. | `readShowcaseResponse`, `writeShowcaseResponse`, `registerShowcaseTransport`, `registerShowcaseSkills` | `useApiRows.ts`, `web/area_registry.ts` (registration), `web/pages/engram/features/library/api.ts` |
 | [`showcaseReplay.ts`](../foundation/frontend/src/core/runtime/showcaseReplay.ts) | Replay point: `setReplayCursor`, `replayCursor`, `rememberMessageTimes`, `replayTime` and `statusAsOf` withhold rows after the point and report a task's recorded status at it. | `setReplayCursor`, `replayCursor`, `rememberMessageTimes`, `replayTime`, `statusAsOf` | `showcaseTransport.ts`, `web/pages/synapse/controls/useReplayClock.ts`, `useStoryReplay.ts` |
 | [`useApiRows.ts`](../foundation/frontend/src/core/runtime/useApiRows.ts) | API transport over TanStack Query: `fetchResponse`, `sendJson`, `sendFile`, `sendForm`, `useLiveResponse`, `useRefreshResponse`, `useApiResponse` and `useApiRows`; routes to `showcaseTransport` under `VITE_SHOWCASE`, sends live reads with `cache: 'no-store'` and turns served error envelopes into `ApiResponseError`. | `fetchResponse`, `sendJson`, `sendFile`, `sendForm`, `useLiveResponse`, `useRefreshResponse`, `useApiResponse`, `useApiRows`, `ApiResponseError` | `useAttachments.ts`, `core/charts/shared/ChartPanel.tsx`, `web/tests/pages/Health.page.tsx`, and pages across `web/pages/` |
 | [`useHeldFailures.ts`](../foundation/frontend/src/core/runtime/useHeldFailures.ts) | Keeps a polling read's last error while it refetches (`useHeldFailures`) and logs that failure through `@modules/tslogger/browser` when its message changes (`useLoggedFailure`). | `useHeldFailures`, `useLoggedFailure` | `web/pages/telemetry/controls/NetworkApplications.tsx`, `ZeekBandwidth.tsx` |
@@ -393,7 +460,31 @@ Files are under `foundation/frontend/src/core/runtime/`.
 | [`copyText.ts`](../foundation/frontend/src/core/runtime/copyText.ts) | `copyText` writes to the clipboard, falling back to a focused textarea inside the open dialog, logs the attempt and returns whether it succeeded. | `copyText` | `web/pages/synapse/threads/ThreadHandoffBar.tsx`, `web/pages/palimpsest/boards/ArchiveBoard.tsx` |
 | [`format.ts`](../foundation/frontend/src/core/runtime/format.ts) | Display formatting without changing served values: `formatValue` (`not reported` for null), `formatCount` (thousands separators for numbers) and `formatDuration` (ISO or seconds with units). | `formatValue`, `formatCount`, `formatDuration` | `core/components/SourceDialog.tsx` (`formatValue`); pages keep their own formatters |
 | [`identityColor.ts`](../foundation/frontend/src/core/runtime/identityColor.ts) | Identity colours from Foundation tokens for project and provider names, with neutral fallbacks. | `projectColor`, `providerColor` | none |
+| [`apiRequests.ts`](../foundation/frontend/src/core/runtime/apiRequests.ts) | Builds the path, method and lifecycle of a named request from the `api.json` catalog resolved as `virtual:cortex-api`. No page imports it. | `apiRequest`, `apiRequestBase`, `apiRequestMethod`, `apiHasRequest`, `apiRoutePrefix`, `apiPathInRoute` | `siteModule.d.ts` imports its `ApiRequestCatalog` type |
 | `siteModule.d.ts` | Ambient declaration for `virtual:cortex-site`, resolved by the site's Vite entry to a `SiteConfig`. | `virtual:cortex-site` | `Runtime.tsx` |
+
+## Foundation hooks, format, data and chart files
+
+Paths are under `foundation/frontend/src/core/`.
+
+| File | What it does | Callers |
+|---|---|---|
+| `hooks/useModalLayer.ts` | Modal layer behavior for a panel | `components/SourceDialog.tsx`, palimpsest `popouts/DetailModal.tsx` |
+| `hooks/useReducedMotion.ts` | The visitor's reduced-motion preference | `layout/Backdrop.tsx`, `components/IntroLoopVideo.tsx` |
+| `hooks/useIntroLoop.ts` | Intro-then-loop film state | `components/IntroLoopVideo.tsx` |
+| `hooks/useEscapeLayer.ts` | Escape steps back one layer | none |
+| `format/timestamp.ts` | Stored timestamp wording | `components/DataSurfaces.tsx`, engram, palimpsest |
+| `format/labels.ts` | Display labels for served names | `charts/shared/`, palimpsest, telemetry |
+| `format/missing.ts` | The not-reported wording | `format/age.ts`, `labels.ts`, `timestamp.ts`, `components/RecessedWell.tsx`, palimpsest |
+| `format/age.ts` | Age wording | `components/SnapshotStamp.tsx`, palimpsest |
+| `format/displayUnits.ts` | Display units for chart values | `charts/shared/chartLabels.ts` |
+| `format/noun.ts` | A count with its noun | palimpsest |
+| `data/captureSource.ts` | Reader for captured route files | `runtime/showcaseTransport.ts` |
+| `charts/cartesian/CartesianChart.tsx` | Line, area and bar chart | axon, engram, palimpsest |
+| `charts/calendar-heatmap/`, `charts/sankey/` | Calendar heatmap and Sankey diagram | palimpsest `charts/SpecChart.tsx` |
+| `charts/area-trend-drill/`, `metric-drill/`, `ranked-bar-drill/`, `ring-gauge-drill/`, `rose-drill/`, `row-detail-drill/` | Charts with a drill-down | `web/tests/pages/` |
+| `charts/stacked-bar-drill/`, `charts/streamgraph/` | Stacked bar drill-down and streamgraph | No page imports them |
+| `charts/shared/` | Chart canvas, data, drill, option builders and theme shared by the charts | The chart files above |
 
 ## Preserved originals
 
