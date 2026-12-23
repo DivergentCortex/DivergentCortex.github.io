@@ -205,6 +205,20 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.22.1595] - Finish the site version, database and static-area documentation
+Finish the site version, database and static-area documentation
+
+- foundation/index.md and foundation/backend/index.md: health keys and version source, the database connection the website opens, the source of host and port settings, repaired Architecture links, multi-area assembly as built, and `$VISAGE_SITES` in place of one workstation's home paths.
+- web/sql/index.md and web/api/index.md: pypostgres serves the Synapse direct reads, `reader_secret` is a local setting, and a copy without a changelog reports a null version.
+- web/index.md, docs/ARCHITECTURE.md and docs/INDEX.md: static-only areas are described by the missing `endpoints` key instead of a list of names.
+
+## [2026.12.22.1594] - Correct the logging gap reason in 2026.12.22.1593
+Corrects [2026.12.22.1593].
+
+Correct the logging gap reason in 2026.12.22.1593
+
+The five logging gaps removed from logs/README.md did not all cite removed pages or files. Root support.js still exists but no page loads it, and the Synapse and MyelinDrite client-log.json files exist. The entries for the root page's site.json fetch, captureLoader.ts, web/mockup/app-shell.js and the mockup copies of support.js cited code that is gone.
+
 ## [2026.12.22.1593] - Reconcile the site configuration, API and demo data check documentation
 Reconcile the site configuration, API and demo data check documentation
 

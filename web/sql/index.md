@@ -9,7 +9,7 @@ The current baseline SQL is a dormant example, also copied by explicit standalon
 - `*.sql` directly in this directory: this site's tables, seed rows and views, and nothing else.
 - The documentation of those objects, in this file.
 
-Nothing executes these files today. The foundation backend's SQLite connector, which rebuilt a database from them on every start, was removed as a competing connector. Database access comes from the canonical Cortex Modules `pypostgres`, cleared for service adoption (#2705); how a site's SQL reaches the database is settled when this site adopts it. `status_cards.sql` is written in SQLite syntax (`printf`) and is revisited at that point.
+Nothing executes these files today. The foundation backend's SQLite connector, which rebuilt a database from them on every start, was removed as a competing connector. Database access comes from the canonical Cortex Modules `pypostgres`, which the site API uses only for the Synapse direct reads ([API index](../api/index.md#site-response-envelope-contract)). How this site's own SQL reaches a database is not decided. `status_cards.sql` is written in SQLite syntax (`printf`) and is revisited when it is.
 
 ## What belongs here and what does not
 
@@ -29,8 +29,8 @@ The column names of every view are the Rule 0 wire keys. The name a view column 
 
 | View | File | Reads | Columns, in order | Read by |
 |---|---|---|---|---|
-| `v_status_cards` | `status_cards.sql` | `status_cards` | `status_card_id`, `status_card_label`, `status_card_value`, `status_card_state`, `status_card_detail` | Nothing today (route archived pending `pypostgres`) |
-| `v_status_cards_meta` | `status_cards.sql` | `v_status_cards`, `status_cards` | `returned`, `available`, `complete` | Nothing today (route archived pending `pypostgres`) |
+| `v_status_cards` | `status_cards.sql` | `status_cards` | `status_card_id`, `status_card_label`, `status_card_value`, `status_card_state`, `status_card_detail` | Nothing today (route archived) |
+| `v_status_cards_meta` | `status_cards.sql` | `v_status_cards`, `status_cards` | `returned`, `available`, `complete` | Nothing today (route archived) |
 
 ### v_status_cards
 
@@ -76,7 +76,7 @@ Not a wire surface, so these names are never sent as-is except through the views
 3. Define the view with `CREATE VIEW v_<resource> AS SELECT ...`. Put every computed or formatted value in it as a named column. Order the rows in the view with `ORDER BY`, so the route does not sort. Directly above the view, write a comment block that names what it answers, the route that reads it, and its columns, as `status_cards.sql` does.
 4. If the view returns a list, add `v_<resource>_meta` with `returned`, `available` and `complete`.
 5. Update the two tables in the Files and views section of this file in the same change: the file row, the view row with its columns, and a column table for the view saying what each column computes.
-6. Once `pypostgres` is adopted, add the route that reads the view and document it in `../api/index.md`, then check the view through that route: the keys of each row must equal the view's columns.
+6. To serve the view, add a route that reads it through `pypostgres` and document it in `../api/index.md`, then check the view through that route: the keys of each row must equal the view's columns.
 
 Shape of a new view:
 
@@ -92,4 +92,4 @@ ORDER BY example_id;
 
 ## Validate
 
-Not runnable until `pypostgres` is adopted: nothing executes these files. Once a route serves a view, the keys of each row must equal the view's columns listed above, and the top-level `returned`, `available` and `complete` must equal the columns of its `_meta` view.
+Not runnable: nothing executes these files. Once a route serves a view, the keys of each row must equal the view's columns listed above, and the top-level `returned`, `available` and `complete` must equal the columns of its `_meta` view.

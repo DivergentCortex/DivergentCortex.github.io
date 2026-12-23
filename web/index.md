@@ -4,7 +4,7 @@ This directory is the unified DivergentCortex web environment: global entry/conf
 
 Application areas are registered under `areas` in `config/site.json`. An area's pages live in `pages/<area id>/` and any endpoints in `api/endpoints/<area id>/`; the [Library](pages/library/README.md), Axon and Engram declare none, and Engram is served entirely from its [demonstration fixture](../docs/ARCHITECTURE.md#pages-and-data).
 
-`site_settings.py` treats `endpoints` as optional so static-only areas (`axon`, `library`, `engram`) load with `endpoints_dir=None`, and `area_routers.py` checks directories and mounts endpoint routers only for areas that declare `endpoints`. The showcase build does not start this backend. This directory is also the explicit `create-site` input for justified standalone sites. Generated sites own their copied application source and consume shared Foundation. The reusable template's eventual physical location is not decided by this index.
+`site_settings.py` treats `endpoints` as optional so static-only areas load with `endpoints_dir=None`, and `area_routers.py` checks directories and mounts endpoint routers only for areas that declare `endpoints`. The showcase build does not start this backend. This directory is also the explicit `create-site` input for justified standalone sites. Generated sites own their copied application source and consume shared Foundation. The reusable template's eventual physical location is not decided by this index.
 
 The [application areas](../docs/INDEX.md#application-areas) table maps what each area does and its entry point. Global website code must explicitly assemble these contributions through existing Foundation interfaces. `area_registry.ts` assembles each configured area's pages and `area_routers.py` mounts its endpoints under `/api/<area id>`.
 
@@ -39,6 +39,7 @@ The frontend below describes the website-owned Vite entry and shared TypeScript 
 | areas[].backend_url, grouped_backend_url | provider base URLs | Upstream provider routes for `palimpsest` and `synapse` |
 | areas[].netdata_url | Netdata base URL | Telemetry live source on the `telemetry` area |
 | areas[].mcp | claude_config, plugin_root | Where the `synapse` area finds MCP servers and plugin projects |
+| areas[].reader_secret | a stored `<service>/<purpose>` name, never a value | Database reader for the `synapse` direct reads; without it they answer 503 |
 
 Read current keys from site.json and site.local.json before editing. Credentials stay in pysecrets. Changing foundation.dir alone relocates the shared Foundation; a sibling foundation link is optional.
 

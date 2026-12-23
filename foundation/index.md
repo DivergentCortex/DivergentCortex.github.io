@@ -3,7 +3,7 @@
 Visage owns the shared platform. This repository contains a downstream snapshot for the public showcase. Develop and verify shared changes in Visage before synchronizing them into this copy.
 
 
-[ARCHITECTURE.md](../docs/ARCHITECTURE.md) establishes Foundation and templates as the primary product; the central portal is a deployment of them. The base-site template contract is distinct from the deployed `web/` environment. Shared components supply complete canonical visual defaults without application CSS. The [application-area target contract](../docs/ARCHITECTURE.md) specifies how project areas will compose within one frontend and FastAPI runtime; it does not claim that integration is built. Standalone scaffolding below remains supported.
+[ARCHITECTURE.md](../docs/ARCHITECTURE.md) establishes Foundation and templates as the primary product; the central portal is a deployment of them. The base-site template contract is distinct from the deployed `web/` environment. Shared components supply complete canonical visual defaults without application CSS. `web/area_registry.ts` and `web/area_routers.py` compose the project areas within one frontend and one FastAPI application. Standalone scaffolding below remains supported.
 
 ## Ownership and built surface
 
@@ -17,7 +17,7 @@ Foundation owns reusable website functionality. General-purpose utilities belong
 
 Foundation never locates, discovers or depends on a website directory (operators #53371 and #53374). A website reads `web/config/site.json` and supplies site-specific values to Foundation's interfaces. The one location setting is `foundation.dir`, resolved against the website directory. It may select a sibling Foundation link or shared infrastructure elsewhere.
 
-The backend consumes canonical pypaths, pyconfig, pylogger, pyversion and pyprocess through the website root's one `_modules` bridge. The shell tool also requires that bridge for shpaths. There is no local replacement logger, configuration reader or path utility. PostgreSQL access comes from canonical pypostgres, cleared for service adoption (#2705), and the backend has not adopted it yet; browser logging comes from the `@modules/tslogger/browser` entry, which needs the site's client-log route before a frontend calls it.
+The backend consumes canonical pypaths, pyconfig, pylogger, pyversion and pyprocess through the website root's one `_modules` bridge. The shell tool also requires that bridge for shpaths. There is no local replacement logger, configuration reader or path utility. The engine has no database connector; the website opens canonical pypostgres in `web/main.py` for an area that names `reader_secret`; browser logging comes from the `@modules/tslogger/browser` entry, which needs the site's client-log route before a frontend calls it.
 
 Site-owned runtime files stay outside shared Foundation. Backend settings resolve flat root `logs/`; `srv.api.log` and `srv.launcher.log` are canonical targets, with pylogger-owned dates and locks disclosed in the installed inventory. Frontend `web/vite.config.ts` resolves `paths.runtime` for Vite cache and the generated site compiler profile; `cfg.frontend.log` lives in the same flat site-root logs directory. Built under #2834 R4: the TypeScript factory validates supplied paths through tsvalidate, uses tspaths for path operations and generates compiler inheritance from the same resolved `foundation.dir`. No site compiler edit accompanies relocation. The [Web index](../web/index.md#backend-verification) gives the backend site suite and the [Frontend index](frontend/index.md#validate) the frontend checks, including the no-website Foundation typecheck.
 
@@ -26,7 +26,7 @@ Site-owned runtime files stay outside shared Foundation. Backend settings resolv
 This command scaffolds files; it does not start API/browser validation. It accepts every source and destination explicitly, without source-root discovery:
 
 ```bash
-MODULES_ROOT=/home/savage-henry/projects/visage/sites/_modules PYTHONPATH=/home/savage-henry/projects/visage/sites/_modules/py bash /home/savage-henry/projects/visage/sites/foundation/visage.sh create-site /absolute/new-site/web --template /home/savage-henry/projects/visage/sites/web --foundation-dir /home/savage-henry/projects/visage/sites/foundation --modules /home/savage-henry/projects/visage/sites/_modules --name "My Site"
+MODULES_ROOT=$VISAGE_SITES/_modules PYTHONPATH=$VISAGE_SITES/_modules/py bash $VISAGE_SITES/foundation/visage.sh create-site /absolute/new-site/web --template $VISAGE_SITES/web --foundation-dir $VISAGE_SITES/foundation --modules $VISAGE_SITES/_modules --name "My Site"
 ```
 
 The target argument is the new website source directory, conventionally `<site_root>/web`, not the enclosing site root. It must not exist. The supplied template's `paths.site_root` determines where root payload files and the module link are installed.
@@ -61,7 +61,7 @@ The launcher interpreter must provide pyprocess process-naming dependencies, inc
 Run the scaffolding regression suite with explicit locations:
 
 ```bash
-bash /home/savage-henry/projects/visage/sites/foundation/tools/tests/run_tool_tests.sh /home/savage-henry/projects/visage/sites/foundation /home/savage-henry/projects/visage/sites/_modules/py /tmp/visage-create-site-proof /home/savage-henry/projects/visage/sites/_modules
+bash $VISAGE_SITES/foundation/tools/tests/run_tool_tests.sh $VISAGE_SITES/foundation $VISAGE_SITES/_modules/py /tmp/visage-create-site-proof $VISAGE_SITES/_modules
 ```
 
 Tool tests cover copied configuration, relocation values, existing-target refusal, root-payload preservation and one CLI failure diagnostic. Website tests separately start two generated copies on fresh free ports, checking health, errors, versions, endpoint ownership, logs and API/launcher names.
