@@ -4,7 +4,7 @@ The Library is the public engineering knowledge area of the existing showcase. I
 
 - `library.json`: public articles, introduction and author attribution. This is the shared content source for the React page and indexable HTML.
 - `LibraryPage.tsx`: Library index and article reader.
-- `workspace/`: a product article told through Flow Storm. `LibraryWorkspace.tsx` draws the product's workflows as tabs over its one config; `flowReference.js` reads that same config as stages of ordered steps and `FlowReference.tsx` draws them as the technical reference, folded on the page and prerendered into the built HTML; `focusConfig.ts` narrows the config to a workflow's domains. `focusConfig.ts` is interim until the Flow Storm engine ships its own workflow focus. A page with the reference turns off the chart's "Read this flow as text" list.
+- `workspace/`: a product article told through Flow Storm. `LibraryWorkspace.tsx` draws the product's workflows as tabs over its one config; `flowReference.js` reads that same config as stages of ordered steps and `FlowReference.tsx` draws them as the technical reference (a card per stage with numbered step cards, decision outcomes and engineering-decision callouts), folded on the page and prerendered into the built HTML; `focusConfig.ts` narrows the config to a workflow's domains; `chartPanel.ts` adds domain and product text to the chart's step panel. `focusConfig.ts` is interim until the Flow Storm engine ships its own workflow focus. A page with the reference turns off the chart's "Read this flow as text" list.
 - `coverage/<product>.md`: where each section of a product's former article now lives in its config.
 - `EcosystemDiagram.tsx`: conceptual system responsibilities in a fixed-width rail. Order, note and the operator come from `library.json` `diagram`; each product's one-line `statement` comes from `products[]`. A tier id that matches neither renders nothing.
 - `doorIdentity.tsx`: a product card's door mark and light.
@@ -25,7 +25,9 @@ Synapse is the reference implementation. A product moves to it with no rendering
 1. Put everything the article says into one Flow Storm config in `flow-storm/configs/`. The config's `overview` holds the problem, what the system is, how it differs, status and scope. Each domain's `detail` is its introduction, with `meta` naming the at-a-glance heading it came from. Engineering decisions and known limits go on the gate or step they govern as titled `sections`. Practical scenarios become `scenarios` with their text as the `description`. Demonstration links go in the detail they demonstrate as markdown links.
 2. In `library.json`, replace the product's `sections`, `status` and `detail` with `workspace`: `config` (the file name), `demo` (the one demonstration entry) and `workflows`. Each workflow has an `id` (used as `?workflow=<id>`), a `label`, and optionally `domains` (the config domains it shows; none means the whole map) and `replaces` (other chart files whose step links open this workflow).
 3. Check that nothing was lost: every sentence of the old article should appear in the config word for word. Record where each section went in `coverage/<product>.md`.
-4. Build. The article, its `/library/<id>/` crawlable page with the reference folded under "Technical reference", and the product page's highlights (from the domain introductions) all read the config.
+4. Build. The article and its prerendered `/library/<id>/` page, with the reference folded under "Technical reference", both read the config.
+
+The reference takes each stage's one-sentence introduction from the domain's `description`. It leaves out `Implementation terminology` sections and stored state or identifier subtitle lines, which stay in the config for the chart panel. Write state names in visitor-facing text as ordinary words ("in progress").
 
 ## A page built from existing sources
 
@@ -34,3 +36,5 @@ Technology pages and engineering articles are `publications[]` in `library.json`
 1. Add an entry with `id`, `kind`, `name`, `subtitle`, `nav_group`, `nav_title`, an `intro` source and `sections[]`, each a `title` and a `from` list. [Architecture](../../../docs/ARCHITECTURE.md#publications-technology-pages-and-engineering-articles) lists the source kinds.
 2. Name related Library pages by id in `related[]`.
 3. Build. A heading, domain, scenario or item that does not exist stops the build, and the audit checks the page exists with its structured data.
+
+Give a flow domain a section of its own. A section with a `{ flow, domain }` source renders only that stage; other sources listed beside it are not shown, and the build does not check for this.

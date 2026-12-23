@@ -926,6 +926,27 @@ Engram is one door, lit `threshold`, holding eight pages. It draws them with Fou
 
 No operator approval or rejection of the Engram pages is recorded here; rendered appearance is not established by this description.
 
+## Library technical reference
+
+The technical reference of a product article (`web/pages/library/workspace/FlowReference.tsx`, model from `flowReference.js`) composes Foundation `Card`, `Pill` and `SectionHeader`. The reader follows a flow stage by stage, so it is cards down the page and not one column of chart notes:
+
+- An Overview card, one card per flow domain (a stage), then a Scenarios card.
+- A stage card takes its domain's tone as accent and reads in this order: the one-sentence introduction, step cards in run order, engineering decisions as cards with the elevated heading, then the longer account and its titled parts as cards. A stage with more than one group heads each with a `SectionHeader`.
+- A step card carries its number and a sentence-case title. A gate shows a `Decision` pill and each answer as a pill linking to the step it leads to. A parallel split reads "In parallel".
+- Step cards fill rows of at least 22rem per card (three or four at desktop width) and stack when narrow. Each card is as tall as its words.
+- Running text holds 90ch, wider than the 65-character figure under [Typography](#typography); no operator ruling covers the difference. Tables keep whole words and scroll sideways.
+- Subtitle lines that are a stored state or a code identifier, and `Implementation terminology` sections, are not shown. Authored prose keeps the config's words.
+
+A publication article that includes a flow domain draws the same stage card under its section heading, with card headings at level 3.
+
+Observed departures, none of them approved design:
+
+- `SectionHeader` always renders `h2`, so group headings do not sit below their stage heading in the document outline. The heading level belongs to Visage Foundation.
+- `.cortex-card__title` sets the `font` shorthand, which re-enables Almendra ligatures in card titles against [Typography](#typography). The fix belongs to Visage Foundation.
+- `web/pages/library/workspace/LibraryWorkspace.css` sets gap, margin, type, color, padding and border for the reference and publication prose, page-owned appearance that [Page code carries no appearance](#cinematic-depth-with-transparent-data-surfaces-specified) does not allow and no approved exception lists.
+
+No operator approval or rejection of the Library pages is recorded here.
+
 ## Walkthrough timing recorder
 
 Operator (98919): "Add a local authoring mode to the existing guided walkthrough that allows me to manually perform the walkthrough and record its timing." and "Keep the recording controls local to the authoring environment."

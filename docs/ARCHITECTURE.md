@@ -74,10 +74,25 @@ The Library is an area of the same bundle, listed in `web/config/site.json` (`ar
 - In the app, `LibraryPage.tsx` serves the index at `/library/` (one card per entry, with the `EcosystemDiagram.tsx` figure beside them on wide screens and below them on narrow ones; the figure draws `library.json` `diagram.tiers` (ids) from the operator down, one card per system in a fixed-width rail, each card's text taken from the product's `statement` or from `diagram.operator`, and a tier of several peers sharing one card titled `diagram.peers_title`. The section is headed "How the systems fit together", is a `figure` named by `diagram.title`, and closes with a card holding `diagram.note` and the plain-text author credit. A tier id that matches neither a product nor the operator renders nothing) and an article at `/library/<id>/`, both in Foundation's `WorkspaceFrame` and `Page` composition. A product's card takes its portal doorway light from `web/config/site.json` (`portal.doors`) as its top accent and shows Foundation's `BrandMark` in that light in its title (`doorIdentity.tsx`); the operator and the methodology article have no door and show a plain name. An article entry also carries `nav_group` and `nav_title`, the two halves of its name used as its sidebar heading and link. A product article links to that product's demonstration.
 - On the index each entry's `Card` holds its subtitle in a `RecessedWell`, its introduction and **Read article**, in a `BalancedCardGrid` headed "Systems" with the `library.overview` card under it, followed by the "Technology" and "Engineering articles" sections for the [publications](#publications-technology-pages-and-engineering-articles). An article is a single column of full-width sections: "Overview" (introduction, **Library home**, and **Explore demonstration** on a product article), "Engineering workflows" where the entry has a workspace, "Engineering at a glance" (the `sections` cards), the `detail` sections on a product article, and "Current scope and authorship" (`status`, then a plain-text Author card). The Synapse article has a workspace without `placement: "article"` and renders the workspace-first layout instead.
 - The shell sidebar lists the current door's pages and the pages under no door, never a page marked `bare`. `web/site.config.ts` marks the `/portal/` redirect `bare`, so one Portal link shows; a `redirect` entry links straight to its target, so that link is `/` and not `/portal`.
-- For indexing, `libraryPages()` in `ops/install-library-entrypoints.mjs` renders the same content as static HTML for `/library/` and each article, and `discoveryFiles()` writes only `robots.txt`. The showcase installer calls both.
+- For indexing, each Library route's body is its prerendered React page. `libraryPages()` in `ops/install-library-entrypoints.mjs` supplies the route's title, description, structured data and breadcrumbs (the `html` strings it also builds are not read by the installer), and `discoveryFiles()` writes only `robots.txt`. The showcase installer calls both.
 - Pages copies the tracked root `sitemap.xml` verbatim and verifies byte equality. The audit parses the XML and reports omitted routes as notices. Local builds write `library/` and `robots.txt` at the repository root. Git ignores them; the other installed entry pages are tracked.
 
 The page calls no endpoint. The diagram states its own limit: conceptual responsibilities, not a literal service dependency diagram.
+
+### Workflow workspaces and the technical reference
+
+A product with a `workspace` tells its article from one Flow Storm config in `web/pages/library/flow-storm/configs/`. `workspace/LibraryWorkspace.tsx` draws the workflows as tabs over that config (`?workflow=<id>`) with its own scenario selector and playback keys (`?scenario=N`), `focusConfig.ts` narrows the config to a workflow's domains, and `chartPanel.ts` adds domain and product text to the selected step's panel.
+
+`workspace/flowReference.js` reads the same config as the technical reference model, in Node at build time (`libraryReferences()`, passed to the page as `__LIBRARY_REFERENCE__`) and in the browser when no build supplied it. `workspace/FlowReference.tsx` draws the model: an overview card, one stage per config domain, then the scenarios. [Design](DESIGN.md#library-technical-reference) records the composition.
+
+- A stage's steps are its group members in edge order, loops back aside, numbered through the stage. A fork or join without details is not a step.
+- A gate lists its outgoing paths. A parallel split with details lists the steps it starts.
+- A domain's `description` is the stage's one-sentence introduction, and the titled sections of its `detail` become cards after the steps.
+- Step sections titled `Engineering decision: ...` are collected into one callout per title in their stage.
+- The reference leaves out `Implementation terminology` sections, sections marked `article`, and subtitle values that are a stored state (`state: ...`) or a code identifier. The configs keep them for the chart panel.
+- Step addresses are `#ref-<node id>` and stage addresses `#ref-domain-<domain id>`.
+
+A page that carries the reference turns off the chart's "Read this flow as text" list. The Flow Storm publication has a workspace without a reference and keeps the list.
 
 ### Publications: technology pages and engineering articles
 
@@ -86,14 +101,14 @@ The page calls no endpoint. The diagram states its own limit: conceptual respons
 | Source | Resolves to |
 | --- | --- |
 | `{ doc, heading?, exclude? }` | Markdown from the Mindmap docs copy in `web/pages/library/mindmap/`: the subtree under `heading`, or the text before the first `##`; `exclude` drops named subsections |
-| `{ flow, domain }` | A Flow Storm config's domain: introduction, groups and every step, through `flowReference.js` |
+| `{ flow, domain }` | A Flow Storm config's domain drawn as its [reference stage](#workflow-workspaces-and-the-technical-reference): introduction, step cards and longer account |
 | `{ flow, scenario }` | One scenario: description, narrative and its steps, each linked to the step's entry |
 | `{ product, list, item }` | One titled item from a product's `detail` list |
 | `{ article, section }` | One section of a Library article |
 | `{ schema }` | A JSON Schema as one field table per object |
 | `{ files }`, `{ links }` | Downloads and page links the build publishes |
 
-`ops/library-publication.mjs` resolves every entry once at build time (`publicationPages()`), with its own small GitHub-flavoured markdown renderer for the docs (tables, fenced code, nested lists; everything escaped). The resolved pages reach the React page through the Vite define `__LIBRARY_PUBLICATION__` (`PublicationArticle.tsx`) and the crawlable `index.html` through `publicationHtml()`, so both render the same sections in the same order. A step link whose step is not on the page points at that step in the config's full technical reference on its product page (`/library/synapse/#ref-<id>`). A missing heading, domain, scenario or item fails the build.
+`ops/library-publication.mjs` resolves every entry once at build time (`publicationPages()`), with its own small GitHub-flavoured markdown renderer for the docs (tables, fenced code, nested lists; everything escaped). The resolved pages reach the React page through the Vite define `__LIBRARY_PUBLICATION__` (`PublicationArticle.tsx`), and the crawlable `index.html` is that React page prerendered. A section is either prose or one flow stage: a section with a `{ flow, domain }` source renders that stage, any other source listed beside it is not shown, and the build does not check for the mix. A step link whose step is not on the page points at that step in the config's full technical reference on its product page (`/library/synapse/#ref-<id>`). A missing heading, domain, scenario or item fails the build.
 
 MyelinDrite, Axon, Palimpsest and Telemetry declare `workspace.placement: "article"` in the Library registry. React inserts the existing workflow workspace and folded reference after the overview without replacing the existing chapters. The static entrypoint includes the same workflow reference and retains those chapters. Synapse's workspace-first article remains unchanged.
 

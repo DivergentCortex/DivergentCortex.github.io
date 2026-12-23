@@ -44,6 +44,8 @@ Where each part of the Synapse article (library.json at `245887c7`) lives in `we
 | Demonstration features | Advisor authority and decisions | domain `control` (Operator control) |
 | Current scope | Current scope | overview |
 
+Two later wording changes are exceptions to the word-for-word match. Task and provider states read as ordinary words ("in progress", "provider limited"). The advisor capability limit is stated once, in the body of step `advisor` (Advisor acts): the "Advisor oversight and intervention" section keeps only the sentence about claiming reviews and casting verdicts.
+
 Legends: drawn by Flow Storm from the config `legend` labels inside the chart.
 Authorship: the page footer credits Curtis Leggett.
 

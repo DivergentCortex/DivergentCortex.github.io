@@ -205,6 +205,18 @@ Restyled the existing `web/pages/library/synapse-flow.html` example using the Fo
 
 Public website deployment now builds from the committed `web/` and `foundation/` source on every push to `main`, using the included `_modules/ts/` dependencies. The operator removed `pages-release/`; commit [`d179763`](https://github.com/DivergentCortex/DivergentCortex.github.io/commit/d1797633f24054fb25d2139e67985114adb0b95e) removed the approval manifest, duplicate CI workflow and candidate scripts. The replacement build sanitizes and audits disposable `.runtime/pages-site/` output and publishes it directly through GitHub Actions. Pull requests build and validate without publishing. Manual dispatch remains available. No frontend layout changes were made. [Actions run #11](https://github.com/DivergentCortex/DivergentCortex.github.io/actions/runs/48159060197) succeeded; the operator confirmed the public Library matches the local card layout. Do not reintroduce a committed generated website or manual checksum approval gate. Formal version allocation remains with Axon; no version slot was fabricated.
 
+## [2026.12.23.1633] - Record the Library technical reference as stage sections and step cards
+Record the Library technical reference as stage sections and step cards
+
+The Library technical reference draws each flow stage as a titled card in its domain tone: a one-sentence introduction, numbered step cards in run order with decision outcomes, engineering-decision callouts and titled account parts; terminology sections and stored state or identifier subtitle lines are left out (#4498). ARCHITECTURE.md gains the workspace and reference data flow, the one-stage rule for publication sections and the prerendered page body, and drops the removed `publicationHtml()`. DESIGN.md records the composition and its observed departures (fixed `h2` group headings, card-title ligatures, page-owned reference styling, 90ch measure). INDEX.md lists the Library workspace, chart and check files and their callers. The Library README no longer names unused product-page highlights, and the Synapse coverage map notes the two wording changes. Release slot for this change in cortex-ui.
+
+## [2026.12.23.1632] - Correction: a mixed Library publication section does not fail the build
+Corrects [2026.12.23.1625].
+
+Correction: a mixed Library publication section does not fail the build
+
+Slot 2026.12.23.1625 states that a publication section mixing a flow stage with other sources fails the build. No such check exists in `ops/library-publication.mjs`: a section with a `{ flow, domain }` source renders that stage, other sources listed beside it are not shown, and the build succeeds. The rest of that slot stands. No current `library.json` flow-domain section lists a second source.
+
 ## [2026.12.23.1631] - Install Library interactive tools, builder, and downloads during local showcase builds
 Install Library interactive tools, builder, and downloads during local showcase builds
 
