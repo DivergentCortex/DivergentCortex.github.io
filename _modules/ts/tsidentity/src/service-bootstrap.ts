@@ -12,16 +12,29 @@
  * The log target is ident.binding.
  */
 import { log } from "../../tslogger/dist/index.js";
-import { inspectParentChain, ProcessInspectionError, ProcessNotRunning } from "../../tsprocess/dist/index.js";
+import { inspectParentChain, inspectProcess, ProcessInspectionError, ProcessNotRunning } from "../../tsprocess/dist/index.js";
 import { BackendUnavailable } from "../../tssecrets/dist/index.js";
 import { bootstrapParentHost } from "./adoption.js";
+import { autoRegister } from "./connection.js";
+import type { ConnectionBindingState } from "./connection.js";
 import { BindingRefused, errorType, refusalWords, shown } from "./errors.js";
 import { closeBindingIfHostDead } from "./host-lifecycle.js";
 import { configuredAtomicWrite } from "./runtime.js";
 import { SeatAlreadyLive } from "./seat-guard.js";
-import type { AtomicWrite } from "./types.js";
+import type { AtomicWrite, ConnectFn, Row } from "./types.js";
 
 const LOG_TARGET = "ident.binding";
+
+/** True when the adopted binding's recorded host is still this live process generation. */
+function recordedHostIsAlive(row: Row): boolean {
+  try {
+    const live = inspectProcess(row["pid"] as number);
+    return live.bootId === row["boot_id"] && live.pidNamespace === row["pid_namespace"]
+      && live.pid === row["pid"] && String(live.startTicks) === String(row["start_ticks"]);
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Every variable through which a launcher or client environment can claim something about the
@@ -59,6 +72,19 @@ export interface ServeRecordedHostOptions {
   readonly scrubEnvironment?: Iterable<string>;
   /** The name this process's attachment is recorded under. */
   readonly serviceName?: string;
+  /**
+   * Establish connection admission state and its revocation listener from the adopted binding
+   * before serve runs. The verified attachment serves both host adoption and connection admission.
+   */
+  readonly admission?: RecordedHostAdmission;
+}
+
+/** Connection admission established from the adopted host before the server serves. */
+export interface RecordedHostAdmission {
+  readonly state: ConnectionBindingState;
+  readonly connectFn?: ConnectFn | null;
+  readonly readyTimeout?: number;
+  readonly logTarget?: string;
 }
 
 /**
@@ -81,10 +107,28 @@ export async function serveRecordedHost(
     atomicWrite,
     parentTransport: options.parentTransport ?? true,
     serviceName,
+    requireStdio: options.admission !== undefined,
+    internalCredential: options.admission !== undefined,
   });
   const bindingId = identity["binding_id"] as number;
   const named = `agent_id=${shown(identity["agent_id"])}, server=${serviceName}, client=${provider}, `
     + `binding_id=${bindingId}`;
+  if (options.admission) {
+    const admitted = await autoRegister({
+      serviceName,
+      state: options.admission.state,
+      resolvedVerified: identity,
+      connectFn: options.admission.connectFn ?? null,
+      readyTimeout: options.admission.readyTimeout,
+      logTarget: options.admission.logTarget,
+      clientName: provider,
+      atomicWrite,
+    });
+    if (admitted === null) {
+      const refusal = options.admission.state.lastRefusal;
+      throw refusal instanceof Error ? refusal : new Error("admission_not_established");
+    }
+  }
   try {
     // Serve only after enrollment committed; no token or environment handoff.
     log(`Server identity verified, serving now (${named})`, "info", { target: LOG_TARGET });
@@ -92,8 +136,12 @@ export async function serveRecordedHost(
   } finally {
     log(`Server stopped serving (${named})`, "info", { target: LOG_TARGET });
     try {
-      // An MCP reconnect or disconnect cannot release a living client.
-      await closeBindingIfHostDead(bindingId, { atomicWrite });
+      // A live host skips the closure transaction on the admitted path; a dead or
+      // unverifiable host still reaches the exact-generation closure.
+      if (options.admission === undefined || !recordedHostIsAlive(identity)) {
+        // An MCP reconnect or disconnect cannot release a living client.
+        await closeBindingIfHostDead(bindingId, { atomicWrite });
+      }
     } catch (error: unknown) {
       // Cleanup errors may contain credentials: report the class only.
       log(
@@ -118,6 +166,8 @@ export interface RunRecordedServiceOptions {
   readonly scrubEnvironment?: Iterable<string>;
   /** A server its client starts directly reads its own stdio, so this defaults to false. */
   readonly parentTransport?: boolean;
+  /** Connection admission established from the adopted binding before serve runs. */
+  readonly admission?: RecordedHostAdmission;
 }
 
 /**
@@ -141,6 +191,7 @@ export async function runRecordedService(provider: string, options: RunRecordedS
       parentTransport: options.parentTransport ?? false,
       scrubEnvironment: options.scrubEnvironment ?? [],
       serviceName,
+      admission: options.admission,
     });
   } catch (error: unknown) {
     if (served) throw error;

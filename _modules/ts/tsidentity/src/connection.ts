@@ -11,7 +11,7 @@ import { BindingRefused, errorType, refusalWords, shown } from "./errors.js";
 import { bindingIsOpen, resolveCurrentProcess } from "./resolver.js";
 import { configuredConnectFn, releaseVersion } from "./runtime.js";
 import { joinWithTimeout, ListenerTask, Signal } from "./signal.js";
-import type { AtomicWrite, ConnectFn, HostConnection, ListenerConnection } from "./types.js";
+import type { AtomicWrite, ConnectFn, HostConnection, ListenerConnection, Row } from "./types.js";
 
 declareTarget("ident.binding");
 const DEFAULT_LOG_TARGET = "ident.binding";
@@ -397,6 +397,8 @@ export interface AutoRegisterOptions {
   readonly conn?: HostConnection | null;
   readonly atomicWrite?: AtomicWrite | null;
   readonly connectFn?: ConnectFn | null;
+  /** A binding row already resolved and attached for this process, skipping the resolver. */
+  readonly resolvedVerified?: Row | null;
   readonly logTarget?: string;
   /** Seconds, as in pyidentity. */
   readonly readyTimeout?: number;
@@ -434,7 +436,7 @@ export async function autoRegister(options: AutoRegisterOptions = {}): Promise<s
     { target: logTarget },
   );
   try {
-    const verified = await resolveCurrentProcess(serviceName, {
+    const verified = options.resolvedVerified ?? await resolveCurrentProcess(serviceName, {
       internalCredential: true,
       parentTransport,
       conn,

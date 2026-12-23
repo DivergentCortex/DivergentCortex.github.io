@@ -137,6 +137,8 @@ export async function bootstrapParentHost(projectPath, provider = "codex", optio
     void projectPath;
     const parentTransport = options.parentTransport ?? true;
     const serviceName = options.serviceName ?? "bootstrap";
+    const requireStdio = options.requireStdio ?? false;
+    const internalCredential = options.internalCredential ?? false;
     if (typeof parentTransport !== "boolean")
         throw new TypeError("parent_transport must be boolean");
     if (!PROVIDERS.includes(provider))
@@ -153,6 +155,11 @@ export async function bootstrapParentHost(projectPath, provider = "codex", optio
     let result = null;
     let resolvedProvider;
     try {
+        if (requireStdio) {
+            // Require verified MCP stdio transport before any binding lookup or attachment. A broken
+            // or missing peer refuses even when a recorded host exists in the parent chain.
+            await inspectStdioClient({ parentTransport });
+        }
         for (;;) {
             unchanged(requester);
             result = await atomicWrite(async (conn) => {
@@ -171,7 +178,10 @@ export async function bootstrapParentHost(projectPath, provider = "codex", optio
                     return null;
                 unchanged(requester);
                 resolvedProvider = row["model_provider"];
-                return attach(conn, row, serviceName);
+                const attached = await attach(conn, row, serviceName);
+                if (internalCredential)
+                    attached["lease_token"] = row["lease_token"];
+                return attached;
             });
             if (result !== null)
                 break;

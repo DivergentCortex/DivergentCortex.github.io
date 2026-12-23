@@ -47,6 +47,10 @@ export interface BootstrapParentHostOptions {
   readonly parentTransport?: boolean;
   /** The name this process's attachment is recorded under. */
   readonly serviceName?: string;
+  /** Require verified stdio transport evidence before resolving or attaching the recorded host. */
+  readonly requireStdio?: boolean;
+  /** Retain the internal lease token on the returned attachment row for connection admission. */
+  readonly internalCredential?: boolean;
 }
 
 const sleep = (seconds: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
@@ -167,6 +171,8 @@ export async function bootstrapParentHost(
   void projectPath;
   const parentTransport = options.parentTransport ?? true;
   const serviceName = options.serviceName ?? "bootstrap";
+  const requireStdio = options.requireStdio ?? false;
+  const internalCredential = options.internalCredential ?? false;
   if (typeof parentTransport !== "boolean") throw new TypeError("parent_transport must be boolean");
   if (!PROVIDERS.includes(provider)) throw new BindingRefused("invalid_provider");
   const atomicWrite = options.atomicWrite ?? configuredAtomicWrite();
@@ -185,6 +191,11 @@ export async function bootstrapParentHost(
   let result: Row | null = null;
   let resolvedProvider: unknown;
   try {
+    if (requireStdio) {
+      // Require verified MCP stdio transport before any binding lookup or attachment. A broken
+      // or missing peer refuses even when a recorded host exists in the parent chain.
+      await inspectStdioClient({ parentTransport });
+    }
     for (;;) {
       unchanged(requester);
       result = await atomicWrite(async (conn) => {
@@ -200,7 +211,9 @@ export async function bootstrapParentHost(
         if (row === null) return null;
         unchanged(requester);
         resolvedProvider = row["model_provider"];
-        return attach(conn, row, serviceName);
+        const attached = await attach(conn, row, serviceName);
+        if (internalCredential) attached["lease_token"] = row["lease_token"];
+        return attached;
       });
       if (result !== null) break;
       // Spawn precedes control bind. The transaction is released before waiting so the launcher's

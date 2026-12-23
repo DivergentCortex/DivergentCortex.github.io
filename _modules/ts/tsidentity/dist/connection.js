@@ -319,7 +319,7 @@ export async function autoRegister(options = {}) {
     s.listenerReady.clear();
     log(`Verified process admission requested (server=${serviceName}, client=${client}, pid=${process.pid})`, "info", { target: logTarget });
     try {
-        const verified = await resolveCurrentProcess(serviceName, {
+        const verified = options.resolvedVerified ?? await resolveCurrentProcess(serviceName, {
             internalCredential: true,
             parentTransport,
             conn,

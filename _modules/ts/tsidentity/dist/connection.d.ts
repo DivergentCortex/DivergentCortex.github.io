@@ -1,5 +1,5 @@
 import { ListenerTask, Signal } from "./signal.js";
-import type { AtomicWrite, ConnectFn, HostConnection, ListenerConnection } from "./types.js";
+import type { AtomicWrite, ConnectFn, HostConnection, ListenerConnection, Row } from "./types.js";
 /**
  * Casefold and normalize separators. No roster involved.
  */
@@ -84,6 +84,8 @@ export interface AutoRegisterOptions {
     readonly conn?: HostConnection | null;
     readonly atomicWrite?: AtomicWrite | null;
     readonly connectFn?: ConnectFn | null;
+    /** A binding row already resolved and attached for this process, skipping the resolver. */
+    readonly resolvedVerified?: Row | null;
     readonly logTarget?: string;
     /** Seconds, as in pyidentity. */
     readonly readyTimeout?: number;

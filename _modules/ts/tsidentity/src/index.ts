@@ -49,6 +49,7 @@ export {
   serveRecordedHost,
 } from "./service-bootstrap.js";
 export type {
+  RecordedHostAdmission,
   RefusalReportOptions,
   RunRecordedServiceOptions,
   ServeRecordedHostOptions,

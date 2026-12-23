@@ -1,4 +1,5 @@
-import type { AtomicWrite } from "./types.js";
+import type { ConnectionBindingState } from "./connection.js";
+import type { AtomicWrite, ConnectFn } from "./types.js";
 /**
  * Every variable through which a launcher or client environment can claim something about the
  * seat. A service removes them before it adopts its recorded binding (scrubEnvironment); nothing
@@ -23,6 +24,18 @@ export interface ServeRecordedHostOptions {
     readonly scrubEnvironment?: Iterable<string>;
     /** The name this process's attachment is recorded under. */
     readonly serviceName?: string;
+    /**
+     * Establish connection admission state and its revocation listener from the adopted binding
+     * before serve runs. The verified attachment serves both host adoption and connection admission.
+     */
+    readonly admission?: RecordedHostAdmission;
+}
+/** Connection admission established from the adopted host before the server serves. */
+export interface RecordedHostAdmission {
+    readonly state: ConnectionBindingState;
+    readonly connectFn?: ConnectFn | null;
+    readonly readyTimeout?: number;
+    readonly logTarget?: string;
 }
 /**
  * Adopt the recorded host, then run serve().
@@ -43,6 +56,8 @@ export interface RunRecordedServiceOptions {
     readonly scrubEnvironment?: Iterable<string>;
     /** A server its client starts directly reads its own stdio, so this defaults to false. */
     readonly parentTransport?: boolean;
+    /** Connection admission established from the adopted binding before serve runs. */
+    readonly admission?: RecordedHostAdmission;
 }
 /**
  * Serve a directly started MCP server under its recorded identity; resolve an exit status.

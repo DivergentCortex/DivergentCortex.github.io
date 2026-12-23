@@ -28,9 +28,31 @@ child.wait()
 sys.stdout.buffer.write(out)
 `;
 
+test("one admission retains the host above the socket broker and enforces revocation", async () => {
+  const outcome = await runServer("broker_live", "sockets");
+  assert.equal(outcome.status, 0, JSON.stringify(outcome.error));
+  assert.deepEqual(outcome.identity, { agent_id: "fixture-agent", binding_id: 456 });
+  assert.equal(outcome.attachments, 1);
+  assert.equal(outcome.resolutions.length, 1);
+  assert.deepEqual(outcome.resolutions[0].slice(-2), [outcome.clientPid, outcome.host]);
+  assert.deepEqual(outcome.queries, ["LISTEN process_binding_events"]);
+  assert.equal(outcome.revoked, true);
+});
+
+test("a recorded host cannot admit a broken transport, stale generation, closed binding or failed listener", async () => {
+  for (const scenario of ["broker_transport", "broker_stale", "broker_closed", "broker_listener"]) {
+    const outcome = await runServer(scenario, scenario === "broker_transport" ? "no_stdin_peer" : "sockets");
+    assert.equal(outcome.status, 1, scenario);
+    assert.equal(outcome.served, undefined, scenario);
+    assert.equal(outcome.attachments, ["broker_closed", "broker_listener"].includes(scenario) ? 1 : 0);
+  }
+});
+
 function runServer(scenario, stdin = "piped") {
   return new Promise((resolve, reject) => {
-    const parent = spawn("python3", ["-c", PIPE_PARENT, stdin, process.execPath, CHILD, scenario], {
+    const parent = stdin === "sockets"
+      ? spawn(process.execPath, [CHILD, scenario], { stdio: ["pipe", "pipe", "inherit"] })
+      : spawn("python3", ["-c", PIPE_PARENT, stdin, process.execPath, CHILD, scenario], {
       stdio: ["ignore", "pipe", "inherit"],
     });
     let out = "";

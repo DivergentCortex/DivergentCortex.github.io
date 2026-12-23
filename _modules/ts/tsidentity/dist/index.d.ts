@@ -21,5 +21,5 @@ export { closeBindingIfHostDead } from "./host-lifecycle.js";
 export { getAgentInstanceReservation, releaseAgentInstance } from "./reservations.js";
 export { announcePresence, markAgentOffline, recordDeparture } from "./presence.js";
 export { IDENTITY_CLAIM_VARIABLES, refusalReport, runRecordedService, serveRecordedHost, } from "./service-bootstrap.js";
-export type { RefusalReportOptions, RunRecordedServiceOptions, ServeRecordedHostOptions, } from "./service-bootstrap.js";
+export type { RecordedHostAdmission, RefusalReportOptions, RunRecordedServiceOptions, ServeRecordedHostOptions, } from "./service-bootstrap.js";
 export type { AtomicWrite, ConnectFn, HostConnection, ListenerConnection, ListenerNotification, QueryResult, Row, } from "./types.js";

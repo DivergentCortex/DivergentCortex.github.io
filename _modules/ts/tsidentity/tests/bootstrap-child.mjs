@@ -35,8 +35,39 @@ const atomicWrite = async (work) => {
 const started = performance.now();
 const outcome = {};
 try {
-  const identity = await bootstrapParentHost("", "claude", { atomicWrite, parentTransport: false, serviceName: "axon" });
-  outcome.identity = { agent_id: identity.agent_id, binding_id: identity.binding_id };
+  if (scenario.startsWith("broker_")) {
+    const { inspectProcess } = await import("../../tsprocess/dist/index.js");
+    const { runRecordedService, ConnectionBindingState, verifyProcessBinding, resetBindingState } = await import("../dist/index.js");
+    const { admissionRules, FakeListener } = await import("./helpers.mjs");
+    const host = inspectProcess(process.ppid).ppid;
+    const row = recordedRowFor(host, scenario === "broker_stale" ? { state: "closed" } : {});
+    const records = new ScriptedDb(admissionRules(row, { bindingOpen: scenario !== "broker_closed" }));
+    const listener = new FakeListener({ queryError: scenario === "broker_listener" ? new Error("listen") : null });
+    const state = new ConnectionBindingState();
+    outcome.status = await runRecordedService("codex", {
+      serviceName: "axon", source: "bootstrap-child.mjs", atomicWrite: async (work) => work(records),
+      admission: { state, connectFn: async () => listener },
+      serve: async () => {
+        outcome.served = true;
+        verifyProcessBinding(state);
+        outcome.identity = { agent_id: state.seatId, binding_id: state.bindingId };
+        listener.notify(String(state.bindingId));
+        try {
+          verifyProcessBinding(state);
+        } catch (error) {
+          outcome.revoked = error.message.includes("revoked");
+        }
+        await resetBindingState(state);
+      },
+    });
+    outcome.host = host;
+    outcome.queries = listener.queries;
+    outcome.attachments = records.calls.filter(({ text }) => text.includes("INSERT INTO agent_mcp_processes")).length;
+    outcome.resolutions = records.calls.filter(({ text }) => text.includes("SELECT b.*")).map(({ values }) => values[0]);
+  } else {
+    const identity = await bootstrapParentHost("", "claude", { atomicWrite, parentTransport: false, serviceName: "axon" });
+    outcome.identity = { agent_id: identity.agent_id, binding_id: identity.binding_id };
+  }
 } catch (error) {
   outcome.error = { type: error.constructor.name, message: error.message };
 }

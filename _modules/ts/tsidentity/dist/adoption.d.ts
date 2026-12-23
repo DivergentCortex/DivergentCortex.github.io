@@ -15,6 +15,10 @@ export interface BootstrapParentHostOptions {
     readonly parentTransport?: boolean;
     /** The name this process's attachment is recorded under. */
     readonly serviceName?: string;
+    /** Require verified stdio transport evidence before resolving or attaching the recorded host. */
+    readonly requireStdio?: boolean;
+    /** Retain the internal lease token on the returned attachment row for connection admission. */
+    readonly internalCredential?: boolean;
 }
 /**
  * Associate a verified tmux client with its existing managed reservation, on `conn`.

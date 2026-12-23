@@ -315,9 +315,14 @@ export async function resolveCurrentProcess(serviceName = "connexon", options = 
                 chain = [];
             }
             else {
+                // Verify the MCP stdio transport first: a server with broken stdio is never admitted,
+                // even when a recorded launch host sits in its parent chain. The recorded host can be
+                // an ancestor above the process that owns the pipe ends (a desktop application whose
+                // child app server spawns MCP servers), so the binding is matched along the verified
+                // parent ancestry, the same way bootstrap adoption resolves it.
                 const client = await inspectStdioClient({ parentTransport });
                 chain = client.chain;
-                row = await find(activeConn, chain);
+                row = await recordedParentBinding(activeConn);
             }
             if (row === null)
                 throw new BindingRefused("no_recorded_process_binding");
