@@ -25,6 +25,9 @@ const NAME_CLEARANCE = 12
 const NODE_GAP = 30
 /** Height the plot takes per node: the gap above it and a share for the flows themselves. */
 const NODE_ROOM = 36
+/** The same gap and room on a dense plot, where every name keeps to one line. */
+const NODE_GAP_DENSE = 11
+const NODE_ROOM_DENSE = 16
 /** Pixels above the first node and below the last, so a name of two or three lines there is never cut. */
 const PLOT_EDGE = 20
 /** How strongly a link wears its provider's colour, so crossing links stay readable through each other. */
@@ -49,7 +52,7 @@ export interface SankeyColumns<Node, Link> {
 }
 
 /** Flows between served nodes. A page passes its node rows, its link rows and their column names. */
-export function Sankey<Node extends object, Link extends object, Row extends object>({ rows, links, columns, label, units = 'tokens', face, onSelect, drill, observations = face === undefined, nodeColor, linkColor }: {
+export function Sankey<Node extends object, Link extends object, Row extends object>({ rows, links, columns, label, units = 'tokens', face, onSelect, drill, observations = face === undefined, dense = false, nodeColor, linkColor }: {
   rows: Node[]
   links: Link[]
   columns?: SankeyColumns<Node, Link>
@@ -61,6 +64,8 @@ export function Sankey<Node extends object, Link extends object, Row extends obj
   drill?: StaticDrillConfig<Node, Row>
   /** Offer the nodes and the flow connections as tables under the chart. */
   observations?: boolean
+  /** Draw the nodes close together with one-line names, so the chart fits a card beside others. */
+  dense?: boolean
   /** Identity colour of a node or a link, when no `columns.provider` column is given. */
   nodeColor?: (node: Node) => string | undefined
   linkColor?: (link: Link) => string | undefined
@@ -122,17 +127,17 @@ export function Sankey<Node extends object, Link extends object, Row extends obj
         }),
         // Fixed label columns on both sides of the plot: the first nodes print their names to their left and the
         // last to their right, each wrapped to its column. No link runs behind a name, so it needs no box of its own.
-        left: narrow ? FIRST_NAMES_NARROW : FIRST_NAMES, right: narrow ? LAST_NAMES_NARROW : LAST_NAMES, top: PLOT_EDGE, bottom: PLOT_EDGE, nodeGap: NODE_GAP,
-        label: { backgroundColor: 'transparent', width: (narrow ? LAST_NAMES_NARROW : LAST_NAMES) - NAME_CLEARANCE, overflow: 'break', ...(narrow && { fontSize: 10 }) },
+        left: narrow ? FIRST_NAMES_NARROW : FIRST_NAMES, right: narrow ? LAST_NAMES_NARROW : LAST_NAMES, top: PLOT_EDGE, bottom: PLOT_EDGE, nodeGap: dense ? NODE_GAP_DENSE : NODE_GAP,
+        label: { backgroundColor: 'transparent', width: (narrow ? LAST_NAMES_NARROW : LAST_NAMES) - NAME_CLEARANCE, overflow: dense ? 'truncate' : 'break', ...((narrow || dense) && { fontSize: 10 }) },
         levels: [{ depth: 0, label: { position: 'left', width: (narrow ? FIRST_NAMES_NARROW : FIRST_NAMES) - NAME_CLEARANCE } }],
         // Names of neighbouring thin nodes that would touch are moved apart vertically instead of stacking.
         labelLayout: { moveOverlap: 'shiftY' },
         draggable: false, nodeAlign: 'justify', layoutIterations: 0,
         emphasis: { focus: 'adjacency' } }],
     }
-  }, [rows, links, keys, columns, units, narrow, nodeColor, linkColor])
+  }, [rows, links, keys, columns, units, narrow, dense, nodeColor, linkColor])
   const renderRoot = (select?: (coordinate: Coordinate, origin: HTMLElement) => void) => <>
-    <ChartCanvas option={option} rows={rows} columns={nodeColumns} label={label} units={units} sizing="flow" minHeight={rows.length * NODE_ROOM} observationsInDrill={!observations}
+    <ChartCanvas option={option} rows={rows} columns={nodeColumns} label={label} units={units} sizing="flow" minHeight={rows.length * (dense ? NODE_ROOM_DENSE : NODE_ROOM)} observationsInDrill={!observations}
       onSelect={select || onSelect ? (picked, origin) => {
         // A click on the plot hands back the drawn copy of a node; a click in the table, the served row itself.
         const node = 'chart_row' in picked ? rows[picked.chart_row as number] : picked
