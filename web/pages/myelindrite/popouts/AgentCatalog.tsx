@@ -10,7 +10,7 @@ import type { Launcher } from '../launcher/useLauncher'
 const categoryIdentity = new Map([
   ['aggregation', { accent: 'var(--cortex-series-1)', Icon: Database }],
   ['engineering', { accent: 'var(--cortex-series-3)', Icon: CodeXml }],
-  ['infrastructure', { accent: 'var(--cortex-series-6)', Icon: Network }],
+  ['infrastructure', { accent: 'color-mix(in srgb, var(--cortex-series-6) 72%, var(--cortex-text-primary))', Icon: Network }],
   ['leadership & quality', { accent: 'var(--cortex-threshold-bloom)', Icon: Boxes }],
   ['platform & operations', { accent: 'var(--cortex-series-5)', Icon: Workflow }],
   ['security', { accent: 'var(--cortex-far-sodium)', Icon: Shield }],
