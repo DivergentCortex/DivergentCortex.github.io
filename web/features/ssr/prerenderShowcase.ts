@@ -3,8 +3,6 @@ import { prerenderRoute } from '@/core/runtime/prerender'
 import { fetchResponse } from '@/core/runtime/useApiRows'
 import '../../area_registry'
 import { axonRequest } from '../../pages/axon/data/useAxonView'
-import { request as engramRequest, type Collection, type Envelope } from '../../pages/engram/features/library/api'
-import { SETTINGS_KEY } from '../../pages/engram/features/settings/api'
 import { agentActivityRequest, COMMON_REQUESTS } from '../../pages/palimpsest/data/liveRequests'
 import { USAGE_RANGE_ROUTES, usageRangeRequest } from '../../pages/palimpsest/data/usageRequests'
 import showcaseRange from '../../pages/palimpsest/config/showcase-range.json'
@@ -25,89 +23,8 @@ async function seedQuery<T>(client: QueryClient, queryKey: QueryKey, queryFn: Qu
   }
 }
 
-async function findSharedLibrary(signal: AbortSignal): Promise<Collection | null> {
-  const page = await engramRequest<Envelope<Collection> & { shared_library: Collection | null }>('/api/collections?limit=1', signal)
-  return page.shared_library ?? null
-}
-
 function prefetchApi(client: QueryClient, path: string) {
   return seedQuery(client, ['api-response', path], ({ signal }) => fetchResponse(path, signal))
-}
-
-async function seedEngram(route: string, client: QueryClient): Promise<void> {
-  await Promise.all([
-    seedQuery(client, ['engram', 'collections', 0], ({ signal }) => engramRequest('/api/collections?offset=0', signal)),
-    seedQuery(client, ['engram', 'health'], ({ signal }) => engramRequest('/api/health', signal)),
-    seedQuery(client, ['engram', 'shared-library'], ({ signal }) => findSharedLibrary(signal)),
-  ])
-  const shared = client.getQueryData<Collection | null>(['engram', 'shared-library'])
-  const runsPromise = shared?.collection_id != null
-    ? seedQuery(
-      client,
-      ['engram', 'index-run', shared.collection_id],
-      ({ signal }) => engramRequest(`/api/collections/${shared.collection_id}/index-runs`, signal),
-    )
-    : Promise.resolve()
-
-  if (route === '/engram') {
-    await Promise.all([
-      runsPromise,
-      seedQuery(client, ['engram', 'knowledge-audit'], ({ signal }) => engramRequest('/api/knowledge-audit', signal)),
-      seedQuery(client, ['engram', 'entities', 'overview'], ({ signal }) => engramRequest('/api/entities?limit=8', signal)),
-      seedQuery(client, ['engram', 'overview', 'processing'], ({ signal }) => engramRequest('/api/processing?limit=5', signal)),
-      seedQuery(client, ['engram', 'retrieval', 'quality'], ({ signal }) => engramRequest('/api/retrieval/quality', signal)),
-      seedQuery(client, ['engram', 'retrieval', 'problems'], ({ signal }) => engramRequest('/api/retrieval/problems?status=open&limit=25', signal)),
-    ])
-  } else if (route === '/engram/library') {
-    await Promise.all([
-      runsPromise,
-      shared?.collection_id != null
-        ? seedQuery(
-          client,
-          ['engram', 'documents', shared.collection_id, 0],
-          ({ signal }) => engramRequest(`/api/collections/${shared.collection_id}/documents?offset=0`, signal),
-        )
-        : Promise.resolve(),
-    ])
-  } else if (route === '/engram/knowledge') {
-    await Promise.all([
-      seedQuery(client, ['engram', 'entities', '', 'all', 0], ({ signal }) => engramRequest('/api/entities?limit=25&offset=0', signal)),
-      seedQuery(client, ['engram', 'knowledge-audit'], ({ signal }) => engramRequest('/api/knowledge-audit', signal)),
-      seedQuery(client, ['engram', 'retrieval', 'quality'], ({ signal }) => engramRequest('/api/retrieval/quality', signal)),
-      seedQuery(client, ['engram', 'retrieval', 'problems'], ({ signal }) => engramRequest('/api/retrieval/problems?status=open&limit=25', signal)),
-    ])
-  } else if (route === '/engram/relationships') {
-    await Promise.all([
-      seedQuery(client, ['engram', 'relationships', 'totals', 'all'], async ({ signal }) => {
-        const readBasis = (basis?: 'observed' | 'inferred') => {
-          const params = new URLSearchParams({ limit: '1' })
-          if (basis) params.set('basis', basis)
-          return engramRequest<Envelope<unknown>>(`/api/relationships?${params}`, signal)
-        }
-        const [every, observed, inferred] = await Promise.all([readBasis(), readBasis('observed'), readBasis('inferred')])
-        return { every: every.available, observed: observed.available, inferred: inferred.available }
-      }),
-      seedQuery(client, ['engram', 'relationships', { relation: '', query: '', basis: 'any', collection: 'all' }, 0], ({ signal }) => engramRequest('/api/relationships?limit=25&offset=0', signal)),
-    ])
-  } else if (route === '/engram/processing') {
-    await Promise.all([
-      runsPromise,
-      seedQuery(
-        client,
-        ['engram', 'processing', 'all', 0, 0, 0],
-        ({ signal }) => engramRequest('/api/processing?limit=50&offset=0&retries_limit=50&retries_offset=0&failures_limit=50&failures_offset=0', signal),
-      ),
-      seedQuery(client, ['engram', 'shared-library', 'processing'], ({ signal }) => findSharedLibrary(signal)),
-    ])
-  } else if (route === '/engram/audit') {
-    await Promise.all([
-      runsPromise,
-      seedQuery(client, ['engram', 'knowledge-audit'], ({ signal }) => engramRequest('/api/knowledge-audit', signal)),
-    ])
-  } else if (route === '/engram/settings') {
-    await seedQuery(client, [...SETTINGS_KEY], ({ signal }) => engramRequest('/api/settings', signal))
-  }
-  await runsPromise
 }
 
 async function seedRouteQueries(route: string, client: QueryClient): Promise<boolean> {
@@ -169,10 +86,6 @@ async function seedRouteQueries(route: string, client: QueryClient): Promise<boo
       ...USAGE_RANGE_ROUTES.map((item) => usageRangeRequest(item, range)),
     ]
     await Promise.all([...new Set(common)].map((path) => prefetchApi(client, path)))
-    return true
-  }
-  if (route === '/engram' || route.startsWith('/engram/')) {
-    await seedEngram(route, client)
     return true
   }
   return false
