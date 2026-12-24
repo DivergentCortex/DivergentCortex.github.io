@@ -99,44 +99,11 @@
       "nav_group": "Technology",
       "nav_title": "Mindmap",
       "subtitle": "Config-driven diagram modules for the web",
-      "intro": {
-        "doc": "docs/README.md"
-      },
+      "intro": { "doc": "public-overview.md" },
       "sections": [
         {
           "title": "The modules",
-          "from": [
-            {
-              "doc": "docs/README.md"
-            }
-          ]
-        },
-        {
-          "title": "Packaging",
-          "from": [
-            {
-              "doc": "docs/ARCHITECTURE.md",
-              "heading": "Packages"
-            }
-          ]
-        },
-        {
-          "title": "Roadmap and planned distribution",
-          "from": [
-            {
-              "doc": "docs/ROADMAP.md",
-              "heading": "ROADMAP"
-            }
-          ]
-        },
-        {
-          "title": "License",
-          "from": [
-            {
-              "doc": "docs/README.md",
-              "heading": "License"
-            }
-          ]
+          "from": [{ "doc": "public-overview.md", "heading": "The modules" }]
         }
       ]
     }

@@ -8,11 +8,13 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
+# The Pages launcher changes to its resolved PROJECT_ROOT before calling this audit.
+project_root = Path.cwd()
 root = Path(sys.argv[1]).resolve()
 if not root.is_dir():
     raise SystemExit(f"Missing generated website: {root}")
-analytics = re.search(r'"token":"([^"]+)"', (Path(__file__).resolve().parent / "cloudflare-web-analytics.html").read_text())[1]
-google = (Path(__file__).resolve().parent / "google-analytics.html").read_text().strip()
+analytics = re.search(r'"token":"([^"]+)"', (project_root / "ops/cloudflare-web-analytics.html").read_text())[1]
+google = (project_root / "ops/google-analytics.html").read_text().strip()
 files = sorted(path for path in root.rglob("*") if path.is_file())
 terms = ("career", "vulture", "livery", "curts", "resume", "b&r", "job hunt", "synapse-advisor", "real home path")
 home = str(Path.home())
@@ -25,7 +27,7 @@ for route in ("index.html", "palimpsest/index.html", "synapse/index.html", "myel
     if not (root / route).is_file():
         errors.append((route, "missing required public file"))
 # The operator chooses which pages to list. Report coverage without changing that selection.
-metadata = json.loads((Path(__file__).resolve().parent.parent / "web/config/showcase-metadata.json").read_text())
+metadata = json.loads((project_root / "web/config/showcase-metadata.json").read_text())
 origin = metadata["public_origin"].rstrip("/")
 if (root / "robots.txt").is_file() and (root / "sitemap.xml").is_file():
     robots = (root / "robots.txt").read_text()
@@ -38,30 +40,27 @@ if (root / "robots.txt").is_file() and (root / "sitemap.xml").is_file():
         if page.parent != root / "showcase" and route not in listed:
             print(f"::notice::Page omitted from the maintained sitemap: {route}")
 # The published site configuration carries no local address, and every in-app link in it is the directory form a static host serves without a redirect.
-site_text = (Path(__file__).resolve().parent.parent / "web/config/site.json").read_text()
+site_text = (project_root / "web/config/site.json").read_text()
 if re.search(r"127\.0\.0\.1|localhost|~/|/home/|\.divergentcortex\b", site_text):
     errors.append(("web/config/site.json", "local or private address in the published configuration"))
 site_config = json.loads(site_text)
 for entry in (*site_config["portal"]["doors"], *site_config["pages"]):
     if not urlsplit(entry["href"]).path.endswith("/"):
         errors.append(("web/config/site.json", f"in-app link without trailing slash: {entry['href']}"))
-# Every Library publication has its crawlable page, staged tool route, and downloadable asset.
-library = json.loads((Path(__file__).resolve().parent.parent / "web/pages/library/library.public.json").read_text())
-for item in library.get("publications", []):
-    if not (root / "library" / item["id"] / "index.html").is_file():
-        errors.append((f"library/{item['id']}/index.html", "missing publication page"))
-    embed_src = item.get("embed", {}).get("src", "")
-    if embed_src.startswith("/library/") and not (root / embed_src.lstrip("/")).is_file():
-        errors.append((embed_src.lstrip("/"), "missing embedded library tool page"))
-    for section in item.get("sections", []):
-        for entry in section.get("from", []):
-            for download in entry.get("files", []):
-                href = download.get("href", "")
-                if href.startswith("/library/") and not (root / href.lstrip("/")).is_file():
-                    errors.append((href.lstrip("/"), "missing library download file"))
-for route in metadata.get("tools", {}):
-    if not (root / route.lstrip("/")).is_file():
-        errors.append((route.lstrip("/"), "missing library tool page"))
+# No retired Library tools, articles or downloads are permitted in the public output.
+catalog = project_root / "web/pages/library/library.public.json"
+try:
+    library = json.loads(catalog.read_text())
+except (OSError, ValueError) as error:
+    raise SystemExit(f"Cannot validate the public Library catalog at {catalog}: {error}") from error
+library_files = {"library/index.html", *(
+    f"library/{item['id']}/index.html" for item in (*library["articles"], *library["publications"])
+)}
+built_library_files = {path.relative_to(root).as_posix() for path in files if path.is_relative_to(root / "library")}
+for path in sorted(library_files - built_library_files):
+    errors.append((path, "missing public Library page"))
+for path in sorted(built_library_files - library_files):
+    errors.append((path, "unexpected file in public Library output"))
 json_count = 0
 checked = 0
 css_checked = 0

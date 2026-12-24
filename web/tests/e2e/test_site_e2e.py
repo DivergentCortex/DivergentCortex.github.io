@@ -22,8 +22,6 @@ import fastapi
 import pytest
 from fastapi.testclient import TestClient
 from fixtures.live_site_fixture import FIXTURE_VERSION, LiveSite, find_process, ready
-from pyconfig import load_config
-from pypaths import resolve_path
 from pyversion import get_version_string
 from site_settings import CONFIG_FILE, WebSettings, load_settings
 from visage_foundation import AppSettings, create_app, load_site_routers
@@ -62,9 +60,7 @@ def test_settings_resolve_against_the_web_directory_not_the_cwd(
     assert Path(real_settings.logs_dir) == Path(real_settings.site_root) / "logs"
     assert Path(real_settings.log_file) == Path(real_settings.logs_dir) / "srv.api.log"
     assert Path(real_settings.launcher_log_file) == Path(real_settings.logs_dir) / "srv.launcher.log"
-    configured_changelog = load_config(str(Path(real_settings.web_dir) / CONFIG_FILE))["paths"]["changelog"]
-    assert Path(real_settings.version_path) == Path(resolve_path(real_settings.web_dir, configured_changelog))
-    assert Path(real_settings.version_path).is_file()
+    assert Path(real_settings.version_path) == Path(real_settings.site_root) / "docs" / "CHANGELOG.md"
     assert Path(real_settings.modules_python) == Path(real_settings.site_root) / "_modules" / "py"
 
 

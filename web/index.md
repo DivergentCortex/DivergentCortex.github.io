@@ -23,7 +23,7 @@ The frontend below describes the website-owned Vite entry and shared TypeScript 
 | paths.site_root | .. | Enclosing project root, including _modules and logs |
 | paths.runtime | .runtime | Site-owned runtime/cache anchor |
 | paths.endpoints | api/endpoints | Website-selected endpoint directory |
-| paths.changelog | ../docs/CHANGELOG.md | Changelog the API reads its version from; without it `site_settings.py` uses `<site_root>/docs/CHANGELOG.md` |
+| paths.changelog | Not set in the public configuration | Optional local API version source; otherwise `site_settings.py` uses the project's private changelog |
 | areas[].endpoints | `api/endpoints/<area id>` | Optional. An area with no API routes omits it and loads with `endpoints_dir=None` |
 | api.service_name | visage-foundation-backend | API identity and process title; launcher adds -launcher |
 | portal.doors[].href, pages[].href | `/synapse/`, `/synapse/?open=fleet` | In-app links, always the directory form with the trailing slash. A static host answers the form without it with a 301, so a crawler indexes a redirect; `ops/audit-pages.py` fails the build on one. `areas[].route_namespace` stays without the slash: each area's page path is built from it, `Runtime` matches that path with the current path from `usePath`, which strips trailing slashes, and `area_routers.py` mounts the area API under `/api/<route_namespace>` |
@@ -62,7 +62,7 @@ The python3 launcher needs canonical pyprocess's naming dependencies, including 
 - Root `logs/`: resolved only by site_settings.py from paths.site_root. API and process diagnostics share srv.api.log; launcher and process diagnostics share srv.launcher.log. Canonical pylogger adds date suffixes and lock sidecars, as disclosed by the inventory.
 - `.runtime/`: the configured site runtime/cache anchor, ignored by git. Backend logs are at the project root, outside this directory.
 
-The template ships no changelog. A registered site's own `<site_root>/docs/CHANGELOG.md` supplies its health version through canonical pyversion, unless `paths.changelog` is set. This `site.json` sets it to `../docs/CHANGELOG.md`, resolving against `web/` to this repository's changelog. Foundation's Python package version is a different component identity.
+The template ships no changelog. A registered site's own `<site_root>/docs/CHANGELOG.md` supplies its health version through canonical pyversion, unless `paths.changelog` is set. The public `site.json` does not set an override; the registered local system uses its private project changelog. Foundation's Python package version is a different component identity.
 
 The website factory supplies its resolved endpoint directory to Foundation's generic loader. It scans direct Python files in filename order, skips underscore-prefixed files, imports by file path and returns valid routers. The engine mounts only what the website supplies. Endpoint changes require an API restart; import failures stop startup. See [API index](api/index.md) for routes, errors and endpoint rules, and [SQL index](sql/index.md) for view columns.
 

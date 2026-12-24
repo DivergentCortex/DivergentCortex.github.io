@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
-import { discoveryFiles, ensureShowcaseBuildLog, installLibraryTools, libraryPages } from './install-library-entrypoints.mjs'
+import { discoveryFiles, ensureShowcaseBuildLog, libraryPages } from './install-library-entrypoints.mjs'
 
 const requireFromScript = createRequire(import.meta.url)
 const { ensureDirectory, joinPath, resolvePath } = requireFromScript('../_modules/js/jspaths')
@@ -25,14 +25,13 @@ if (unknownFlags.length > 0 || positionals.length > 2) {
   process.exit(2)
 }
 
-const installTools = flags.includes('--tools')
 const [sourceArg = joinPath(RUNTIME, 'showcase', 'site', 'index.html'), destinationArg = PROJECT_ROOT] = positionals
 const sourcePath = resolvePath(PROJECT_ROOT, sourceArg)
 const outputDir = resolvePath(PROJECT_ROOT, destinationArg)
 const startedAt = process.hrtime.bigint()
 
 try {
-  log(`Installing showcase entrypoints (source=${sourcePath}, destination=${outputDir}, tools=${installTools})`, 'info')
+  log(`Installing showcase entrypoints (source=${sourcePath}, destination=${outputDir})`, 'info')
   const source = readFileSync(sourcePath, 'utf8')
   if (!source.includes('<title></title>')) throw new Error('Build entry HTML has no title placeholder.')
   if (!source.includes('<div id="root"></div>')) throw new Error('Build entry HTML has no root element.')
@@ -40,7 +39,6 @@ try {
   const prerendered = JSON.parse(readFileSync(joinPath(RUNTIME, 'showcase', 'ssr', 'prerendered.json'), 'utf8'))
   const metadata = JSON.parse(readFileSync(joinPath(WEB, 'config', 'showcase-metadata.json'), 'utf8'))
   const library = JSON.parse(readFileSync(joinPath(WEB, 'pages', 'library', 'library.public.json'), 'utf8'))
-  const siteConfig = JSON.parse(readFileSync(joinPath(WEB, 'config', 'site.json'), 'utf8'))
   const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
   // Preserve Vite's exact entry stylesheet, preload and script links for both local and Pages builds.
@@ -63,14 +61,6 @@ try {
     const route = '/' + product.id + '/'
     if (!pages[route]) throw new Error('Missing product metadata: ' + route)
     pages[route] = { ...pages[route], schema: { type: 'WebPage', name: `${product.name}: ${product.subtitle}`, about: product.statement }, breadcrumbs: [{ name: 'Divergent Cortex', route: '/' }, { name: product.name, route }] }
-  }
-  const engramProduct = library.products.find(product => product.id === 'engram')
-  if (engramProduct) {
-    for (const sub of siteConfig.pages.filter(item => item.door === 'engram' && item.href !== '/engram/')) {
-      const subRoute = sub.href
-      if (!pages[subRoute]) throw new Error('Missing subpage metadata: ' + subRoute)
-      pages[subRoute] = { ...pages[subRoute], schema: { type: 'WebPage', name: `${engramProduct.name}: ${sub.title}`, about: pages[subRoute].description }, breadcrumbs: [{ name: 'Divergent Cortex', route: '/' }, { name: engramProduct.name, route: '/engram/' }, { name: sub.title, route: subRoute }] }
-    }
   }
   function structuredData(route, url, { title, description, schema, breadcrumbs }) {
     if (route === '/') return [{ ...website, description, image: { '@type': 'ImageObject', contentUrl: socialImage, width: 1280, height: 640, caption: previewAlt, creditText: 'Divergent Cortex', creator: person }, inLanguage: 'en' }]
@@ -147,37 +137,17 @@ try {
     writeFileSync(joinPath(dir, 'index.html'), document)
   }
 
-  // Apply shared metadata only to staged tool copies. Their source files also run independently.
-  let toolsCopied = 0
-  if (installTools && Object.keys(metadata.tools).length > 0) {
-    toolsCopied = installLibraryTools(outputDir)
-    for (const [route, tool] of Object.entries(metadata.tools)) {
-      const target = joinPath(outputDir, route.replace(/^\/+/, ''))
-      const parent = pages[tool.parent]
-      const tags = pageMetadata(route, {
-        ...tool, schema: { type: 'WebPage', name: tool.title },
-        breadcrumbs: [...parent.breadcrumbs, { name: tool.title, route }],
-      })
-      const document = readFileSync(target, 'utf8').replace(/<head>([\s\S]*?)<\/head>/i, (_, head) => {
-        const retained = head.replace(/<title>[^<]*<\/title>|<meta name="(?:description|viewport)"[^>]*>|<meta property="og:[^>]*>|<link rel="canonical"[^>]*>/gi, '')
-        return `<head>${retained}\n<meta name="viewport" content="width=device-width, initial-scale=1">\n${tags}\n</head>`
-      })
-      const fallback = `<noscript><h1>${escape(tool.title)}</h1><p>${escape(tool.description)}</p><a href="${tool.parent}">Read the ${escape(parent.schema.name)} article</a></noscript>`
-      writeFileSync(target, document.includes('<h1') ? document : document.replace('<body>', () => '<body>' + fallback))
-    }
-  }
-
   const discovery = discoveryFiles(metadata.public_origin)
   for (const [name, contents] of Object.entries(discovery)) {
     writeFileSync(joinPath(outputDir, name), contents)
   }
 
   const durationMs = Number((process.hrtime.bigint() - startedAt) / 1000000n)
-  log(`Showcase entrypoints installed (destination=${outputDir}, routes=${Object.keys(pages).length}, tools=${installTools}, tools_copied=${toolsCopied}, discovery_files=${Object.keys(discovery).length}, duration_ms=${durationMs})`, 'success')
+  log(`Showcase entrypoints installed (destination=${outputDir}, routes=${Object.keys(pages).length}, discovery_files=${Object.keys(discovery).length}, duration_ms=${durationMs})`, 'success')
 } catch (error) {
   const durationMs = Number((process.hrtime.bigint() - startedAt) / 1000000n)
   const message = error instanceof Error ? error.message : String(error)
-  log(`Showcase entrypoint installation failed (source=${sourcePath}, destination=${outputDir}, tools=${installTools}, duration_ms=${durationMs}, error=${message})`, 'error')
+  log(`Showcase entrypoint installation failed (source=${sourcePath}, destination=${outputDir}, error=${message})`, 'error')
   process.stderr.write(`${error instanceof Error ? error.stack ?? error.message : String(error)}\n`)
   process.exit(1)
 }

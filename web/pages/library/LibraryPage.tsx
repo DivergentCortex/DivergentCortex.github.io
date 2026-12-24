@@ -30,11 +30,11 @@ function Breadcrumb({ name }: { name?: string }) {
   </nav>
 }
 
-function EntryCard({ entry }: { entry: Pick<Entry, 'id' | 'name' | 'subtitle' | 'intro'> }) {
+function EntryCard({ entry, action = 'Read article' }: { entry: Pick<Entry, 'id' | 'name' | 'subtitle' | 'intro'>; action?: string }) {
   return (
     <Card
       {...doorIdentity(entry.id, entry.name)}
-      footer={<Button href={`/library/${entry.id}/`} variant="secondary" size="small">Read article</Button>}>
+      footer={<Button href={`/library/${entry.id}/`} variant="secondary" size="small">{action}</Button>}>
       <RecessedWell>{entry.subtitle}</RecessedWell>
       <p>{entry.intro}</p>
     </Card>
@@ -79,7 +79,7 @@ function Home() {
     <>
       <PageHeader title={library.title} description={library.description} />
       <div className="cortex-page-row">
-        <PageSection title="Systems" data-flex="main">
+        <PageSection title="Engineering" data-flex="main">
           <BalancedCardGrid>
             {entries.map(entry => (
               <BalancedCardGridItem key={entry.id} size="compact"><EntryCard entry={entry} /></BalancedCardGridItem>
@@ -94,7 +94,7 @@ function Home() {
         return items.length > 0 && <PageSection key={title} title={title}>
           <BalancedCardGrid>
             {items.map(page => (
-              <BalancedCardGridItem key={page.id} size="compact"><EntryCard entry={page} /></BalancedCardGridItem>
+              <BalancedCardGridItem key={page.id} size="compact"><EntryCard entry={page} action={page.kind === 'article' ? 'Read article' : 'Read overview'} /></BalancedCardGridItem>
             ))}
           </BalancedCardGrid>
         </PageSection>

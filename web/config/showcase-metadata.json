@@ -31,6 +31,5 @@
       "description": "Investigate slow AI workloads with per-thread CPU readings, GPU engines, memory pressure, temperatures, process activity and network traffic."
     }
   },
-  "descriptions": {},
-  "tools": {}
+  "descriptions": {}
 }

@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import type { Plugin, UserConfig } from 'vite'
 import foundation from '../foundation/frontend/createViteConfig.ts'
 import { rebootBuildInputs } from '../ops/reboot/buildInputs.ts'
-import { libraryPublications, libraryReferences } from '../ops/install-library-entrypoints.mjs'
+import { libraryPublications } from '../ops/install-library-entrypoints.mjs'
 import { assertRouteStyled, collectShowcaseRouteAssets, type ClientOutput } from './routeAssets.ts'
 
 const requireHere = createRequire(import.meta.url)
@@ -154,7 +154,6 @@ export default async (env: Parameters<typeof foundation>[0]) => {
     define: {
       'import.meta.env.VITE_SHOWCASE': 'true',
       // The Library's technical references, rendered from their configs at build time.
-      __LIBRARY_REFERENCE__: JSON.stringify(libraryReferences()),
       // Technology pages and engineering articles, resolved from their sources at build time.
       __LIBRARY_PUBLICATION__: JSON.stringify(libraryPublications()),
     },

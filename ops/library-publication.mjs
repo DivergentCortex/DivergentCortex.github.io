@@ -1,42 +1,19 @@
-/* The Library's publications: technology pages and engineering articles assembled at build
- * time from the sources that already hold their content, so nothing is written twice.
- * library.json `publications` names each page's sources; this module resolves them to
- * sections of semantic HTML. The React page (through a Vite define) and the crawlable
- * index.html both render these same sections.
- *
- * Source kinds, each one object in a section's `from` list:
- *   { doc, heading?, exclude? }   Markdown from the Mindmap docs copy (web/pages/library/mindmap/):
- *                                 the section under `heading`, or the text before the first `##`.
- *   { flow, domain }              A Flow Storm config's domain: its introduction, groups and steps.
- *   { flow, scenario }            One of a config's scenarios: description, narrative and steps.
- *   { product, list, item }       One titled item from a product's `detail` list in library.json.
- *   { article, section }          One section of a Library article in library.json.
- *   { schema }                    A JSON Schema as field tables (Mindmap copy or the engine copy).
- *   { files }                     Downloadable files: [{ href, label }], published by the build.
- *   { links }                     Links to pages: [{ href, label }].
- */
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { referenceModel, titleOf } from '../web/pages/library/workspace/flowReference.js'
+import { fileURLToPath } from 'node:url'
 
-const read = path => readFileSync(new URL(`../web/pages/library/${path}`, import.meta.url), 'utf8')
-const library = JSON.parse(read('library.public.json'))
-createRequire(import.meta.url)('../web/pages/library/flow-storm/flow-storm.js')
-const { markdown: flowMarkdown } = globalThis.FlowStorm
+const requireFromScript = createRequire(import.meta.url)
+const { joinPath } = requireFromScript('../_modules/js/jspaths')
+const { loadProjectPaths } = requireFromScript('../_modules/js/jspaths/load-project-paths')
+const { log } = requireFromScript('../_modules/js/jslogger')
+const { WEB } = loadProjectPaths(fileURLToPath(import.meta.url))
+const overviewRoot = joinPath(WEB, 'pages', 'library', 'mindmap')
 
 export const escape = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 export const slug = text => String(text).toLowerCase().replace(/`/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-/* Mindmap documents link to each other by file name; on the site those become the page that
-   publishes them. A link with no published page keeps its text and loses the link. */
-const DOC_PAGES = {
-  'ROADMAP.md': '/library/mindmap/#roadmap-and-planned-distribution',
-  'README.md': '/library/mindmap/',
-}
 function docLink(href) {
-  if (/^https:\/\//.test(href)) return href
-  const file = href.split('#')[0].replace(/^(\.\.\/)+/, '')
-  return DOC_PAGES[file] ?? null
+  return href.startsWith('https://') ? href : null
 }
 
 function inline(text) {
@@ -159,146 +136,33 @@ export function leadText(source) {
   return (para ?? '').replace(/\s+/g, ' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[`*]/g, '')
 }
 
-const doc = path => read(`mindmap/${path}`)
-const flowConfig = file => JSON.parse(read(`flow-storm/configs/${file}`))
-/** The Library page that carries a config's full technical reference, if one does. */
-const referencePage = file => [...library.products, ...library.articles].find(item => item.workspace?.config === file)
-
-function schemaHtml(path) {
-  const schema = JSON.parse(path.startsWith('mindmap/') ? read(path) : read(`flow-storm/${path}`))
-  const defs = schema.$defs ?? schema.definitions ?? {}
-  const type = p => {
-    if (!p) return ''
-    if (p.$ref) return p.$ref.split('/').pop()
-    if (p.enum) return p.enum.map(v => JSON.stringify(v)).join(' | ')
-    if (p.oneOf || p.anyOf) return (p.oneOf ?? p.anyOf).map(type).join(' | ')
-    if (p.type === 'array') return `array of ${type(p.items) || 'any'}`
-    return Array.isArray(p.type) ? p.type.join(' | ') : (p.type ?? (p.const !== undefined ? JSON.stringify(p.const) : 'any'))
-  }
-  const table = (title, node) => {
-    const props = node?.properties
-    if (!props) return ''
-    const required = new Set(node.required ?? [])
-    const rows = Object.entries(props).map(([name, p]) => `<tr><td><code>${escape(name)}</code>${required.has(name) ? ' (required)' : ''}</td><td><code>${escape(type(p))}</code></td><td>${escape(p.description ?? '')}</td></tr>`).join('')
-    return `<h3 id="${slug('schema-' + title)}"><code>${escape(title)}</code></h3>${node.description ? `<p>${escape(node.description)}</p>` : ''}<div class="cortex-library-table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead><tbody>${rows}</tbody></table></div>`
-  }
-  // Each object in the schema gets its own table: the top level, nested objects and the
-  // items of arrays of objects (`nodes[]`), then each shared definition.
-  let html = schema.description ? `<p>${escape(schema.description)}</p>` : ''
-  const walk = (title, node, depth) => {
-    if (!node?.properties) return
-    html += table(title, node)
-    if (depth > 2) return
-    for (const [name, p] of Object.entries(node.properties)) {
-      if (p.properties) walk(`${title === 'Config' ? '' : title + '.'}${name}`, p, depth + 1)
-      else if (p.items?.properties) walk(`${title === 'Config' ? '' : title + '.'}${name}[]`, p.items, depth + 1)
-      else if (p.additionalProperties?.properties) walk(`${title === 'Config' ? '' : title + '.'}${name}.<id>`, p.additionalProperties, depth + 1)
-    }
-  }
-  walk('Config', schema, 0)
-  for (const [name, def] of Object.entries(defs)) walk(name, def, 1)
-  return html
+function readOverview(name) {
+  if (name !== 'public-overview.md') throw new Error(`Unsupported public Library document: ${name}`)
+  return readFileSync(joinPath(overviewRoot, name), 'utf8')
 }
 
-function scenarioHtml(config, label) {
-  const scenario = config.scenarios.find(s => s.label === label)
-  if (!scenario) throw new Error(`Scenario not found: ${label}`)
-  const nodes = new Map(config.nodes.map(node => [node.id, node]))
-  const steps = scenario.steps.map(step => {
-    const id = typeof step === 'string' ? step : step.node
-    const caption = typeof step === 'string' ? '' : step.caption ?? ''
-    const name = nodes.has(id) ? titleOf(nodes.get(id)) : id
-    return `<li><a href="#ref-${escape(id)}">${escape(name)}</a>${caption ? ': ' + escape(caption) : ''}</li>`
-  }).join('')
-  return `${scenario.description ? `<p>${escape(scenario.description)}</p>` : ''}${scenario.narrative ? `<p>${escape(scenario.narrative)}</p>` : ''}<ol class="cortex-library-sequence">${steps}</ol>`
-}
-
-function detailItem(entry, list, title) {
-  const item = entry.detail?.[list]?.find(x => x.title === title)
-  if (!item) throw new Error(`No ${list} item "${title}" in ${entry.id}`)
-  return `<h3>${escape(item.title)}</h3><p>${escape(item.text)}</p>${item.points?.length ? `<ul>${item.points.map(p => `<li>${escape(p)}</li>`).join('')}</ul>` : ''}`
-}
-
-function resolve(source) {
-  if (source.doc) {
-    const { text, level } = docSection(doc(source.doc), source.heading, source.exclude)
-    // The section's own heading is the page section's h2, so its subheadings start at h3.
-    return renderMarkdown(text, { headingShift: 2 - level })
+/** Public references resolve from the same approved document in React and static HTML. */
+export function publicationPages(catalog) {
+  try {
+    return catalog.publications.map(entry => ({
+      id: entry.id,
+      kind: entry.kind,
+      name: entry.name,
+      subtitle: entry.subtitle,
+      nav_group: entry.nav_group,
+      nav_title: entry.nav_title,
+      intro: leadText(docSection(readOverview(entry.intro.doc)).text),
+      sections: entry.sections.map(section => ({
+        id: section.id ?? slug(section.title),
+        title: section.title,
+        html: section.from.map(source => {
+          const { text, level } = docSection(readOverview(source.doc), source.heading)
+          return renderMarkdown(text, { headingShift: 2 - level })
+        }).join(''),
+      })),
+    }))
+  } catch (error) {
+    log(`Public Library publication could not be read: ${error.message}`, 'error')
+    throw error
   }
-  if (source.flow && source.domain) {
-    const config = flowConfig(source.flow)
-    const only = { ...config, overview: undefined, scenarios: [], domains: { [source.domain]: config.domains[source.domain] } }
-    if (!only.domains[source.domain]) throw new Error(`Domain not found: ${source.domain}`)
-    // A domain is drawn as its stage of the flow, the same as on the product page.
-    return referenceModel(only, { markdown: flowMarkdown }).stages[0]
-  }
-  if (source.flow && source.scenario) return scenarioHtml(flowConfig(source.flow), source.scenario)
-  if (source.product) return detailItem(library.products.find(p => p.id === source.product), source.list, source.item)
-  if (source.article) {
-    const section = library.articles.find(a => a.id === source.article)?.sections.find(([title]) => title === source.section)
-    if (!section) throw new Error(`Article section not found: ${source.article} / ${source.section}`)
-    return `<p>${escape(section[1])}</p>`
-  }
-  if (source.schema) return schemaHtml(source.schema)
-  if (source.files) return `<ul>${source.files.map(f => `<li><a href="${escape(f.href)}" download>${escape(f.label)}</a></li>`).join('')}</ul>`
-  if (source.links) return `<ul>${source.links.map(f => `<li><a href="${escape(f.href)}">${escape(f.label)}</a></li>`).join('')}</ul>`
-  throw new Error('Unknown publication source: ' + JSON.stringify(source))
 }
-
-function introText(intro) {
-  if (typeof intro === 'string') return intro
-  if (intro.doc) return leadText(docSection(doc(intro.doc), intro.heading).text)
-  if (intro.schema) return JSON.parse(read(intro.schema)).description
-  if (intro.flow && intro.domain) return leadText(flowConfig(intro.flow).domains[intro.domain].detail.body)
-  if (intro.flow && intro.scenario) return flowConfig(intro.flow).scenarios.find(s => s.label === intro.scenario).description
-  throw new Error('Unknown intro source: ' + JSON.stringify(intro))
-}
-
-/* A step link into a config whose step is not on this page goes to the step in that
-   config's full technical reference on its product page. */
-function linkSteps(sections, sources) {
-  const stages = sections.flatMap(section => section.stage ?? [])
-  const steps = stages.flatMap(stage => stage.groups.flatMap(group => group.steps))
-  const anchors = new Set([...stages, ...steps].map(item => item.anchor))
-  const flow = sources.find(s => s.flow)?.flow
-  const page = flow && referencePage(flow)
-  const href = id => anchors.has(id) || !page ? `#${id}` : `/library/${page.id}/#${id}`
-  const relink = html => html.replace(/<a href="#(ref-[^"]+)">/g, (_, id) => `<a href="${href(id)}">`)
-  for (const item of [...sections, ...steps, ...stages.flatMap(stage => [...stage.notes, ...stage.sections])]) item.html = relink(item.html)
-  for (const stage of stages) {
-    stage.intro = relink(stage.intro)
-    stage.background = relink(stage.background)
-  }
-  for (const target of steps.flatMap(step => step.outcomes.flatMap(outcome => outcome.targets))) target.href = href(target.href.slice(1))
-}
-
-const entryOf = id => [...library.products, ...library.articles, ...library.publications].find(e => e.id === id)
-const routeOf = id => library.products.some(p => p.id === id) || entryOf(id) ? `/library/${id}/` : null
-
-/** Every publication, resolved: what both the React page and the crawlable HTML render. */
-export function publicationPages() {
-  return library.publications.map(entry => {
-    const sources = entry.sections.flatMap(section => section.from)
-    // A section is either prose (html) or one stage of a flow.
-    const sections = entry.sections.map(section => {
-      const parts = section.from.map(resolve)
-      const stage = parts.find(part => typeof part !== 'string')
-      // The page draws a stage in place of the section's prose, so anything beside it would be lost.
-      if (stage && parts.length > 1) throw new Error(`Section "${section.title}" in ${entry.id} mixes a flow stage with other sources`)
-      return { id: section.id ?? slug(section.title), title: section.title, html: stage ? '' : parts.join(''), stage }
-    })
-    linkSteps(sections, sources)
-    const related = (entry.related ?? []).map(id => {
-      const target = entryOf(id)
-      if (!target || !routeOf(id)) throw new Error(`Unknown related page: ${id}`)
-      return { href: routeOf(id), title: target.name, text: typeof target.intro === 'string' ? target.intro : introText(target.intro) }
-    })
-    return {
-      id: entry.id, kind: entry.kind, name: entry.name, subtitle: entry.subtitle,
-      nav_group: entry.nav_group, nav_title: entry.nav_title,
-      intro: introText(entry.intro), demo: entry.demo ?? null, workspace: entry.workspace ?? null, embed: entry.embed ?? null,
-      sections, related,
-    }
-  })
-}
-

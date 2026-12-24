@@ -2,24 +2,41 @@
 // Fails the build when a Flow Storm scenario step does not follow an edge in its chart.
 // Two consecutive steps must be joined by a direct edge, or by a path that passes only
 // through fork and join bars (at most three). A bar is never a step of its own.
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { readdirSync, readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
 
-const dir = 'web/pages/library/flow-storm/configs'
-if (!existsSync(dir)) {
-  process.stdout.write('Flow Storm scenarios: no private workflow configs in this checkout\n')
-  process.exit(0)
+const requireFromScript = createRequire(import.meta.url)
+const { joinPath } = requireFromScript('../_modules/js/jspaths')
+const { loadProjectPaths } = requireFromScript('../_modules/js/jspaths/load-project-paths')
+const { initLog, log } = requireFromScript('../_modules/js/jslogger')
+const scriptPath = fileURLToPath(import.meta.url)
+const { WEB } = loadProjectPaths(scriptPath)
+const dir = joinPath(WEB, 'pages', 'library', 'flow-storm', 'configs')
+initLog('divergentcortex.showcase.build', false, 'default', { start: scriptPath })
+log('Checking local Flow Storm scenarios before the Pages build', 'info')
+
+let files
+try {
+  files = readdirSync(dir).filter(file => file.endsWith('.json'))
+} catch (error) {
+  if (error.code === 'ENOENT') {
+    log('No private Flow Storm configs in this public checkout; no scenarios are published', 'info')
+    process.exit(0)
+  }
+  log(`Could not read the local Flow Storm config directory: ${error.message}`, 'error')
+  process.exit(1)
 }
 const BARS = new Set(['fork', 'join'])
 let failures = 0
 
-for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
-  const path = join(dir, file)
+for (const file of files) {
+  const path = joinPath(dir, file)
   let config
   try {
     config = JSON.parse(readFileSync(path, 'utf8'))
   } catch (error) {
-    console.error(path, error.message)
+    log(`${path}: ${error.message}`, 'error')
     failures += 1
     continue
   }
@@ -48,10 +65,10 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     const steps = (scenario.steps || []).map((s) => (typeof s === 'string' ? s : s.node))
     steps.forEach((id, i) => {
       const where = `${file}: scenario "${scenario.label}" step ${i + 1}`
-      if (!nodes.has(id)) { console.error(`${where}: no node "${id}"`); failures += 1; return }
-      if (isBar(id)) { console.error(`${where}: "${id}" is a fork or join bar, not a step`); failures += 1 }
+      if (!nodes.has(id)) { log(`${where}: no node "${id}"`, 'error'); failures += 1; return }
+      if (isBar(id)) { log(`${where}: "${id}" is a fork or join bar, not a step`, 'error'); failures += 1 }
       if (i > 0 && nodes.has(steps[i - 1]) && !linked(steps[i - 1], id)) {
-        console.error(`${where}: no edge from "${steps[i - 1]}" to "${id}"`)
+        log(`${where}: no edge from "${steps[i - 1]}" to "${id}"`, 'error')
         failures += 1
       }
     })
@@ -59,7 +76,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
 }
 
 if (failures) {
-  console.error(`Flow Storm scenarios: ${failures} chart validation error(s)`)
+  log(`Flow Storm scenarios: ${failures} chart validation error(s)`, 'error')
   process.exit(1)
 }
-console.log('Flow Storm scenarios: every step follows an edge')
+log('Flow Storm scenarios: every step follows an edge', 'success')

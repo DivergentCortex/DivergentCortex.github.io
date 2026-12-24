@@ -1,39 +1,19 @@
-"""Add the site's Cloudflare and Google Analytics tags to every page of the generated public website.
-
-Pages the Library shows inside a frame (a publication's `embed` in library.json) get the same
-beacon behind a check that the page is the top window, so a visit counts once: the framing page
-records it, and the framed page records only when someone opens it directly.
-"""
-import json
-import re
+"""Add the site's analytics tags to the static Pages output."""
 import sys
 from pathlib import Path
 
-ops = Path(__file__).resolve().parent
+# The Pages launcher changes to its resolved PROJECT_ROOT before calling this installer.
+ops = Path.cwd() / "ops"
 root = Path(sys.argv[1]).resolve()
-snippet = (ops / "cloudflare-web-analytics.html").read_text().strip()
-google = (ops / "google-analytics.html").read_text().strip()
-library = json.loads((ops.parent / "web/pages/library/library.public.json").read_text())
-framed = {item["embed"]["src"].lstrip("/") for item in library.get("publications", []) if item.get("embed")}
-
-source = re.search(r'src="([^"]+)"', snippet)[1]
-config = re.search(r"data-cf-beacon='([^']+)'", snippet)[1]
-guarded = f"""<!-- Cloudflare Web Analytics -->
-<script>
-if (window.top === window) {{
-  const beacon = document.createElement('script')
-  beacon.type = 'module'
-  beacon.src = {json.dumps(source)}
-  beacon.setAttribute('data-cf-beacon', {json.dumps(config)})
-  document.head.appendChild(beacon)
-}}
-</script>
-<!-- End Cloudflare Web Analytics -->"""
+try:
+    snippet = (ops / "cloudflare-web-analytics.html").read_text().strip()
+    google = (ops / "google-analytics.html").read_text().strip()
+except OSError as error:
+    raise SystemExit(f"Cannot read analytics templates from {ops}: {error}") from error
 
 for path in sorted(root.rglob("*.html")):
     page = path.read_text()
-    block = guarded if path.relative_to(root).as_posix() in framed else snippet
-    blocks = [tag for tag in (block, google) if tag not in page]
+    blocks = [tag for tag in (snippet, google) if tag not in page]
     if not blocks:
         continue
     head = page.lower().rfind("</head>")

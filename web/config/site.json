@@ -1,7 +1,7 @@
 {
   "site": { "name": "Divergent Cortex", "context": "Foundation" },
   "foundation": { "dir": "../foundation" },
-  "paths": { "site_root": "..", "runtime": ".runtime", "endpoints": "api/endpoints", "changelog": "../docs/CHANGELOG.md" },
+  "paths": { "site_root": "..", "runtime": ".runtime", "endpoints": "api/endpoints" },
   "api": {
     "service_name": "visage-foundation-backend"
   },
