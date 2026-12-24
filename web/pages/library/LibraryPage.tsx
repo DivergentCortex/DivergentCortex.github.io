@@ -10,12 +10,11 @@ import { ControlRow } from '@/core/layout/Workspace'
 import { usePath } from '@/core/runtime/navigation'
 import { doorIdentity } from './doorIdentity'
 import { EcosystemDiagram } from './EcosystemDiagram'
-import library from './library.json'
+import library from './library.public.json'
 import { PublicationArticle, publications, type Publication } from './PublicationArticle'
-import { LibraryReference, LibraryWorkspace, openReference } from './workspace/LibraryWorkspace'
 import '@/core/layout/EngineeringArticle.css'
 
-const entries = [...library.products, ...library.articles]
+const entries = library.articles
 type Entry = typeof entries[number]
 
 const published = library.publications.map(item => publications[item.id]).filter((page): page is Publication => !!page)
@@ -42,7 +41,6 @@ function EntryCard({ entry }: { entry: Pick<Entry, 'id' | 'name' | 'subtitle' | 
   )
 }
 
-type Detail = NonNullable<typeof library.products[number]['detail']>
 type Topic = { title: string; text: string; points?: readonly string[]; href?: string }
 
 function ArticleTopics({ title, topics, accent }: { title: string; topics: readonly Topic[]; accent?: string }) {
@@ -57,79 +55,15 @@ function ArticleTopics({ title, topics, accent }: { title: string; topics: reado
   </PageSection>
 }
 
-function ProductDetails({ detail, accent }: { detail: Detail; accent?: string }) {
-  return <>
-    <PageSection title="Problem and system relationships">
-      <div className="cortex-article-pair">
-        <Card title="The problem" accent={accent}><p>{detail.problem}</p></Card>
-        <Card title="System responsibilities" accent={accent}><p>{detail.purpose}</p><p>{detail.fits}</p></Card>
-      </div>
-    </PageSection>
-    <ArticleTopics title="Architecture" topics={detail.architecture} accent={accent} />
-    <ArticleTopics title="Engineering decisions" topics={detail.engineering} accent={accent} />
-    <ArticleTopics title="Capabilities" topics={detail.capabilities} accent={accent} />
-    <ArticleTopics title="Practical scenarios" topics={detail.scenarios} accent={accent} />
-    {'also' in detail && detail.also && <Card title="Additional applications" accent={accent}><p>{detail.also}</p></Card>}
-    <PageSection title="Technical distinctions and status">
-      <div className="cortex-article-pair">
-        <Card title="How it differs" accent={accent}><p>{detail.differs}</p></Card>
-        <Card title="Implementation status" accent={accent}><p>{detail.status}</p></Card>
-      </div>
-    </PageSection>
-    <PageSection title="Explore the demonstration"><p>{detail.try}</p></PageSection>
-    <ArticleTopics title="Demonstration features" topics={detail.explore} accent={accent} />
-  </>
-}
-
-type Workspace = NonNullable<Extract<Entry, { workspace?: unknown }>['workspace']>
-
-/** A product told through its Flow Storm workspace: one demonstration entry, the workflows, then the full reference folded. */
-function WorkspaceArticle({ entry, workspace }: { entry: Entry; workspace: Workspace }) {
-  // The header stays short so the workspace starts on the first screen.
-  return (
-    <div className="cortex-engineering-article cortex-library-product">
-      <PageHeader title={entry.name} description={entry.subtitle} />
-      <div className="cortex-library-product__intro">
-        <p>{entry.intro}</p>
-        <ControlRow>
-          <Button href={workspace.demo.href}>{workspace.demo.label}</Button>
-          <Button variant="secondary" onClick={openReference}>Technical reference</Button>
-          {'technology' in workspace && workspace.technology && <Button href={workspace.technology.href} variant="secondary">{workspace.technology.label}</Button>}
-          <Button href="/library/" variant="quiet">Library home</Button>
-        </ControlRow>
-      </div>
-      <LibraryWorkspace spec={workspace} label={entry.name} outline={false} />
-      <LibraryReference spec={workspace} />
-      <footer className="cortex-library-product__credit">Created and engineered by {library.author.name}</footer>
-    </div>
-  )
-}
-
 function Article({ entry }: { entry: Entry }) {
-  const workspace = 'workspace' in entry ? entry.workspace : undefined
-  if (workspace && !('placement' in workspace && workspace.placement === 'article')) {
-    return <WorkspaceArticle entry={entry} workspace={workspace} />
-  }
-  const product = library.products.some(item => item.id === entry.id)
   const accent = doorIdentity(entry.id, entry.name).accent
   return (
     <div className="cortex-engineering-article">
       <PageHeader title={entry.name} description={entry.subtitle} />
       <PageSection title="Overview">
-        <Card accent={accent} footer={
-          <ControlRow>
-            <Button href="/library/" variant="quiet">Library home</Button>
-            {product && <Button href={`/${entry.id}/`}>Explore demonstration</Button>}
-          </ControlRow>
-        }><p>{entry.intro}</p></Card>
+        <Card accent={accent} footer={<Button href="/library/" variant="quiet">Library home</Button>}><p>{entry.intro}</p></Card>
       </PageSection>
-      {workspace && <PageSection title="Engineering workflows">
-        <LibraryWorkspace spec={workspace} label={entry.name} outline={false} />
-        <LibraryReference spec={workspace} />
-        {workspace.technology && <Button href={workspace.technology.href} variant="secondary">{workspace.technology.label}</Button>}
-      </PageSection>}
-      {entry.sections && <ArticleTopics title="Engineering at a glance" topics={entry.sections.map(([title, text]) => ({ title, text }))} accent={accent} />}
-      {'detail' in entry && entry.detail && <ProductDetails detail={entry.detail} accent={accent} />}
+      <ArticleTopics title="Engineering at a glance" topics={entry.sections.map(([title, text]) => ({ title, text }))} accent={accent} />
       <PageSection title="Current scope and authorship">
         <div className="cortex-article-pair">
           <Card title="Current scope" accent={accent}><p>{entry.status}</p></Card>

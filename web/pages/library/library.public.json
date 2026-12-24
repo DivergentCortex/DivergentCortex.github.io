@@ -1,0 +1,144 @@
+{
+  "articles": [
+    {
+      "id": "engineering",
+      "name": "Engineering methodology",
+      "nav_group": "Engineering",
+      "nav_title": "Methodology",
+      "subtitle": "Independent judgment and resource efficiency",
+      "intro": "Coordinated autonomous engineering requires mechanisms to identify mistakes, recover from limitations and preserve human authority.",
+      "sections": [
+        [
+          "Independent review",
+          "Two reviewers examine the same work from different perspectives. Disagreement is a reason to investigate evidence."
+        ],
+        [
+          "Behavioral correction",
+          "Repeated polling, unnecessary coordination and incomplete work are patterns worth diagnosing. Doctor and Mentor help refine the instructions and configurations behind that behavior."
+        ],
+        [
+          "Measuring efficiency",
+          "Compare tokens and time against useful completed work, review outcomes and task complexity. Provider caching and model differences matter when interpreting consumption."
+        ]
+      ],
+      "status": "Comparative behavioral evaluation is a development direction. No measured efficiency gains are claimed."
+    }
+  ],
+  "author": {
+    "name": "Curtis Leggett"
+  },
+  "title": "Library",
+  "description": "Explore the systems, architectural decisions and engineering work behind Divergent Cortex.",
+  "diagram": {
+    "title": "Divergent Cortex system responsibilities",
+    "note": "Conceptual responsibilities, not a literal service dependency diagram.",
+    "operator": {
+      "id": "operator",
+      "name": "Human operator",
+      "statement": "Sets direction and keeps authority."
+    },
+    "peers_title": "Peer systems",
+    "tiers": [
+      [
+        "operator"
+      ],
+      [
+        "synapse"
+      ],
+      [
+        "myelindrite",
+        "axon",
+        "palimpsest"
+      ],
+      [
+        "telemetry"
+      ]
+    ]
+  },
+  "products": [
+    {
+      "id": "synapse",
+      "name": "Synapse",
+      "statement": "Tracks ownership, revisions and independent review.",
+      "subtitle": "Fleet operations and independent review"
+    },
+    {
+      "id": "myelindrite",
+      "name": "MyelinDrite",
+      "statement": "Builds specialist environments and verifies process identity.",
+      "subtitle": "Specialist runtime and process identity"
+    },
+    {
+      "id": "axon",
+      "name": "Axon",
+      "statement": "Authorizes actions and records evidence.",
+      "subtitle": "Operation authorization and execution evidence"
+    },
+    {
+      "id": "palimpsest",
+      "name": "Palimpsest",
+      "statement": "Preserves AI working history.",
+      "subtitle": "Session history and usage accounting"
+    },
+    {
+      "id": "telemetry",
+      "name": "Telemetry",
+      "statement": "Shows the hardware beneath the fleet.",
+      "subtitle": "Workstation and model monitoring"
+    }
+  ],
+  "overview": {
+    "title": "How it fits together",
+    "text": "Five systems support multi-provider engineering teams: environment setup, workflow coordination, governed execution, evidence preservation and infrastructure observation."
+  },
+  "publications": [
+    {
+      "id": "mindmap",
+      "kind": "project",
+      "name": "Mindmap",
+      "nav_group": "Technology",
+      "nav_title": "Mindmap",
+      "subtitle": "Config-driven diagram modules for the web",
+      "intro": {
+        "doc": "docs/README.md"
+      },
+      "sections": [
+        {
+          "title": "The modules",
+          "from": [
+            {
+              "doc": "docs/README.md"
+            }
+          ]
+        },
+        {
+          "title": "Packaging",
+          "from": [
+            {
+              "doc": "docs/ARCHITECTURE.md",
+              "heading": "Packages"
+            }
+          ]
+        },
+        {
+          "title": "Roadmap and planned distribution",
+          "from": [
+            {
+              "doc": "docs/ROADMAP.md",
+              "heading": "ROADMAP"
+            }
+          ]
+        },
+        {
+          "title": "License",
+          "from": [
+            {
+              "doc": "docs/README.md",
+              "heading": "License"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

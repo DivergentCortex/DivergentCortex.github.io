@@ -2,10 +2,14 @@
 // Fails the build when a Flow Storm scenario step does not follow an edge in its chart.
 // Two consecutive steps must be joined by a direct edge, or by a path that passes only
 // through fork and join bars (at most three). A bar is never a step of its own.
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const dir = 'web/pages/library/flow-storm/configs'
+if (!existsSync(dir)) {
+  process.stdout.write('Flow Storm scenarios: no private workflow configs in this checkout\n')
+  process.exit(0)
+}
 const BARS = new Set(['fork', 'join'])
 let failures = 0
 

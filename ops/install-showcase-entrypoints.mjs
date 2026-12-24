@@ -39,7 +39,7 @@ try {
 
   const prerendered = JSON.parse(readFileSync(joinPath(RUNTIME, 'showcase', 'ssr', 'prerendered.json'), 'utf8'))
   const metadata = JSON.parse(readFileSync(joinPath(WEB, 'config', 'showcase-metadata.json'), 'utf8'))
-  const library = JSON.parse(readFileSync(joinPath(WEB, 'pages', 'library', 'library.json'), 'utf8'))
+  const library = JSON.parse(readFileSync(joinPath(WEB, 'pages', 'library', 'library.public.json'), 'utf8'))
   const siteConfig = JSON.parse(readFileSync(joinPath(WEB, 'config', 'site.json'), 'utf8'))
   const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
@@ -149,7 +149,7 @@ try {
 
   // Apply shared metadata only to staged tool copies. Their source files also run independently.
   let toolsCopied = 0
-  if (installTools) {
+  if (installTools && Object.keys(metadata.tools).length > 0) {
     toolsCopied = installLibraryTools(outputDir)
     for (const [route, tool] of Object.entries(metadata.tools)) {
       const target = joinPath(outputDir, route.replace(/^\/+/, ''))

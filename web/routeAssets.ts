@@ -1,5 +1,5 @@
 import { join } from 'node:path'
-import library from './pages/library/library.json' with { type: 'json' }
+import library from './pages/library/library.public.json' with { type: 'json' }
 
 const STATIC_ROUTE_MODULES: Readonly<Record<string, readonly string[]>> = {
   '/': ['pages/portal/PortalPage.tsx'],
@@ -47,7 +47,7 @@ function classesOfSheet(source: string): string[] {
 
 function routeModules(): Map<string, readonly string[]> {
   const map = new Map<string, readonly string[]>(Object.entries(STATIC_ROUTE_MODULES))
-  const libraryItems = [...library.products, ...library.articles, ...library.publications]
+  const libraryItems = [...library.articles, ...library.publications]
   for (const item of libraryItems) {
     map.set(`/library/${item.id}`, ['pages/library/LibraryPage.tsx'])
   }

@@ -2,7 +2,7 @@ import { RecessedWell } from '@/core/components/RecessedWell'
 import { Card } from '@/core/components/Surface'
 import { PageSection } from '@/core/layout/Page'
 import { doorIdentity } from './doorIdentity'
-import library from './library.json'
+import library from './library.public.json'
 
 function SystemCard({ id }: { id: string }) {
   const system = id === library.diagram.operator.id ? library.diagram.operator : library.products.find(item => item.id === id)

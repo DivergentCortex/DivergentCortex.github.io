@@ -23,7 +23,7 @@ export function ensureShowcaseBuildLog(startPath = fileURLToPath(import.meta.url
   }
 }
 
-const library = JSON.parse(readFileSync(joinPath(libraryRoot, 'library.json'), 'utf8'))
+const library = JSON.parse(readFileSync(joinPath(libraryRoot, 'library.public.json'), 'utf8'))
 // The Flow Storm engine attaches itself to globalThis; its markdown renders the configs' text.
 requireFromScript(joinPath(libraryRoot, 'flow-storm', 'flow-storm.js'))
 const { markdown } = globalThis.FlowStorm
@@ -54,7 +54,7 @@ function workspaceHtml(item) {
   const workflows = '<ul>' + item.workspace.workflows.map(w => `<li>${link(`/library/${item.id}/${w.id === item.workspace.workflows[0].id ? '' : '?workflow=' + w.id}`, w.label)}</li>`).join('') + '</ul>'
   return `<h2>Explore the engineering system</h2>${workflows}`
 }
-const entries = [...library.products, ...library.articles]
+const entries = library.articles
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const link = (href, text) => `<a href="${escape(href)}">${escape(text)}</a>`
 const articleRoute = item => `/library/${item.id}/`

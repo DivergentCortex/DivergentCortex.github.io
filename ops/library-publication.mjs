@@ -20,7 +20,7 @@ import { createRequire } from 'node:module'
 import { referenceModel, titleOf } from '../web/pages/library/workspace/flowReference.js'
 
 const read = path => readFileSync(new URL(`../web/pages/library/${path}`, import.meta.url), 'utf8')
-const library = JSON.parse(read('library.json'))
+const library = JSON.parse(read('library.public.json'))
 createRequire(import.meta.url)('../web/pages/library/flow-storm/flow-storm.js')
 const { markdown: flowMarkdown } = globalThis.FlowStorm
 
@@ -30,11 +30,8 @@ export const slug = text => String(text).toLowerCase().replace(/`/g, '').replace
 /* Mindmap documents link to each other by file name; on the site those become the page that
    publishes them. A link with no published page keeps its text and loses the link. */
 const DOC_PAGES = {
-  'TOOLS.md': '/library/flow-storm/#javascript-api-reference',
-  'ARCHITECTURE.md': '/library/flow-storm/#how-the-engine-works',
   'ROADMAP.md': '/library/mindmap/#roadmap-and-planned-distribution',
   'README.md': '/library/mindmap/',
-  'flow-storm/README.md': '/library/flow-storm/',
 }
 function docLink(href) {
   if (/^https:\/\//.test(href)) return href

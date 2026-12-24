@@ -150,7 +150,7 @@ export function Portal() {
       {import.meta.env.VITE_SHOWCASE && product && <div className="portal__showcase" aria-live="polite">
         <div className="portal__panel" tabIndex={0} role="region" aria-label="Product explanation">
           <Card className="portal__product-purpose" title={`What is ${current.display_name}?`}
-            actions={current.id !== 'library' && <Button href={`/library/${current.id}/`} variant="secondary" size="small">Engineering article</Button>}>
+            actions={current.id !== 'library' && <Button href="/library/" variant="secondary" size="small">Engineering Library</Button>}>
             <p>{product.purpose}</p>
             <p>{product.fits}</p>
           </Card>

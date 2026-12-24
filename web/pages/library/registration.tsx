@@ -1,6 +1,6 @@
 import { lazy } from 'react'
 import type { AreaRegistration } from '../../features/areas/registration'
-import library from './library.json'
+import library from './library.public.json'
 
 const LibraryPage = lazy(() => import('./LibraryPage'))
 
@@ -14,11 +14,6 @@ export function registerLibrary(area: Pick<AreaRegistration, 'id' | 'display_nam
     Summary: LibrarySummary,
     pages: [
       { path: area.route_namespace, title: area.display_name, component: LibraryPage },
-      ...library.products.map(item => ({
-        path: `${area.route_namespace}/${item.id}`,
-        title: item.name,
-        component: LibraryPage,
-      })),
       // An article's sidebar heading and link are its name split in two, so the narrow sidebar shows it in full.
       ...library.articles.map(item => ({
         path: `${area.route_namespace}/${item.id}`,

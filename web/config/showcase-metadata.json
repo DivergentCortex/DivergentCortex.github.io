@@ -31,29 +31,6 @@
       "description": "Investigate slow AI workloads with per-thread CPU readings, GPU engines, memory pressure, temperatures, process activity and network traffic."
     }
   },
-  "descriptions": {
-    "/library/synapse/": "Follow a task through LinchMoot, from specialist assignment and independent reviews to handoffs, governance and verified delivery.",
-    "/library/flow-storm/": "Learn how Flow Storm renders engineering workflows from JSON, including decision points, parallel steps, rework and interactive scenarios.",
-    "/library/myelindrite/": "MyelinDrite builds each AI specialist’s working environment from its role, skills, project instructions and model settings. It launches the client and binds the specialist’s identity to that process.",
-    "/library/axon/": "aWlWrite checks an agent’s identity, task revision and permissions before a local operation runs. Its Warden evaluates policy and its daemon carries out approved work.",
-    "/library/palimpsest/": "Palimpsest preserves original session records across AI providers. It lets you trace a cost, token count or quota reading back to the transcript or provider record it came from.",
-    "/library/telemetry/": "Telemetry shows what the workstation is doing when an agent slows down. Compare CPU threads, GPU engines, memory use and temperatures with running processes and local models."
-  },
-  "tools": {
-    "/library/synapse/flow.html": {
-      "title": "LinchMoot operational workflow | Interactive flowchart",
-      "description": "Trace task ownership, independent reviews, handoffs and deployment through the LinchMoot operational workflow.",
-      "parent": "/library/synapse/"
-    },
-    "/library/flow-storm/builder/flow-storm.html": {
-      "title": "Flow Storm | Interactive engineering flowchart builder",
-      "description": "Edit a JSON workflow and see the deployment pipeline, decisions and parallel steps update in the Flow Storm builder.",
-      "parent": "/library/flow-storm/"
-    },
-    "/library/mind-storm/demo/mind-storm.html": {
-      "title": "MyelinDrite v2 | Interactive Mind Storm map",
-      "description": "Explore the MyelinDrite feature map in Mind Storm. Follow branches for agent identity, provider configuration and the launch lifecycle.",
-      "parent": "/library/mind-storm/"
-    }
-  }
+  "descriptions": {},
+  "tools": {}
 }

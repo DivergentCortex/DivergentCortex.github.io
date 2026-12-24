@@ -13,7 +13,7 @@ ops = Path(__file__).resolve().parent
 root = Path(sys.argv[1]).resolve()
 snippet = (ops / "cloudflare-web-analytics.html").read_text().strip()
 google = (ops / "google-analytics.html").read_text().strip()
-library = json.loads((ops.parent / "web/pages/library/library.json").read_text())
+library = json.loads((ops.parent / "web/pages/library/library.public.json").read_text())
 framed = {item["embed"]["src"].lstrip("/") for item in library.get("publications", []) if item.get("embed")}
 
 source = re.search(r'src="([^"]+)"', snippet)[1]

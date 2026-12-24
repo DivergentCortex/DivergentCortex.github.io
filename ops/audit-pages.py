@@ -46,7 +46,7 @@ for entry in (*site_config["portal"]["doors"], *site_config["pages"]):
     if not urlsplit(entry["href"]).path.endswith("/"):
         errors.append(("web/config/site.json", f"in-app link without trailing slash: {entry['href']}"))
 # Every Library publication has its crawlable page, staged tool route, and downloadable asset.
-library = json.loads((Path(__file__).resolve().parent.parent / "web/pages/library/library.json").read_text())
+library = json.loads((Path(__file__).resolve().parent.parent / "web/pages/library/library.public.json").read_text())
 for item in library.get("publications", []):
     if not (root / "library" / item["id"] / "index.html").is_file():
         errors.append((f"library/{item['id']}/index.html", "missing publication page"))
