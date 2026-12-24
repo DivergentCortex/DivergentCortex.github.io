@@ -2,7 +2,7 @@
 
 This directory is the unified DivergentCortex web environment: global entry/configuration, the Portal front page at `/` and complete project application areas. It consumes the canonical Foundation and template contracts. All areas share its frontend and FastAPI runtime; domain backends retain independent services and data stores.
 
-Application areas are registered under `areas` in `config/site.json`. An area's pages live in `pages/<area id>/` and any endpoints in `api/endpoints/<area id>/`; the [Library](pages/library/README.md), Axon and Engram declare none, and Engram is served entirely from its [demonstration fixture](../docs/ARCHITECTURE.md#pages-and-data).
+Application areas are registered under `areas` in `config/site.json`. An area's pages live in `pages/<area id>/` and any endpoints in `api/endpoints/<area id>/`; the [Library](pages/library/README.md) and Axon declare none. Engram is not a registered area: its source stays on disk at `pages/engram/`, ignored by Git outside the public index.
 
 `site_settings.py` treats `endpoints` as optional so static-only areas load with `endpoints_dir=None`, and `area_routers.py` checks directories and mounts endpoint routers only for areas that declare `endpoints`. The showcase build does not start this backend. This directory is also the explicit `create-site` input for justified standalone sites. Generated sites own their copied application source and consume shared Foundation. The reusable template's eventual physical location is not decided by this index.
 

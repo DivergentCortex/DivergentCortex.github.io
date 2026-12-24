@@ -2,14 +2,14 @@
 
 The Library is the public engineering knowledge area of the existing showcase. It renders in the Foundation shell with Foundation's page composition: `WorkspaceFrame`, `Page`, `PageHeader` and `PageSection`, with `Card` reading surfaces and a `BalancedCardGrid` of article cards. A product's card carries that product's portal doorway light as its top accent and Foundation's `BrandMark light` door mark in its title.
 
-- `library.json`: public articles, introduction and author attribution. This is the shared content source for the React page and indexable HTML.
+- `library.public.json`: the public catalog the build reads (title, description, overview, author, `diagram`, `products[]`, `articles[]` and `publications[]`), the shared content source for the React page and the crawlable HTML. The fuller `library.json` stays on disk ignored by Git.
 - `LibraryPage.tsx`: Library index and article reader.
-- `workspace/`: a product article told through Flow Storm. `LibraryWorkspace.tsx` draws the product's workflows as tabs over its one config; `flowReference.js` reads that same config as stages of ordered steps and `FlowReference.tsx` draws them as the technical reference (a card per stage with numbered step cards, decision outcomes and engineering-decision callouts), folded on the page and prerendered into the built HTML; `focusConfig.ts` narrows the config to a workflow's domains; `chartPanel.ts` adds domain and product text to the chart's step panel. `focusConfig.ts` is interim until the Flow Storm engine ships its own workflow focus. A page with the reference turns off the chart's "Read this flow as text" list.
+- `workspace/`: the private catalog's product article told through Flow Storm (no public catalog entry carries a `workspace`). `LibraryWorkspace.tsx` draws the product's workflows as tabs over its one config; `flowReference.js` reads that same config as stages of ordered steps and `FlowReference.tsx` draws them as the technical reference (a card per stage with numbered step cards, decision outcomes and engineering-decision callouts), folded on the page and prerendered into the built HTML; `focusConfig.ts` narrows the config to a workflow's domains; `chartPanel.ts` adds domain and product text to the chart's step panel. `focusConfig.ts` is interim until the Flow Storm engine ships its own workflow focus. A page with the reference turns off the chart's "Read this flow as text" list.
 - `coverage/<product>.md`: where each section of a product's former article now lives in its config.
-- `EcosystemDiagram.tsx`: conceptual system responsibilities in a fixed-width rail. Order, note and the operator come from `library.json` `diagram`; each product's one-line `statement` comes from `products[]`. A tier id that matches neither renders nothing.
+- `EcosystemDiagram.tsx`: conceptual system responsibilities in a fixed-width rail. Order, note and the operator come from `library.public.json` `diagram`; each product's one-line `statement` comes from `products[]`. A tier id that matches neither renders nothing.
 - `doorIdentity.tsx`: a product card's door mark and light.
 - `registration.tsx`: area registration and article routes.
-- `PublicationArticle.tsx`: technology pages (Mindmap, Flow Storm, Mind Storm) and engineering articles, built from `library.json` `publications[]` by `ops/library-publication.mjs`.
+- `PublicationArticle.tsx`: technology pages (Mindmap, Flow Storm, Mind Storm) and engineering articles, built from `library.public.json` `publications[]` by `ops/library-publication.mjs`.
 - `mindmap/`: copy of the Mindmap docs and pages those technology pages read; refresh with `ops/sync-mindmap.sh <mindmap checkout>`.
 
 The portal doorway opens `/library/`. Articles use `/library/<id>/`. The showcase entrypoint installer (`ops/install-showcase-entrypoints.mjs`) writes each route's prerendered React page, with the titles, descriptions and structured data that `ops/install-library-entrypoints.mjs` supplies, plus robots.txt, during the local showcase build and the Pages build. See [Architecture](../../../docs/ARCHITECTURE.md#library).
@@ -20,7 +20,7 @@ Run the existing showcase build and inspect the Library doorway and article rout
 
 ## A product article on Flow Storm
 
-Synapse is the reference implementation. A product moves to it with no rendering code of its own:
+This workflow serves the private catalog `library.json`; no public catalog entry carries a `workspace`. Synapse is the reference implementation. A product moves to it with no rendering code of its own:
 
 1. Put everything the article says into one Flow Storm config in `flow-storm/configs/`. The config's `overview` holds the problem, what the system is, how it differs, status and scope. Each domain's `detail` is its introduction, with `meta` naming the at-a-glance heading it came from. Engineering decisions and known limits go on the gate or step they govern as titled `sections`. Practical scenarios become `scenarios` with their text as the `description`. Demonstration links go in the detail they demonstrate as markdown links.
 2. In `library.json`, replace the product's `sections`, `status` and `detail` with `workspace`: `config` (the file name), `demo` (the one demonstration entry) and `workflows`. Each workflow has an `id` (used as `?workflow=<id>`), a `label`, and optionally `domains` (the config domains it shows; none means the whole map) and `replaces` (other chart files whose step links open this workflow).
@@ -31,7 +31,7 @@ The reference takes each stage's one-sentence introduction from the domain's `de
 
 ## A page built from existing sources
 
-Technology pages and engineering articles are `publications[]` in `library.json`. A publication names where each section's content already lives (a Mindmap doc heading, a Flow Storm domain or scenario, a product detail item, a schema) and the build assembles it; nothing is copied into `library.json` but the page's name, subtitle and the order of its sections. To add one:
+Technology pages and engineering articles are `publications[]` in `library.public.json`. A publication names where each section's content already lives (a Mindmap doc heading, a Flow Storm domain or scenario, a product detail item, a schema) and the build assembles it; nothing is copied into `library.public.json` but the page's name, subtitle and the order of its sections. To add one:
 
 1. Add an entry with `id`, `kind`, `name`, `subtitle`, `nav_group`, `nav_title`, an `intro` source and `sections[]`, each a `title` and a `from` list. [Architecture](../../../docs/ARCHITECTURE.md#publications-technology-pages-and-engineering-articles) lists the source kinds.
 2. Name related Library pages by id in `related[]`.

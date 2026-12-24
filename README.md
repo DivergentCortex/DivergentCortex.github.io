@@ -1,6 +1,6 @@
 # Divergent Cortex Showcase
 
-Interactive static showcase for the Divergent Cortex multi-agent engineering platform, letting visitors explore Synapse, Palimpsest, MyelinDrite, Axon, Telemetry, and Engram with local demonstration datasets, and read about their engineering in the Library.
+Interactive static showcase for the Divergent Cortex multi-agent engineering platform, letting visitors explore Synapse, Palimpsest, MyelinDrite, Axon, and Telemetry with local demonstration datasets, and read about their engineering in the Library.
 
 Public site: https://divergentcortex.github.io/. Every value shown is demonstration or sanitized captured data; [Architecture](docs/ARCHITECTURE.md#showcase-data-coverage) states why some panels show no value.
 
@@ -19,13 +19,12 @@ The local demonstration is this repository served on localhost:8000; [Setup](doc
 - **MyelinDrite**: multi-provider agent orchestration and process-bound seat identity.
 - **Axon**: governed execution and audited file mutations.
 - **Telemetry**: workstation CPU, GPU, thermal, network, and process observability.
-- **Engram**: knowledge built from indexed documents, with source passages, entities, relationships, and audit views. Changes made in the demonstration last until the page reloads.
 
-Each product doorway on the portal summarizes what the product is, what a visitor can do with it, and what to try, and its **Engineering article** button opens the matching Library article.
+Each product doorway on the portal summarizes what the product is, what a visitor can do with it, and what to try, and the side panel's **Engineering Library** button opens `/library/`.
 
 ## Library
 
-The portal's Library doorway opens `/library/`: engineering articles on the systems above, built from [`web/pages/library/library.json`](web/pages/library/library.json). GitHub Pages is built from the current source; see [Publishing](docs/ARCHITECTURE.md#publishing).
+The portal's Library doorway opens `/library/`: the engineering methodology article and the Mindmap technology page, built from [`web/pages/library/library.public.json`](web/pages/library/library.public.json). GitHub Pages is built from the current source; see [Publishing](docs/ARCHITECTURE.md#publishing).
 
 ## Prerequisites
 

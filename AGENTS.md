@@ -389,7 +389,7 @@ Extend the existing build-time HTML entrypoint generators:
 - `ops/install-showcase-entrypoints.mjs`
 - `ops/install-library-entrypoints.mjs`
 - `web/config/showcase-metadata.json`
-- `web/pages/library/library.json`
+- `web/pages/library/library.public.json`
 - `web/pages/portal/showcase.json`
 
 Every public page should provide:
