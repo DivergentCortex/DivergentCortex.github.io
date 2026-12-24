@@ -15,7 +15,7 @@ export async function uploadAdvisorAttachments(files: readonly File[]): Promise<
     const form = new FormData()
     form.set('file', file, file.name || 'screenshot')
     const result = await sendForm<{ name?: unknown }>(ADVISOR_UPLOAD_PATH, form, { headers: await operatorWriteHeaders() })
-    if (typeof result.name !== 'string') throw new Error(`Synapse did not confirm that ${file.name || 'the screenshot'} was stored.`)
+    if (typeof result.name !== 'string') throw new Error(`LinchMoot did not confirm that ${file.name || 'the screenshot'} was stored.`)
     stored.push({ name: result.name })
   }
   return stored

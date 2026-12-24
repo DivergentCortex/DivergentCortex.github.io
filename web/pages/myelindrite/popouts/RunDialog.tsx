@@ -18,7 +18,7 @@ export function RunDialog({ launcherState: l, onClose }: RunDialogProps) {
   const failed = !!run && run.launch_state === 'failed'
   const title = run ? run.launch_title : 'Launch'
   const kicker = kind === 'advisor' ? 'fleet advisor · myelindrite' : (run ? run.launch_project_slug : sel.project ?? '') + ' · ' + (run ? run.launch_provider_name : sel.provider ?? '')
-  const goLabel = "Open Synapse Fleet"
+  const goLabel = "Open LinchMoot Fleet"
   return <Dialog open layout="custom" title={title} className="cortex-launcher-dialog cortex-launcher-dialog--run"
     onClose={() => { if (!l.running) onClose() }} dismissOnBackdrop={!l.running} dismissOnEscape={!l.running}>
       <div className="cortex-dialog-heading">

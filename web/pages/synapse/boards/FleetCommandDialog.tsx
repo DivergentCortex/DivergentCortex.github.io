@@ -54,14 +54,14 @@ export function FleetCommandDialog({ action, agents, models, onClose }: {
             { agent_id: agent.agent_id, skill_id: picked.option_name }, { headers })
           : await sendJson<{ ok: boolean }>('/api/synapse/mcp-servers/reconnect',
             { target_agent_id: agent.agent_id, server_name: picked.option_name, plugin_name: picked.option_detail }, { headers })
-        if (!response.ok) throw new Error('Synapse did not confirm delivery.')
+        if (!response.ok) throw new Error('LinchMoot did not confirm delivery.')
       }))
       const failures = outcomes.flatMap((outcome, index) => outcome.status === 'rejected'
         ? [`${agents[index].display_name ?? agents[index].agent_id}: ${outcome.reason instanceof Error ? outcome.reason.message : 'Delivery failed.'}`] : [])
       setResult({ delivered: outcomes.length - failures.length, failures })
       if (action === 'skill') void refreshResponse(SKILL_USAGE_PATH)
     } catch (failure) {
-      const message = failure instanceof Error ? failure.message : 'Synapse command request failed.'
+      const message = failure instanceof Error ? failure.message : 'LinchMoot command request failed.'
       logError(new Error(message), { source: title })
       setError(message)
     } finally {
@@ -110,7 +110,7 @@ export function FleetCommandDialog({ action, agents, models, onClose }: {
       </Button>}
     </div>
     {help && <MessageDialog open focusPanel title={help.option_name}
-      description={help.option_description?.trim() || 'Synapse did not provide a description.'} onClose={() => setHelp(null)}>
+      description={help.option_description?.trim() || 'LinchMoot did not provide a description.'} onClose={() => setHelp(null)}>
       <Button variant="quiet" size="small" onClick={() => setHelp(null)}>Done</Button>
     </MessageDialog>}
   </MessageDialog>

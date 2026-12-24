@@ -26,14 +26,14 @@ async function postOne(payload: RespondPayload, headers: Readonly<Record<string,
   const result = await sendJson<PostedMessage>('/api/synapse/thread/message', {
     ...payload, agent_id: 'operator', ...(attachments && { attachments }),
   }, { headers })
-  if (!result.ok || !Number.isInteger(result.message_id)) throw new Error('Synapse did not confirm that the message was posted.')
+  if (!result.ok || !Number.isInteger(result.message_id)) throw new Error('LinchMoot did not confirm that the message was posted.')
   return result
 }
 
 export async function postThreadMessage(message: PreparedMessage, activeProject: string | null, files: readonly File[] = []): Promise<ThreadPostReceipt> {
   const { primary, projectCopies } = message
   const project_path = primary.project_path === SYSTEM_DESTINATION ? activeProject : primary.project_path
-  if (!project_path) throw new Error('Synapse did not report an origin project for this system message.')
+  if (!project_path) throw new Error('LinchMoot did not report an origin project for this system message.')
   const headers = await operatorWriteHeaders()
   const result = await postOne({ ...primary, project_path }, headers, files)
   const receipts: ProjectCopyReceipt[] = []
@@ -44,7 +44,7 @@ export async function postThreadMessage(message: PreparedMessage, activeProject:
     } catch (failure) {
       receipts.push({
         project_path: copy.project_path,
-        error: failure instanceof Error ? failure.message : 'Synapse did not confirm this project post.',
+        error: failure instanceof Error ? failure.message : 'LinchMoot did not confirm this project post.',
       })
     }
   }

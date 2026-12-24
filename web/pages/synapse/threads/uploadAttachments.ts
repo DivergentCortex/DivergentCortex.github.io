@@ -14,7 +14,7 @@ export async function uploadAttachments(project_path: string, files: readonly Fi
   const stored: StoredAttachment[] = []
   for (const file of files) {
     const result = await sendFile<{ name?: unknown }>(UPLOAD_PATH, file, { headers: { [PROJECT_HEADER]: project_path } })
-    if (typeof result.name !== 'string') throw new Error(`Synapse did not confirm that ${file.name || 'the screenshot'} was stored.`)
+    if (typeof result.name !== 'string') throw new Error(`LinchMoot did not confirm that ${file.name || 'the screenshot'} was stored.`)
     stored.push({ name: result.name })
   }
   return stored

@@ -72,7 +72,7 @@ function TaskStatusDialog({ task, onClose }: { task: TaskRow; onClose: () => voi
       if (result.deferral_request) setAnswer(result)
       else onClose()
     } catch (failure) {
-      const message = failure instanceof Error ? failure.message : 'Synapse status change failed.'
+      const message = failure instanceof Error ? failure.message : 'LinchMoot status change failed.'
       logError(new Error(message), { source: 'Synapse task status change' })
       setError(message)
     } finally {

@@ -42,7 +42,7 @@
     {"key": "monitor", "label": "Agent Teams mode", "title": "Monitored launch (-Monitor, menu [M])", "claudeOnly": false},
     {"key": "runtime", "label": "Custom Runtime", "title": "Launch-Runtime path, claude only (-Runtime)", "claudeOnly": true},
     {"key": "kitty", "label": "Kitty remote control", "title": "Per-launch remote control socket (-KittyRemoteControl)", "claudeOnly": false},
-    {"key": "collab", "label": "Synapse collab mode", "title": "Menu [S]; passed to Start-AgentSession as -Collab", "claudeOnly": false},
+    {"key": "collab", "label": "LinchMoot collab mode", "title": "Menu [S]; passed to Start-AgentSession as -Collab", "claudeOnly": false},
     {"key": "debug", "label": "Claude debug", "title": "Menu [B]; --debug on the next claude launch", "claudeOnly": true},
     {"key": "wsl", "label": "WSL mode", "title": "Menu [W]; Windows hosts only", "claudeOnly": false}
   ],
@@ -92,7 +92,7 @@
       { "stage_name": "Selection validated", "stage_value": "Project, seats and provider are set" },
       { "stage_name": "Launch plan prepared", "stage_value": "Instructions and launch options composed" },
       { "stage_name": "Process identity", "stage_value": "Simulated provider process bound to the selected seat" },
-      { "stage_name": "Session ready", "stage_value": "Simulated session registered with Synapse" },
+      { "stage_name": "Session ready", "stage_value": "Simulated session registered with LinchMoot" },
       { "stage_name": "Demo receipt", "stage_value": "Preview complete. No agent process was started." }
     ],
     "instructions": [

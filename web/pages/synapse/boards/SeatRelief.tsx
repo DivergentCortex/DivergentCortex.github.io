@@ -57,7 +57,7 @@ export function SeatReliefDialog({ agent, agents = [agent], onClose, onRelieved 
       if (failure) throw failure.reason
       onRelieved()
     } catch (failure) {
-      const message = failure instanceof Error ? failure.message : 'Synapse relief request failed.'
+      const message = failure instanceof Error ? failure.message : 'LinchMoot relief request failed.'
       logError(new Error(message), { source: 'Synapse seat relief' })
       setError(message)
     } finally {
@@ -70,7 +70,7 @@ export function SeatReliefDialog({ agent, agents = [agent], onClose, onRelieved 
     {agent.relief?.holds_work && <p role="status">This seat holds work{agent.relief.task_ids.length ? ` (${agent.relief.task_ids.map(id => `#${id}`).join(', ')})` : ''}.</p>}
     <Select label="Reason" placeholder="Choose a reason" options={reasons} value={reason} onValueChange={setReason} disabled={pending} />
     {reason === 'Custom' && <Textarea aria-label="Custom reason" value={custom} onChange={event => setCustom(event.target.value)} disabled={pending} />}
-    <p>{import.meta.env.VITE_SHOWCASE ? 'Relieved agents leave the demo roster until you refresh the page.' : 'Synapse uses its standard relief message and audit reason.'}</p>
+    <p>{import.meta.env.VITE_SHOWCASE ? 'Relieved agents leave the demo roster until you refresh the page.' : 'LinchMoot uses its standard relief message and audit reason.'}</p>
     {error && <p role="alert">{error}</p>}
     <Button variant="quiet" size="small" onClick={onClose} disabled={pending}>Cancel</Button>
     <Button variant="consequential" size="small" onClick={() => void relieve()} disabled={!ready}>{pending ? 'Relieving…' : 'Confirm relief'}</Button>

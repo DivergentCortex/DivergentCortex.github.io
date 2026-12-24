@@ -22,7 +22,7 @@ export function SynapseSummary() {
   }, [roster.error, roster.data])
   const overall = health.data?.health_status?.overall
   return (
-    <Table caption="Synapse fleet">
+    <Table caption="LinchMoot fleet">
       <thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead>
       <tbody>
         <tr data-field="health"><th scope="row">health</th><td>

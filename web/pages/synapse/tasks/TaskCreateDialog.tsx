@@ -67,7 +67,7 @@ export function TaskCreateDialog({ initialProject, projects, onCreated, onClose 
         priority: Number(priority),
         owner_id: ownerId === UNASSIGNED ? null : ownerId,
       })
-      if (!result.ok || !result.task) throw new Error('Synapse did not confirm task creation.')
+      if (!result.ok || !result.task) throw new Error('LinchMoot did not confirm task creation.')
       log(`Demo sandbox created task #${result.task_id}`, 'info')
       await client.invalidateQueries({
         predicate: ({ queryKey }) => queryKey[0] === 'api-response'

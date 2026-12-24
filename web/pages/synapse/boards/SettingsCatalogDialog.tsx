@@ -101,10 +101,10 @@ export function SettingsCatalogDialog({ scope, signedIn, sessionPending, onClose
   return <MessageDialog open focusPanel title={scope === 'messages' ? 'Message controls' : 'Operator configuration'}
     historyView={{ key: settingsCatalogHistoryKey, value: scope }} onClose={onClose}>
     {sessionPending ? <ContentState status="loading" />
-      : !signedIn ? <ContentState status="unavailable" detail="Sign in to Synapse from Settings to manage these controls." />
+      : !signedIn ? <ContentState status="unavailable" detail="Sign in to LinchMoot from Settings to manage these controls." />
       : groups.length > 0 ? <CatalogEditors groups={groups} />
       : <ContentState status={catalog.isPending ? 'loading' : catalog.isError || !catalog.data?.ok ? 'unavailable' : 'empty'}
-        detail={catalog.error?.message ?? (catalog.isPending ? undefined : 'Synapse returned no settings for this view.')} />}
+        detail={catalog.error?.message ?? (catalog.isPending ? undefined : 'LinchMoot returned no settings for this view.')} />}
   </MessageDialog>
 }
 
@@ -164,7 +164,7 @@ export function SettingEditor({ item, compact = false }: { item: CatalogItem; co
         key: item.key,
         value: boolean ? value === 'true' : integer ? Number(value) : value,
       }, { headers: await operatorWriteHeaders() })
-      if (!result.ok) throw new Error('Synapse did not confirm the setting.')
+      if (!result.ok) throw new Error('LinchMoot did not confirm the setting.')
     },
     onSuccess: async () => {
       await client.invalidateQueries({ queryKey: ['api-response', catalogPath], exact: true })
@@ -250,7 +250,7 @@ export function AutomationPolicySettings({ signedIn }: { signedIn: boolean }) {
     const item = items.find(candidate => candidate.key === key)
     return item ? <SettingEditor item={{ ...item, label }} compact />
       : <ContentState status={catalog.isPending ? 'loading' : 'unavailable'}
-        detail={catalog.isPending ? undefined : catalog.error?.message ?? `${label} is missing from the Synapse settings catalog.`} />
+        detail={catalog.isPending ? undefined : catalog.error?.message ?? `${label} is missing from the LinchMoot settings catalog.`} />
   }
 
   return <section aria-label="Context automation and warnings" className="cortex-row-list">

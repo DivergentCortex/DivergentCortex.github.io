@@ -73,7 +73,7 @@ export function RespondDialog({ request, returnFocus, projects, activeProject, o
           (path.startsWith('/upstream/synapse/api/synapse/thread?') || path.startsWith('/upstream/synapse/api/synapse/projects?'))
       } })
     } catch (failure) {
-      const message = failure instanceof Error ? failure.message : 'Synapse did not confirm the post.'
+      const message = failure instanceof Error ? failure.message : 'LinchMoot did not confirm the post.'
       setError(message)
       logError(new Error(message), { source: 'Synapse post thread message' })
       void client.invalidateQueries({ queryKey: ['api-response', OPERATOR_SESSION_PATH] })

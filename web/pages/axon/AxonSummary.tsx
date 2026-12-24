@@ -11,7 +11,7 @@ export function AxonSummary() {
   const text = (value: number | undefined) => value !== undefined ? FORMAT.count(value) : headline.pending ? 'loading' : 'unavailable'
   if (headline.failure) return <ContentState status="error" detail={headline.failure} onRetry={headline.retry} />
   return (
-    <Table caption="Axon operations">
+    <Table caption="aWlWrite operations">
       <thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead>
       <tbody>
         <tr data-field="operations"><th scope="row">operations</th><ValueCell tone={row ? 'violet' : 'quiet'}>{text(row?.operations)}</ValueCell></tr>

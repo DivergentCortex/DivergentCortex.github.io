@@ -29,7 +29,7 @@ export function ShowcaseWalkthrough({
   title, hint, step, total, cueTitle, narration, completed, unavailable,
   activity, first, last, playing, onPrevious, onNext, onToggle, canDemonstrate, onDemonstrate, onExit,
 }: WalkthroughProps) {
-  return <Card className="synapse-walkthrough" aria-label="Synapse walkthrough" headingTreatment="elevated" title={title}
+  return <Card className="synapse-walkthrough" aria-label="LinchMoot walkthrough" headingTreatment="elevated" title={title}
     titleMeta={<RecessedWell tone="frost">Incident walkthrough · {step} of {total}</RecessedWell>}
     actions={<Button variant="quiet" size="small" onClick={onExit}>Exit tour</Button>}
     footer={<FactStrip size="compact">

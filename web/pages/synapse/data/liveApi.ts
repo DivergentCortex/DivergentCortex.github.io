@@ -14,7 +14,7 @@ export function useSynapseResponse<T>(route: string, view: string, params?: Para
   const path = synapseRequest(route, view, params)
   const result = useLiveResponse<T>(path, interval, enabled)
   const body = result.data as { ok?: boolean; error?: { message?: string } } | undefined
-  const error = result.error?.message ?? (body?.ok === false ? body.error?.message ?? 'Synapse request failed' : null)
+  const error = result.error?.message ?? (body?.ok === false ? body.error?.message ?? 'LinchMoot request failed' : null)
   useEffect(() => {
     if (enabled && error) logError(new Error(error), { source: path })
   }, [enabled, error, path])

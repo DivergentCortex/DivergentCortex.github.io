@@ -30,7 +30,7 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
   const currentStep = !sel.project ? '1' : !sel.agent ? '2' : !sel.provider ? '3' : null
   const steps = [
     { n: '1', label: 'Project', value: project?.display_name ?? sel.project ?? 'Choose a project', state: stepState(sel.project, dlg === 'project'), disabled: running,
-      meta: project ? 'Synapse project' : 'Synapse project registry', open: () => setDlg('project') },
+      meta: project ? 'LinchMoot project' : 'LinchMoot project registry', open: () => setDlg('project') },
     { n: '2', label: 'Agent', value: agentValue, state: stepState(sel.agent, dlg === 'agent'), disabled: running || (!launcherState.showcase && !sel.project), meta: agentMeta, open: () => setDlg('agent') },
     { n: '3', label: 'Provider', value: sel.provider || 'Choose a provider', state: stepState(sel.provider, dlg === 'provider'), disabled: running,
       meta: provider ? provider.provider_vendor : launcherState.showcase ? FORMAT.count(launcherState.providers.length, 'provider') : 'Launcher unavailable', open: () => setDlg('provider') },

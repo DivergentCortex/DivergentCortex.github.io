@@ -34,7 +34,7 @@ export function useAxonView<Row>(view: string): AxonView<Row> {
   const path = axonRequest(view)
   const result = useLiveResponse<AxonEnvelope<Row>>(path, REFRESH_MS)
   const body = result.data
-  const failure = result.error?.message ?? (body && body.ok === false ? body.error?.message ?? 'Axon read failed' : null)
+  const failure = result.error?.message ?? (body && body.ok === false ? body.error?.message ?? 'aWlWrite read failed' : null)
   useEffect(() => {
     if (failure) logError(new Error(failure), { source: path })
   }, [failure, path])

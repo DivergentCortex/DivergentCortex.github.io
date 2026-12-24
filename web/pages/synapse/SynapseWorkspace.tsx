@@ -104,7 +104,7 @@ function WelcomeScene({ playing, speed, onPlayback, onContinue, onExit }: {
     if (playing && remaining === 0) onContinue()
   }, [playing, remaining, onContinue])
   return <Dialog open onClose={onExit} dismissOnBackdrop={false} focusPanel portal={false}
-    title="Welcome to the Synapse demo" className="synapse-walkthrough-intro"
+    title="Welcome to the LinchMoot demo" className="synapse-walkthrough-intro"
     description="We will begin in Fleet Management, where you can see the agents working across our engineering projects. Then we will follow an overnight security investigation through Plexus, Tasks and Settings.">
     <p>{walkthrough.intro.guidance}</p>
     <ul className="synapse-walkthrough-intro__topics" aria-label="What the walkthrough covers">
@@ -444,7 +444,7 @@ export function SynapseWorkspace() {
   return (
     <SiteShell siteName={site.site.name} doors={doors} pages={pages} sitePages={site.pages} homeHref={site.home} homeDoor={site.home_door} currentDoor="synapse" currentPage={modal ?? "watch"} tray={tray} workspaceScroll="panel" onPage={openPage}>
       <div className="cortex-plexus-layout">
-        <PageHeader inline inset title={pages.find(page => page.id === 'watch')?.title ?? 'Plexus'} description="Synapse brings agent conversations and project activity together. Pick a project to filter Threads, then expand a message to read the update." />
+        <PageHeader inline inset title={pages.find(page => page.id === 'watch')?.title ?? 'Plexus'} description="LinchMoot brings agent conversations and project activity together. Pick a project to filter Threads, then expand a message to read the update." />
         <header className="cortex-watch-projects">
           <nav className="cortex-watch-projects__list" data-tour-project-glow={orientation === 0 || undefined} aria-label="Project scope">
             <div className="cortex-watch-projects__bar">
@@ -461,7 +461,7 @@ export function SynapseWorkspace() {
           </nav>
           {projectRead.pending && <Loader />}
           {projectRead.error && <UnservedNotice>{projectRead.error}</UnservedNotice>}
-          {servedProjects?.length === 0 && <p className="cortex-overview__empty" role="status">Synapse returned no projects with active agents.</p>}
+          {servedProjects?.length === 0 && <p className="cortex-overview__empty" role="status">LinchMoot returned no projects with active agents.</p>}
         </header>
         {view === 'stream' ? <ThreadsPanel key={openingRun} title="Threads" label="Threads" view={shown} pending={threadsPending} error={threadsError} selection={threads}
           page={threadPage} onPage={setThreadPage} showSystemMessages={showSystemMessages} onToggleSystemMessages={toggleSystemMessages}

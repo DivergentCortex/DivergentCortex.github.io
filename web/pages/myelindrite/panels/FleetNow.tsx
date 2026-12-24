@@ -28,7 +28,7 @@ export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
       <div className="cortex-launcher-section__head">
         <h2 className="cortex-section-label">Fleet now</h2>
         <div className="cortex-launcher-section__tags">
-          {showcase ? <Button href={fleetHref} size="small" accent="verdant" title="Open Fleet in Synapse"
+          {showcase ? <Button href={fleetHref} size="small" accent="verdant" title="Open Fleet in LinchMoot"
             onClick={() => rememberPreviewSeats(active)}>
             {FORMAT.count(agents.length + active.length, 'agent')} online
           </Button> : <RecessedWell tone="ok">{roster.data?.available == null ? (roster.pending ? 'Loading fleet...' : 'Fleet unavailable') : `${FORMAT.count(roster.data.available, 'agent')} online`}</RecessedWell>}

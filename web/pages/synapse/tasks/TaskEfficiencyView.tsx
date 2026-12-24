@@ -60,7 +60,7 @@ export function TaskEfficiencyView({ project_path, onShowProject }: { project_pa
     {performance ? <>
       <div className="cortex-metric-list__columns" style={gridColumns} aria-hidden="true">{columns.map(column => <ColumnHeading key={column}>{column}</ColumnHeading>)}</div>
       {performance.items.map((row, index) => <EfficiencyRow key={`${row.project_path}-${row.agent_persona}-${row.model_provider}-${index}`} row={row} onShowProject={onShowProject} />)}
-      {performance.items.length === 0 && <ContentState status="empty" detail="Synapse returned no efficiency records." />}
+      {performance.items.length === 0 && <ContentState status="empty" detail="LinchMoot returned no efficiency records." />}
     </> : <ContentState status={session.isPending || performanceRead.pending ? 'loading' : performanceRead.error || session.error ? 'error' : 'unavailable'}
       detail={performanceRead.error ?? session.error?.message ?? 'Sign in to read task efficiency.'} />}
     {helpOpen && <EfficiencyHelp performance={performance} project={project_path} onClose={() => setHelpOpen(false)} />}

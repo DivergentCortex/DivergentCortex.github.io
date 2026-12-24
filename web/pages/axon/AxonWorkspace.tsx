@@ -40,9 +40,9 @@ export function AxonWorkspace() {
   return (
     <SiteShell siteName={site.site.name} doors={doors} pages={axonPages} sitePages={site.pages} homeHref={site.home} homeDoor={site.home_door} currentDoor="axon" currentPage="operations" workspaceScroll="desktop-panel" onPage={() => undefined}>
       <WorkspaceFrame viewportFit>
-        <Workspace dataDense density="dashboard" title="Axon" description="Engineering governance and execution intelligence">
+        <Workspace dataDense density="dashboard" title="aWlWrite" description="Engineering governance and execution intelligence">
           <WorkspaceBand columns="summary">
-            <ViewSection title="Governed operations" caption="Every file mutation an agent makes goes through Axon's governed tools" view={headline}>
+            <ViewSection title="Governed operations" caption="Every file mutation an agent makes goes through aWlWrite's governed tools" view={headline}>
               {([row]) => <HeadlineFigures row={row} />}
             </ViewSection>
 
@@ -74,7 +74,7 @@ export function AxonWorkspace() {
             <ViewSection title="Tool activity" caption="Operations and refusals by governed tool" view={byTool}>
               {rows => (
                 <>
-                  <CartesianChart rows={rows} columns={TOOL_COLUMNS} units="operations" plot="bars" sizing="compact" colorBy="category" label="Operations by Axon tool, in served order." />
+                  <CartesianChart rows={rows} columns={TOOL_COLUMNS} units="operations" plot="bars" sizing="compact" colorBy="category" label="Operations by aWlWrite tool, in served order." />
                   <Table caption="Operations and refused operations by tool" bounded>
                     <thead><tr><th scope="col">Tool</th><th scope="col">Operations</th><th scope="col">Refused</th><th scope="col">Refusal rate</th></tr></thead>
                     <tbody>
