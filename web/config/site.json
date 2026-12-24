@@ -9,15 +9,15 @@
     "tagline": "On the threshold of discovery",
     "doors": [
       { "id": "palimpsest", "display_name": "Palimpsest", "href": "/palimpsest/", "light": "threshold", "action": "Discover" },
-      { "id": "synapse", "display_name": "Synapse", "href": "/synapse/", "light": "frost", "action": "Transcend" },
+      { "id": "synapse", "display_name": "LinchMoot", "href": "/synapse/", "light": "frost", "action": "Transcend" },
       { "id": "myelindrite", "display_name": "MyelinDrite", "href": "/myelindrite/", "light": "verdant", "action": "Ignite" },
-      { "id": "axon", "display_name": "Axon", "href": "/axon/", "light": "sodium", "action": "Converge" },
+      { "id": "axon", "display_name": "aWlWrite", "href": "/axon/", "light": "sodium", "action": "Converge" },
       { "id": "telemetry", "display_name": "Telemetry", "href": "/telemetry/", "light": "nebula", "action": "Kindle" },
       { "id": "library", "display_name": "Library", "href": "/library/", "light": "threshold", "action": "Explore the Library" }
     ]
   },
   "areas": [
-    { "id": "axon", "display_name": "Axon", "route_namespace": "/axon" },
+    { "id": "axon", "display_name": "aWlWrite", "route_namespace": "/axon" },
     {
       "id": "palimpsest",
       "display_name": "Palimpsest",
@@ -26,7 +26,7 @@
     },
     {
       "id": "synapse",
-      "display_name": "Synapse",
+      "display_name": "LinchMoot",
       "route_namespace": "/synapse",
       "endpoints": "api/endpoints/synapse"
     },
