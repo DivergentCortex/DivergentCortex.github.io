@@ -43,3 +43,6 @@ DivergentCortex.github.io.backup.zip
 # Generated Library entrypoints and search discovery files (source lives in web/pages/library)
 /library/
 /robots.txt
+
+# Engram is not part of the public showcase.
+/web/pages/engram/
