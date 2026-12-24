@@ -1,1 +1,0 @@
-../../docs/architecture/errors-contract.md

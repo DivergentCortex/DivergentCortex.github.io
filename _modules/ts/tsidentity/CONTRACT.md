@@ -1,1 +1,0 @@
-../../docs/architecture/identity-contract.md

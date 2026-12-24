@@ -1,5 +1,0 @@
-# Ruff settings shared by every Python module family under py/.
-# Each family directory here (pylogger, pyprocess, pyidentity, ...) is first-party
-# code. Resolving first-party from this directory, rather than from the caller's
-# working directory, gives every ruff invocation the same import grouping.
-src = ["."]

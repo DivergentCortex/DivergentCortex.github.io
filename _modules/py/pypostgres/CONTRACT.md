@@ -1,1 +1,0 @@
-../../docs/architecture/database-contract.md

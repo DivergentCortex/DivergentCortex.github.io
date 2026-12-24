@@ -1,1 +1,0 @@
-../../docs/architecture/secrets-contract.md
