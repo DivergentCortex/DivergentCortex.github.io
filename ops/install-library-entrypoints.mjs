@@ -142,13 +142,17 @@ export function installLibraryTools(outputDir = PROJECT_ROOT) {
   ]
   const engineCore = ['flow-storm.js', 'flow-storm.css', 'flow-storm-icons.js', 'vendor/elk.bundled.js', 'vendor/ELK-LICENSE.md']
 
+  const homeLink = (target = '', style = '') =>
+    `<a href="https://divergentcortex.com/"${target}${style} class="cortex-button" data-slot="button" data-variant="secondary" data-size="small"><span class="cortex-button__face">divergentcortex.com</span></a>`
+  const toolMain = '<main class="sheet">'
+
   const flowHtmlPath = copy('web/pages/library/synapse-flow.html', 'library/synapse/flow.html')
   for (const [src, name] of sharedCss) copy(src, `library/synapse/${name}`)
   for (const asset of [...engineCore, 'flow-storm.schema.json', 'configs/synapse-operations.json', 'configs/synapse-review.json', 'configs/deploy-example.json']) {
     copy(`web/pages/library/flow-storm/${asset}`, `library/synapse/${asset}`)
   }
   // Content-version chart scripts, styles and configs so updated assets bust cached static responses.
-  let flowHtml = readFileSync(flowHtmlPath, 'utf8')
+  let flowHtml = readFileSync(flowHtmlPath, 'utf8').replace(toolMain, `${toolMain}\n  ${homeLink()}`)
   for (const asset of ['flow-storm.js', 'flow-storm.css', 'flow-storm-icons.js', 'vendor/elk.bundled.js', 'configs/synapse-operations.json', 'configs/synapse-review.json', 'configs/deploy-example.json']) {
     const digest = createHash('sha256').update(readFileSync(joinPath(destination, 'library/synapse', asset))).digest('hex').slice(0, 10)
     flowHtml = flowHtml.replaceAll(`"./${asset}"`, `"./${asset}?v=${digest}"`)
@@ -160,7 +164,7 @@ export function installLibraryTools(outputDir = PROJECT_ROOT) {
   for (const asset of engineCore) copy(`web/pages/library/flow-storm/${asset}`, `library/flow-storm/builder/${asset}`)
   for (const [src, name] of sharedCss) copy(src, `library/flow-storm/builder/${name}`)
   // Seed the staged builder's inline config from deploy-example.json and repoint its sample query at the staged downloads directory.
-  let builderHtml = readFileSync(builderHtmlPath, 'utf8')
+  let builderHtml = readFileSync(builderHtmlPath, 'utf8').replace(toolMain, `${toolMain}\n  ${homeLink()}`)
   const example = JSON.stringify(JSON.parse(readFileSync(joinPath(libraryRoot, 'flow-storm/configs/deploy-example.json'), 'utf8')), null, 2).replaceAll('</', '<\\/')
   const opening = '<script type="application/json" id="flow-config">'
   const start = builderHtml.indexOf(opening)
@@ -176,7 +180,12 @@ export function installLibraryTools(outputDir = PROJECT_ROOT) {
   for (const asset of ['configs/synapse-operations.json', 'configs/synapse-review.json', 'flow-storm.schema.json', 'flow-storm.d.ts']) {
     copy(`web/pages/library/flow-storm/${asset}`, `library/flow-storm/files/${basename(asset)}`)
   }
-  copy('web/pages/library/mindmap/mind-storm/mind-storm.html', 'library/mind-storm/demo/mind-storm.html')
+  const mindStormHtmlPath = copy('web/pages/library/mindmap/mind-storm/mind-storm.html', 'library/mind-storm/demo/mind-storm.html')
+  for (const [src, name] of sharedCss.slice(0, 3)) copy(src, `library/mind-storm/demo/${name}`)
+  const mindStormHtml = readFileSync(mindStormHtmlPath, 'utf8')
+    .replace('<head>', '<head>\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="stylesheet" href="./flow-tokens.css">\n<link rel="stylesheet" href="./flow-button.css">')
+    .replace('<body>', `<body>\n${homeLink(' target="_top"', ' style="position:absolute;inset-block-start:0;inset-inline-start:0;z-index:101"')}`)
+  writeFileSync(mindStormHtmlPath, mindStormHtml)
   copy('web/pages/library/mindmap/mind-storm/mind-storm.schema.json', 'library/mind-storm/files/mind-storm.schema.json')
   copy('web/pages/library/mindmap/mind-storm/examples/myelindrite-v2.json', 'library/mind-storm/files/myelindrite-v2.json')
   for (const item of library.publications ?? []) {
