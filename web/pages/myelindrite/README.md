@@ -4,6 +4,8 @@ The browser launcher runs at `/myelindrite` through `MyelinDriteWorkspace.tsx` a
 
 In the public showcase, [the walkthrough](config/walkthrough.json) drives the same selection controls as visitors. Launch and resume play timed examples locally.
 
+The agent catalog (`popouts/AgentCatalog.tsx`) searches name, category, authority role, role and brief, and filters by category. Each known category has its own accent and Lucide icon, shown on its filter button and agent tiles.
+
 The run dialog stays open while a launch is in progress. After it settles, Close, Escape and the backdrop dismiss it.
 
 ## Historical launcher specification

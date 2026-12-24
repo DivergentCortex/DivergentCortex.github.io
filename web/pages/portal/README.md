@@ -10,7 +10,7 @@ The front page at `/`. Revolving doorways, one per application area, built from 
 |---|---|
 | `PortalPage.tsx` | Default export that `web/site.config.ts` lazy-loads for `/` (declared `bare: true`, no shell strip). |
 | `showcase.json` | Side-panel copy. `overview` (`title`, `text`, `pieces[]`) and one key per door id: `purpose`, `fits`, `capabilities[]`, `try`, optional `scenarios[]` (`title`, `text`, `featured`), `also`, `tour_href`, `capabilities_label`, `try_label` and `demo_label`. Read by `Portal.tsx`, which does not render `overview.title`, `overview.pieces`, a scenario's `featured` flag or `demo_label`. |
-| `Portal.tsx` | The revolving doorways: wheel, key and Enter stepping, dwell, entry animation, reduced-motion path. Header is a centred mark-name-mirrored-mark lockup over a tagline; the bottom nav is one `Button` per door (primary for the current one, quiet otherwise). With `VITE_SHOWCASE`, the "What is X?" card carries an **Engineering article** `Button` linking to `/library/<id>/` (not on the Library door). |
+| `Portal.tsx` | The revolving doorways: wheel, key and Enter stepping, dwell, entry animation, reduced-motion path. The header holds a mark-name-mirrored-mark lockup, a tagline and a Foundation `Button` that opens `https://divergentcortex.com/` in the same tab; above 72rem the name and tagline keep the left and the button the right, and at 72rem and below the three are centred and stacked. The bottom nav is one `Button` per door (primary for the current one, quiet otherwise). With `VITE_SHOWCASE`, the "What is X?" card carries an **Engineering Library** `Button` linking to `/library/` (not on the Library door). |
 | `DepthView.tsx`, `DepthSection.tsx`, `depthTypes.ts` | An engineering depth dialog, its expandable items and their types. Nothing imports `DepthView.tsx`, and no `showcase.json` entry has a `depth` object; product detail is in the Library. |
 | `Portal.css` | Portal-only styling. Its `.portal__depth*` rules style the unmounted depth dialog. Colours are `var(--cortex-*)` tokens. |
 | `doors.ts` | The one reader of the `portal` key in `../../config/site.json`. Throws when `portal.doors` is empty. `web/site.config.ts` uses its `doors` for the shell's top-bar doors, and the Library's `doorIdentity.tsx` uses them for each product card's light. |
@@ -30,10 +30,9 @@ The Almendra display face is self-hosted in Foundation (`core/theme/fonts/Almend
 
 ## Known gaps
 
-- Full bleed uses negative margins that cancel AppShell's `main` padding. A Foundation option such as `SitePage.bleed` would be cleaner.
 - Entering does a full page load (`location.assign`), because pages do not receive the runtime's navigate function. External project sites need that anyway.
 - Each door uses the same artwork, hue-shifted per project.
-- `Visage foundation repository.zip` in this folder is an unclassified binary that nothing in `sites/web` references. It is left in place until its owner confirms what it is.
+- `Visage foundation repository.zip` in this folder is an unclassified binary that the portal sources do not import. It is left in place until its owner confirms what it is.
 
 ## Checks
 
