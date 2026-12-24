@@ -62,7 +62,7 @@ try {
   for (const product of library.products) {
     const route = '/' + product.id + '/'
     if (!pages[route]) throw new Error('Missing product metadata: ' + route)
-    pages[route] = { ...pages[route], schema: { type: 'WebPage', name: `${product.name}: ${product.subtitle}`, about: product.intro }, breadcrumbs: [{ name: 'Divergent Cortex', route: '/' }, { name: product.name, route }] }
+    pages[route] = { ...pages[route], schema: { type: 'WebPage', name: `${product.name}: ${product.subtitle}`, about: product.statement }, breadcrumbs: [{ name: 'Divergent Cortex', route: '/' }, { name: product.name, route }] }
   }
   const engramProduct = library.products.find(product => product.id === 'engram')
   if (engramProduct) {

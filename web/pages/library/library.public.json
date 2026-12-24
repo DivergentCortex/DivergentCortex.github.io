@@ -58,7 +58,7 @@
   "products": [
     {
       "id": "synapse",
-      "name": "Synapse",
+      "name": "LinchMoot",
       "statement": "Tracks ownership, revisions and independent review.",
       "subtitle": "Fleet operations and independent review"
     },
@@ -70,7 +70,7 @@
     },
     {
       "id": "axon",
-      "name": "Axon",
+      "name": "aWlWrite",
       "statement": "Authorizes actions and records evidence.",
       "subtitle": "Operation authorization and execution evidence"
     },
