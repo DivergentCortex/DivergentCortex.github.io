@@ -5,8 +5,7 @@
     "synapse",
     "myelindrite",
     "axon",
-    "telemetry",
-    "engram"
+    "telemetry"
   ],
   "empty_columns_in": [
     "palimpsest"
