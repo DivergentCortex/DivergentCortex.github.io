@@ -13,6 +13,7 @@ import { EcosystemDiagram } from './EcosystemDiagram'
 import library from './library.public.json'
 import { PublicationArticle, publications, type Publication } from './PublicationArticle'
 import '@/core/layout/EngineeringArticle.css'
+import './workspace/LibraryWorkspace.css'
 
 const entries = library.articles
 type Entry = typeof entries[number]

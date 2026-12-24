@@ -235,6 +235,7 @@ DivergentCortex.github.io.backup.zip
 /web/pages/library/mindmap/mind-storm/
 /web/pages/library/mindmap/docs/
 /web/pages/library/flow-storm/
-/web/pages/library/workspace/
+/web/pages/library/workspace/*
+!/web/pages/library/workspace/LibraryWorkspace.css
 /web/pages/library/FlowStormFigure.tsx
 /ops/sync-mindmap.sh
