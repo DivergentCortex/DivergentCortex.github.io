@@ -93,7 +93,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/operations.json",
@@ -101,7 +101,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/operations.json",
@@ -109,7 +109,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/operations.json",
@@ -117,7 +117,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/operations.json",
@@ -175,7 +175,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/usage.json",
@@ -183,7 +183,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/usage.json",
@@ -191,7 +191,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/usage.json",
@@ -199,7 +199,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/usage.json",
@@ -207,7 +207,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/usage.json",
@@ -215,7 +215,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/usage.json",
@@ -223,7 +223,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/usage.json",
@@ -231,7 +231,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/usage.json",
@@ -240,7 +240,7 @@
         "catalog_effective_from_date",
         "view_version"
       ],
-      "reason": "The API does not set view_version, and flat prices have no catalog date."
+      "reason": "The view serves view_version as null until a definition slot is bound, and flat prices have no catalog date."
     },
     {
       "file": "web/pages/palimpsest/config/usage.json",
@@ -249,7 +249,7 @@
         "catalog_effective_from_date",
         "view_version"
       ],
-      "reason": "The API does not set view_version, and flat prices have no catalog date."
+      "reason": "The view serves view_version as null until a definition slot is bound, and flat prices have no catalog date."
     },
     {
       "file": "web/pages/palimpsest/config/usage.json",
@@ -258,7 +258,7 @@
         "catalog_effective_from_date",
         "view_version"
       ],
-      "reason": "The API does not set view_version, and flat prices have no catalog date."
+      "reason": "The view serves view_version as null until a definition slot is bound, and flat prices have no catalog date."
     },
     {
       "file": "web/pages/palimpsest/config/usage.json",
@@ -267,7 +267,7 @@
         "catalog_effective_from_date",
         "view_version"
       ],
-      "reason": "The API does not set view_version, and flat prices have no catalog date."
+      "reason": "The view serves view_version as null until a definition slot is bound, and flat prices have no catalog date."
     },
     {
       "file": "web/pages/palimpsest/config/usage.json",
@@ -302,7 +302,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/forensics.json",
@@ -310,7 +310,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/forensics.json",
@@ -318,7 +318,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/forensics.json",
@@ -326,7 +326,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/forensics.json",
@@ -334,7 +334,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/forensics.json",
@@ -344,7 +344,7 @@
         "rate_limit_tier_before",
         "view_version"
       ],
-      "reason": "The API does not set view_version, and no account observation names a rate limit tier."
+      "reason": "The view serves view_version as null until a definition slot is bound, and no account observation names a rate limit tier."
     },
     {
       "file": "web/pages/palimpsest/config/forensics.json",
@@ -352,7 +352,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/forensics.json",
@@ -360,7 +360,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     },
     {
       "file": "web/pages/palimpsest/config/forensics.json",
@@ -368,7 +368,7 @@
       "fields": [
         "view_version"
       ],
-      "reason": "The API does not set view_version."
+      "reason": "The view serves view_version as null until a definition slot is bound."
     }
   ]
 }
