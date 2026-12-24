@@ -36,7 +36,7 @@ Clone the repository and build the public website locally:
 git clone https://github.com/DivergentCortex/DivergentCortex.github.io.git
 cd DivergentCortex.github.io
 npm --prefix foundation/frontend ci
-./ops/build-pages.sh
+bash ops/build-pages.sh
 python3 -m http.server 8000 --directory .runtime/pages-site
 ```
 
@@ -47,7 +47,7 @@ To run frontend linting and validate a fresh public build:
 ```bash
 npm --prefix foundation/frontend ci
 npm --prefix foundation/frontend run lint
-./ops/build-pages.sh
+bash ops/build-pages.sh
 ```
 
 ## Public content

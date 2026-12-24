@@ -17,7 +17,7 @@ Thank you for your interest in contributing to the Divergent Cortex showcase.
 3. Run checks before opening a pull request:
    ```bash
    npm --prefix foundation/frontend run lint
-   ./ops/build-pages.sh
+   bash ops/build-pages.sh
    ```
 
 ## Submitting Changes

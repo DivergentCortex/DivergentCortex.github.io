@@ -55,7 +55,7 @@ Every change should have a clear purpose that improves the visitor's experience,
 
 The website uses React, TypeScript, Vite and the existing Divergent Cortex Foundation.
 
-The authoritative website source resides in `web/` and `foundation/`. Supporting TypeScript modules are included under `_modules/ts/` so GitHub can build the website independently of the local workstation or private repositories.
+The authoritative website source resides in `web/` and `foundation/`. Supporting shared modules are included under `_modules/` (`js/`, `sh/`, `ts/` and `LICENSE`), listed as exact files in `.gitignore`, so GitHub can build the website independently of the local workstation or private repositories.
 
 There is one authoritative website source.
 
