@@ -99,6 +99,17 @@ DivergentCortex.github.io.backup.zip
 !/_modules/ts/tserrors/dist/*.d.ts
 !/_modules/ts/tslogger/dist/*.d.ts
 !/_modules/ts/tspaths/dist/*.d.ts
+!/_modules/ts/tslogger/browser.ts
+!/_modules/ts/tsprocess/
+!/_modules/ts/tsprocess/package.json
+!/_modules/ts/tsprocess/dist/
+!/_modules/ts/tsprocess/dist/*.js
+!/_modules/ts/tsprocess/dist/*.d.ts
+!/_modules/ts/tsvalidate/
+!/_modules/ts/tsvalidate/package.json
+!/_modules/ts/tsvalidate/dist/
+!/_modules/ts/tsvalidate/dist/*.js
+!/_modules/ts/tsvalidate/dist/*.d.ts
 
 # Private project documentation and Library source remain available locally.
 /docs/

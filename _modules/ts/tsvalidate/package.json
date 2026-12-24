@@ -1,0 +1,12 @@
+{
+  "name": "@divergent-cortex/tsvalidate",
+  "version": "2026.11.15-1982",
+  "canonicalVersion": "2026.11.15.1982",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "scripts": { "build": "tsc -p tsconfig.json", "test": "npm run build && node --test ../../tests/path-capabilities.test.mjs" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.7.2" }
+}
