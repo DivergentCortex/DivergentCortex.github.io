@@ -86,6 +86,14 @@
   --cortex-seat-codex: #c4a8ff;
   --cortex-seat-gemini: #6fd6a5;
   --cortex-seat-grok: #f38fb2;
+  /* Launcher catalog category colors are identities, never status. */
+  --cortex-catalog-aggregation: var(--cortex-project-cortex-modules);
+  --cortex-catalog-engineering: var(--cortex-project-liber-aerie);
+  --cortex-catalog-infrastructure: var(--cortex-project-career-vulture);
+  --cortex-catalog-leadership-quality: var(--cortex-project-cortex-pg-mcp);
+  --cortex-catalog-platform-operations: var(--cortex-project-local-commit);
+  --cortex-catalog-security: var(--cortex-project-warden);
+
   /* Project identity: a swatch on chips, tags and lane tops. Never status. */
   --cortex-project-myelindrite: #9b6bff;
   --cortex-project-cortex-axon: #5ee7ff;

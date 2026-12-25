@@ -5,6 +5,7 @@ import { ProviderIcon } from './icons/VisageIcons'
 import { providerColor, resolveProvider } from './ProviderName'
 import { projectColor } from './ProjectMark'
 import { Tooltip } from './Tooltip'
+import { catalogCategoryIdentity, catalogCategoryMark } from './CatalogCategory'
 import './ChoiceTile.css'
 
 export function ChoiceTileArtwork({ image }: { image: string }) {
@@ -71,6 +72,10 @@ interface ChoiceTileProps extends Omit<ComponentProps<'button'>, 'children' | 'a
   mark?: ReactNode
   /** An identity colour for the name, such as a provider's seat colour. Identity only, never state. */
   accent?: string
+  /** The served catalog category identity, independent of selection state. */
+  identity_key?: string
+  /** The served catalog glyph key; an unrecognized key leaves no mark. */
+  glyph_key?: string
   /** A provider name or key: the tile takes that provider's colour and its animated mark. */
   provider?: string | null
   /** A project name or identity: the tile name takes that project's colour. */
@@ -78,17 +83,18 @@ interface ChoiceTileProps extends Omit<ComponentProps<'button'>, 'children' | 'a
 }
 
 /** A large pressable key: a mark, the name in full, a plain detail line, its purpose in a recessed well, and the full text on hover. */
-export function ChoiceTile({ label, meta, metaTone = 'quiet', detail, description, tooltip, accessory, selected, icon, artwork, mark: givenMark, accent: givenAccent, provider, project, style, ...props }: ChoiceTileProps) {
+export function ChoiceTile({ label, meta, metaTone = 'quiet', detail, description, tooltip, accessory, selected, icon, artwork, mark: givenMark, accent: givenAccent, identity_key, glyph_key, provider, project, style, ...props }: ChoiceTileProps) {
   const providerKey = resolveProvider(provider)
-  const mark = givenMark ?? (providerKey ? <ProviderIcon provider={providerKey} size={28} /> : undefined)
+  const catalogMark = catalogCategoryMark(glyph_key)
+  const mark = givenMark ?? catalogMark ?? (providerKey ? <ProviderIcon provider={providerKey} size={28} /> : undefined)
   const accent = givenAccent ?? (providerKey ? providerColor(providerKey) ?? undefined : project ? projectColor(project) : undefined)
   const plain = icon === undefined && artwork === undefined && mark === undefined
   const ink = accent === undefined ? style : { ...style, '--choice-tile-ink': accent } as CSSProperties
   const tile = (
-    <button {...props} type="button" className="cortex-choice-tile" data-plain={plain || undefined} aria-pressed={selected} style={ink}>
+    <button {...props} type="button" className="cortex-choice-tile" data-plain={plain || undefined} data-catalog-category={catalogCategoryIdentity(identity_key)} aria-pressed={selected} style={ink}>
       {icon !== undefined && <img className="cortex-choice-tile__icon" src={icon} alt="" />}
       {artwork !== undefined && <ChoiceTileArtwork image={artwork} />}
-      {mark !== undefined && <span className="cortex-choice-tile__mark" data-provider-live={providerKey && givenMark === undefined ? '' : undefined}>{mark}</span>}
+      {mark !== undefined && <span className="cortex-choice-tile__mark" data-provider-live={providerKey && givenMark === undefined && catalogMark === undefined ? '' : undefined}>{mark}</span>}
       <span className="cortex-choice-tile__body">
         <span className="cortex-choice-tile__name">{label}</span>
         {detail !== undefined && detail !== '' && <span className="cortex-choice-tile__meta">{detail}</span>}

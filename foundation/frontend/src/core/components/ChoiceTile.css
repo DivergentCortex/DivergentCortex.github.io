@@ -1,3 +1,24 @@
+/* Catalog identities reuse palette hues without borrowing chart or state roles. */
+[data-catalog-category='aggregation'] { --catalog-category-ink: var(--cortex-catalog-aggregation); }
+[data-catalog-category='engineering'] { --catalog-category-ink: var(--cortex-catalog-engineering); }
+[data-catalog-category='infrastructure'] { --catalog-category-ink: var(--cortex-catalog-infrastructure); }
+[data-catalog-category='leadership-quality'] { --catalog-category-ink: var(--cortex-catalog-leadership-quality); }
+[data-catalog-category='platform-operations'] { --catalog-category-ink: var(--cortex-catalog-platform-operations); }
+[data-catalog-category='security'] { --catalog-category-ink: var(--cortex-catalog-security); }
+
+.cortex-button[data-catalog-category] .cortex-button__face,
+.cortex-button[data-catalog-category] .cortex-button__face svg {
+  color: var(--catalog-category-ink, inherit);
+}
+
+.cortex-choice-tile[data-catalog-category] {
+  border-inline-start: var(--cortex-stripe) solid var(--catalog-category-ink, transparent);
+}
+
+.cortex-choice-tile[data-catalog-category] :is(.cortex-choice-tile__name, .cortex-choice-tile__meta, .cortex-choice-tile__mark) {
+  color: var(--catalog-category-ink, var(--choice-tile-ink, var(--cortex-text-primary)));
+}
+
 /* Choice tile: a large pressable key for picking one of a set (project, agent, provider). It is a small Panels card:
    no border, a lighter surface raised and lit from above, its details in recessed wells, and its name always in full.
    Identity is a mark (artwork or a provider icon), shown only where the item has one and, where a set has one, the name in its identity colour.
@@ -46,7 +67,7 @@
 .cortex-choice-tile:focus-visible { outline: var(--cortex-stripe) solid var(--cortex-threshold-luminous); outline-offset: var(--cortex-stripe); }
 .cortex-choice-tile:disabled { opacity: var(--cortex-control-disabled-opacity); cursor: not-allowed; }
 @media (prefers-reduced-motion: no-preference) { .cortex-choice-tile { transition: background var(--cortex-motion-fast) var(--cortex-ease-out), box-shadow var(--cortex-motion-fast) var(--cortex-ease-out), transform var(--cortex-motion-fast) var(--cortex-ease-out); } }
-@media (prefers-contrast: more), (forced-colors: active) { .cortex-choice-tile { border: var(--cortex-hairline) solid CanvasText; box-shadow: none; background: var(--cortex-void); } .cortex-choice-tile[aria-pressed='true'] { outline: var(--cortex-stripe) solid CanvasText; } }
+@media (prefers-contrast: more), (forced-colors: active) { .cortex-choice-tile, .cortex-choice-tile[data-catalog-category] { border: var(--cortex-hairline) solid CanvasText; box-shadow: none; background: var(--cortex-void); } .cortex-choice-tile[aria-pressed='true'] { outline: var(--cortex-stripe) solid CanvasText; } }
 
 /* Proposed Foundation addition (handoff): the code surface DESIGN.md specifies (Void, Steel Bright mono, 2px radius, 16px padding),
    with a terminal variant: a title bar, status, and lines tagged by state. */
