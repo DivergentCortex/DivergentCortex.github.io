@@ -132,7 +132,7 @@ The requests and research routes are built in source in `endpoints/synapse/defer
 
 ### Capture coverage and upstream gaps
 
-The following maps the consolidated site configuration sections to the grouped reads above or to the existing composite reads below. The configuration README distinguishes captured sections from authored showcase responses; authored sections are not evidence that a live provider serves their sample shape. Exact historic capture requests are not recorded in that README or the data index. A missing provider capability is a gap, not permission to filter, join or invent values in Visage.
+The following maps the consolidated site configuration sections to the grouped reads above or to the existing composite reads below. Authored sections are not evidence that a live provider serves their sample shape. Exact historic capture requests are not recorded in that README or the data index. A missing provider capability is a gap, not permission to filter, join or invent values in Visage.
 
 | Configuration section | Site read and Synapse source | Response and status |
 |---|---|---|
@@ -145,17 +145,16 @@ The following maps the consolidated site configuration sections to the grouped r
 | sessions: list, active, summary, detail | `/api/synapse/sessions?view=list`, `active`, `summary` with `project_path`; `?id=...&include=agents,recap`; `/api/sessions`, `/api/sessions/active`, `/api/session_summary`, `/api/sessions/{id}`, `/api/sessions/{id}/agents`, `/api/sessions/{id}/recap` | List, active and summary are single reads; detail wraps the record under `session` and requested reads under `agents` and `recap`. |
 | fleet: health, services, locks, events, fleet_operations, token_burn, decisions, telemetry | `/api/synapse/fleet?view=...`; current upstream paths and accepted parameters are declared in `endpoints/synapse/fleet.py` | Health, services, token_burn and decisions are single reads; locks, events, fleet_operations and telemetry are composites. Their sections preserve the individual upstream payloads. Captured-key parity remains unproven. |
 
-Authored showcase slices and their live capability gaps:
+Page reads and their live capability gaps:
 
-| Slice | Intended call and gap |
+| Read or slice | Intended call and gap |
 |---|---|
-| `roster_views` | `/api/synapse/agents?view=roster&project_path=...&activity_group=active` maps to Synapse `GET /api/agents` `activity_group`; the served group values are `attention`, `active`, `idle` and `offline`, and `items`, `returned`, `available`, `complete`, `continuation` and `group_counts` describe the selection. The donor's `activity=working` membership is served as `activity_group=active`; a value outside the four groups relays Synapse's 400. The alternative `view=activity&activity=...` stays the exact-activity read with its own `service_version`, `items`, `returned`, `available`, `complete`, `page`, `page_size` and `next_page` shape and no `group_counts`; a consumer that needs the roster shape and grouping uses the `activity_group` call. |
-| `list_views` | `/api/synapse/tasks?view=list` with `status`, `project_path`, and search as `q`; the showcase calls its search key `query`. Confirm each provider parameter and captured-key parity; do not equate the sample's counts with live data. |
-| `agent_details` | A per-agent detail containing tokens and tasks is requested, but no equivalent single upstream response is established. Do not assemble its authored response from roster, tokens and task pages. |
-| `message_views` and `advisor_message_views` | `/api/synapse/thread?view=messages` with `filter`, `order`, optional `project_path` and `topic`; the existing `/api/thread` mapping does not accept `filter`, `order` or `topic`, and `view=messages_read` refuses `filter` and `order` by name (400 `InvalidArgument`). |
-| `ledger_views` | Task ledger with a type filter (`B`, `R`, `W`, `H`, `V`, `X`); the current `/api/tasks/{id}/ledger` mapping forwards no type filter. Filtered authored samples are not live responses. |
+| Roster | `/api/synapse/agents?view=roster&project_path=...&activity_group=active` maps to Synapse `GET /api/agents` `activity_group`; the served group values are `attention`, `active`, `idle` and `offline`, and `items`, `returned`, `available`, `complete`, `continuation` and `group_counts` describe the selection. Fleet's **working** choice sends `activity_group=active`; a value outside the four groups relays Synapse's 400. The alternative `view=activity&activity=...` stays the exact-activity read with its own `service_version`, `items`, `returned`, `available`, `complete`, `page`, `page_size` and `next_page` shape and no `group_counts`; a consumer that needs the roster shape and grouping uses the `activity_group` call. |
+| Seat detail | The page reads roster (`q`), tokens, readiness, tasks (`owner_id`) and thread messages (`sender_id`) separately; no single per-agent detail response holds tokens and tasks. |
+| Thread messages | `/api/synapse/thread?view=messages`; the existing `/api/thread` mapping does not accept `filter`, `order` or `topic`, and `view=messages_read` refuses `filter` and `order` by name (400 `InvalidArgument`). The page's order control offers newest first only. |
+| `ledger_views` (authored slice in `config/tasks.json`) | Task ledger with a type filter (`B`, `R`, `W`, `H`, `V`, `X`); the current `/api/tasks/{id}/ledger` mapping forwards no type filter. Filtered authored samples are not live responses. |
 
-Acceptance compares captured slices to their provider responses without dropping keys; authored slices are judged against the calls they stand in for, with the gaps above named rather than simulated. No claim of runtime parity follows from this mapping.
+Acceptance compares captured reads to their provider responses without dropping keys; an authored slice is judged against the call it stands in for, with the gaps above named rather than simulated. No claim of runtime parity follows from this mapping.
 
 **Open gaps, not single-read views.** Keep the present routes until Synapse provides an equivalent single upstream response or callers can consume the individual reads:
 

@@ -1,6 +1,6 @@
 # Synapse showcase configuration
 
-The local showcase reads API-shaped JSON from this folder; the files are listed under `pages.synapse.served` in `config/paths.json`. Each route file contains a `views` object. A view pairs its `query` with the matching `response`, including additional project or ID reads where present. The production Visage build uses the API.
+The local showcase reads API-shaped JSON from this folder; the route captures are listed under `pages.synapse.served` in `config/paths.json`, and the table below says what reads the other files. Each route file contains a `views` object. A view pairs its `query` with the matching `response`, including additional project or ID reads where present. The production Visage build uses the API.
 
 | File | Data |
 | --- | --- |
@@ -19,5 +19,10 @@ The local showcase reads API-shaped JSON from this folder; the files are listed 
 | `walkthrough.json` | Tour intro, 33 story beats from 17:02 to 07:15 (each with `clock` and `rows`), the Fleet segment readings, incident brief, and the pacing formula |
 | `walkthrough-timing.json` | Per-step recorded durations at 1x, keyed by a step's `selector` and `title`; empty by default. A step's recorded values replace the formula's. On a local host, a step saved in the browser by the [timing recorder](../README.md#recording-timings) takes precedence over this file. Format: [the page guide](../README.md#walkthrough-timing-profile). |
 | `story-replay.json` | Scenario clock label to the thread message id held as the replay point for that tour step |
+| `replay-clock.json` | Beat interval and thread message ids that `controls/useReplayClock.ts` steps through, so showcase reads answer as of each beat |
+| `help.config.json` | Card, panel, tab and column help entries (`help/CardHelp.tsx`, `tasks/EfficiencyHelp.tsx`, `tasks/TaskEfficiencyView.tsx`) |
+| `legacy.strings.json` | Task labels read by `tasks/taskPresentation.ts` |
+| `showcase-models.json` | Codex model catalog that the showcase transport answers with; `ops/build-pages.sh` copies it into the build |
+| `client-log.json` | Client log settings; no page module imports it |
 
 The scenario generators and their source batches are kept outside this checkout, in `~/projects/DivergentCortex-captures/`; edit there, regenerate, then replace the matching JSON here. Demo messages and edits stay in the current tab and clear on reload.

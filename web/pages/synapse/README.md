@@ -8,7 +8,8 @@ The Synapse application area: fleet coordination (agents, tasks, threads, adviso
 
 | Area | Component(s) | Reads |
 |---|---|---|
-| Fleet board | `boards/FleetBoard.tsx`, `FleetToolbar.tsx`, `FleetAgentDetail.tsx`, `FleetCommandDialog.tsx` | `data/rosterViews.ts`, `data/fleetDetail.ts` |
+| Fleet board | `boards/FleetBoard.tsx`, `FleetToolbar.tsx`, `FleetAgentDetail.tsx`, `FleetCommandDialog.tsx`, `CodexModelDialog.tsx`, `SeatRelief.tsx` | `data/rosterViews.ts`, `data/fleetDetail.ts`, `data/seatSignals.ts`, `data/seatModels.ts`, `data/commandOptions.ts` |
+| Watch project cards | `boards/PlexusProjectCard.tsx`, `boards/ProjectLanes.tsx` | `data/activeProjects.ts`, `data/messageViews.ts` |
 | Task board | `boards/TaskBoard.tsx`, `tasks/Task*.tsx` (detail, filters, ledger, specification, status history) | `tasks/readers/*.ts` |
 | Performance | `boards/PerformanceBoard.tsx`, `tasks/TaskEfficiencyView.tsx`, `tasks/EfficiencyHelp.tsx` | `tasks/readers/agentPerformanceReader.ts` |
 | System | `boards/SystemBoard.tsx` | `data/liveApi.ts` |
@@ -57,9 +58,9 @@ All values are milliseconds at 1x; the playback speed divides them. A control th
 
 ### Recording timings
 
-Open the showcase on this machine with `?tour&author`, for example `http://127.0.0.1:8000/synapse/?tour&author`. The recorder appears only in the showcase build, only on a local host (`localhost`, `127.0.0.1`, `[::1]`, `divergentcortex.demo` or a `.localhost` name) and only with `author` in the address.
+Open the showcase on this machine with `?author`, for example `http://127.0.0.1:8000/synapse/?author`. The recorder appears only in the showcase build, only on a local host (`localhost`, `127.0.0.1`, `[::1]`, `divergentcortex.demo` or a `.localhost` name) and only with `author` in the address.
 
-Start the walkthrough by hand, press **Start recording**, then drive the tour with its own controls. Each click on an enabled control ends one action of the step on screen, timed from the words appearing or from the click before. The step already on screen when recording starts is timed from the Start press. Back, Exit, the playback controls, the recorder's own buttons and clicks on text or empty space are not recorded. Leaving the tour ends the session and keeps the recording.
+The walkthrough opens on its welcome scene. Choose **Continue**, pause playback, press **Start recording**, then drive the tour with its own controls. Each click on an enabled control ends one action of the step on screen, timed from the words appearing or from the click before. The step already on screen when recording starts is timed from the Start press. Back, Exit, the playback controls, the recorder's own buttons and clicks on text or empty space are not recorded. Leaving the tour ends the session and keeps the recording.
 
 | Control | What it does |
 |---|---|
