@@ -202,7 +202,7 @@ export function FleetBoard({ projects, scope, initialAgent = null, onClearScope,
       <SectionHeader title={projectPath ? displayName : filter === 'offline' ? 'Offline agents' : 'Online agents'}
         meta={<>{displayedView && <RecessedWell tone="frost" role="status">
           {modelQuery ? `${suppliedRows.length} agents match` : displayedView.complete || previews.length ? `${rows.length} agents`
-            : `${displayedView.returned ?? displayedView.items.length}${displayedView.available === undefined ? '' : ` of ${displayedView.available}`} agents shown`}
+            : `${displayedView.returned ?? 'not reported'}${displayedView.available === undefined ? '' : ` of ${displayedView.available}`} agents shown`}
         </RecessedWell>}
         {signedIn && filter !== 'offline' && compactionUnavailable &&
           <RecessedWell tone="warning" statusIcon="attention" role="status">Codex compaction unavailable</RecessedWell>}

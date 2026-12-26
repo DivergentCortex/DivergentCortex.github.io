@@ -467,22 +467,6 @@ export function PipelineArea({ apiData, pending, onOpenSource, onOpenModal }: Pi
       },
     }
 
-    const freshSpec: ChartOrModalSpec = {
-      kind: 'fields',
-      sig: 'audit-fresh',
-      title: 'Index freshness · issue queue',
-      units: 'conversations',
-      range: NOT_REPORTED,
-      help: 'This check is not available yet.',
-      fields: [{ label: 'Index freshness', value: NOT_REPORTED, color: T.steelBright }],
-      action: {
-        label: 'Reindex older sessions',
-        confirm: 'This action is unavailable and will not be sent.',
-        done: 'Reindex older sessions was not sent.',
-        unavailable: true,
-      },
-    }
-
     return [
       {
         id: 'attr',
@@ -538,15 +522,6 @@ export function PipelineArea({ apiData, pending, onOpenSource, onOpenModal }: Pi
         missing: subagent ? undefined : NO_AUDIT_ROUTE,
         spec: subagentSpec,
       },
-      {
-        id: 'fresh',
-        title: 'Index freshness',
-        reading: NOT_REPORTED,
-        note: 'audit view unavailable',
-        facts: [],
-        missing: NO_AUDIT_ROUTE,
-        spec: freshSpec,
-      },
     ]
   }, [bindingEnvelope, bindingTotalsEnvelope, titleEnvelope, subagentEnvelope])
 
@@ -591,7 +566,7 @@ export function PipelineArea({ apiData, pending, onOpenSource, onOpenModal }: Pi
       sig: `ad:${r.source}`,
       title: formatLabel(r.source),
       units: r.kind,
-      range: r.roots && r.roots.length > 0 ? r.roots.join(' · ') : 'read from captured documents',
+      range: 'read from captured documents',
       help: 'How this source is being read, and whether its last error is resolved or still failing.',
       fields: [
         { label: 'state', value: r.adapter_state ?? NOT_REPORTED, color: 'var(--cortex-text-primary)' },
@@ -606,7 +581,7 @@ export function PipelineArea({ apiData, pending, onOpenSource, onOpenModal }: Pi
         { label: 'last error state', value: r.last_error_state ? formatLabel(r.last_error_state) : 'none', color: valueStateInk[servedValueState(r.last_error_value_state) ?? (r.last_error_state ? 'missing' : 'info')] },
         { label: 'last error', value: r.last_error || 'none', color: 'var(--cortex-text-primary)' },
         { label: 'last failure', value: r.last_failure_at ? formatLocalTimestamp(r.last_failure_at) : 'none', color: 'var(--cortex-text-primary)' },
-        { label: 'reading now', value: r.current_file_path || 'nothing', color: 'var(--cortex-text-primary)' },
+        { label: 'reading now', value: r.current_file_path ? 'reading a file' : 'nothing', color: 'var(--cortex-text-primary)' },
       ],
     })
   }

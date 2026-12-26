@@ -1,7 +1,7 @@
 """Synapse research reads: GET /api/synapse/research?view=search and ?id=<research_id>.
 
 Read-only. Without id, view=search (the default) reads Synapse's research search with the filters it accepts; the
-page comes back under Synapse's own keys (items, returned, available, complete, continuation). With id, the read is
+page comes back under Synapse's own keys (rows, returned, available, complete, continuation). With id, the read is
 that research record, optionally at one revision_seq. Synapse serves research to a signed-in operator only, so the
 operator session this site holds is relayed with each read (a missing or refused session is Synapse's own 403,
 returned with its reason). Payloads and statuses are unchanged; RelayRoute stamps the relay release on them.

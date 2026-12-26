@@ -86,7 +86,7 @@ export function TelemetryWorkspace() {
         {area === 'gpu' && selectedGpu && devices.length > 1 && <SegmentedButtons label="GPU device"
           options={devices} value={selectedGpu.id} onChange={next => { setGpu(next); setHelp(null); setRowsSpec(null) }} />}
         {area !== 'processes' && (import.meta.env.VITE_SHOWCASE
-          ? <RecessedWell tone="quiet">15 min snapshot</RecessedWell>
+          ? <RecessedWell tone="quiet">Captured telemetry</RecessedWell>
           : <SegmentedButtons label="Telemetry history range" options={timeRanges} value={range} onChange={setRange} />)}
       </div>}>
       <WorkspaceFrame shellFill>

@@ -65,7 +65,7 @@ def test_deferral_requests_keep_synapses_refusal_status(real_settings, app_setti
 
 def test_research_search_forwards_every_filter_and_the_operator_session(real_settings, app_settings):
     client = synapse_client(real_settings, app_settings)
-    page = {"ok": True, "items": [{"research_id": 128}], "returned": 1, "available": 10, "complete": False}
+    page = {"ok": True, "rows": [{"research_id": 128}], "returned": 1, "available": 10, "complete": False}
     with patch(RESEARCH_READ, return_value=JSONResponse(page)) as read:
         response = client.get("/api/synapse/research", params={"project_path": PROJECT, "limit": "2", "offset": "4"})
     assert response.status_code == 200
