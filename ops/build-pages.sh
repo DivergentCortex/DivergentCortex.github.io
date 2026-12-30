@@ -37,7 +37,7 @@ ensure_directory "$output" >/dev/null
   --base /showcase/ \
   --outDir "$(join_path "$output" showcase)"
 
-for area in synapse palimpsest myelindrite telemetry axon; do
+for area in linchmoot palimpsest myelindrite telemetry awlwrite; do
   fixtures="$(jq -r --arg area "$area" '.pages[$area].post_api' config/paths.json)"
   fixtures="${fixtures%/}"
   if jq -e --arg area "$area" '.pages[$area].served' config/paths.json >/dev/null; then
@@ -49,7 +49,7 @@ for area in synapse palimpsest myelindrite telemetry axon; do
   fi
 done
 for asset in \
-  web/pages/synapse/config/showcase-models.json \
+  web/pages/linchmoot/config/showcase-models.json \
   brand-media/portal-revolver-fog.mp4 \
   brand-media/brand_artwork/divergent-cortex-portal-preview.png \
   brand-media/divergent-cortex-doorway-backdrop.png \

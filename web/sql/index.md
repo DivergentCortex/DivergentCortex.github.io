@@ -9,7 +9,7 @@ The current baseline SQL is a dormant example, also copied by explicit standalon
 - `*.sql` directly in this directory: this site's tables, seed rows and views, and nothing else.
 - The documentation of those objects, in this file.
 
-Nothing executes these files today. The foundation backend's SQLite connector, which rebuilt a database from them on every start, was removed as a competing connector. Database access comes from the canonical Cortex Modules `pypostgres`, which the site API uses only for the Synapse direct reads ([API index](../api/index.md#site-response-envelope-contract)). How this site's own SQL reaches a database is not decided. `status_cards.sql` is written in SQLite syntax (`printf`) and is revisited when it is.
+Nothing executes these files today. The foundation backend's SQLite connector, which rebuilt a database from them on every start, was removed as a competing connector. Database access comes from the canonical Cortex Modules `pypostgres`, which the site API uses only for the LinchMoot direct reads ([API index](../api/index.md#site-response-envelope-contract)). How this site's own SQL reaches a database is not decided. `status_cards.sql` is written in SQLite syntax (`printf`) and is revisited when it is.
 
 ## What belongs here and what does not
 

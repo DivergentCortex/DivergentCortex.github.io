@@ -39,7 +39,7 @@ function offsetOf(index: number, position: number, count: number): number {
 
 export function Portal() {
   const count = doors.length
-  const [position, setPosition] = useState(() => Math.max(0, doors.findIndex(door => door.id === 'synapse')))
+  const [position, setPosition] = useState(() => Math.max(0, doors.findIndex(door => door.id === 'linchmoot')))
   const [entering, setEntering] = useState(false)
   const dwell = useRef<number | undefined>(undefined)
   const departure = useRef<number | undefined>(undefined)

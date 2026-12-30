@@ -120,7 +120,7 @@ Author attribution should read **Created and engineered by Curtis Leggett**, wit
 
 The portal is the visitor's introduction to Divergent Cortex. Its primary responsibility is to invite exploration, not present the complete engineering documentation for every system.
 
-Synapse is the default doorway.
+LinchMoot is the default doorway.
 
 Each product presentation should include:
 
@@ -147,7 +147,7 @@ Do not discard technical content when simplifying the portal. Reconcile it with 
 
 This is a demonstration website. Visitors entering an implemented product demonstration should automatically receive the guided experience rather than being dropped into an unfamiliar application.
 
-For Synapse, every entry path must start the walkthrough:
+For LinchMoot, every entry path must start the walkthrough:
 
 - Clicking the doorway.
 - Clicking the demonstration button.
@@ -171,9 +171,9 @@ It must not simply jump between application states while displaying explanatory 
 
 Every walkthrough begins with a brief welcome that identifies the product and the first destination.
 
-For Synapse:
+For LinchMoot:
 
-> Welcome to the Synapse demo. We'll begin in Fleet Management, where we can observe the AI specialists working across our engineering projects.
+> Welcome to the LinchMoot demo. We'll begin in Fleet Management, where we can observe the AI specialists working across our engineering projects.
 
 When transitioning between application views, follow this presentation sequence:
 
@@ -218,7 +218,7 @@ Avoid descriptions of invisible changes, unexplained transitions and highlightin
 
 Playback timing must allow the visitor to read the explanation and inspect the evidence. Preserve the authored timing capabilities, speed controls and manual navigation.
 
-### Synapse demonstration work remaining
+### LinchMoot demonstration work remaining
 
 Preserve the existing overnight engineering scenario and its authored events.
 
@@ -278,7 +278,7 @@ Demonstrate project selection, specialist selection, provider selection, prompt 
 
 Demonstrate transcript evidence, session history, token accounting, usage breakdowns, provider quotas, collection health and evidence provenance.
 
-**Axon**
+**aWlWrite**
 
 Demonstrate governed operation admission, policy evaluation, allowed and refused actions, execution evidence, task lineage and operator control.
 
@@ -340,11 +340,11 @@ Use appropriate engineering notation, compact typography, restrained Foundation 
 
 Where appropriate, use sequence diagrams, swimlane diagrams, state machines, activity diagrams and data-flow diagrams rather than forcing every subject into the same flowchart format.
 
-The initial Synapse independent-review workflow has been implemented in source. Its rendered appearance and operational accuracy must be verified and refined.
+The initial LinchMoot independent-review workflow has been implemented in source. Its rendered appearance and operational accuracy must be verified and refined.
 
 Further diagrams should cover:
 
-**Synapse**
+**LinchMoot**
 - Task admission and specification revisions.
 - Parallel independent Raven reviews.
 - Rework and verdict quorum.
@@ -357,11 +357,11 @@ Further diagrams should cover:
 - Identity enrollment and execution lifecycle.
 - Provider selection and session continuation.
 
-**Axon**
+**aWlWrite**
 - Operation request and authorization.
 - Policy evaluation and admission.
 - Execution, refusal and evidence recording.
-- Evidence projection into Synapse tasks.
+- Evidence projection into LinchMoot tasks.
 
 **Palimpsest**
 - Provider transcript collection.
@@ -484,7 +484,7 @@ Preserve the established deployment correction so future agents do not reintrodu
 
 Continue work in the following order, without allowing one unfinished area to unnecessarily block independent improvements:
 
-1. Complete the Synapse walkthrough's navigation, narration, cursor movement and visual evidence presentation.
+1. Complete the LinchMoot walkthrough's navigation, narration, cursor movement and visual evidence presentation.
 2. Add concise orientation of agent profile information panels.
 3. Verify the complete walkthrough and correct timing, visibility and interaction defects.
 4. Continue improving the Library's editorial layout using authentic screenshots and accurate engineering diagrams.

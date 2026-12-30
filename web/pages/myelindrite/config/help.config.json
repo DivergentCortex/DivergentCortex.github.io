@@ -16,7 +16,7 @@
       "fields": [
         {
           "name": "agent_id",
-          "meaning": "Synapse agent identifier."
+          "meaning": "LinchMoot agent identifier."
         },
         {
           "name": "project_path",
@@ -123,7 +123,7 @@
         },
         {
           "name": "agent_id",
-          "meaning": "Attributed Synapse agent."
+          "meaning": "Attributed LinchMoot agent."
         },
         {
           "name": "provider",

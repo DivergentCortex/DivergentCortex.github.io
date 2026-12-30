@@ -6,7 +6,7 @@ PUBLISHED = {
     "api": {"service_name": "web"},
     "areas": [
         {"id": "palimpsest", "route_namespace": "/palimpsest"},
-        {"id": "axon", "route_namespace": "/axon"},
+        {"id": "awlwrite", "route_namespace": "/awlwrite"},
     ],
 }
 
@@ -26,7 +26,7 @@ def test_objects_merge_by_key_and_areas_merge_by_id():
     assert merged["frontend"] == {"host": "127.0.0.1", "port": 80}
     assert merged["areas"] == [
         {"id": "palimpsest", "route_namespace": "/palimpsest", "backend_url": "http://127.0.0.1:1"},
-        {"id": "axon", "route_namespace": "/axon"},
+        {"id": "awlwrite", "route_namespace": "/awlwrite"},
     ]
 
 

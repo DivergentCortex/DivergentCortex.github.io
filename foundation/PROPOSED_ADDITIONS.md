@@ -6,7 +6,7 @@ This is the proposal record as written. Several entries (for example Row.css, So
 
 | Addition | Where | Why |
 |---|---|---|
-| Link as button: `a.cortex-button { text-decoration: none; color: inherit; }` | components/Button.css | Navigation buttons (site bar, "See the fleet in Synapse") are links. Without it they render underlined like text. Button.tsx would also need an `asChild` or `href` option. |
+| Link as button: `a.cortex-button { text-decoration: none; color: inherit; }` | components/Button.css | Navigation buttons (site bar, "See the fleet in LinchMoot") are links. Without it they render underlined like text. Button.tsx would also need an `asChild` or `href` option. |
 | Meter tone | components/Meter.css | `data-tone="warning"` for a fill above a threshold (MyelinDrite 40,960-byte warning). |
 | OverviewModal free body | components/OverviewModal | Tables and a conversation column in pop-outs; today only groups or a drill. |
 | MessageRow title | components/MessageRow | Title line between header and body (requests, thread messages). |
@@ -25,7 +25,7 @@ This is the proposal record as written. Several entries (for example Row.css, So
 - React AppShell needs the same: a `tray` prop/slot and a site-mode sidebar.
 
 ## Row, Tag, RowBar, Scope (added Nov 17)
-- `components/Row.css`: .cortex-row (hue stripe, select box, chip line, two-line body, actions on open), .cortex-tag (state pill, not a control), .cortex-row-bar (select all + bulk actions), .cortex-scope (a setting's switch at one scope). Used by Synapse pop-outs (requests, research, settings). Synapse Watch thread rows (board and advisor conversation) now use .cortex-row too; data-you marks rows addressed to the operator (sodium), data-dim marks rows already sent to the advisor.
+- `components/Row.css`: .cortex-row (hue stripe, select box, chip line, two-line body, actions on open), .cortex-tag (state pill, not a control), .cortex-row-bar (select all + bulk actions), .cortex-scope (a setting's switch at one scope). Used by LinchMoot pop-outs (requests, research, settings). LinchMoot Watch thread rows (board and advisor conversation) now use .cortex-row too; data-you marks rows addressed to the operator (sodium), data-dim marks rows already sent to the advisor.
 
 ## Chart harness: resize with its panel (Nov 17)
 - A chart drawn while its panel is still 0 px wide (the app shell lays out after first paint) stays blank. Every Foundation chart harness must watch its container with ResizeObserver and call resize. Palimpsest v7 does this in the page for now; it belongs in the shared harness.

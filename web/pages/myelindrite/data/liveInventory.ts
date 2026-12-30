@@ -1,7 +1,7 @@
 import sessionExample from '../config/sessions.json'
 import { useLiveResponse } from '@/core/runtime/useApiRows'
-import { useProjectRegistry } from '../../synapse/data/liveApi'
-import { presentRosterSeat, useRoster } from '../../synapse/data/rosterViews'
+import { useProjectRegistry } from '../../linchmoot/data/liveApi'
+import { presentRosterSeat, useRoster } from '../../linchmoot/data/rosterViews'
 
 export const isShowcaseLauncher = import.meta.env.VITE_SHOWCASE
 export const SESSION_HISTORY_REQUEST = '/upstream/palimpsest/api/agent?view=sessions'

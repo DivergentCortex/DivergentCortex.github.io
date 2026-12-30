@@ -2,7 +2,7 @@
 
 This directory is the unified DivergentCortex web environment: global entry/configuration, the Portal front page at `/` and complete project application areas. It consumes the canonical Foundation and template contracts. All areas share its frontend and FastAPI runtime; domain backends retain independent services and data stores.
 
-Application areas are registered under `areas` in `config/site.json`. An area's pages live in `pages/<area id>/` and any endpoints in `api/endpoints/<area id>/`; the [Library](pages/library/README.md) and Axon declare none. Engram is not a registered area: its source stays on disk at `pages/engram/`, ignored by Git outside the public index.
+Application areas are registered under `areas` in `config/site.json`. An area's pages live in `pages/<area id>/` and any endpoints in `api/endpoints/<area id>/`; the [Library](pages/library/README.md) and aWlWrite declare none. WeltLine is not a registered area: its source stays on disk at `pages/weltline/`, ignored by Git outside the public index.
 
 `site_settings.py` treats `endpoints` as optional so static-only areas load with `endpoints_dir=None`, and `area_routers.py` checks directories and mounts endpoint routers only for areas that declare `endpoints`. The showcase build does not start this backend. This directory is also the explicit `create-site` input for justified standalone sites. Generated sites own their copied application source and consume shared Foundation. The reusable template's eventual physical location is not decided by this index.
 
@@ -26,7 +26,7 @@ The frontend below describes the website-owned Vite entry and shared TypeScript 
 | paths.changelog | Not set in the public configuration | Optional local API version source; otherwise `site_settings.py` uses the project's private changelog |
 | areas[].endpoints | `api/endpoints/<area id>` | Optional. An area with no API routes omits it and loads with `endpoints_dir=None` |
 | api.service_name | visage-foundation-backend | API identity and process title; launcher adds -launcher |
-| portal.doors[].href, pages[].href | `/synapse/`, `/synapse/?open=fleet` | In-app links, always the directory form with the trailing slash. A static host answers the form without it with a 301, so a crawler indexes a redirect; `ops/audit-pages.py` fails the build on one. `areas[].route_namespace` stays without the slash: each area's page path is built from it, `Runtime` matches that path with the current path from `usePath`, which strips trailing slashes, and `area_routers.py` mounts the area API under `/api/<route_namespace>` |
+| portal.doors[].href, pages[].href | `/linchmoot/`, `/linchmoot/?open=fleet` | In-app links, always the directory form with the trailing slash. A static host answers the form without it with a 301, so a crawler indexes a redirect; `ops/audit-pages.py` fails the build on one. `areas[].route_namespace` stays without the slash: each area's page path is built from it, `Runtime` matches that path with the current path from `usePath`, which strips trailing slashes, and `area_routers.py` mounts the area API under `/api/<route_namespace>` |
 
 `site.json` is published with the repository and holds no local address. The addresses of the machine's own services live in `config/site.local.json`, which git ignores. `site_settings.py` (through `pyconfig.merge_config`) and `vite.config.ts` (through `tsconfig` `loadConfig` and `mergeConfig`) lay it over `site.json` when it exists: objects merge key by key and an `areas` entry merges into the entry with the same `id`. `create-site` does not copy it into a generated site. It carries the keys below; a checkout without it can build and serve the showcase, but not run the live API or dev server, which then name the missing setting.
 
@@ -36,10 +36,10 @@ The frontend below describes the website-owned Vite entry and shared TypeScript 
 | api.url | http://127.0.0.1:8710 | Configured API endpoint |
 | api.cors_origins | http://127.0.0.1 and http://localhost | Allowed browser origins |
 | frontend.host / frontend.port | 127.0.0.1 / 80 | Frontend listener settings |
-| areas[].backend_url, grouped_backend_url | provider base URLs | Upstream provider routes for `palimpsest` and `synapse` |
+| areas[].backend_url, grouped_backend_url | provider base URLs | Upstream provider routes for `palimpsest` and `linchmoot` |
 | areas[].netdata_url | Netdata base URL | Telemetry live source on the `telemetry` area |
-| areas[].mcp | claude_config, plugin_root | Where the `synapse` area finds MCP servers and plugin projects |
-| areas[].reader_secret | a stored `<service>/<purpose>` name, never a value | Database reader for the `synapse` direct reads; without it they answer 503 |
+| areas[].mcp | claude_config, plugin_root | Where the `linchmoot` area finds MCP servers and plugin projects |
+| areas[].reader_secret | a stored `<service>/<purpose>` name, never a value | Database reader for the `linchmoot` direct reads; without it they answer 503 |
 
 Read current keys from site.json and site.local.json before editing. Credentials stay in pysecrets. Changing foundation.dir alone relocates the shared Foundation; a sibling foundation link is optional.
 
@@ -57,7 +57,7 @@ The python3 launcher needs canonical pyprocess's naming dependencies, including 
 
 - `api/endpoints/*.py`: every website HTTP endpoint, including health.py. Each exports an APIRouter named router.
 - `api/endpoints/<area id>/*.py`: an application area's endpoints, mounted under `/api/<area id>`.
-- `sql/*.sql`: site tables, seed rows and views; no route reads them. The API's database reads are the three Synapse direct reads through canonical pypostgres ([API index](api/index.md#site-response-envelope-contract)).
+- `sql/*.sql`: site tables, seed rows and views; no route reads them. The API's database reads are the three LinchMoot direct reads through canonical pypostgres ([API index](api/index.md#site-response-envelope-contract)).
 - `config/root/`: root-file payload installed by create-site without overwriting existing files. It carries .gitignore and logs/README.md.
 - Root `logs/`: resolved only by site_settings.py from paths.site_root. API and process diagnostics share srv.api.log; launcher and process diagnostics share srv.launcher.log. Canonical pylogger adds date suffixes and lock sidecars, as disclosed by the inventory.
 - `.runtime/`: the configured site runtime/cache anchor, ignored by git. Backend logs are at the project root, outside this directory.
@@ -74,7 +74,7 @@ Reusable FastAPI infrastructure belongs in Foundation; general utilities belong 
 bash $VISAGE_SITES/web/tests/run_site_tests.sh $VISAGE_SITES/web $VISAGE_SITES/foundation $VISAGE_SITES/_modules/py -s
 ```
 
-The suite starts two generated sites on fresh free ports against one Foundation, with only foundation.dir changed for the relocated copy. Each generated site gets its own api, frontend and area provider addresses because create-site copies no `site.local.json`; the unit suite pins the overlay merge in `web/tests/unit/test_site_settings_overlay.py` and static-only areas in `web/tests/unit/test_areas.py`. The live suite checks endpoint ownership, one served health route, the OpenAPI route families (`/health`, `/api/client-log`, `/api/palimpsest/*`, `/api/synapse/*`, `/api/telemetry/*`), that each copy loads the site and Palimpsest area endpoint directories, site-specific versions, Decision 364 errors, logs and API/launcher comm and cmdline. Never stop or reuse another seat's listener. Fixture runtime uptake does not prove an existing daemon was restarted.
+The suite starts two generated sites on fresh free ports against one Foundation, with only foundation.dir changed for the relocated copy. Each generated site gets its own api, frontend and area provider addresses because create-site copies no `site.local.json`; the unit suite pins the overlay merge in `web/tests/unit/test_site_settings_overlay.py` and static-only areas in `web/tests/unit/test_areas.py`. The live suite checks endpoint ownership, one served health route, the OpenAPI route families (`/health`, `/api/client-log`, `/api/palimpsest/*`, `/api/linchmoot/*`, `/api/telemetry/*`), that each copy loads the site and Palimpsest area endpoint directories, site-specific versions, Decision 364 errors, logs and API/launcher comm and cmdline. Never stop or reuse another seat's listener. Fixture runtime uptake does not prove an existing daemon was restarted.
 
 Read [Architecture](../docs/ARCHITECTURE.md#pages-and-data) and [DESIGN.md](../docs/DESIGN.md) before changing a site. The Glimpses reference feature remains specified, not built.
 

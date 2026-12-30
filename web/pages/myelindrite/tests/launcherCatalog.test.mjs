@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import launcher from '../config/launcher.json' with { type: 'json' }
 import history from '../config/sessions.json' with { type: 'json' }
-import registry from '../../synapse/config/projects.json' with { type: 'json' }
+import registry from '../../linchmoot/config/projects.json' with { type: 'json' }
 import walkthrough from '../config/walkthrough.json' with { type: 'json' }
 
 const { agents, providers } = launcher

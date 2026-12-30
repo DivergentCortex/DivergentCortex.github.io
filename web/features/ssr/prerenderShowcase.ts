@@ -2,16 +2,16 @@ import { dehydrate, QueryClient, type QueryFunction, type QueryKey } from '@tans
 import { prerenderRoute } from '@/core/runtime/prerender'
 import { fetchResponse } from '@/core/runtime/useApiRows'
 import '../../area_registry'
-import { axonRequest } from '../../pages/axon/data/useAxonView'
+import { awlwriteRequest } from '../../pages/awlwrite/data/useAwlwriteView'
 import { agentActivityRequest, COMMON_REQUESTS } from '../../pages/palimpsest/data/liveRequests'
 import { USAGE_RANGE_ROUTES, usageRangeRequest } from '../../pages/palimpsest/data/usageRequests'
 import showcaseRange from '../../pages/palimpsest/config/showcase-range.json'
-import { synapseRequest, type ServedProject } from '../../pages/synapse/data/liveApi'
-import { OPERATOR_SESSION_PATH } from '../../pages/synapse/boards/OperatorSession'
+import { linchmootRequest, type ServedProject } from '../../pages/linchmoot/data/liveApi'
+import { OPERATOR_SESSION_PATH } from '../../pages/linchmoot/boards/OperatorSession'
 import paths from '../../../config/paths.json'
 
 const ORIGIN = 'http://127.0.0.1'
-const AXON_VIEWS = ['headline', 'by-outcome', 'by-family', 'by-tool', 'daily', 'manifests', 'script-effect-paths', 'script-runs'] as const
+const AWLWRITE_VIEWS = ['headline', 'by-outcome', 'by-family', 'by-tool', 'daily', 'manifests', 'script-effect-paths', 'script-runs'] as const
 const NOOP_SIGNAL = new AbortController().signal
 
 async function seedQuery<T>(client: QueryClient, queryKey: QueryKey, queryFn: QueryFunction<T>): Promise<T> {
@@ -28,20 +28,20 @@ function prefetchApi(client: QueryClient, path: string) {
 }
 
 async function seedRouteQueries(route: string, client: QueryClient): Promise<boolean> {
-  if (route === '/axon') {
-    await Promise.all(AXON_VIEWS.map((view) => prefetchApi(client, axonRequest(view))))
+  if (route === '/awlwrite') {
+    await Promise.all(AWLWRITE_VIEWS.map((view) => prefetchApi(client, awlwriteRequest(view))))
     return true
   }
   if (route === '/myelindrite') {
     await Promise.all([
       prefetchApi(client, OPERATOR_SESSION_PATH),
-      prefetchApi(client, synapseRequest('projects', 'list')),
-      prefetchApi(client, synapseRequest('agents', 'roster', { project_path: null, activity_group: null, only_online: true, page_size: 100 })),
-      prefetchApi(client, synapseRequest('fleet', 'terminal-frames', { project_path: null })),
-      prefetchApi(client, synapseRequest('fleet', 'terminal-inventory', undefined)),
-      prefetchApi(client, synapseRequest('fleet', 'terminal-history', { project_path: null, limit: 8 })),
-      prefetchApi(client, synapseRequest('fleet', 'terminal-panes', { project_path: null })),
-      prefetchApi(client, synapseRequest('fleet', 'summary', { project_path: null })),
+      prefetchApi(client, linchmootRequest('projects', 'list')),
+      prefetchApi(client, linchmootRequest('agents', 'roster', { project_path: null, activity_group: null, only_online: true, page_size: 100 })),
+      prefetchApi(client, linchmootRequest('fleet', 'terminal-frames', { project_path: null })),
+      prefetchApi(client, linchmootRequest('fleet', 'terminal-inventory', undefined)),
+      prefetchApi(client, linchmootRequest('fleet', 'terminal-history', { project_path: null, limit: 8 })),
+      prefetchApi(client, linchmootRequest('fleet', 'terminal-panes', { project_path: null })),
+      prefetchApi(client, linchmootRequest('fleet', 'summary', { project_path: null })),
     ])
     return true
   }
@@ -54,18 +54,18 @@ async function seedRouteQueries(route: string, client: QueryClient): Promise<boo
     })
     return true
   }
-  if (route === '/synapse') {
-    const projectsPath = synapseRequest('projects', 'list')
+  if (route === '/linchmoot') {
+    const projectsPath = linchmootRequest('projects', 'list')
     await Promise.all([
       prefetchApi(client, OPERATOR_SESSION_PATH),
-      prefetchApi(client, '/upstream/synapse/api/synapse/fleet?view=health'),
+      prefetchApi(client, '/upstream/linchmoot/api/linchmoot/fleet?view=health'),
       prefetchApi(client, projectsPath),
-      prefetchApi(client, synapseRequest('thread', 'messages', { project_path: null, page: undefined, page_size: 100, response_requested: undefined })),
+      prefetchApi(client, linchmootRequest('thread', 'messages', { project_path: null, page: undefined, page_size: 100, response_requested: undefined })),
     ])
     const registry = client.getQueryData<{ projects?: readonly ServedProject[] }>(['api-response', projectsPath])
     const online = (registry?.projects ?? []).filter((project) => (project.active_agents ?? 0) > 0)
     await Promise.all(online.map((project) =>
-      prefetchApi(client, synapseRequest('agents', 'roster', { project_path: project.project_path, only_online: true, page_size: 100 })),
+      prefetchApi(client, linchmootRequest('agents', 'roster', { project_path: project.project_path, only_online: true, page_size: 100 })),
     ))
     return true
   }

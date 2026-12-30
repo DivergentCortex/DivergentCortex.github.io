@@ -328,13 +328,13 @@
         ]
       }
     },
-    "synapse": {
-      "route": "synapse/",
-      "entry": "synapse/index.html",
-      "page": "web/pages/synapse/mockup/Synapse Watch.dc.html",
-      "config": "web/pages/synapse/config/",
-      "dir": "web/pages/synapse/",
-      "post_api": "web/pages/synapse/config/",
+    "linchmoot": {
+      "route": "linchmoot/",
+      "entry": "linchmoot/index.html",
+      "page": "web/pages/linchmoot/mockup/LinchMoot Watch.dc.html",
+      "config": "web/pages/linchmoot/config/",
+      "dir": "web/pages/linchmoot/",
+      "post_api": "web/pages/linchmoot/config/",
       "served": [
         "advisor.json",
         "agents.json",
@@ -351,14 +351,14 @@
       "capture_source": {
         "source": "json",
         "routes": {},
-        "json": "web/pages/synapse/config/",
+        "json": "web/pages/linchmoot/config/",
         "scenario": null,
-        "api": "/api/synapse"
+        "api": "/api/linchmoot"
       },
       "data": {
-        "tasks": "web/pages/synapse/config/tasks.json"
+        "tasks": "web/pages/linchmoot/config/tasks.json"
       },
-      "message_module": "web/pages/synapse/mockup/synapse-messages.mjs",
+      "message_module": "web/pages/linchmoot/mockup/linchmoot-messages.mjs",
       "status_glyphs": {
         "working": {
           "animated": "foundation/frontend/src/core/components/icons/status/working.svg",
@@ -677,29 +677,29 @@
         ]
       }
     },
-    "axon": {
-      "route": "axon/",
-      "entry": "axon/index.html",
-      "dir": "web/pages/axon/",
-      "post_api": "web/pages/axon/config/",
+    "awlwrite": {
+      "route": "awlwrite/",
+      "entry": "awlwrite/index.html",
+      "dir": "web/pages/awlwrite/",
+      "post_api": "web/pages/awlwrite/config/",
       "served": [
-        "axon.json"
+        "awlwrite.json"
       ],
       "data": {
-        "axon": "web/pages/axon/config/axon.json"
+        "awlwrite": "web/pages/awlwrite/config/awlwrite.json"
       }
     },
-    "engram": {
-      "route": "engram/",
-      "entry": "engram/index.html",
-      "dir": "web/pages/engram/",
-      "post_api": "web/pages/engram/config/",
-      "fixture": "web/pages/engram/config/engram.json",
+    "weltline": {
+      "route": "weltline/",
+      "entry": "weltline/index.html",
+      "dir": "web/pages/weltline/",
+      "post_api": "web/pages/weltline/config/",
+      "fixture": "web/pages/weltline/config/weltline.json",
       "served": [
-        "engram.json"
+        "weltline.json"
       ],
       "data": {
-        "engram": "web/pages/engram/config/engram.json"
+        "weltline": "web/pages/weltline/config/weltline.json"
       }
     }
   }

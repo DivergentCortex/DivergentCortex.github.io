@@ -43,11 +43,11 @@
         "operator"
       ],
       [
-        "synapse"
+        "linchmoot"
       ],
       [
         "myelindrite",
-        "axon",
+        "awlwrite",
         "palimpsest"
       ],
       [
@@ -57,7 +57,7 @@
   },
   "products": [
     {
-      "id": "synapse",
+      "id": "linchmoot",
       "name": "LinchMoot",
       "statement": "Tracks ownership, revisions and independent review.",
       "subtitle": "Fleet operations and independent review"
@@ -69,7 +69,7 @@
       "subtitle": "Specialist runtime and process identity"
     },
     {
-      "id": "axon",
+      "id": "awlwrite",
       "name": "aWlWrite",
       "statement": "Authorizes actions and records evidence.",
       "subtitle": "Operation authorization and execution evidence"

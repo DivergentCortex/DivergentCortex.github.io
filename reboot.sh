@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Full site reboot: check every declared build against the last successful build, rebuild what is stale into a
 # staging folder, restart the deployment's own services in declared order, prove the site answers, and announce
-# the outcome to Synapse. The deployment is described by reboot.json beside this script.
+# the outcome to LinchMoot. The deployment is described by reboot.json beside this script.
 #   ./reboot.sh [--initiator operator|agent|unknown] [--proposal-id ID] [--declaration PATH] [--build-only]
 # --build-only checks and rebuilds, swaps the new output in and records it, and stops: no unit, probe or post.
 # --declaration runs these same modules against another deployment's reboot.json (Visage keeps its own).
@@ -251,5 +251,5 @@ if ! announce_lifecycle healthy "$DEPLOYMENT_NAME rebooted"; then
   exit 3
 fi
 log "run=$RUN_ID Reboot complete deployment=$DEPLOYMENT_ID: site healthy and announced receipt=$LAST_RECEIPT" success
-printf 'Announced to Synapse. Receipt: %s\n' "$LAST_RECEIPT"
+printf 'Announced to LinchMoot. Receipt: %s\n' "$LAST_RECEIPT"
 exit 0

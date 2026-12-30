@@ -1,6 +1,6 @@
 # Portal page
 
-The portal opens on Synapse. The glowing central demo button and the active doorway share one entry action; Synapse starts its existing walkthrough in autoplay. The workspace Guided tour control restarts playback. At wide, tall viewports each side panel scrolls within the viewport without rotating the doorways; at narrow or short viewports panels return to document flow.
+The portal opens on LinchMoot. The glowing central demo button and the active doorway share one entry action; LinchMoot starts its existing walkthrough in autoplay. The workspace Guided tour control restarts playback. At wide, tall viewports each side panel scrolls within the viewport without rotating the doorways; at narrow or short viewports panels return to document flow.
 
 The front page at `/`. Revolving doorways, one per application area, built from Foundation components. It calls no endpoint. In a build with `VITE_SHOWCASE` set, side panels explain the current doorway's product from `showcase.json` and an overview card sits under the doorway chips (see [ARCHITECTURE.md](../../../docs/ARCHITECTURE.md#portal)).
 

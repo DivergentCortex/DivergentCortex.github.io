@@ -16,14 +16,14 @@ if not root.is_dir():
 analytics = re.search(r'"token":"([^"]+)"', (project_root / "ops/cloudflare-web-analytics.html").read_text())[1]
 google = (project_root / "ops/google-analytics.html").read_text().strip()
 files = sorted(path for path in root.rglob("*") if path.is_file())
-terms = ("career", "vulture", "livery", "curts", "resume", "b&r", "job hunt", "synapse-advisor", "real home path")
+terms = ("career", "vulture", "livery", "curts", "resume", "b&r", "job hunt", "linchmoot-advisor", "real home path")
 home = str(Path.home())
 counts = Counter(dict.fromkeys(terms, 0))
-restricted = re.compile(r"career[-_ ]vulture|\blivery[-_]|curts[_ -]?resumes|\bb&r\b|job hunt|synapse-advisor|/home/[^/]+/|https?://127\.0\.0\.1:", re.I)
+restricted = re.compile(r"career[-_ ]vulture|\blivery[-_]|curts[_ -]?resumes|\bb&r\b|job hunt|linchmoot-advisor|/home/[^/]+/|https?://127\.0\.0\.1:", re.I)
 errors = []
 if (root / "overview").exists():
     errors.append(("overview/", "retired standalone page in public output"))
-for route in ("index.html", "palimpsest/index.html", "synapse/index.html", "myelindrite/index.html", "axon/index.html", "telemetry/index.html", "library/index.html", "sitemap.xml", "robots.txt", "showcase/version.json"):
+for route in ("index.html", "palimpsest/index.html", "linchmoot/index.html", "myelindrite/index.html", "awlwrite/index.html", "telemetry/index.html", "library/index.html", "sitemap.xml", "robots.txt", "showcase/version.json"):
     if not (root / route).is_file():
         errors.append((route, "missing required public file"))
 # The operator chooses which pages to list. Report coverage without changing that selection.

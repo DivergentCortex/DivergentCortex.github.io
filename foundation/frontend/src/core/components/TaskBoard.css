@@ -83,7 +83,7 @@
 .cortex-task-history__time { color: var(--cortex-steel-bright); font: var(--cortex-text-label) var(--cortex-font-mono); }
 @media (max-width: 520px) { .cortex-task-history__row { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } .cortex-task-history__time { grid-column: 1 / -1; } }
 
-/* Moved from Synapse's tasks.css. */
+/* Moved from LinchMoot's tasks.css. */
 /* Tasks overlay. Foundation's cortex-task-board, cortex-task-action and cortex-metric-list rules carry the rows, panels and dialog; the declarations below are the mockup's inline styles that Foundation does not have. Spacing and type use Foundation's theme tokens. */
 
 .cortex-overview:has(.cortex-task-view) {

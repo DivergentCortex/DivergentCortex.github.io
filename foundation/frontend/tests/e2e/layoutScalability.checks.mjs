@@ -5,10 +5,10 @@ import logger from '../../../../_modules/js/jslogger/index.js'
 
 const widths = [375, 768, 1024, 1440]
 const titles = [
-  'Overview', 'Palimpsest: Journals', 'Synapse: Overview', 'Axon: Overview', 'Corvex: Overview',
+  'Overview', 'Palimpsest: Journals', 'LinchMoot: Overview', 'aWlWrite: Overview', 'Corvex: Overview',
   'Palimpsest: Sessions', 'Palimpsest: Search', 'Palimpsest: Settings',
-  'Synapse: Tasks', 'Synapse: Messages', 'Synapse: Agents', 'Synapse: Decisions',
-  'Axon: Files', 'Axon: History', 'Axon: Policies', 'Axon: Settings',
+  'LinchMoot: Tasks', 'LinchMoot: Messages', 'LinchMoot: Agents', 'LinchMoot: Decisions',
+  'aWlWrite: Files', 'aWlWrite: History', 'aWlWrite: Policies', 'aWlWrite: Settings',
   'Corvex: Findings', 'Corvex: Runs', 'Corvex: Rules', 'Corvex: Settings',
   'Foundation: Charts', 'Foundation: Controls', 'Foundation: Tables', 'Foundation: Theme', 'Foundation: Configuration',
 ]

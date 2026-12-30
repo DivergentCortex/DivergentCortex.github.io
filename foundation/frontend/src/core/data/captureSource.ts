@@ -19,7 +19,7 @@ export type ViewParams = Readonly<Record<string, string | number | boolean | nul
 /**
  * One page's source setting: the source every route reads from, an optional override per route, and the base each
  * source reads under. `json` and `scenario` are folders holding `<route>.json`; `api` is the path the route name is
- * appended to, as in `/api/synapse` + `/agents?view=roster`.
+ * appended to, as in `/api/linchmoot` + `/agents?view=roster`.
  */
 export interface CaptureSourceSettings {
   source: CaptureSourceName

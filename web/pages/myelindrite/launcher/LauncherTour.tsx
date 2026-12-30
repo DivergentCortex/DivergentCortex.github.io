@@ -1,10 +1,10 @@
 import './LauncherTour.css'
 import walkthrough from '../config/walkthrough.json'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { WalkthroughCallout } from '../../synapse/controls/WalkthroughCallout'
-import { useTourAutoplay } from '../../synapse/controls/useTourAutoplay'
-import { stepKey } from '../../synapse/controls/tourTiming'
-import type { TourCue } from '../../synapse/controls/tourTypes'
+import { WalkthroughCallout } from '../../linchmoot/controls/WalkthroughCallout'
+import { useTourAutoplay } from '../../linchmoot/controls/useTourAutoplay'
+import { stepKey } from '../../linchmoot/controls/tourTiming'
+import type { TourCue } from '../../linchmoot/controls/tourTypes'
 import type { Launcher } from './useLauncher'
 
 const steps: TourCue[] = walkthrough

@@ -1,0 +1,132 @@
+.linchmoot-tour-scrim {
+  position: fixed;
+  inset: 0;
+  inline-size: 100vw;
+  block-size: 100vh;
+  z-index: var(--cortex-layer-tooltip);
+  pointer-events: none;
+}
+
+.linchmoot-tour-scrim__veil {
+  fill: color-mix(in srgb, var(--cortex-void) 28%, transparent);
+}
+
+.linchmoot-tour-scrim__hole,
+.linchmoot-tour-scrim__ring,
+.linchmoot-tour-scrim__pulse {
+  rx: var(--cortex-radius-panel);
+  ry: var(--cortex-radius-panel);
+  transition: x var(--cortex-motion-control) var(--cortex-ease-out),
+    y var(--cortex-motion-control) var(--cortex-ease-out),
+    width var(--cortex-motion-control) var(--cortex-ease-out),
+    height var(--cortex-motion-control) var(--cortex-ease-out);
+}
+
+.linchmoot-tour-scrim__ring {
+  --tour-ring-color: var(--cortex-data-frost);
+  fill: none;
+  stroke: var(--tour-ring-color);
+  stroke-width: 2px;
+  filter: drop-shadow(0 0 var(--cortex-space-sm) color-mix(in srgb, var(--tour-ring-color) 60%, transparent));
+}
+
+.linchmoot-tour-scrim__ring[data-actionable] {
+  stroke-width: 2.5px;
+  filter: drop-shadow(0 0 var(--cortex-space-md) color-mix(in srgb, var(--tour-ring-color) 80%, transparent));
+}
+
+.linchmoot-tour-scrim__pulse {
+  --tour-ring-color: var(--cortex-data-frost);
+  fill: none;
+  stroke: var(--tour-ring-color);
+  stroke-width: 2px;
+  opacity: 0.45;
+}
+
+.linchmoot-tour-pointer {
+  transition: translate var(--cortex-motion-control) var(--cortex-ease-out);
+}
+
+.linchmoot-tour-pointer__dot {
+  stroke-linejoin: round;
+  fill: var(--cortex-text-primary);
+  stroke: var(--cortex-void);
+  stroke-width: 2px;
+}
+
+.linchmoot-tour-pointer__wave {
+  fill: none;
+  stroke: var(--cortex-data-frost);
+  stroke-width: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .linchmoot-tour-scrim[data-phase='entering'] {
+    animation: linchmoot-tour-scrim-enter 550ms var(--cortex-ease-out) both;
+  }
+
+  .linchmoot-tour-scrim__pulse {
+    animation: linchmoot-tour-target-pulse var(--cortex-motion-pulse) var(--cortex-ease-out) infinite;
+  }
+
+  .linchmoot-tour-scrim__ring[data-actionable] {
+    animation: linchmoot-tour-ring-breathe var(--cortex-motion-pulse) ease-in-out infinite;
+  }
+
+  .linchmoot-tour-pointer__wave {
+    animation: linchmoot-tour-pointer-wave var(--cortex-motion-pulse) var(--cortex-ease-out) infinite;
+  }
+}
+
+@keyframes linchmoot-tour-scrim-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes linchmoot-tour-target-pulse {
+  0% { opacity: 0.85; stroke-width: 3px; }
+  65% { opacity: 0.14; stroke-width: 1.5px; }
+  100% { opacity: 0.85; stroke-width: 3px; }
+}
+
+@keyframes linchmoot-tour-ring-breathe {
+  0%, 100% {
+    filter: drop-shadow(0 0 var(--cortex-space-sm) color-mix(in srgb, var(--tour-ring-color) 65%, transparent));
+  }
+  50% {
+    filter: drop-shadow(0 0 var(--cortex-space-md) color-mix(in srgb, var(--tour-ring-color) 95%, transparent));
+  }
+}
+
+@keyframes linchmoot-tour-pointer-wave {
+  from { r: 6px; opacity: 1; }
+  to { r: 30px; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linchmoot-tour-scrim__hole,
+  .linchmoot-tour-scrim__ring,
+  .linchmoot-tour-scrim__pulse,
+  .linchmoot-tour-pointer {
+    transition: none;
+  }
+  .linchmoot-tour-scrim__pulse {
+    opacity: 0.55;
+  }
+  .linchmoot-tour-pointer__wave {
+    animation: none;
+    r: 18px;
+  }
+}
+
+@media (forced-colors: active) {
+  .linchmoot-tour-scrim__veil {
+    fill: Canvas;
+    fill-opacity: 0.7;
+  }
+  .linchmoot-tour-scrim__ring,
+  .linchmoot-tour-scrim__pulse {
+    stroke: Highlight;
+    filter: none;
+  }
+}

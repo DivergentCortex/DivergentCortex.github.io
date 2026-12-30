@@ -32,8 +32,8 @@ function findAreaHandler(pathname: string): ShowcaseHandler | undefined {
   return undefined
 }
 
-const directory = `/${paths.pages.synapse.capture_source.json}`
-const operatorSession = '/api/synapse/operator/session'
+const directory = `/${paths.pages.linchmoot.capture_source.json}`
+const operatorSession = '/api/linchmoot/operator/session'
 const scopedFleetViews = new Set(['health', 'services', 'summary', 'terminal-inventory', 'terminal-frames', 'terminal-panes', 'terminal-history'])
 let reader: ReturnType<typeof createCaptureReader> | undefined
 
@@ -44,8 +44,8 @@ const advisorPosts: Row[] = []
 const directPosts: Row[] = []
 const relievedAgents = new Set<string>()
 const demoMcpServers = [
-  { server_name: 'synapse', plugin_name: 'Coordination' },
-  { server_name: 'axon', plugin_name: 'Workspace tools' },
+  { server_name: 'linchmoot', plugin_name: 'Coordination' },
+  { server_name: 'awlwrite', plugin_name: 'Workspace tools' },
 ]
 const skillDispatches = new Map<string, number>()
 const edits = new Map<number, Row>()
@@ -74,18 +74,18 @@ let modelCatalog: Promise<{ models: ShowcaseModel[] }> | undefined
 
 function showcaseModels(): Promise<{ models: ShowcaseModel[] }> {
   const origin = typeof window === 'undefined' ? 'http://127.0.0.1' : window.location.origin
-  return modelCatalog ??= fetch(new URL('/web/pages/synapse/config/showcase-models.json', origin)).then(response => {
+  return modelCatalog ??= fetch(new URL('/web/pages/linchmoot/config/showcase-models.json', origin)).then(response => {
     if (!response.ok) throw new Error('The demo model catalog is unavailable.')
     return response.json()
   })
 }
 
 
-let axonReader: ReturnType<typeof createCaptureReader> | undefined
-/** Each page reads only its own config folder: Axon's captures live with Axon, every other route with Synapse. */
+let awlwriteReader: ReturnType<typeof createCaptureReader> | undefined
+/** Each page reads only its own config folder: aWlWrite's captures live with aWlWrite, every other route with LinchMoot. */
 function captures(route?: string) {
   const origin = typeof window === 'undefined' ? 'http://127.0.0.1' : window.location.origin
-  if (route === 'axon') return axonReader ??= createCaptureReader({ source: 'json', json: new URL(`/${paths.pages.axon.post_api}`, origin).href })
+  if (route === 'awlwrite') return awlwriteReader ??= createCaptureReader({ source: 'json', json: new URL(`/${paths.pages.awlwrite.post_api}`, origin).href })
   return reader ??= createCaptureReader({ source: 'json', json: new URL(directory, origin).href })
 }
 
@@ -164,9 +164,9 @@ async function taskList(params: Record<string, string>) {
   return listPage(source, items, params)
 }
 
-/** Axon's operation ledger as its service answers it: search and filters first, then the requested page. */
-async function axonLedger(params: Record<string, string>) {
-  const source = await primary<Row & { rows: Row[] }>('axon', 'ledger', {})
+/** aWlWrite's operation ledger as its service answers it: search and filters first, then the requested page. */
+async function awlwriteLedger(params: Record<string, string>) {
+  const source = await primary<Row & { rows: Row[] }>('awlwrite', 'ledger', {})
   const limit = Number(params.limit ?? 25)
   const offset = Number(params.offset ?? 0)
   if (!Number.isSafeInteger(limit) || limit < 1 || !Number.isSafeInteger(offset) || offset < 0) throw new Error('Invalid demo page.')
@@ -182,8 +182,8 @@ async function axonLedger(params: Record<string, string>) {
 }
 
 /** One ledger record, for the drilldown behind Open. */
-async function axonOperation(params: Record<string, string>) {
-  const source = await primary<Row & { rows: Row[] }>('axon', 'ledger', {})
+async function awlwriteOperation(params: Record<string, string>) {
+  const source = await primary<Row & { rows: Row[] }>('awlwrite', 'ledger', {})
   const row = source.rows.find(item => String(item.operation_id) === params.operation_id)
   if (!row) throw new Error('This operation has no demo record.')
   return { ok: true, view: source.view, row }
@@ -205,18 +205,18 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
   const url = new URL(path, origin)
   const handler = findAreaHandler(url.pathname)
   if (handler) return handler.read(url)
-  if (url.pathname === '/api/synapse/mcp-servers') return { servers: demoMcpServers, complete: true }
-  if (url.pathname === '/api/synapse/skills') return { skills: demoSkills, complete: true }
-  if (url.pathname === '/api/synapse/skills/recent-usage') return {
+  if (url.pathname === '/api/linchmoot/mcp-servers') return { servers: demoMcpServers, complete: true }
+  if (url.pathname === '/api/linchmoot/skills') return { skills: demoSkills, complete: true }
+  if (url.pathname === '/api/linchmoot/skills/recent-usage') return {
     skills: demoSkills.map(({ skill_id }) => ({ skill_id, dispatch_count: skillDispatches.get(skill_id) ?? 0 })),
   }
   if (url.pathname === operatorSession) return { authenticated: true, demo: true }
-  if (url.pathname === '/api/synapse/settings/codex-compaction') {
+  if (url.pathname === '/api/linchmoot/settings/codex-compaction') {
     const source = await read<Row>('settings', 'codex-compaction', {})
     const enabled = settingsOverrides.get('notify.sweep.codex_auto_compaction_enabled')
     return enabled === undefined ? source : { ...source, worker_state: enabled === 'true' ? 'enabled' : 'disabled' }
   }
-  if (url.pathname === '/api/synapse/settings/catalog') {
+  if (url.pathname === '/api/linchmoot/settings/catalog') {
     const source = await read<Catalog>('settings', 'catalog', {})
     return { ...source, groups: source.groups.map(group => ({
       ...group, items: group.items.map(item => ({
@@ -224,23 +224,23 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
       })),
     })) }
   }
-  if (url.pathname === '/upstream/synapse/api/dispatch/fleet') {
+  if (url.pathname === '/upstream/linchmoot/api/dispatch/fleet') {
     const source = await read<{ ok: boolean; gates: Record<string, Row> }>('dispatch', 'fleet', {})
     const gates = Object.fromEntries(Object.entries(source.gates).map(([stage, gate]) => [
       stage, dispatchOverrides.has(stage) ? { ...gate, enabled: dispatchOverrides.get(stage), set_by: 'Demo operator' } : gate,
     ]))
     return { ...source, gates }
   }
-  if (url.pathname === '/api/synapse/operator/codex-models') return showcaseModels()
-  const match = /^\/upstream\/synapse\/api\/synapse\/([a-z-]+)$/.exec(url.pathname)
+  if (url.pathname === '/api/linchmoot/operator/codex-models') return showcaseModels()
+  const match = /^\/upstream\/linchmoot\/api\/linchmoot\/([a-z-]+)$/.exec(url.pathname)
   const view = url.searchParams.get('view')
   if (!match || !view) throw new Error('This request has no demo response.')
 
   const route = match[1]
   url.searchParams.delete('view')
   const params = Object.fromEntries(url.searchParams)
-  if (route === 'axon' && view === 'ledger') return axonLedger(params)
-  if (route === 'axon' && view === 'operation') return axonOperation(params)
+  if (route === 'awlwrite' && view === 'ledger') return awlwriteLedger(params)
+  if (route === 'awlwrite' && view === 'operation') return awlwriteOperation(params)
   if (route === 'thread' && view === 'messages') return threadMessages(params)
   if (route === 'tasks' && view === 'list' && params.project_path) return taskList(params)
   if (route === 'tasks' && (view === 'detail' || view === 'ledger' || view === 'status-history' || view === 'accountability' || view === 'reviews')) {
@@ -382,8 +382,8 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
   if (handler?.write) return handler.write(path, method, payload)
   if (path === operatorSession + '/refresh' && method === 'POST') return { csrf_token: 'local-showcase' }
   const body = payload as Row
-  const relief = /^\/api\/synapse\/agents\/([^/]+)\/relieve$/.exec(path)
-  if (method === 'POST' && (relief || path === '/api/synapse/mcp-servers/reconnect')) {
+  const relief = /^\/api\/linchmoot\/agents\/([^/]+)\/relieve$/.exec(path)
+  if (method === 'POST' && (relief || path === '/api/linchmoot/mcp-servers/reconnect')) {
     const target = relief ? decodeURIComponent(relief[1]) : body.target_agent_id
     const roster = await read<ItemResponse>('agents', 'roster', { only_online: 'true', page_size: '100', page: '1' })
     if (typeof target !== 'string' || relievedAgents.has(target) || !roster.items.some(agent => agent.agent_id === target)) {
@@ -400,7 +400,7 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
     await new Promise(resolve => window.setTimeout(resolve, 1300))
     return { ok: true }
   }
-  if (method === 'POST' && path === '/api/synapse/tasks/demo-create') {
+  if (method === 'POST' && path === '/api/linchmoot/tasks/demo-create') {
     const { project_path, title, description, lane, priority, owner_id } = body
     const registry = await read<{ projects: { project_path: string; display_name: string | null }[] }>('projects', 'list', {})
     const project = registry.projects.find(candidate => candidate.project_path === project_path)
@@ -549,7 +549,7 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
     })
     return { ok: true, task_id, task }
   }
-  if (method === 'POST' && path === '/api/synapse/tasks/demo-revision') {
+  if (method === 'POST' && path === '/api/linchmoot/tasks/demo-revision') {
     const { project_path, task_id, addition, revision } = body
     if (typeof project_path !== 'string' || typeof task_id !== 'number' || !Number.isSafeInteger(task_id) ||
         typeof addition !== 'string' || !addition.trim() || typeof revision !== 'string') throw new Error('Enter a specification addition.')
@@ -570,7 +570,7 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
         against_revision: current, author_id: 'synapse-operator', created_at: new Date().toISOString() }, ...(saved?.entries ?? [])] })
     return { ok: true, revision: label }
   }
-  if (method === 'POST' && path === '/api/synapse/settings/override') {
+  if (method === 'POST' && path === '/api/linchmoot/settings/override') {
     const source = await read<Catalog>('settings', 'catalog', {})
     const item = source.groups.flatMap(group => group.items).find(entry => entry.key === body.key)
     const valid = item?.value_type === 'boolean' ? typeof body.value === 'boolean'
@@ -580,20 +580,20 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
     settingsOverrides.set(item.key, String(body.value))
     return { ok: true }
   }
-  const dispatch = /^\/api\/synapse\/settings\/dispatch\/(review|sync|documentation)$/.exec(path)
+  const dispatch = /^\/api\/linchmoot\/settings\/dispatch\/(review|sync|documentation)$/.exec(path)
   if (method === 'POST' && dispatch && typeof body.enabled === 'boolean') {
     dispatchOverrides.set(dispatch[1], body.enabled)
     return { ok: true }
   }
-  const setting = /^\/api\/synapse\/settings\/project\/([a-z_]+)$/.exec(path)?.[1].replaceAll('_', '-')
+  const setting = /^\/api\/linchmoot\/settings\/project\/([a-z_]+)$/.exec(path)?.[1].replaceAll('_', '-')
   if (method === 'POST' && setting && Object.hasOwn(projectSettingColumns, setting)
     && typeof body.project_path === 'string' && typeof body.enabled === 'boolean') {
     await read('projects', setting, { project_path: body.project_path })
     projectSettings.set(setting + ':' + body.project_path, body.enabled)
     return { ok: true }
   }
-  const compact = /^\/api\/synapse\/agents\/([^/]+)\/compact$/.exec(path)
-  if (method === 'POST' && (compact || path === '/api/synapse/session-input/send')) {
+  const compact = /^\/api\/linchmoot\/agents\/([^/]+)\/compact$/.exec(path)
+  if (method === 'POST' && (compact || path === '/api/linchmoot/session-input/send')) {
     const target = compact ? decodeURIComponent(compact[1]) : body.target_agent_id
     const { rows } = await read<{ rows: Row[] }>('fleet', 'terminal-panes', {})
     const pane = rows.find(row => row.agent_id === target && row.harness === 'codex')
@@ -612,7 +612,7 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
     })
     return { ok: true, result: 'delivered', target_session: pane.session, created_at: now.toISOString() }
   }
-  if (method === 'POST' && (path === '/api/synapse/skills/invoke' || path === '/api/synapse/command/send-message')) {
+  if (method === 'POST' && (path === '/api/linchmoot/skills/invoke' || path === '/api/linchmoot/command/send-message')) {
     const roster = await read<ItemResponse>('agents', 'roster', { only_online: 'true', page_size: '100', page: '1' })
     const target = path.endsWith('/invoke') ? body.agent_id : body.recipient_id
     if (typeof target !== 'string' || relievedAgents.has(target)
@@ -631,7 +631,7 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
     return { ok: true, message_id }
   }
   if (typeof body.body !== 'string' || !body.body.trim()) throw new Error('This action is unavailable in the demo.')
-  if (path === '/api/synapse/thread/message' && method === 'POST') {
+  if (path === '/api/linchmoot/thread/message' && method === 'POST') {
     const registry = await read<{ projects: { project_path: string; display_name: string }[] }>('projects', 'list', {})
     const project = registry.projects.find(candidate => candidate.project_path === body.project_path)
     if (!project || typeof body.topic !== 'string' || typeof body.kind !== 'string') throw new Error('Choose a demo project.')
@@ -698,8 +698,8 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
         project_path: project.project_path,
         project_name: project.display_name,
         created_at: reply2At,
-        sender_id: 'myelindrite-synapse-advisor-i1-claude',
-        sender_display_name: 'synapse-advisor',
+        sender_id: 'myelindrite-linchmoot-advisor-i1-claude',
+        sender_display_name: 'linchmoot-advisor',
         sender_role: 'advisor',
         is_sent: false,
         operator_unread: false,
@@ -709,14 +709,14 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
     }
     return { ok: true, message_id }
   }
-  if (path === '/api/synapse/advisor/message' && method === 'POST') {
+  if (path === '/api/linchmoot/advisor/message' && method === 'POST') {
     const conversation = await primary<{ agent_id: string }>('advisor', 'conversation', {})
     if (body.agent_id !== conversation.agent_id) throw new Error('Choose the demo advisor.')
     const message_id = nextMessageId--
     advisorPosts.push({ message_id, sender_id: 'dashboard-operator', body: body.body, created_at: new Date().toISOString() })
     return { ok: true, message_id }
   }
-  const edit = /^\/api\/synapse\/thread\/(-?\d+)$/.exec(path)
+  const edit = /^\/api\/linchmoot\/thread\/(-?\d+)$/.exec(path)
   if (edit && method === 'PATCH') {
     const message_id = Number(edit[1])
     const source = await read<ItemResponse>('thread', 'messages', { page: 1, page_size: 100 })

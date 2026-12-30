@@ -10,7 +10,7 @@ import { useLiveResponse } from '@/core/runtime/useApiRows'
 import { useLoggedFailure } from '@/core/runtime/useHeldFailures'
 import helpConfig from '../config/help.config.json'
 
-const SOCKETS_PATH = '/api/synapse/operator/network-sockets'
+const SOCKETS_PATH = '/api/linchmoot/operator/network-sockets'
 const REFRESH_MS = 5000
 const help = helpConfig.network_sockets
 

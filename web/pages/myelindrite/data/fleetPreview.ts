@@ -1,6 +1,6 @@
 import type { Launcher } from '../launcher/useLauncher'
 
-export const fleetHref = '../synapse/?open=fleet&from=myelindrite'
+export const fleetHref = '../linchmoot/?open=fleet&from=myelindrite'
 const key = 'myelindrite.previewSeats'
 
 export function rememberPreviewSeats(sessions: Launcher['sessions']) {

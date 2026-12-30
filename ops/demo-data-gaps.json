@@ -2,9 +2,9 @@
   "about": "What ops/check-demo-data.py checks. Every page's names are checked. Empty columns are checked only in the areas whose data is projected from a capture. 'records' is the exact number of records allowed to have no value.",
   "areas": [
     "palimpsest",
-    "synapse",
+    "linchmoot",
     "myelindrite",
-    "axon",
+    "awlwrite",
     "telemetry"
   ],
   "empty_columns_in": [

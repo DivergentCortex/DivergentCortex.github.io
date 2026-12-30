@@ -59,20 +59,20 @@ module.exports = async function siteViteConfig(environment: { command: 'build' |
     const loaded = await loadConfigFromFile(factoryEnvironment, joinPath(frontendDir, 'createViteConfig.ts'))
     if (!loaded) throw new Error('Foundation did not return a Vite configuration.')
     const upstreamProxy: Record<string, import('vite').ProxyOptions> = {}
-    for (const id of ['palimpsest', 'synapse']) {
+    for (const id of ['palimpsest', 'linchmoot']) {
       const area = site.areas.find((entry) => entry.id === id)
       if (!area?.backend_url) throw new Error(`Missing backend URL for ${id}`)
       const prefix = `/upstream/${id}`
-      if (id === 'synapse') {
-        if (!area.grouped_backend_url) throw new Error('Missing grouped Synapse backend URL')
-        const grouped = `${prefix}/api/synapse`
+      if (id === 'linchmoot') {
+        if (!area.grouped_backend_url) throw new Error('Missing grouped LinchMoot backend URL')
+        const grouped = `${prefix}/api/linchmoot`
         upstreamProxy[`^${grouped}/`] = {
           target: area.grouped_backend_url,
           changeOrigin: true,
           rewrite: path => path.substring(grouped.length),
           bypass: request => request.method === 'GET' || request.method === 'HEAD' ? undefined : false,
         }
-        log(`Grouped Synapse proxy configured: target=${area.grouped_backend_url}`, 'info')
+        log(`Grouped LinchMoot proxy configured: target=${area.grouped_backend_url}`, 'info')
       }
       upstreamProxy[`^${prefix}/`] = {
         target: area.backend_url,

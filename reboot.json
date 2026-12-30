@@ -19,8 +19,8 @@
         "web/tsconfig.json",
         "web/site.config.ts",
         "web/pages/portal/index.html",
-        "web/pages/synapse/index.html",
-        "web/pages/axon/index.html",
+        "web/pages/linchmoot/index.html",
+        "web/pages/awlwrite/index.html",
         "web/pages/myelindrite/index.html",
         "web/pages/telemetry/index.html",
         "web/pages/palimpsest/index.html",
@@ -30,7 +30,7 @@
         "web/config/showcase-metadata.json",
         "ops/install-library-entrypoints.mjs",
         "web/pages/library/library.json",
-        "web/pages/library/synapse-flow.html",
+        "web/pages/library/linchmoot-flow.html",
         "web/pages/library/flow-storm/flow-storm.js",
         "web/pages/library/flow-storm/flow-storm.css",
         "web/pages/library/flow-storm/flow-storm-icons.js",
@@ -38,8 +38,8 @@
         "web/pages/library/flow-storm/flow-storm.d.ts",
         "web/pages/library/flow-storm/vendor/elk.bundled.js",
         "web/pages/library/flow-storm/vendor/ELK-LICENSE.md",
-        "web/pages/library/flow-storm/configs/synapse-operations.json",
-        "web/pages/library/flow-storm/configs/synapse-review.json",
+        "web/pages/library/flow-storm/configs/linchmoot-operations.json",
+        "web/pages/library/flow-storm/configs/linchmoot-review.json",
         "web/pages/library/flow-storm/configs/deploy-example.json",
         "web/pages/library/mindmap/flow-storm/flow-storm.html",
         "web/pages/library/mindmap/flow-storm/flow-storm-builder.js",
@@ -54,14 +54,14 @@
       "installed_outputs": [
         "index.html",
         "palimpsest/index.html",
-        "synapse/index.html",
+        "linchmoot/index.html",
         "myelindrite/index.html",
-        "axon/index.html",
+        "awlwrite/index.html",
         "telemetry/index.html",
         "library/index.html",
-        "library/synapse/index.html",
+        "library/linchmoot/index.html",
         "library/myelindrite/index.html",
-        "library/axon/index.html",
+        "library/awlwrite/index.html",
         "library/palimpsest/index.html",
         "library/telemetry/index.html",
         "library/engineering/index.html",
@@ -107,10 +107,10 @@
       "endpoint": "site"
     },
     {
-      "label": "synapse_page",
-      "path_ref": "pages.synapse.route",
+      "label": "linchmoot_page",
+      "path_ref": "pages.linchmoot.route",
       "expect": "file",
-      "file_ref": "pages.synapse.entry",
+      "file_ref": "pages.linchmoot.entry",
       "endpoint": "site"
     },
     {
@@ -121,10 +121,10 @@
       "endpoint": "site"
     },
     {
-      "label": "axon_page",
-      "path_ref": "pages.axon.route",
+      "label": "awlwrite_page",
+      "path_ref": "pages.awlwrite.route",
       "expect": "file",
-      "file_ref": "pages.axon.entry",
+      "file_ref": "pages.awlwrite.entry",
       "endpoint": "site"
     },
     {
@@ -150,8 +150,8 @@
       "parse": "json"
     },
     {
-      "label": "synapse_tasks_data",
-      "path_ref": "pages.synapse.data.tasks",
+      "label": "linchmoot_tasks_data",
+      "path_ref": "pages.linchmoot.data.tasks",
       "expect": "json",
       "endpoint": "site"
     },
@@ -174,8 +174,8 @@
       "endpoint": "site"
     },
     {
-      "label": "axon_data",
-      "path_ref": "pages.axon.data.axon",
+      "label": "awlwrite_data",
+      "path_ref": "pages.awlwrite.data.awlwrite",
       "expect": "json",
       "endpoint": "site"
     }

@@ -1,1 +1,1 @@
-"""MyelinDrite reads fleet and session inventory through the Synapse and Palimpsest proxies."""
+"""MyelinDrite reads fleet and session inventory through the LinchMoot and Palimpsest proxies."""

@@ -2,8 +2,8 @@
 # Contract test for ./reboot.sh, run from the repository root: ops/reboot/tests/contract.sh
 # It runs the real reboot.sh and reboot.json, which start and reuse the site's own python http.server on port 8000,
 # with two stand-ins on PATH: an npm that can fail a build or break its version.json, and an announcement entry that
-# records the post instead of sending it. Nothing here reaches Synapse, so its receipts are moved out of
-# .runtime/reboot/receipts into the test folder and are never Synapse receipts.
+# records the post instead of sending it. Nothing here reaches LinchMoot, so its receipts are moved out of
+# .runtime/reboot/receipts into the test folder and are never LinchMoot receipts.
 # It refuses to start (exit 2) while a page data file under web/pages/*/config differs from the commit.
 # Cases: 1 full reboot with an unchanged build starts the server, and a second run reuses it; 2 a failed health
 # check posts no success; 3 a failed build leaves every served output byte-identical and the server untouched; 4 a
@@ -45,9 +45,9 @@ hide_page() { mv "$page" "$work/palimpsest-operations.json"; }
 show_page() { [[ -f "$work/palimpsest-operations.json" ]] && mv "$work/palimpsest-operations.json" "$page" || true; }
 
 # The stand-in MyelinDrite root: the recording entry and an interpreter where the reboot looks for one.
-mkdir -p "$work/myelindrite/synapse/scripts" "$work/myelindrite/synapse/.venv/bin" "$work/state" "$work/empty"
-cp "$stub/myelindrite/synapse/scripts/announce_launch.py" "$work/myelindrite/synapse/scripts/"
-ln -s "$(command -v python3)" "$work/myelindrite/synapse/.venv/bin/python3"
+mkdir -p "$work/myelindrite/linchmoot/scripts" "$work/myelindrite/linchmoot/.venv/bin" "$work/state" "$work/empty"
+cp "$stub/myelindrite/linchmoot/scripts/announce_launch.py" "$work/myelindrite/linchmoot/scripts/"
+ln -s "$(command -v python3)" "$work/myelindrite/linchmoot/.venv/bin/python3"
 
 export STUB_STATE="$work/state"
 # Failing checks give up after 5 seconds instead of 90, so the failure cases stay short.
@@ -56,10 +56,10 @@ export MYELINDRITE_ROOT="$work/myelindrite" PATH="$stub/bin:$PATH" STUB_REAL_NPM
 receipts="$repo/.runtime/reboot/receipts"
 record="$repo/.runtime/reboot/build-record.json"
 
-# Cases 6 to 9 add one byte to a Synapse data file (served-only) and a compiled config file; an interrupted test still takes it off.
-synapse_post_api="$repo/$(jq -r '.pages.synapse.post_api' "$repo/config/paths.json")"
-served_only="${synapse_post_api%/}/sessions.json"
-compiled="$repo/web/pages/synapse/config/demo-skills.json"
+# Cases 6 to 9 add one byte to a LinchMoot data file (served-only) and a compiled config file; an interrupted test still takes it off.
+linchmoot_post_api="$repo/$(jq -r '.pages.linchmoot.post_api' "$repo/config/paths.json")"
+served_only="${linchmoot_post_api%/}/sessions.json"
+compiled="$repo/web/pages/linchmoot/config/demo-skills.json"
 touch_data() { stat -c %s "$1" >"$work/$(basename "$1").size"; printf '\n' >>"$1"; }
 restore_data() {
   local size_file="$work/$(basename "$1").size"
@@ -109,7 +109,7 @@ served_digest() {
     cd "$repo"
     {
       find "${showcase_dir#"$repo/"}" -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum
-      sha256sum index.html palimpsest/index.html synapse/index.html myelindrite/index.html axon/index.html telemetry/index.html
+      sha256sum index.html palimpsest/index.html linchmoot/index.html myelindrite/index.html awlwrite/index.html telemetry/index.html
     } | sha256sum
   )
 }
@@ -154,7 +154,7 @@ cp "$STUB_STATE/announcements.jsonl" "$work/3-build-fails.posts.jsonl"
 # 4. The site is healthy but the announcement entry fails: the run exits 3 and its receipt says not delivered.
 run_case 4-announce-fails 3 STUB_ANNOUNCE_EXIT=1 || true
 check "4 receipt says not delivered" test "$(jq -r '.delivered' "$(ls "$work"/receipts/4-announce-fails-*.json | head -n 1)")" == false
-check "4 console names the incomplete announcement" grep -q 'Synapse announcement NOT delivered completely' "$work/4-announce-fails.console"
+check "4 console names the incomplete announcement" grep -q 'LinchMoot announcement NOT delivered completely' "$work/4-announce-fails.console"
 
 # 5. An http.server on the port that serves another folder is replaced by one serving this checkout. Anything else
 # on the port is named, left running, and stops the run before any build.
@@ -179,7 +179,7 @@ sleep 1
 posts() { jq -s --arg t "$1" '[.[] | select(.topic == $t)] | length' "$STUB_STATE/announcements.jsonl"; }
 showcase_entry() { jq -c '.builds.showcase' "$record"; }
 
-# 6. A data file Synapse serves but never imports changes: nothing is rebuilt.
+# 6. A data file LinchMoot serves but never imports changes: nothing is rebuilt.
 touch_data "$served_only"
 "$repo/reboot.sh" --build-only >"$work/6-served-data.console" 2>&1 || true
 restore_data "$served_only"

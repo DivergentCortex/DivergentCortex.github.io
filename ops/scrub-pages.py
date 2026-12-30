@@ -9,7 +9,7 @@ if root != (Path(__file__).resolve().parent.parent / ".runtime" / "pages-site").
     raise SystemExit("Expected the generated website at .runtime/pages-site")
 
 allowed_project_tokens = {
-    "fallback", "myelindrite", "axon", "cortex-axon", "identity", "sccm",
+    "fallback", "myelindrite", "awlwrite", "cortex-awlwrite", "identity", "sccm",
     "winget", "sentinel", "office-2026", "threat-analysis",
 }
 
@@ -17,7 +17,7 @@ for path in root.rglob("*"):
     if path.suffix not in {".css", ".js", ".json", ".html"}:
         continue
     source = path.read_text()
-    result = source.replace("myelindrite-synapse-advisor-i1-claude", "advisor").replace("synapse-advisor", "advisor")
+    result = source.replace("myelindrite-linchmoot-advisor-i1-claude", "advisor").replace("linchmoot-advisor", "advisor")
     if path.suffix == ".css":
         result = re.sub(
             r"--cortex-project-([a-z0-9-]+):[^;}]+;?",

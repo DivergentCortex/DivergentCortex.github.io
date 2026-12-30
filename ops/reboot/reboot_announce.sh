@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The lifecycle announcement and its receipt. The post goes through MyelinDrite Synapse's own bounded entry
+# The lifecycle announcement and its receipt. The post goes through MyelinDrite LinchMoot's own bounded entry
 # (scripts/announce_launch.py), the same path Visage's deploy uses; this script never posts under an identity
 # of its own. Every attempt, delivered or not, leaves a receipt JSON under .runtime/reboot/receipts/.
 # Needs shpaths, shconfig, shlogger, reboot_paths.sh, reboot_versions.sh, reboot_build.sh, reboot_units.sh
@@ -92,14 +92,14 @@ announce_lifecycle() {
   elif [[ -x "$ANNOUNCE_PYTHON_FALLBACK" ]]; then
     python="$ANNOUNCE_PYTHON_FALLBACK"
   else
-    log "run=$RUN_ID No Synapse virtualenv interpreter at $ANNOUNCE_PYTHON_PRIMARY or $ANNOUNCE_PYTHON_FALLBACK; announcement not posted" error
-    printf 'Synapse announcement NOT posted: no Synapse virtualenv interpreter under %s.\n' "$SYNAPSE_DIR" >&2
-    write_receipt "$outcome" false 127 "$topic" "no Synapse virtualenv interpreter under $SYNAPSE_DIR"
+    log "run=$RUN_ID No LinchMoot virtualenv interpreter at $ANNOUNCE_PYTHON_PRIMARY or $ANNOUNCE_PYTHON_FALLBACK; announcement not posted" error
+    printf 'LinchMoot announcement NOT posted: no LinchMoot virtualenv interpreter under %s.\n' "$LINCHMOOT_DIR" >&2
+    write_receipt "$outcome" false 127 "$topic" "no LinchMoot virtualenv interpreter under $LINCHMOOT_DIR"
     return 1
   fi
   if ! file_exists "$ANNOUNCE_ENTRY"; then
     log "run=$RUN_ID Announcement entry missing path=$ANNOUNCE_ENTRY; set MYELINDRITE_ROOT if MyelinDrite lives elsewhere" error
-    printf 'Synapse announcement NOT posted: %s is missing.\n' "$ANNOUNCE_ENTRY" >&2
+    printf 'LinchMoot announcement NOT posted: %s is missing.\n' "$ANNOUNCE_ENTRY" >&2
     write_receipt "$outcome" false 127 "$topic" "announcement entry missing at $ANNOUNCE_ENTRY"
     return 1
   fi
@@ -127,6 +127,6 @@ announce_lifecycle() {
   fi
   write_receipt "$outcome" false "$status" "$topic" "$output"
   log "run=$RUN_ID Lifecycle announcement NOT delivered completely exit=$status (124 means the ${ANNOUNCE_TIMEOUT_SECONDS}s bound was hit) outcome=$outcome receipt=$LAST_RECEIPT" error
-  printf 'Synapse announcement NOT delivered completely (exit %s). Receipt: %s\n' "$status" "$LAST_RECEIPT" >&2
+  printf 'LinchMoot announcement NOT delivered completely (exit %s). Receipt: %s\n' "$status" "$LAST_RECEIPT" >&2
   return 1
 }

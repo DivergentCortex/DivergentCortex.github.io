@@ -29,7 +29,7 @@ interface ZeekRead {
 }
 
 export function ZeekBandwidth({ scope, rangeSeconds }: { scope: 'external' | 'lan'; rangeSeconds: number }) {
-  const path = '/api/synapse/operator/zeek-bandwidth?' + new URLSearchParams({ scope, seconds: String(rangeSeconds) })
+  const path = '/api/linchmoot/operator/zeek-bandwidth?' + new URLSearchParams({ scope, seconds: String(rangeSeconds) })
   const query = useLiveResponse<ZeekRead>(path, 30000)
   const failure = useLoggedFailure(path, query, 'ZeekBandwidth read')
   const [showHelp, setShowHelp] = useState(false)

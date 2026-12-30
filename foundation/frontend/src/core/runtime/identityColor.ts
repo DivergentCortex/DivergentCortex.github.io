@@ -4,7 +4,7 @@
  */
 const projectTokens: Record<string, string> = {
   myelindrite: 'var(--cortex-project-myelindrite)',
-  'cortex-axon': 'var(--cortex-project-cortex-axon)',
+  'cortex-awlwrite': 'var(--cortex-project-cortex-awlwrite)',
   'career-vulture': 'var(--cortex-project-career-vulture)',
   'cortex-toolbox': 'var(--cortex-project-cortex-toolbox)',
   'cortex-pg-mcp': 'var(--cortex-project-cortex-pg-mcp)',

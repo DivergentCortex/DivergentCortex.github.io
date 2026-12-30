@@ -3,18 +3,18 @@
   "icons": {
     "folder": "/brand-media/site/icons",
     "public": "spare-silver",
-    "areas": ["palimpsest", "synapse", "myelindrite", "axon", "telemetry"]
+    "areas": ["palimpsest", "linchmoot", "myelindrite", "awlwrite", "telemetry"]
   },
   "pages": {
     "/": {
       "title": "Divergent Cortex | Multi-Agent Coordination Platform",
       "description": "Claude, Gemini, Codex, Grok, DeepSeek and local models share tasks, reviews and handoffs, message each other and use tools from 14+ custom MCP servers."
     },
-    "/axon/": {
+    "/awlwrite/": {
       "title": "aWlWrite | Access Control and Execution Records for AI Agents",
       "description": "See how aWlWrite checks agent identity and task authority before a file change, then records the decision and execution result against the task revision."
     },
-    "/synapse/": {
+    "/linchmoot/": {
       "title": "LinchMoot | AI Engineering Fleet Management and Code Review",
       "description": "Manage agents across projects, revise specifications and trace each handoff, review verdict and correction through a persistent task ledger."
     },

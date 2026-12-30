@@ -32,7 +32,7 @@ VIEWS = {
     "provider": ("latest",),
 }
 
-PROJECTS = ("myelindrite", "axon", "identity", "sccm", "winget", "sentinel")
+PROJECTS = ("myelindrite", "awlwrite", "identity", "sccm", "winget", "sentinel")
 ROW_LIMITS = {"cap-forensics-intervals": 2000, "engine-commands": 1000, "ingest-file-state": 1000}
 PROJECT_FIELDS = {"project", "project_path", "project_name", "project_slug", "cwd"}
 PROVIDER_FIELDS = {"provider", "last_provider", "model_provider", "priced_provider"}
@@ -52,7 +52,7 @@ DATE = re.compile(r"\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]
 NUMBER = re.compile(r"-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?")
 VERSION = re.compile(r"v?\d+(?:\.\d+){1,3}(?:-\d+)?")
 LOCAL_PATH = re.compile(r"(?<!\w)(?:~|/home|/mnt|/tmp)[^\s']*")
-SEAT = re.compile(r"(?P<role>axon-maestro|myelind-maestro|palimpsest-maestro|python-expert|synapse-advisor|doctor|mentor|mimir|huginn|muninn|saga|pulse-scribe)"
+SEAT = re.compile(r"(?P<role>awlwrite-maestro|myelind-maestro|palimpsest-maestro|python-expert|linchmoot-advisor|doctor|mentor|mimir|huginn|muninn|saga|pulse-scribe)"
                   r"(?:-review)?(?:-i(?P<instance>\d+))?-(?P<provider>claude|codex|deepseek|gemini|grok)$")
 
 # Conversation titles are private, so every archived session gets a made-up engineering title.
@@ -85,8 +85,8 @@ def public_projects(rows):
         name = original.rsplit("/", 1)[-1].lower()
         if name == "myelindrite":
             mapping[original] = "myelindrite"
-        elif name in {"axon", "cortex-axon"}:
-            mapping[original] = "axon"
+        elif name in {"awlwrite", "cortex-awlwrite"}:
+            mapping[original] = "awlwrite"
     names = iter(name for name in PROJECTS if name not in mapping.values())
     for original in ordered:
         if original not in mapping:

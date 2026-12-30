@@ -16,7 +16,7 @@
       "context_high"
     ],
     "attribution_basis": [
-      "synapse_recorded_launch",
+      "linchmoot_recorded_launch",
       "transcript_backfill"
     ],
     "attribution_confidence": [
@@ -31,7 +31,7 @@
     ],
     "attribution_source": [
       "backfill",
-      "synapse"
+      "linchmoot"
     ],
     "attribution_state": [
       "bound",
@@ -53,8 +53,8 @@
       "subscription"
     ],
     "binding_method": [
-      "synapse_recorded_launch",
-      "synapse_transcript_link",
+      "linchmoot_recorded_launch",
+      "linchmoot_transcript_link",
       "transcript_backfill"
     ],
     "binding_source": [
@@ -198,7 +198,7 @@
       "Run fewer sessions at once · up to 31 at once",
       "Save max effort for hard tasks",
       "Start fresh when you switch tasks · run /clear",
-      "Turn off axon-filetools when you don't need it"
+      "Turn off awlwrite-filetools when you don't need it"
     ],
     "detail": [
       "2 conversations had no readable message list and were skipped",
@@ -265,7 +265,7 @@
       "model",
       "quota",
       "source",
-      "synapse",
+      "linchmoot",
       "tail"
     ],
     "last_change_kind": [
@@ -349,12 +349,12 @@
       "/cortex-toolbox:logging-standards",
       "/cortex-toolbox:mcp-standards",
       "/cortex-toolbox:module-standards",
-      "/cortex-toolbox:project-synapse",
+      "/cortex-toolbox:project-linchmoot",
       "/cortex-toolbox:python-standards",
       "/cortex-toolbox:secrets-standards",
       "/cortex-toolbox:testing-standards",
       "/cortex-toolbox:visage-component-extraction",
-      "axon-filetools",
+      "awlwrite-filetools",
       "caledon",
       "chrome-devtools",
       "conduxon",
@@ -368,7 +368,7 @@
     ],
     "member_name": [
       "anti-slop-code",
-      "axon-filetools",
+      "awlwrite-filetools",
       "caledon",
       "chrome-devtools",
       "commit-record-standards",
@@ -383,7 +383,7 @@
       "mcp-standards",
       "memexon",
       "module-standards",
-      "project-synapse",
+      "project-linchmoot",
       "python-standards",
       "secrets-standards",
       "superpowers",
@@ -477,7 +477,7 @@
       "unsupported Unicode escape sequence"
     ],
     "requested_by": [
-      "synapse-api:provider-usage-restart"
+      "linchmoot-api:provider-usage-restart"
     ],
     "resets_timezone": [
       "America/Los_Angeles"

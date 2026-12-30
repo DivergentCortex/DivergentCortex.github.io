@@ -1,5 +1,5 @@
 @media (prefers-reduced-motion: no-preference) {
-  body:has(.cortex-launcher) .synapse-tour-pointer {
+  body:has(.cortex-launcher) .linchmoot-tour-pointer {
     animation: launcher-approach 380ms var(--cortex-ease-out) both;
   }
 }

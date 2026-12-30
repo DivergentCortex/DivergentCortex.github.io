@@ -1,6 +1,6 @@
 """The site's relay contract: the error envelope, parameter guard, upstream read and version stamping.
 
-Both the Synapse and the Palimpsest areas carry another service's payloads through this module.
+Both the LinchMoot and the Palimpsest areas carry another service's payloads through this module.
 A relayed object body gains relay_service_version only when it has none and keeps every upstream key;
 every relayed response carries X-Relay-Service-Version. A body the site produced itself carries
 service_version instead and is never stamped as a relay.
@@ -83,7 +83,7 @@ def read_upstream(
 ) -> JSONResponse:
     """GET one path on an area's backend and return its payload and status unchanged.
 
-    service names the reading component in the log and the error envelope ("Synapse", "Palimpsest V7").
+    service names the reading component in the log and the error envelope ("LinchMoot", "Palimpsest V7").
     An unreachable backend is 503 backend_unavailable; a refusal keeps the upstream status and its own body.
     """
     backend = request.app.state.areas[area].backend_url

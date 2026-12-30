@@ -37,16 +37,16 @@ VERSION_CLI="$(join_path "$PYTHON_MODULE_DIR" pyversion version.py)"
 VERSION_PYTHON="/usr/bin/python3"
 MANIFEST_READER="$(join_path "$REBOOT_MODULE_DIR" read_manifest_version.cjs)"
 
-# The announcement entry is MyelinDrite Synapse's own bounded poster, which owns the synapse-launcher identity.
-# This script never posts under an identity of its own and never touches the Synapse database.
+# The announcement entry is MyelinDrite LinchMoot's own bounded poster, which owns the synapse-launcher identity.
+# This script never posts under an identity of its own and never touches the LinchMoot database.
 FLEET_HOME="$(get_env HOME)"
 FLEET_ENV_FILE="$(join_path "$FLEET_HOME" .claude .env)"
 MYELINDRITE_DIR="$(get_env MYELINDRITE_ROOT "$(join_path "$FLEET_HOME" projects cortex-plugins myelindrite)")"
-SYNAPSE_DIR="$(join_path "$MYELINDRITE_DIR" synapse)"
-ANNOUNCE_ENTRY="$(join_path "$SYNAPSE_DIR" scripts announce_launch.py)"
-ANNOUNCE_PYTHON_PRIMARY="$(join_path "$SYNAPSE_DIR" .venv bin python3)"
-ANNOUNCE_PYTHON_FALLBACK="$(join_path "$SYNAPSE_DIR" venv bin python3)"
-ANNOUNCE_IMPORT_PATH="$SYNAPSE_DIR:$(join_path "$SYNAPSE_DIR" src):$(join_path "$MYELINDRITE_DIR" _modules py)"
+LINCHMOOT_DIR="$(join_path "$MYELINDRITE_DIR" linchmoot)"
+ANNOUNCE_ENTRY="$(join_path "$LINCHMOOT_DIR" scripts announce_launch.py)"
+ANNOUNCE_PYTHON_PRIMARY="$(join_path "$LINCHMOOT_DIR" .venv bin python3)"
+ANNOUNCE_PYTHON_FALLBACK="$(join_path "$LINCHMOOT_DIR" venv bin python3)"
+ANNOUNCE_IMPORT_PATH="$LINCHMOOT_DIR:$(join_path "$LINCHMOOT_DIR" src):$(join_path "$MYELINDRITE_DIR" _modules py)"
 
 # DECLARATION_SHAPE - the jq test load_declaration applies to the whole declaration.
 DECLARATION_SHAPE='

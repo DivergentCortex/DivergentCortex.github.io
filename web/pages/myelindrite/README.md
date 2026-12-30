@@ -1,6 +1,6 @@
 # MyelinDrite page
 
-The browser launcher runs at `/myelindrite` through `MyelinDriteWorkspace.tsx` and `registration.ts`. It reads the roster and projects from Synapse and session history from Palimpsest. Launch execution requires a reachable browser-facing launcher service. See the [live configuration](config/README.md).
+The browser launcher runs at `/myelindrite` through `MyelinDriteWorkspace.tsx` and `registration.ts`. It reads the roster and projects from LinchMoot and session history from Palimpsest. Launch execution requires a reachable browser-facing launcher service. See the [live configuration](config/README.md).
 
 In the public showcase, [the walkthrough](config/walkthrough.json) drives the same selection controls as visitors. Launch and resume play timed examples locally.
 
@@ -18,7 +18,7 @@ Every control maps to `Invoke-MyelinDrite` or its interactive menu (source: the 
 
 | Control | Foundation part | Module source |
 |---|---|---|
-| Launch mode: Fleet advisor (default) or Launch into a project | segmented RadioGroup | Fleet advisor is `-Project myelindrite -Agent myelindrite:synapse-advisor`; the advisor launches the rest of the fleet. Direct: the operator picks project and agent |
+| Launch mode: Fleet advisor (default) or Launch into a project | segmented RadioGroup | Fleet advisor is `-Project myelindrite -Agent myelindrite:linchmoot-advisor`; the advisor launches the rest of the fleet. Direct: the operator picks project and agent |
 | project | segmented RadioGroup | `-Project` (a registered slug in `config/projects.json`) |
 | agent | segmented RadioGroup | `-Agent`; "project roster" means no `-Agent`: the project's `agents` list, reconciled by `Start-AgentRoster` |
 | provider | segmented RadioGroup | `-ProviderName`: claude, gemini, codex, grok, hermes, deepseek |
@@ -29,16 +29,16 @@ Every control maps to `Invoke-MyelinDrite` or its interactive menu (source: the 
 | Agent Teams mode | Toggle | `-Monitor` (menu M) |
 | Custom Runtime | Toggle | `-Runtime`, claude only |
 | Kitty remote control | Toggle | `-KittyRemoteControl` |
-| Synapse collab mode | Toggle | menu S, passed as `-Collab` to `Start-AgentSession`; no direct-call parameter |
+| LinchMoot collab mode | Toggle | menu S, passed as `-Collab` to `Start-AgentSession`; no direct-call parameter |
 | Claude debug | Toggle | menu B, `--debug` |
 | WSL mode | Toggle, disabled | menu W, Windows hosts only |
 | Resume (session history row) | Button, quiet | `-Resume <id>`; wins over Continue |
 | Launch | Button, primary | Runs the launch; disabled when the module would refuse (Runtime or Effort with a non-claude provider) |
-| See the fleet in Synapse | Button, quiet (link) | Opens the Synapse Watch page |
+| See the fleet in LinchMoot | Button, quiet (link) | Opens the LinchMoot Watch page |
 
 Not shown, with reason: `-Workspace` (needs a typed path), `-Prompt`, `-AgentId`, `-LaunchActor`, `-LaunchMechanism`, `-LaunchOperationId` (scripted callers), `-Problem` and `-ProblemFile` (accepted but unused), `-Gemini` (same as provider gemini). Menu-only flows not shown: council (E), desktop apps (F), Doctor (D), Runtime CLI (R). Model, effort and execution mode are always native selects; choosing a provider sets that provider's model list and default, and effort defaults to medium and stays a dimmed select for providers it does not apply to.
 
-Fleet first, then launch: the default operating model is one fleet advisor, always launched into myelindrite, which sees across every project and launches the rest. The page opens with a brief "Fleet now" overview of agents online. With no fleet advisor the advisor card pulses in warning and reads "No fleet advisor" with the action that launches one; with one online the card shows it still, with its provider and start time, and the launch section opens in Launch a specialist. The specialist list excludes the advisor (`myelindrite:synapse-advisor` is removed from every project roster and the agent catalog before display); the advisor is launched only from the advisor card. The advisor card and the agent tiles come from the live seat list (`/api/synapse/agents/status`), never from page memory.
+Fleet first, then launch: the default operating model is one fleet advisor, always launched into myelindrite, which sees across every project and launches the rest. The page opens with a brief "Fleet now" overview of agents online. With no fleet advisor the advisor card pulses in warning and reads "No fleet advisor" with the action that launches one; with one online the card shows it still, with its provider and start time, and the launch section opens in Launch a specialist. The specialist list excludes the advisor (`myelindrite:linchmoot-advisor` is removed from every project roster and the agent catalog before display); the advisor is launched only from the advisor card. The advisor card and the agent tiles come from the live seat list (`/api/linchmoot/agents/status`), never from page memory.
 
 ## Models offered (recorded Nov 17, 2026)
 

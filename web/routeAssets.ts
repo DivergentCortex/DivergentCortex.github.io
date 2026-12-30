@@ -5,9 +5,9 @@ const STATIC_ROUTE_MODULES: Readonly<Record<string, readonly string[]>> = {
   '/': ['pages/portal/PortalPage.tsx'],
   '/library': ['pages/library/LibraryPage.tsx'],
   '/palimpsest': ['pages/palimpsest/PalimpsestWorkspace.tsx'],
-  '/synapse': ['pages/synapse/SynapseWorkspace.tsx'],
+  '/linchmoot': ['pages/linchmoot/LinchMootWorkspace.tsx'],
   '/myelindrite': ['pages/myelindrite/MyelinDriteWorkspace.tsx'],
-  '/axon': ['pages/axon/AxonWorkspace.tsx'],
+  '/awlwrite': ['pages/awlwrite/AwlwriteWorkspace.tsx'],
   '/telemetry': ['pages/telemetry/TelemetryWorkspace.tsx'],
 }
 

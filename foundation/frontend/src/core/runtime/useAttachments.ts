@@ -10,7 +10,7 @@ export interface AttachmentLimits {
   max_bytes_label: string
 }
 
-const LIMITS_PATH = '/api/synapse/attachment-limits'
+const LIMITS_PATH = '/api/linchmoot/attachment-limits'
 
 export interface StagedAttachment {
   id: number

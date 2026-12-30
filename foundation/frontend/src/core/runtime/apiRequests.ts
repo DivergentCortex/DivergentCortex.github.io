@@ -129,7 +129,7 @@ export function apiRequestLifecycle(name: string): ApiLifecycle | undefined {
   return definition.lifecycle ?? routeDefinition(definition.route).lifecycle
 }
 
-/** A route's browser-facing prefix, such as /upstream/synapse or /api/synapse. */
+/** A route's browser-facing prefix, such as /upstream/linchmoot or /api/linchmoot. */
 export function apiRoutePrefix(routeId: string): string {
   return routeDefinition(routeId).prefix
 }

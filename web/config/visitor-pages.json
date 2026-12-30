@@ -7,7 +7,7 @@
     "pipeline": "Follow recorded sessions as they are collected and made searchable.",
     "system": "Check the health of the services that collect and organize session records."
   },
-  "synapse": {
+  "linchmoot": {
     "fleet": "See who is working across projects. Open an agent to inspect its assignment and activity.",
     "tasks": "Follow an assignment from its specification through work and review. Open a task to read its history.",
     "advisor": "See what needs the operator's attention and read the latest fleet recap.",

@@ -26,12 +26,12 @@ from fixtures.v7_fixture import (
 
 @pytest.fixture
 def real_settings():
-    """Build the relay test app with the Palimpsest and Synapse backends only."""
+    """Build the relay test app with the Palimpsest and LinchMoot backends only."""
     read_config = site_settings.load_config
 
     def relay_config(path):
         config = read_config(path)
-        areas = [area for area in config["areas"] if area["id"] in {"palimpsest", "synapse"}]
+        areas = [area for area in config["areas"] if area["id"] in {"palimpsest", "linchmoot"}]
         return {**config, "areas": areas}
 
     with patch.object(site_settings, "load_config", relay_config):
@@ -198,16 +198,16 @@ def test_unexpected_failure_uses_foundation_envelope(area_settings, app_settings
     assert response.json()["error"]["code"] == "internal_error"
 
 
-def test_synapse_topics_relay_preserves_query_and_envelope(real_settings, app_settings):
+def test_linchmoot_topics_relay_preserves_query_and_envelope(real_settings, app_settings):
     from fastapi.responses import JSONResponse
 
-    synapse = next(area for area in real_settings.areas if area.id == "synapse")
-    app = area_app(replace(real_settings, areas=(synapse,)), app_settings)
+    linchmoot = next(area for area in real_settings.areas if area.id == "linchmoot")
+    app = area_app(replace(real_settings, areas=(linchmoot,)), app_settings)
     module = importlib.import_module("site_api_watch")
     payload = {"ok": True, "topics": [], "operator_topic": None, "returned": 0,
                "available": 0, "complete": True, "continuation": None}
     with patch.object(module, "read", return_value=JSONResponse(payload)) as upstream:
-        response = TestClient(app).get("/api/synapse/thread/topics", params={"project_path": "/tmp/a & b", "limit": 3})
+        response = TestClient(app).get("/api/linchmoot/thread/topics", params={"project_path": "/tmp/a & b", "limit": 3})
     assert response.status_code == 200
     assert response.json() == {**payload, "relay_service_version": app.state.version}
     assert upstream.call_args.args[1] == "/api/thread/topics?project_path=%2Ftmp%2Fa+%26+b&limit=3"
@@ -216,15 +216,15 @@ def test_synapse_topics_relay_preserves_query_and_envelope(real_settings, app_se
 def test_static_only_areas_load_and_assemble_without_endpoints(area_settings, app_settings):
     loaded = site_settings.load_settings()
     by_id = {area.id: area for area in loaded.areas}
-    assert {area_id: by_id[area_id].endpoints_dir for area_id in ("axon", "library")} == {
-        "axon": None, "library": None,
+    assert {area_id: by_id[area_id].endpoints_dir for area_id in ("awlwrite", "library")} == {
+        "awlwrite": None, "library": None,
     }
-    static_area = site_settings.AreaSettings(id="engram", display_name="Engram", route_namespace="/engram")
+    static_area = site_settings.AreaSettings(id="weltline", display_name="WeltLine", route_namespace="/weltline")
     settings = replace(area_settings, areas=(area_settings.areas[0], static_area))
     with patch("area_routers.log") as diagnostic:
         app = area_app(settings, app_settings)
     paths = set(app.openapi()["paths"])
-    assert not any(path.startswith("/api/engram") for path in paths)
+    assert not any(path.startswith("/api/weltline") for path in paths)
     assert "/api/palimpsest/summary" in paths
     completed = [call.args[0] for call in diagnostic.call_args_list if call.args[1] == "success"]
-    assert completed and "static=['engram']" in completed[0]
+    assert completed and "static=['weltline']" in completed[0]

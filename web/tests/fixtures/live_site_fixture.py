@@ -18,7 +18,7 @@ from site_settings import CONFIG_FILE, WebSettings, load_settings
 HOST = "127.0.0.1"
 SERVICE_SECONDS = 12
 UNREACHABLE_BACKEND_URL = f"http://{HOST}:1"
-UNREACHABLE_BACKEND_AREAS = ("palimpsest", "synapse")
+UNREACHABLE_BACKEND_AREAS = ("palimpsest", "linchmoot")
 FIXTURE_VERSION = "2026.10.27.386"
 SHADOW_MODULE = 'raise RuntimeError("a site module named service must never be imported by Foundation")\n'
 
@@ -73,7 +73,7 @@ def assign_local_addresses(config: dict, *, api_port: int, frontend_port: int) -
     for area in config["areas"]:
         if area["id"] in UNREACHABLE_BACKEND_AREAS:
             area["backend_url"] = UNREACHABLE_BACKEND_URL
-        if area["id"] == "synapse":
+        if area["id"] == "linchmoot":
             area["grouped_backend_url"] = UNREACHABLE_BACKEND_URL
 
 

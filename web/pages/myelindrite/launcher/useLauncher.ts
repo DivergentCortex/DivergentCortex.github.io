@@ -20,7 +20,7 @@ const INITIAL: Selection = {
   mode: '', wsl: false, cont: false, runtime: false, monitor: false, kitty: false, collab: false, debug: false, resume: '',
 }
 
-/** The showcase uses the Synapse roster and prepares a browser-local launch receipt. */
+/** The showcase uses the LinchMoot roster and prepares a browser-local launch receipt. */
 export function useLauncher() {
   const [sel, setSel] = useState<Selection>(INITIAL)
   const [dlg, setDlg] = useState<DialogStep>(null)
