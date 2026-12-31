@@ -30,7 +30,7 @@ interface OverviewModalProps<T extends { id: string }> {
   historyDepth?: number
   historyView?: ModalView
   subtitle?: ReactNode
-  /** A page-level view name the page can size through `.cortex-overview[data-page-view]`, e.g. a wider advisor dialog. */
+  /** A page-level view name the page can size through `.cortex-overview[data-page-view]`, e.g. a wider reeve dialog. */
   view?: string
   /** A segmented control that narrows the overview. */
   filters?: ReactNode

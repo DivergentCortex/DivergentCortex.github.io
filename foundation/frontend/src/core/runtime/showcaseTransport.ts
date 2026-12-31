@@ -40,7 +40,7 @@ let reader: ReturnType<typeof createCaptureReader> | undefined
 type Row = Record<string, unknown>
 type ItemResponse = Row & { items: Row[] }
 const posts: Row[] = []
-const advisorPosts: Row[] = []
+const reevePosts: Row[] = []
 const directPosts: Row[] = []
 const relievedAgents = new Set<string>()
 const demoMcpServers = [
@@ -330,11 +330,11 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
     const enabled = projectSettings.get(view + ':' + params.project_path)
     return enabled === undefined ? source : { ...source, [projectSettingColumns[view]]: enabled }
   }
-  if (route === 'advisor' && view === 'attachment') {
+  if (route === 'reeve' && view === 'attachment') {
     if (!params.name) throw new Error('This attachment has no demo response.')
     return read<Row>(route, view, { name: params.name })
   }
-  if (route === 'advisor' && !params.project_path) {
+  if (route === 'reeve' && !params.project_path) {
     if (view === 'attention') {
       const file = await captures().loadRoute(route)
       const source = await primary<Row>(route, view, params)
@@ -349,7 +349,7 @@ export async function readShowcaseResponse(path: string): Promise<unknown> {
     }
     const source = await primary<Row>(route, view, params)
     if (view !== 'conversation') return source
-    const messages = [...(source.messages as Row[] ?? []), ...advisorPosts]
+    const messages = [...(source.messages as Row[] ?? []), ...reevePosts]
     return { ...source, messages, total: messages.length }
   }
 
@@ -698,9 +698,9 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
         project_path: project.project_path,
         project_name: project.display_name,
         created_at: reply2At,
-        sender_id: 'myelindrite-linchmoot-advisor-i1-claude',
-        sender_display_name: 'linchmoot-advisor',
-        sender_role: 'advisor',
+        sender_id: 'myelindrite-reeve-i1-claude',
+        sender_display_name: 'reeve',
+        sender_role: 'reeve',
         is_sent: false,
         operator_unread: false,
         response_requested: false,
@@ -709,11 +709,11 @@ export async function writeShowcaseResponse(path: string, payload: object, metho
     }
     return { ok: true, message_id }
   }
-  if (path === '/api/linchmoot/advisor/message' && method === 'POST') {
-    const conversation = await primary<{ agent_id: string }>('advisor', 'conversation', {})
-    if (body.agent_id !== conversation.agent_id) throw new Error('Choose the demo advisor.')
+  if (path === '/api/linchmoot/reeve/message' && method === 'POST') {
+    const conversation = await primary<{ agent_id: string }>('reeve', 'conversation', {})
+    if (body.agent_id !== conversation.agent_id) throw new Error('Choose the demo reeve.')
     const message_id = nextMessageId--
-    advisorPosts.push({ message_id, sender_id: 'dashboard-operator', body: body.body, created_at: new Date().toISOString() })
+    reevePosts.push({ message_id, sender_id: 'dashboard-operator', body: body.body, created_at: new Date().toISOString() })
     return { ok: true, message_id }
   }
   const edit = /^\/api\/linchmoot\/thread\/(-?\d+)$/.exec(path)

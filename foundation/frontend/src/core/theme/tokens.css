@@ -89,7 +89,7 @@
   /* Launcher catalog category colors are identities, never status. */
   --cortex-catalog-aggregation: var(--cortex-project-cortex-modules);
   --cortex-catalog-engineering: var(--cortex-project-liber-aerie);
-  --cortex-catalog-infrastructure: var(--cortex-project-career-vulture);
+  --cortex-catalog-infrastructure: var(--cortex-series-3);
   --cortex-catalog-leadership-quality: var(--cortex-project-cortex-pg-mcp);
   --cortex-catalog-platform-operations: var(--cortex-project-local-commit);
   --cortex-catalog-security: var(--cortex-project-warden);
@@ -262,8 +262,8 @@
   --cortex-control-disabled-opacity: 0.6;
   --cortex-input-padding: 9px;
   --cortex-button-padding: 10px;
-  --cortex-text-advisor-title: 1.5rem;
-  --cortex-advisor-width: 1320px;
+  --cortex-text-reeve-title: 1.5rem;
+  --cortex-reeve-width: 1320px;
   --cortex-launcher-width: 1480px;
   --cortex-launcher-column-min: 520px;
   --cortex-dialog-run-width: 920px;

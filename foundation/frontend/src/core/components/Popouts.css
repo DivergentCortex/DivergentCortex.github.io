@@ -28,18 +28,18 @@
 .cortex-popout__row-title--wrap { white-space: normal; }
 .cortex-popout__row-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
-/* Advisor and Roadmap two-column splits. */
-.cortex-popout__advisor, .cortex-popout__roadmap { display: flex; flex-wrap: wrap; gap: var(--cortex-space-md); align-items: flex-start; }
-.cortex-popout__advisor { align-items: stretch; }
-.cortex-popout__advisor .cortex-composer-panel__entry { flex-wrap: wrap; }
-.cortex-popout__advisor .cortex-composer-panel__entry .cortex-composer { flex-basis: 24ch; }
-.cortex-popout__advisor-identity { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
-.cortex-popout__advisor > .cortex-card { flex: 3 1 420px; min-inline-size: 0; block-size: min(70dvh, 50rem); }
-.cortex-popout__advisor > .cortex-card .cortex-card__toolbar { display: grid; gap: var(--cortex-space-sm); margin-block-end: var(--cortex-space-sm); }
-.cortex-overview[data-page-view='advisor'] { --overview-width: var(--cortex-advisor-width); }
-.cortex-overview[data-page-view='advisor'] .cortex-overview__title { font-size: var(--cortex-text-advisor-title); line-height: 1.2; }
-.cortex-popout__advisor-side, .cortex-popout__roadmap-column { min-width: 0; display: flex; flex-direction: column; gap: var(--cortex-space-md); }
-.cortex-popout__advisor-side { flex: 1 1 280px; }
+/* Reeve and Roadmap two-column splits. */
+.cortex-popout__reeve, .cortex-popout__roadmap { display: flex; flex-wrap: wrap; gap: var(--cortex-space-md); align-items: flex-start; }
+.cortex-popout__reeve { align-items: stretch; }
+.cortex-popout__reeve .cortex-composer-panel__entry { flex-wrap: wrap; }
+.cortex-popout__reeve .cortex-composer-panel__entry .cortex-composer { flex-basis: 24ch; }
+.cortex-popout__reeve-identity { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--cortex-space-sm); }
+.cortex-popout__reeve > .cortex-card { flex: 3 1 420px; min-inline-size: 0; block-size: min(70dvh, 50rem); }
+.cortex-popout__reeve > .cortex-card .cortex-card__toolbar { display: grid; gap: var(--cortex-space-sm); margin-block-end: var(--cortex-space-sm); }
+.cortex-overview[data-page-view='reeve'] { --overview-width: var(--cortex-reeve-width); }
+.cortex-overview[data-page-view='reeve'] .cortex-overview__title { font-size: var(--cortex-text-reeve-title); line-height: 1.2; }
+.cortex-popout__reeve-side, .cortex-popout__roadmap-column { min-width: 0; display: flex; flex-direction: column; gap: var(--cortex-space-md); }
+.cortex-popout__reeve-side { flex: 1 1 280px; }
 .cortex-popout__roadmap-column { flex: 1 1 380px; }
 .cortex-popout__roadmap-card { flex: 1 1 380px; }
 .cortex-popout__card-body { padding: 0 var(--cortex-space-md) var(--cortex-space-md); }

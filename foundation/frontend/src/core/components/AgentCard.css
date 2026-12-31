@@ -19,7 +19,7 @@
 .cortex-agent-card__chip .cortex-overview__swatch { inline-size: 6px; block-size: 6px; }
 .cortex-agent-card__chip[data-role='platform'], .cortex-agent-card__chip[data-role='behavior'] { color: var(--cortex-threshold-bloom); }
 .cortex-agent-card__chip[data-role='reviewer'], .cortex-agent-card__chip[data-role='aggregation'] { color: var(--cortex-data-frost); }
-.cortex-agent-card__chip[data-role='advisor'] { color: var(--cortex-far-sodium); }
+.cortex-agent-card__chip[data-role='reeve'] { color: var(--cortex-far-sodium); }
 .cortex-agent-card__chip[data-role='security'] { color: var(--cortex-status-warning); }
 .cortex-agent-card__chip[data-role='quality'] { color: var(--cortex-status-ok); }
 .cortex-agent-card__provider { align-self: flex-start; max-inline-size: 100%; white-space: nowrap; }
