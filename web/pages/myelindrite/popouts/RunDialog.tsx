@@ -12,12 +12,12 @@ interface RunDialogProps { launcherState: Launcher; onClose: () => void }
 /** The launch dialog: the progress stepper and the log, following the launch. It cannot be dismissed while the launch runs. */
 export function RunDialog({ launcherState: l, onClose }: RunDialogProps) {
   const { run, sel } = l
-  const kind = run ? run.launch_kind : l.advisor ? 'advisor' : 'specialist'
+  const kind = run ? run.launch_kind : l.reeve ? 'reeve' : 'specialist'
   const done = !!run && run.launch_state !== 'running'
   const ok = !!run && run.launch_state === 'complete' && !run.launch_has_error
   const failed = !!run && run.launch_state === 'failed'
   const title = run ? run.launch_title : 'Launch'
-  const kicker = kind === 'advisor' ? 'fleet advisor · myelindrite' : (run ? run.launch_project_slug : sel.project ?? '') + ' · ' + (run ? run.launch_provider_name : sel.provider ?? '')
+  const kicker = kind === 'reeve' ? 'fleet reeve · myelindrite' : (run ? run.launch_project_slug : sel.project ?? '') + ' · ' + (run ? run.launch_provider_name : sel.provider ?? '')
   const goLabel = "Open LinchMoot Fleet"
   return <Dialog open layout="custom" title={title} className="cortex-launcher-dialog cortex-launcher-dialog--run"
     onClose={() => { if (!l.running) onClose() }} dismissOnBackdrop={!l.running} dismissOnEscape={!l.running}>

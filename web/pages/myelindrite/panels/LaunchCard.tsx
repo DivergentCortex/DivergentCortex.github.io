@@ -17,9 +17,9 @@ function stepState(chosen: string | null, open: boolean): string {
   return open ? 'active' : 'pending'
 }
 
-/** The launch settings: advisor provider tiles or the three numbered steps, then the parameter selects and option switches. */
+/** The launch settings: reeve provider tiles or the three numbered steps, then the parameter selects and option switches. */
 export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
-  const { sel, update, dlg, setDlg, running, advisor, provider, launchCount, setMode, refusal } = launcherState
+  const { sel, update, dlg, setDlg, running, reeve, provider, launchCount, setMode, refusal } = launcherState
   const claude = sel.provider === 'claude'
   const { projects, roster, agents } = useLauncherInventory()
   const project = projects.find(row => row.project_path === sel.project)
@@ -45,22 +45,22 @@ export function LaunchCard({ launcherState, onHelp }: LaunchCardProps) {
   return (
     <section className="cortex-card" aria-label="Launch">
       <div className="cortex-card__head">
-        <h2 className="cortex-card__title">{advisor ? 'Launch the fleet advisor' : 'Launch a specialist'}</h2>
+        <h2 className="cortex-card__title">{reeve ? 'Launch the Reeve' : 'Launch a specialist'}</h2>
         <div className="cortex-card__actions">
-          {(advisor || !roster.data || !agents.some(agent => agent.role === 'advisor')) && (
-            <Button variant="quiet" size="small" disabled={running} onClick={() => setMode(advisor ? 'direct' : 'advisor')}>{advisor ? 'Launch a specialist' : 'Launch the fleet advisor'}</Button>
+          {(reeve || !roster.data || !agents.some(agent => agent.role === 'reeve')) && (
+            <Button variant="quiet" size="small" disabled={running} onClick={() => setMode(reeve ? 'direct' : 'reeve')}>{reeve ? 'Launch a specialist' : 'Launch the Reeve'}</Button>
           )}
           <CardHelpButton card="launch" onOpen={onHelp} />
         </div>
       </div>
       <div className="cortex-card__body cortex-launcher-form">
-        {advisor && (
+        {reeve && (
           <div className="cortex-launcher-field">
             <span className="cortex-field-label">provider</span>
             <span><RecessedWell tone="warning" statusIcon="attention">{refusal}</RecessedWell></span>
           </div>
         )}
-        {!advisor && (
+        {!reeve && (
           <ol className="cortex-steps" aria-label="Choose what to launch">
             {steps.map(step => (
               <li key={step.n}>

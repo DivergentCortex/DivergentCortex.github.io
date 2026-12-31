@@ -24,7 +24,7 @@ test('tour choices and historical sessions resolve to usable launch settings', (
   assert.ok(providers.some(provider => targets.has(`[data-provider-choice="${provider.provider_name}"]`)))
   for (const provider of providers) {
     assert.ok(provider.models.includes(provider.agent_default_model))
-    assert.ok(provider.models.includes(provider.advisor_default_model))
+    assert.ok(provider.models.includes(provider.reeve_default_model))
   }
   for (const session of history.rows) {
     assert.ok(agents.some(agent => agent.name_agent === session.name_agent))

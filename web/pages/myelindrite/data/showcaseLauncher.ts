@@ -13,7 +13,7 @@ export const showcaseProviders: ProviderRow[] = configuration.providers.map(prov
   provider_detail: provider.provider_vendor,
   model_choices: provider.models.map(model_name => ({
     model_name,
-    model_role: model_name === provider.agent_default_model ? 'Specialist default' : 'Advisor choice',
+    model_role: model_name === provider.agent_default_model ? 'Specialist default' : 'Reeve choice',
   })),
 }))
 

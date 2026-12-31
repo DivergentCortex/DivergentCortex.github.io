@@ -10,7 +10,7 @@ function launchLabel(l: Launcher): string {
   if (l.running) return 'Launching...'
   if (!l.ready) return l.showcase ? 'Complete setup' : 'Launch'
   if (l.showcase) return l.sel.resume ? 'Preview resume' : 'Preview launch'
-  if (l.advisor) return 'Launch the fleet advisor'
+  if (l.reeve) return 'Launch the Reeve'
   if (l.sel.resume) return 'Resume session'
   if (l.launchCount == null || l.launchCount < 1) return 'Launch'
   return l.launchCount > 1 ? `Launch ${l.launchCount} agents` : 'Launch agent'

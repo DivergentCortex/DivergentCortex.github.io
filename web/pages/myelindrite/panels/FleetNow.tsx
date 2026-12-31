@@ -13,16 +13,16 @@ import { CardHelpButton } from './CardHelpButton'
 
 interface FleetNowProps { launcherState: Launcher; onHelp: (card: CardId) => void }
 
-/** Fleet now: one advisor card and one tile per agent online. */
+/** Fleet now: one reeve card and one tile per agent online. */
 export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
   const { roster, agents: online } = useLauncherInventory()
   const { sessions, catalog, showcase } = launcherState
   const active = sessions.filter((session, index) => sessions.findIndex(item => item.agent_id === session.agent_id) === index)
   const agents = online.filter(agent => !active.some(item => item.agent_id === agent.agent_id))
   const signals = useSeatSignals(null, online, Boolean(showcase))
-  const advisors = online.filter(agent => agent.role === 'advisor')
-  const advisor = advisors[0]
-  const { running, launchAdvisor } = launcherState
+  const reeves = online.filter(agent => agent.role === 'reeve')
+  const reeve = reeves[0]
+  const { running, launchReeve } = launcherState
   return (
     <section aria-label="Fleet now" className="cortex-launcher-section">
       <div className="cortex-launcher-section__head">
@@ -36,15 +36,15 @@ export function FleetNow({ launcherState, onHelp }: FleetNowProps) {
           <CardHelpButton card="fleet" onOpen={onHelp} />
         </div>
       </div>
-      <div className={'status-card status-card--' + (advisor ? 'ok' : 'warning')} data-size="mini" data-attention={advisor ? undefined : ''}>
-        <div className="cortex-launcher-fleet__advisor-row">
-          <div className="cortex-launcher-fleet__advisor-id">
-            <RecessedWell tone="warning" title={roster.error ?? undefined}>Advisor</RecessedWell>
-            <span className="cortex-agent-tile__light cortex-launcher-fleet__light" data-status={advisor?.status ?? undefined} />
-            <span className="status-card__value cortex-launcher-fleet__advisor-name">{advisor ? 'Advisor online' : roster.data ? (roster.data.complete ? 'No online advisor' : 'Advisor status unavailable') : 'Advisor status unavailable'}</span>
-            <span className="status-card__detail">{advisor ? advisor.display_name ?? advisor.agent_id : ''}</span>
+      <div className={'status-card status-card--' + (reeve ? 'ok' : 'warning')} data-size="mini" data-attention={reeve ? undefined : ''}>
+        <div className="cortex-launcher-fleet__reeve-row">
+          <div className="cortex-launcher-fleet__reeve-id">
+            <RecessedWell tone="warning" title={roster.error ?? undefined}>Reeve</RecessedWell>
+            <span className="cortex-agent-tile__light cortex-launcher-fleet__light" data-status={reeve?.status ?? undefined} />
+            <span className="status-card__value cortex-launcher-fleet__reeve-name">{reeve ? 'Reeve online' : roster.data ? (roster.data.complete ? 'No online reeve' : 'Reeve status unavailable') : 'Reeve status unavailable'}</span>
+            <span className="status-card__detail">{reeve ? reeve.display_name ?? reeve.agent_id : ''}</span>
           </div>
-          {!advisor && <Button variant="consequential" size="small" disabled={running} onClick={launchAdvisor}>Launch the advisor</Button>}
+          {!reeve && <Button variant="consequential" size="small" disabled={running} onClick={launchReeve}>Launch the reeve</Button>}
         </div>
       </div>
       <div className="launcher-fleet-cards">

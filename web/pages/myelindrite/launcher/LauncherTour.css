@@ -80,7 +80,7 @@
     min-inline-size: 0;
   }
 
-  .cortex-launcher-fleet__advisor-id,
+  .cortex-launcher-fleet__reeve-id,
   .cortex-launcher-section__tags {
     flex-wrap: wrap;
     overflow-wrap: anywhere;

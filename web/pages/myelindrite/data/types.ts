@@ -35,7 +35,7 @@ export interface ProviderRow {
   provider_vendor: string
   effort_supported: boolean
   models: string[]
-  advisor_default_model: string
+  reeve_default_model: string
   agent_default_model: string
   /** Picker text, served: vendor and model count, and each model with the default role it holds. */
   provider_detail: string
@@ -82,7 +82,7 @@ export interface LaunchPlan {
   launch_terminal_mode: string
 }
 
-export interface AdvisorPlan {
+export interface ReevePlan {
   agent_choice_resolved: string
   launch_agent_count: number
   prompt_parts: PromptPart[]
@@ -97,7 +97,7 @@ export interface AdvisorPlan {
 }
 
 export interface LaunchRun {
-  launch_kind: 'advisor' | 'specialist'
+  launch_kind: 'reeve' | 'specialist'
   launch_project_slug: string
   launch_provider_name: string
   launch_state: 'running' | 'complete' | 'failed'
@@ -113,8 +113,8 @@ export interface LaunchRun {
 }
 
 export interface LauncherResponse {
-  fleet_advisor_key: string
-  fleet_advisor: SeatRow | null
+  fleet_reeve_key: string
+  fleet_reeve: SeatRow | null
   agents_online_count: number
   agents_online: SeatRow[]
   projects_count: number
@@ -133,8 +133,8 @@ export interface LauncherExample {
   status: string
   launcher: LauncherResponse
   plans: Record<string, LaunchPlan>
-  advisor_plan: AdvisorPlan
-  launch_runs: Record<'advisor' | 'specialist', LaunchRun[]>
+  reeve_plan: ReevePlan
+  launch_runs: Record<'reeve' | 'specialist', LaunchRun[]>
 }
 
 export interface AgentConfig { persona?: string; name?: string; plugin?: string }
@@ -160,7 +160,7 @@ export type CardId = 'fleet' | 'launch' | 'log' | 'ready' | 'instructions' | 'pr
 
 /** What the operator has chosen; the page's own interaction state. */
 export interface Selection {
-  launchMode: 'advisor' | 'direct'
+  launchMode: 'reeve' | 'direct'
   project: string | null
   agent: string | null
   provider: string | null

@@ -9,11 +9,11 @@ type Step = Exclude<DialogStep, null>
 
 interface ChoiceDialogProps { step: Step; launcherState: Launcher; onClose: () => void }
 
-function titleFor(step: Step, advisor: boolean): string {
+function titleFor(step: Step, reeve: boolean): string {
   if (step === 'project') return 'Choose a project'
   if (step === 'agent') return 'Choose an agent'
-  if (step === 'model') return 'Choose the advisor model'
-  return advisor ? 'Choose the advisor provider' : 'Choose a provider'
+  if (step === 'model') return 'Choose the reeve model'
+  return reeve ? 'Choose the reeve provider' : 'Choose a provider'
 }
 
 function Groups({ step, l }: { step: Step; l: Launcher }) {
@@ -35,9 +35,9 @@ function Groups({ step, l }: { step: Step; l: Launcher }) {
 
 /** One launch step as a dialog of grouped choice tiles; picking a tile closes it and opens the next unchosen step. */
 export function ChoiceDialog({ step, launcherState: l, onClose }: ChoiceDialogProps) {
-  const title = titleFor(step, l.advisor)
-  const stepNo = l.advisor ? (step === 'model' ? '2' : '1') : step === 'project' ? '1' : step === 'agent' ? '2' : '3'
-  const stepOf = l.advisor ? (l.fromCard ? '2' : '1') : '3'
+  const title = titleFor(step, l.reeve)
+  const stepNo = l.reeve ? (step === 'model' ? '2' : '1') : step === 'project' ? '1' : step === 'agent' ? '2' : '3'
+  const stepOf = l.reeve ? (l.fromCard ? '2' : '1') : '3'
   const close = () => { l.setFromCard(false); onClose() }
   return <Dialog open layout="custom" title={title} className="cortex-launcher-dialog cortex-launcher-dialog--choice" onClose={onClose}>
       <DialogHeading eyebrow={l.showcase && step === 'agent' ? 'Agent catalog' : l.showcase && step === 'project' && l.sel.agent ? l.sel.agent : `step ${stepNo} of ${stepOf}`} title={title} onClose={close} />

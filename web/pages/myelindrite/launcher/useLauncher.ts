@@ -50,18 +50,18 @@ export function useLauncher() {
   }, [run, running, sel])
 
   const { agents, projects, nameProject } = useLauncherInventory()
-  const advisor = sel.launchMode === 'advisor'
-  const advisorSeat = agents.find(seat => seat.role === 'advisor')
+  const reeve = sel.launchMode === 'reeve'
+  const reeveSeat = agents.find(seat => seat.role === 'reeve')
   const provider = isShowcaseLauncher ? showcaseProviders.find(row => row.provider_name === sel.provider) ?? null : null
   const catalog = isShowcaseLauncher ? showcaseAgents : []
   const chosenAgent = catalog.find(agent => agent.name_agent === sel.agent)
   const launchCount = isShowcaseLauncher
-    ? advisor ? (advisorSeat ? 0 : 1) : sel.project && chosenAgent ? 1 : null
+    ? reeve ? (reeveSeat ? 0 : 1) : sel.project && chosenAgent ? 1 : null
     : null
-  const projectName = advisor ? 'MyelinDrite' : nameProject(sel.project)
-  const agentName = advisor ? 'Fleet advisor' : chosenAgent?.name_agent
+  const projectName = reeve ? 'MyelinDrite' : nameProject(sel.project)
+  const agentName = reeve ? 'Fleet reeve' : chosenAgent?.name_agent
   const ready = Boolean(isShowcaseLauncher && launchCount && provider?.models.includes(sel.model))
-  const plan: LaunchPlan | null = isShowcaseLauncher && (advisor || sel.project) ? {
+  const plan: LaunchPlan | null = isShowcaseLauncher && (reeve || sel.project) ? {
     ...showcaseInstructions(chosenAgent?.brief),
     launch_stages: showcaseStages,
     agent_choices: [],
@@ -70,7 +70,7 @@ export function useLauncher() {
     project_roster_count: agents.filter(seat => seat.project_path === sel.project).length,
   } : null
   const refusal = isShowcaseLauncher
-    ? advisor && advisorSeat ? 'The demo fleet already has an advisor.' : ready ? '' : 'Choose the launch settings to preview the plan.'
+    ? reeve && reeveSeat ? 'The demo fleet already has a reeve.' : ready ? '' : 'Choose the launch settings to preview the plan.'
     : LAUNCHER_UNAVAILABLE
 
   function update(patch: Partial<Selection>) {
@@ -82,8 +82,8 @@ export function useLauncher() {
     setDlg(launchMode === 'direct' ? 'project' : null)
   }
 
-  function launchAdvisor() {
-    setMode('advisor')
+  function launchReeve() {
+    setMode('reeve')
     setDlg('provider')
     setFromCard(true)
   }
@@ -102,7 +102,7 @@ export function useLauncher() {
     const choice = showcaseProviders.find(row => row.provider_name === name)
     if (!choice) return
     update({
-      provider: name, model: advisor || chosenAgent?.role === 'advisor' ? choice.advisor_default_model : choice.agent_default_model,
+      provider: name, model: reeve || chosenAgent?.role === 'reeve' ? choice.reeve_default_model : choice.agent_default_model,
       effort: choice.effort_supported ? showcaseDefaultEffort : '', mode: showcaseModes[0],
       runtime: false, debug: false, resume: '',
     })
@@ -125,7 +125,7 @@ export function useLauncher() {
     }
     setSel({
       ...INITIAL, project: session.project_path, agent: session.name_agent ?? null, provider: row.provider_name,
-      model: catalog.find(agent => agent.name_agent === session.name_agent)?.role === 'advisor' ? row.advisor_default_model : row.agent_default_model, effort: row.effort_supported ? showcaseDefaultEffort : '',
+      model: catalog.find(agent => agent.name_agent === session.name_agent)?.role === 'reeve' ? row.reeve_default_model : row.agent_default_model, effort: row.effort_supported ? showcaseDefaultEffort : '',
       mode: showcaseModes[0], resume: session.provider_session_id,
     })
   }
@@ -141,7 +141,7 @@ export function useLauncher() {
     const detail = [subject, projectName, sel.model, sel.runtime ? '' : sel.effort, sel.mode, session, ...options]
       .filter(Boolean).join(' · ')
     setRun(previewLaunch({
-      kind: advisor || chosenAgent?.role === 'advisor' ? 'advisor' : 'specialist',
+      kind: reeve || chosenAgent?.role === 'reeve' ? 'reeve' : 'specialist',
       project: projectName,
       provider: provider.provider_name,
       detail, assignment: chosenAgent?.brief,
@@ -150,9 +150,9 @@ export function useLauncher() {
   }
 
   return {
-    sel, update, dlg, setDlg, fromCard, setFromCard, runOpen, setRunOpen, setMode, launchAdvisor,
+    sel, update, dlg, setDlg, fromCard, setFromCard, runOpen, setRunOpen, setMode, launchReeve,
     projectName, agentName, projects,
-    catalog, sessions, running, run, provider, plan, launchCount, advisor, ready, refusal,
+    catalog, sessions, running, run, provider, plan, launchCount, reeve, ready, refusal,
     showcase: isShowcaseLauncher,
     providers: isShowcaseLauncher ? showcaseProviders : [],
     efforts: isShowcaseLauncher ? showcaseEfforts : [],
