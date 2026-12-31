@@ -30,10 +30,10 @@ export function seatModel(seat: SeatIdentity, pane: PaneModelReading): SeatModel
   const effort = pane.effort_displayed?.trim() || null
   const isSol62 = /^gpt-6\.2[ -]+sol$/i.test(model)
   let warning: string | undefined
-  if (seat.name_provider === 'codex' && seat.role === 'advisor' && (!isSol62 || (effort && effort.toLowerCase() !== 'medium'))) {
-    warning = 'Codex advisor target: GPT-6.2 Sol · medium.'
-  } else if (seat.name_provider === 'codex' && seat.role && seat.role !== 'advisor' && isSol62) {
-    warning = 'GPT-6.2 Sol is reserved for Codex advisors.'
+  if (seat.name_provider === 'codex' && seat.role === 'reeve' && (!isSol62 || (effort && effort.toLowerCase() !== 'medium'))) {
+    warning = 'Codex reeve target: GPT-6.2 Sol · medium.'
+  } else if (seat.name_provider === 'codex' && seat.role && seat.role !== 'reeve' && isSol62) {
+    warning = 'GPT-6.2 Sol is reserved for Codex reeves.'
   }
   return { model, effort, warning }
 }

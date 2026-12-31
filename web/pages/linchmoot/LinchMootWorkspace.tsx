@@ -29,7 +29,7 @@ import { PerformanceBoard } from './boards/PerformanceBoard'
 import { SystemBoard } from './boards/SystemBoard'
 import { ProjectLanes } from './boards/ProjectLanes'
 import { PlexusProjectCard } from './boards/PlexusProjectCard'
-import { AdvisorSubtitle, AdvisorView } from './popouts/AdvisorView'
+import { ReeveSubtitle, ReeveView } from './popouts/ReeveView'
 import { RoadmapView } from './popouts/RoadmapView'
 import { CardHelpButton } from './help/CardHelp'
 import { SettingsBoard } from './boards/SettingsBoard'
@@ -435,7 +435,7 @@ export function LinchMootWorkspace() {
       <span aria-hidden="true">▶</span> Guided tour
     </Button>}
     <Action onClick={() => openPage('tasks')}>Tasks</Action>
-    <Action onClick={() => openPage('advisor')} indicator>Advisor</Action>
+    <Action onClick={() => openPage('reeve')} indicator>Reeve</Action>
     {import.meta.env.VITE_SHOWCASE
       ? <Action disabled={clockStopped} onClick={() => setClockPaused(paused => !paused)}>{clockPaused ? 'Resume' : 'Pause'}</Action>
       : <Action disabled>Pause</Action>}
@@ -471,11 +471,11 @@ export function LinchMootWorkspace() {
       {dialog.request && <RespondDialog key={dialog.request.sequence} request={dialog.request} returnFocus={dialog.returnFocus}
         projects={dialog.request.mode === 'new' ? servedProjects : projectRead.data?.projects ?? null}
         activeProject={projectRead.data?.active_project ?? null} onClose={dialog.close} onSent={dialog.markSent} />}
-      {modal !== null && <OverviewModal<{ id: string }> open historyDepth={overview.length} view={modal === 'advisor' ? 'advisor' : undefined}
+      {modal !== null && <OverviewModal<{ id: string }> open historyDepth={overview.length} view={modal === 'reeve' ? 'reeve' : undefined}
         historyView={{ key: overviewHistoryKey, value: overview.map(entry => entry.page) }}
         onClose={closeOverview}
         title={pages.find(page => page.id === modal)?.title ?? modal}
-        subtitle={modal === 'advisor' ? <AdvisorSubtitle /> : modal === 'roadmap' ? <CardHelpButton entryKey="roadmap_overview" /> : modal === 'requests' ? <>Fleet-wide <CardHelpButton entryKey="requests_overview" /></> : modal === 'performance' ? <>{import.meta.env.VITE_SHOWCASE ? 'Demo agents · Most resolved tasks first' : 'Coding specialists · Fewest output tokens per resolved task first'} <CardHelpButton entryKey="perf_overview" /></> : modal === 'system' ? <>Health and services <CardHelpButton entryKey="system_overview" /></> : modal === 'fleet' ? <CardHelpButton entryKey="fleet_overview" /> : modal === 'settings' ? <CardHelpButton entryKey="settings_overview" /> : undefined}
+        subtitle={modal === 'reeve' ? <ReeveSubtitle /> : modal === 'roadmap' ? <CardHelpButton entryKey="roadmap_overview" /> : modal === 'requests' ? <>Fleet-wide <CardHelpButton entryKey="requests_overview" /></> : modal === 'performance' ? <>{import.meta.env.VITE_SHOWCASE ? 'Demo agents · Most resolved tasks first' : 'Coding specialists · Fewest output tokens per resolved task first'} <CardHelpButton entryKey="perf_overview" /></> : modal === 'system' ? <>Health and services <CardHelpButton entryKey="system_overview" /></> : modal === 'fleet' ? <CardHelpButton entryKey="fleet_overview" /> : modal === 'settings' ? <CardHelpButton entryKey="settings_overview" /> : undefined}
         filters={modal === 'requests' ? <RequestsTabs tab={requestsTab} onTab={setRequestsTab} /> : undefined}
         footer={modal === 'requests' ? <PopoutFoot note={requestsFootNote(requestsTab)} /> : null}
         body={<>{import.meta.env.VITE_SHOWCASE && <p className="cortex-visitor-intro">{visitorPages.linchmoot[modal as keyof typeof visitorPages.linchmoot]}</p>}{overview.map(({ page, scope, agent, task }, index) => (
@@ -489,7 +489,7 @@ export function LinchMootWorkspace() {
                 onOpenTask={openTask} onTourAction={orientation !== null ? advanceFleetOrientation : undefined} />}
               {page === 'performance' && <PerformanceBoard />}
               {page === 'system' && <SystemBoard />}
-              {page === 'advisor' && <AdvisorView openFleet={() => openPage('fleet')} />}
+              {page === 'reeve' && <ReeveView openFleet={() => openPage('fleet')} />}
               {page === 'roadmap' && <RoadmapView />}
               {page === 'requests' && <RequestsView tab={requestsTab} onOpenTask={openTask} />}
               {page === 'settings' && <SettingsBoard />}

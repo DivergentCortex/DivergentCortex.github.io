@@ -122,7 +122,7 @@ export function FleetAgentDetail({ agent: seat, onBack, onOpenTask }: FleetAgent
   const lifecycle = agent.lifecycle ?? NOT_REPORTED_TEXT
   const runtimePresence = agent.runtime_presence ?? NOT_REPORTED_TEXT
   const surface = agent.surface ?? NOT_REPORTED_TEXT
-  const reach = agent.advisor_reachable == null ? NOT_REPORTED_TEXT : agent.advisor_reachable ? 'reachable' : 'not reachable'
+  const reach = agent.reeve_reachable == null ? NOT_REPORTED_TEXT : agent.reeve_reachable ? 'reachable' : 'not reachable'
   const overviewHelp = <CardHelpButton entryKey="fleet_detail_overview" served={agentRecord} />
 
   return (
@@ -199,8 +199,8 @@ export function FleetAgentDetail({ agent: seat, onBack, onOpenTask }: FleetAgent
             </FactRow>
             <FactRow tourReading="agent-role" label="Role" tone="violet" utilityIcon={roleUtilityIcon(agent.role)}>{agent.role ?? NOT_REPORTED_TEXT}</FactRow>
             <FactRow tourReading="agent-surface" label="Surface" tone={surfaceTone(agent.surface)} utilityIcon="terminal">{surface}</FactRow>
-            {(!import.meta.env.VITE_SHOWCASE || agent.advisor_reachable != null) &&
-              <FactRow label="Advisor reach" tone={agent.advisor_reachable ? 'ok' : 'quiet'} utilityIcon="advisor">{reach}</FactRow>}
+            {(!import.meta.env.VITE_SHOWCASE || agent.reeve_reachable != null) &&
+              <FactRow label="Reeve reach" tone={agent.reeve_reachable ? 'ok' : 'quiet'} utilityIcon="reeve">{reach}</FactRow>}
           </div>
         </Card>
         </BalancedCardGridItem>

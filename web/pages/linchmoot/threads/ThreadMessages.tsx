@@ -25,7 +25,7 @@ export interface ThreadMessage {
   sender_display_name: string | null
   sender_model_provider: string | null
   sender_role: string | null
-  advisor_sent_at: string | null
+  reeve_sent_at: string | null
   kind: string | null
   topic: string | null
   body: string | null
@@ -112,7 +112,7 @@ export function ThreadMessages({ view, items, systemHidden, staged, sent = new S
         const meta = [
           message.edited_at != null ? 'revised' : null,
           message.unread_agent_count ? `unread by ${message.unread_agent_count} ${message.unread_agent_count === 1 ? 'agent' : 'agents'}` : null,
-          message.advisor_sent_at != null ? `sent ${message.advisor_sent_at}` : null,
+          message.reeve_sent_at != null ? `sent ${message.reeve_sent_at}` : null,
         ].filter(Boolean).join(' · ')
         const title = message.topic?.trim() || undefined
         const incident = import.meta.env.VITE_SHOWCASE && message.message_id === walkthrough.arrival_id && !message.edited_at
@@ -131,7 +131,7 @@ export function ThreadMessages({ view, items, systemHidden, staged, sent = new S
               labels={{
                 empty: `Stage message ${message.message_id} for the hand-off`,
                 staged: `Message ${message.message_id} is staged. Select to unstage`,
-                done: `Message ${message.message_id} was sent to the advisor. Select to stage it again`,
+                done: `Message ${message.message_id} was sent to the reeve. Select to stage it again`,
               }} />}
             header={(
               <>

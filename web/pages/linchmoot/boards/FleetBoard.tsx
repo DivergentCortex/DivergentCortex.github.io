@@ -91,7 +91,7 @@ export interface AgentRow {
   seat_key?: string | null
   instance_no?: number | null
   diverged_count?: number | null
-  advisor_reachable?: boolean | null
+  reeve_reachable?: boolean | null
   relief?: { eligible: boolean; refused_reason: string | null; holds_work: boolean; task_ids: readonly number[] } | null
 }
 export interface AgentTokens {

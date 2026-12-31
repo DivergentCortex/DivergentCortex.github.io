@@ -5,7 +5,7 @@ export const linchmootPages: readonly SiteShellPage[] = [
   { id: 'watch', title: 'Plexus' },
   { id: 'fleet', title: 'Fleet' },
   { id: 'tasks', title: 'Tasks' },
-  { id: 'advisor', title: 'Advisor' },
+  { id: 'reeve', title: 'Reeve' },
   { id: 'roadmap', title: 'Roadmap' },
   { id: 'performance', title: 'Agent performance' },
   { id: 'requests', title: 'Requests & research' },

@@ -91,7 +91,7 @@ const SURFACE_TONES: Readonly<Record<string, WellTone>> = {
 }
 
 const ROLE_UTILITY_ICONS: Readonly<Record<string, string>> = {
-  advisor: 'advisor',
+  reeve: 'reeve',
   platform: 'maestro',
   engineering: 'builder',
   builder: 'builder',

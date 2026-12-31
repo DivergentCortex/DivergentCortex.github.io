@@ -58,7 +58,7 @@ const settingLabels: Partial<Record<string, string>> = {
   'token_burn.miss_limit': 'Missed deadlines before escalation',
   'token_burn.permit_operator_action_request': 'Allow requests for operator intervention',
   'token_burn.reminder_seconds': 'Warning reminder interval (seconds)',
-  'token_burn.response_seconds': 'Advisor response deadline (seconds)',
+  'token_burn.response_seconds': 'Reeve response deadline (seconds)',
 }
 
 function isMessageSetting(item: CatalogItem, heading: string) {
