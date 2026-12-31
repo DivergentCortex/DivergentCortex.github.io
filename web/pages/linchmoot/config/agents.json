@@ -10,17 +10,17 @@
         "ok": true,
         "items": [
           {
-            "agent_id": "myelindrite-linchmoot-advisor-i1-claude",
+            "agent_id": "myelindrite-reeve-i1-claude",
             "project_path": "/srv/fleet/cortex-plugins/myelindrite",
-            "display_name": "myelindrite-linchmoot-advisor-i1-claude",
-            "role": "advisor",
-            "persona": "linchmoot-advisor",
+            "display_name": "myelindrite-reeve-i1-claude",
+            "role": "reeve",
+            "persona": "reeve",
             "model_provider": "anthropic/claude",
             "name_project": "myelindrite",
-            "name_agent": "linchmoot-advisor",
+            "name_agent": "reeve",
             "name_instance": "i1",
             "instance_no": 1,
-            "seat_key": "myelindrite-linchmoot-advisor-claude",
+            "seat_key": "myelindrite-reeve-claude",
             "name_provider": "claude",
             "last_seen_at": "2026-12-03 07:15:00",
             "last_seen_display": "2026-12-03 07:15:00",
@@ -43,7 +43,7 @@
               "task_ids": []
             },
             "lifecycle": "active",
-            "tmux_session": "demo-myelindrite-linchmoot-advisor-i1-claude",
+            "tmux_session": "demo-myelindrite-reeve-i1-claude",
             "terminal_watched": true,
             "quiet_display": null,
             "surface": "terminal",
@@ -276,7 +276,7 @@
                 "activity_group": "offline",
                 "activity_reason": {
                   "code": "offline",
-                  "summary": "Stood down by @myelindrite-linchmoot-advisor-i1-claude.",
+                  "summary": "Stood down by @myelindrite-reeve-i1-claude.",
                   "task_id": null
                 },
                 "task_status": null,
@@ -446,17 +446,17 @@
           "ok": true,
           "items": [
             {
-              "agent_id": "myelindrite-linchmoot-advisor-i1-claude",
+              "agent_id": "myelindrite-reeve-i1-claude",
               "project_path": "/srv/fleet/cortex-plugins/myelindrite",
-              "display_name": "myelindrite-linchmoot-advisor-i1-claude",
-              "role": "advisor",
-              "persona": "linchmoot-advisor",
+              "display_name": "myelindrite-reeve-i1-claude",
+              "role": "reeve",
+              "persona": "reeve",
               "model_provider": "anthropic/claude",
               "name_project": "myelindrite",
-              "name_agent": "linchmoot-advisor",
+              "name_agent": "reeve",
               "name_instance": "i1",
               "instance_no": 1,
-              "seat_key": "myelindrite-linchmoot-advisor-claude",
+              "seat_key": "myelindrite-reeve-claude",
               "name_provider": "claude",
               "last_seen_at": "2026-12-03 07:15:00",
               "last_seen_display": "2026-12-03 07:15:00",
@@ -479,7 +479,7 @@
                 "task_ids": []
               },
               "lifecycle": "active",
-              "tmux_session": "demo-myelindrite-linchmoot-advisor-i1-claude",
+              "tmux_session": "demo-myelindrite-reeve-i1-claude",
               "terminal_watched": true,
               "quiet_display": null,
               "surface": "terminal",
@@ -708,17 +708,17 @@
             "ok": true,
             "items": [
               {
-                "agent_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "agent_id": "myelindrite-reeve-i1-claude",
                 "project_path": "/srv/fleet/cortex-plugins/myelindrite",
-                "display_name": "myelindrite-linchmoot-advisor-i1-claude",
-                "role": "advisor",
-                "persona": "linchmoot-advisor",
+                "display_name": "myelindrite-reeve-i1-claude",
+                "role": "reeve",
+                "persona": "reeve",
                 "model_provider": "anthropic/claude",
                 "name_project": "myelindrite",
-                "name_agent": "linchmoot-advisor",
+                "name_agent": "reeve",
                 "name_instance": "i1",
                 "instance_no": 1,
-                "seat_key": "myelindrite-linchmoot-advisor-claude",
+                "seat_key": "myelindrite-reeve-claude",
                 "name_provider": "claude",
                 "last_seen_at": "2026-12-03 07:15:00",
                 "last_seen_display": "2026-12-03 07:15:00",
@@ -741,7 +741,7 @@
                   "task_ids": []
                 },
                 "lifecycle": "active",
-                "tmux_session": "demo-myelindrite-linchmoot-advisor-i1-claude",
+                "tmux_session": "demo-myelindrite-reeve-i1-claude",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
@@ -970,17 +970,17 @@
             "ok": true,
             "items": [
               {
-                "agent_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "agent_id": "myelindrite-reeve-i1-claude",
                 "project_path": "/srv/fleet/cortex-plugins/myelindrite",
-                "display_name": "myelindrite-linchmoot-advisor-i1-claude",
-                "role": "advisor",
-                "persona": "linchmoot-advisor",
+                "display_name": "myelindrite-reeve-i1-claude",
+                "role": "reeve",
+                "persona": "reeve",
                 "model_provider": "anthropic/claude",
                 "name_project": "myelindrite",
-                "name_agent": "linchmoot-advisor",
+                "name_agent": "reeve",
                 "name_instance": "i1",
                 "instance_no": 1,
-                "seat_key": "myelindrite-linchmoot-advisor-claude",
+                "seat_key": "myelindrite-reeve-claude",
                 "name_provider": "claude",
                 "last_seen_at": "2026-12-03 07:15:00",
                 "last_seen_display": "2026-12-03 07:15:00",
@@ -1003,7 +1003,7 @@
                   "task_ids": []
                 },
                 "lifecycle": "active",
-                "tmux_session": "demo-myelindrite-linchmoot-advisor-i1-claude",
+                "tmux_session": "demo-myelindrite-reeve-i1-claude",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
@@ -1358,7 +1358,7 @@
                 "activity_group": "offline",
                 "activity_reason": {
                   "code": "offline",
-                  "summary": "Stood down by @myelindrite-linchmoot-advisor-i1-claude.",
+                  "summary": "Stood down by @myelindrite-reeve-i1-claude.",
                   "task_id": null
                 },
                 "task_status": null,
@@ -1406,17 +1406,17 @@
             "ok": true,
             "items": [
               {
-                "agent_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "agent_id": "myelindrite-reeve-i1-claude",
                 "project_path": "/srv/fleet/cortex-plugins/myelindrite",
-                "display_name": "myelindrite-linchmoot-advisor-i1-claude",
-                "role": "advisor",
-                "persona": "linchmoot-advisor",
+                "display_name": "myelindrite-reeve-i1-claude",
+                "role": "reeve",
+                "persona": "reeve",
                 "model_provider": "anthropic/claude",
                 "name_project": "myelindrite",
-                "name_agent": "linchmoot-advisor",
+                "name_agent": "reeve",
                 "name_instance": "i1",
                 "instance_no": 1,
-                "seat_key": "myelindrite-linchmoot-advisor-claude",
+                "seat_key": "myelindrite-reeve-claude",
                 "name_provider": "claude",
                 "last_seen_at": "2026-12-03 07:15:00",
                 "last_seen_display": "2026-12-03 07:15:00",
@@ -1439,7 +1439,7 @@
                   "task_ids": []
                 },
                 "lifecycle": "active",
-                "tmux_session": "demo-myelindrite-linchmoot-advisor-i1-claude",
+                "tmux_session": "demo-myelindrite-reeve-i1-claude",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
@@ -1476,17 +1476,17 @@
             "ok": true,
             "items": [
               {
-                "agent_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "agent_id": "myelindrite-reeve-i1-claude",
                 "project_path": "/srv/fleet/cortex-plugins/myelindrite",
-                "display_name": "myelindrite-linchmoot-advisor-i1-claude",
-                "role": "advisor",
-                "persona": "linchmoot-advisor",
+                "display_name": "myelindrite-reeve-i1-claude",
+                "role": "reeve",
+                "persona": "reeve",
                 "model_provider": "anthropic/claude",
                 "name_project": "myelindrite",
-                "name_agent": "linchmoot-advisor",
+                "name_agent": "reeve",
                 "name_instance": "i1",
                 "instance_no": 1,
-                "seat_key": "myelindrite-linchmoot-advisor-claude",
+                "seat_key": "myelindrite-reeve-claude",
                 "name_provider": "claude",
                 "last_seen_at": "2026-12-03 07:15:00",
                 "last_seen_display": "2026-12-03 07:15:00",
@@ -1509,7 +1509,7 @@
                   "task_ids": []
                 },
                 "lifecycle": "active",
-                "tmux_session": "demo-myelindrite-linchmoot-advisor-i1-claude",
+                "tmux_session": "demo-myelindrite-reeve-i1-claude",
                 "terminal_watched": true,
                 "quiet_display": null,
                 "surface": "terminal",
@@ -2173,7 +2173,7 @@
                 "activity_group": "offline",
                 "activity_reason": {
                   "code": "offline",
-                  "summary": "Stood down by @myelindrite-linchmoot-advisor-i1-claude.",
+                  "summary": "Stood down by @myelindrite-reeve-i1-claude.",
                   "task_id": null
                 },
                 "task_status": null,
@@ -2601,16 +2601,16 @@
         }
       ],
       "by_agent_id": {
-        "myelindrite-linchmoot-advisor-i1-claude": {
+        "myelindrite-reeve-i1-claude": {
           "query": {
             "project_path": "/srv/fleet/cortex-plugins/myelindrite",
-            "agent_id": "myelindrite-linchmoot-advisor-i1-claude"
+            "agent_id": "myelindrite-reeve-i1-claude"
           },
           "response": {
             "ok": true,
             "ready": true,
             "reason": null,
-            "agent_id": "myelindrite-linchmoot-advisor-i1-claude",
+            "agent_id": "myelindrite-reeve-i1-claude",
             "reservation_id": null,
             "first_tool_at": null,
             "service_version": null
@@ -2669,7 +2669,7 @@
           "response": {
             "ok": true,
             "ready": false,
-            "reason": "Stood down by @myelindrite-linchmoot-advisor-i1-claude.",
+            "reason": "Stood down by @myelindrite-reeve-i1-claude.",
             "agent_id": "office-2026-powershell-7-expert-i1-gemini",
             "reservation_id": null,
             "first_tool_at": null,
@@ -2722,16 +2722,16 @@
         "continuation": null
       },
       "by_agent_id": {
-        "myelindrite-linchmoot-advisor-i1-claude": {
+        "myelindrite-reeve-i1-claude": {
           "query": {
-            "agent_id": "myelindrite-linchmoot-advisor-i1-claude"
+            "agent_id": "myelindrite-reeve-i1-claude"
           },
           "response": {
             "ok": true,
             "service_version": null,
             "rows": [
               {
-                "agent_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "agent_id": "myelindrite-reeve-i1-claude",
                 "context_state": "fresh",
                 "percent_used": 83,
                 "percent_remaining": null,
@@ -2906,7 +2906,7 @@
         "service_version": null,
         "items": [
           {
-            "agent_persona": "linchmoot-advisor",
+            "agent_persona": "reeve",
             "model_provider": "anthropic/claude",
             "project_path": "/srv/fleet/cortex-plugins/myelindrite",
             "project_name": "myelindrite",
@@ -3048,7 +3048,7 @@
             "service_version": null,
             "items": [
               {
-                "agent_persona": "linchmoot-advisor",
+                "agent_persona": "reeve",
                 "model_provider": "anthropic/claude",
                 "project_path": "/srv/fleet/cortex-plugins/myelindrite",
                 "project_name": "myelindrite",
@@ -3490,16 +3490,16 @@
         }
       ],
       "by_agent_id": {
-        "myelindrite-linchmoot-advisor-i1-claude": {
+        "myelindrite-reeve-i1-claude": {
           "query": {
-            "agent_id": "myelindrite-linchmoot-advisor-i1-claude"
+            "agent_id": "myelindrite-reeve-i1-claude"
           },
           "response": {
             "ok": true,
             "service_version": null,
             "items": [
               {
-                "agent_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "agent_id": "myelindrite-reeve-i1-claude",
                 "tasks_worked": 10,
                 "tasks_resolved": 10,
                 "tasks_reviewed": 10,
@@ -3828,7 +3828,7 @@
             "output_per_task_pct_of_max": 54
           },
           {
-            "agent_persona": "linchmoot-advisor",
+            "agent_persona": "reeve",
             "model_provider": "anthropic/claude",
             "tasks_resolved": 10,
             "tasks_reviewed": 10,

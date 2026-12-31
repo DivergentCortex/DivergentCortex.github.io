@@ -101,11 +101,11 @@
     "title": "Fleet agent detail",
     "status": "live LinchMoot",
     "route": "GET /upstream/linchmoot/api/linchmoot/agents?view=roster&project_path=<project_path>&q=<agent_id>&only_online=false",
-    "sql_view": "agents + v_advisor_reachability",
+    "sql_view": "agents + v_reeve_reachability",
     "shows": "One online seat: who it is, whether it is live, what it is doing, and which provider and project it serves.",
     "read": "Check whether the seat is live, working or needing attention, and which provider and project it serves. The running model and effort come from the latest matching terminal reading.",
     "filters": "Scope and filters come from the current view.",
-    "formula": "Reported directly by read_roster from the agents table, surface resolver and v_advisor_reachability; no client calculation.",
+    "formula": "Reported directly by read_roster from the agents table, surface resolver and v_reeve_reachability; no client calculation.",
     "freshness": "Read from LinchMoot while this view is open.",
     "caveats": [],
     "fields": [
@@ -147,11 +147,11 @@
     "title": "Identity",
     "status": "live LinchMoot",
     "route": "GET /upstream/linchmoot/api/linchmoot/agents?view=roster&project_path=<project_path>&q=<agent_id>&only_online=false",
-    "sql_view": "agents + v_advisor_reachability",
-    "shows": "Who the seat is: its model provider, role, terminal surface and whether the advisor can reach it.",
-    "read": "Confirm provider identity, fleet role and whether the seat can receive advisor traffic.",
+    "sql_view": "agents + v_reeve_reachability",
+    "shows": "Who the seat is: its model provider, role, terminal surface and whether the reeve can reach it.",
+    "read": "Confirm provider identity, fleet role and whether the seat can receive reeve traffic.",
     "filters": "Scope and filters come from the current view.",
-    "formula": "Reported directly by read_roster and v_advisor_reachability; no client calculation.",
+    "formula": "Reported directly by read_roster and v_reeve_reachability; no client calculation.",
     "freshness": "Read from LinchMoot while this view is open.",
     "caveats": [],
     "fields": [
@@ -172,8 +172,8 @@
         "meaning": "Resolved runtime surface (Kitty or Process)."
       },
       {
-        "name": "advisor_reachable",
-        "meaning": "Whether v_advisor_reachability marks this seat reachable as an advisor."
+        "name": "reeve_reachable",
+        "meaning": "Whether v_reeve_reachability marks this seat reachable as a reeve."
       }
     ]
   },
@@ -362,14 +362,14 @@
       }
     ]
   },
-  "advisor_overview": {
-    "title": "Advisor",
+  "reeve_overview": {
+    "title": "Reeve",
     "status": "LinchMoot API",
     "tone": "frost",
-    "route": "GET /upstream/linchmoot/api/linchmoot/advisor?view=agents",
-    "sql_view": "agents (role advisor, online) + v_advisor_reachability",
-    "shows": "One advisory office for the fleet. LinchMoot identifies the current reachable advisor for direct messages.",
-    "read": "Open Message advisor to contact the current advisor. The Conversation card keeps history across advisor changes and projects.",
+    "route": "GET /upstream/linchmoot/api/linchmoot/reeve?view=agents",
+    "sql_view": "agents (role reeve, online) + v_reeve_reachability",
+    "shows": "One advisory office for the fleet. LinchMoot identifies the current reachable reeve for direct messages.",
+    "read": "Open Message reeve to contact the current reeve. The Conversation card keeps history across reeve changes and projects.",
     "filters": "Fleet-wide.",
     "formula": "No calculation.",
     "freshness": "Read from LinchMoot while this view is open.",
@@ -377,27 +377,27 @@
     "fields": [
       {
         "name": "agents",
-        "meaning": "The live advisor seats the read returns."
+        "meaning": "The live reeve seats the read returns."
       }
     ],
-    "foot": "Sign in to LinchMoot to open the fleet's Advisor office."
+    "foot": "Sign in to LinchMoot to open the fleet's Reeve office."
   },
-  "advisor_seats": {
-    "title": "Live advisor seats",
+  "reeve_seats": {
+    "title": "Live reeve seats",
     "status": "LinchMoot API",
     "tone": "frost",
-    "route": "GET /upstream/linchmoot/api/linchmoot/advisor?view=agents",
-    "sql_view": "agents (role advisor, online) + v_advisor_reachability",
-    "shows": "Advisor seats LinchMoot currently reports as online, across all projects.",
-    "read": "Reachable means LinchMoot can route a message to that seat. The served example shows the current advisor when available, or one of the other seats on the card.",
-    "filters": "Fleet-wide. LinchMoot filters to online seats with the advisor role.",
+    "route": "GET /upstream/linchmoot/api/linchmoot/reeve?view=agents",
+    "sql_view": "agents (role reeve, online) + v_reeve_reachability",
+    "shows": "Reeve seats LinchMoot currently reports as online, across all projects.",
+    "read": "Reachable means LinchMoot can route a message to that seat. The served example shows the current reeve when available, or one of the other seats on the card.",
+    "filters": "Fleet-wide. LinchMoot filters to online seats with the reeve role.",
     "formula": "No calculation.",
     "freshness": "Read from LinchMoot while this view is open.",
     "caveats": [],
     "fields": [
       {
         "name": "agent_id",
-        "meaning": "The advisor seat's identifier."
+        "meaning": "The reeve seat's identifier."
       },
       {
         "name": "display_name",
@@ -412,8 +412,8 @@
         "meaning": "Whether the seat's process is present."
       },
       {
-        "name": "advisor_reachable",
-        "meaning": "Whether the seat can be reached as an advisor."
+        "name": "reeve_reachable",
+        "meaning": "Whether the seat can be reached as a reeve."
       },
       {
         "name": "routing_suppressed",
@@ -422,14 +422,14 @@
     ],
     "foot": "The source request requires a signed-in LinchMoot operator."
   },
-  "advisor_conversation": {
+  "reeve_conversation": {
     "title": "Fleet conversation",
     "status": "LinchMoot API",
     "tone": "frost",
-    "route": "GET /upstream/linchmoot/api/linchmoot/advisor?view=conversation",
+    "route": "GET /upstream/linchmoot/api/linchmoot/reeve?view=conversation",
     "sql_view": "inbox_messages",
-    "shows": "Private conversation history between the dashboard operator and the fleet's advisors, including previous advisors.",
-    "read": "Choose Message advisor to write to the reachable advisor LinchMoot selected. The count compares messages loaded in the card with the total in LinchMoot.",
+    "shows": "Private conversation history between the dashboard operator and the fleet's reeves, including previous reeves.",
+    "read": "Choose Message reeve to write to the reachable reeve LinchMoot selected. The count compares messages loaded in the card with the total in LinchMoot.",
     "filters": "Fleet-wide. Visage sends no project or agent filter for conversation history.",
     "formula": "No calculation.",
     "freshness": "Read from LinchMoot while this view is open and refreshed after sending a message.",
@@ -437,23 +437,23 @@
     "fields": [
       {
         "name": "agent_id",
-        "meaning": "The advisor selected to receive your next message. Null means no advisor is currently reachable."
+        "meaning": "The reeve selected to receive your next message. Null means no reeve is currently reachable."
       },
       {
         "name": "total",
         "meaning": "Total messages in the fleet conversation."
       }
     ],
-    "foot": "Conversation history requires operator sign-in. Sending also requires a reachable advisor."
+    "foot": "Conversation history requires operator sign-in. Sending also requires a reachable reeve."
   },
-  "advisor_attention": {
-    "title": "Current advisor’s attention",
+  "reeve_attention": {
+    "title": "Current reeve’s attention",
     "status": "LinchMoot API",
-    "route": "GET /upstream/linchmoot/api/linchmoot/advisor?view=attention",
-    "sql_view": "fn_advisor_attention_read",
-    "shows": "Unacknowledged attention messages the advisor has raised to you.",
-    "read": "Review what the current advisor flagged for you. Earlier sessions lists items that remain unacknowledged from previous sessions.",
-    "filters": "The provider scopes attention to the current advisor's project. The conversation is fleet-wide.",
+    "route": "GET /upstream/linchmoot/api/linchmoot/reeve?view=attention",
+    "sql_view": "fn_reeve_attention_read",
+    "shows": "Unacknowledged attention messages the reeve has raised to you.",
+    "read": "Review what the current reeve flagged for you. Earlier sessions lists items that remain unacknowledged from previous sessions.",
+    "filters": "The provider scopes attention to the current reeve's project. The conversation is fleet-wide.",
     "formula": "The SQL function splits messages into the active session and earlier ones.",
     "freshness": "Read from LinchMoot while this view is open.",
     "caveats": [],
@@ -468,16 +468,16 @@
       }
     ],
     "tone": "frost",
-    "foot": "This queue follows the current advisor’s project."
+    "foot": "This queue follows the current reeve’s project."
   },
-  "advisor_authority": {
+  "reeve_authority": {
     "title": "Authority",
     "status": "LinchMoot API",
     "tone": "frost",
-    "route": "GET /upstream/linchmoot/api/linchmoot/advisor?view=agents",
+    "route": "GET /upstream/linchmoot/api/linchmoot/reeve?view=agents",
     "sql_view": null,
-    "shows": "What an advisor seat is allowed to do.",
-    "read": "Compare permissions by seat in the card. The served example names the capabilities for the current advisor when available, or one of the other seats on the card.",
+    "shows": "What a reeve seat is allowed to do.",
+    "read": "Compare permissions by seat in the card. The served example names the capabilities for the current reeve when available, or one of the other seats on the card.",
     "filters": "Fleet-wide seat list. Capabilities are reported individually for each seat.",
     "formula": "No calculation.",
     "freshness": "Read from LinchMoot while this view is open.",
@@ -485,7 +485,7 @@
     "fields": [
       {
         "name": "agent_id",
-        "meaning": "The advisor seat."
+        "meaning": "The reeve seat."
       },
       {
         "name": "capabilities",
@@ -645,7 +645,7 @@
     "title": "Fleet",
     "status": "live LinchMoot",
     "route": "GET /upstream/linchmoot/api/linchmoot/agents?view=roster&project_path=<project_path>&only_online=true",
-    "sql_view": "agents + v_advisor_reachability",
+    "sql_view": "agents + v_reeve_reachability",
     "shows": "Every online seat in the fleet: who it is, whether it is live, and what task it is on.",
     "read": "Terminal and Tools show the signals and observation ages reported by the LinchMoot watcher. When the watcher has no tool signal, the card can show the last tool recorded in the roster. Model and effort show the values printed by the current terminal. Context shows used or remaining capacity, with the window and token count when supplied.",
     "filters": "Scope and filters come from the current view.",

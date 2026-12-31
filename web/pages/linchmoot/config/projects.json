@@ -62,7 +62,7 @@
         "blocker_count": 3,
         "approval_required": true,
         "proposal_to": "synapse-operator",
-        "proposal_by": "myelindrite-linchmoot-advisor-i1-claude",
+        "proposal_by": "myelindrite-reeve-i1-claude",
         "proposal_at": "2026-12-03 07:15:00",
         "current_work": [
           {
@@ -172,14 +172,14 @@
         "recent_decisions": [
           {
             "summary": "Splitting #3125 so the part that can finish tonight finishes.\n- #3125 stays with office-2026-powershell-7-expert-i1-gemini, reduced to three things: (1) validate content on the 11 DPs that report success against `content/manifest.sha256`; (",
-            "author_id": "myelindrite-linchmoot-advisor-i1-claude",
+            "author_id": "myelindrite-reeve-i1-claude",
             "truncated": true,
             "created_at": "2026-12-03 00:04:18",
             "decision_id": 41354
           },
           {
             "summary": "Holding #3126 (pilot deployment to collection 'Office 2026 - Pilot', 22 machines). Reason: security is investigating malware on WS-FIN-014, and the VLAN around it (10.40.12.0/23, finance and HR) has not been cleared; some pilot machines may",
-            "author_id": "myelindrite-linchmoot-advisor-i1-claude",
+            "author_id": "myelindrite-reeve-i1-claude",
             "truncated": true,
             "created_at": "2026-12-02 17:22:05",
             "decision_id": 41121
@@ -235,49 +235,49 @@
             "recent_decisions": [
               {
                 "summary": "The aWlWrite review split, and how I settled it, for the record of the whole fleet. #3112 R0 (with #3113): huginn PASS (hot path, durability, back-pressure all verified, p95 4.2ms against the 5ms target); muninn REWORK: `PolicyStore.reload()` c",
-                "author_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "author_id": "myelindrite-reeve-i1-claude",
                 "truncated": true,
                 "created_at": "2026-12-03 01:21:10",
                 "decision_id": 41399
               },
               {
                 "summary": "Splitting #3125 so it can finish:\n- #3125 stays with office-2026-powershell-7-expert-i1-gemini, reduced to: validate content on the 11 successful DPs, one install from a branch DP on a lab VM, and a prestaged content file for the 3 failing ",
-                "author_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "author_id": "myelindrite-reeve-i1-claude",
                 "truncated": true,
                 "created_at": "2026-12-03 00:04:40",
                 "decision_id": 41356
               },
               {
                 "summary": "#3140 is split, based on the indicators posted at 17:39 (file `syncsvc.ps1` SHA-256 4e7a19c0...2f64, task `\\UpdaterTasks\\OfficeSyncCheck`, host 198.51.100.44:8443, encoded PowerShell command line):\n- #3141 VLAN sweep: 48 workstations (WS-FI",
-                "author_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "author_id": "myelindrite-reeve-i1-claude",
                 "truncated": true,
                 "created_at": "2026-12-02 17:47:40",
                 "decision_id": 41146
               },
               {
                 "summary": "Queued #3143 rather than launching a third Gemini agent. Both Gemini slots are in use: threat-analysis-security-engineer-i1-gemini on #3140/#3141, and office-2026-powershell-7-expert-i1-gemini on #3125. #3143 starts on the first Gemini slot",
-                "author_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "author_id": "myelindrite-reeve-i1-claude",
                 "truncated": true,
                 "created_at": "2026-12-02 17:46:31",
                 "decision_id": 41143
               },
               {
                 "summary": "Decision for the fleet: #3126 (deploy Office 2026 to collection 'Office 2026 - Pilot', 22 machines) is on hold from 17:22. Reason: an active malware investigation on the finance/HR VLAN, and the pilot collection may include machines on it. ",
-                "author_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "author_id": "myelindrite-reeve-i1-claude",
                 "truncated": true,
                 "created_at": "2026-12-02 17:23:02",
                 "decision_id": 41122
               },
               {
-                "summary": "Fleet roster is 7 seats: 1 advisor plus 6 specialists (2 per team across awlwrite, office-2026 and threat-analysis), capped by provider at 2 Claude, 2 Codex, 2 Gemini and 1 Grok live at once. Allocation: Claude = advisor + awlwrite-awlwrite-maestro-i1-",
-                "author_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "summary": "Fleet roster is 7 seats: 1 reeve plus 6 specialists (2 per team across awlwrite, office-2026 and threat-analysis), capped by provider at 2 Claude, 2 Codex, 2 Gemini and 1 Grok live at once. Allocation: Claude = reeve + awlwrite-awlwrite-maestro-i1-",
+                "author_id": "myelindrite-reeve-i1-claude",
                 "truncated": true,
                 "created_at": "2026-12-02 15:40:00",
                 "decision_id": 41073
               },
               {
                 "summary": "Plan for today and tomorrow.\n- office-2026: build through #3118 to #3121 with both seats; no pilot before the package passes review end to end. #3118 and #3119 resolved this morning.\n- awlwrite: measure first (#3104, 24h sample ends 12:10 tomor",
-                "author_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "author_id": "myelindrite-reeve-i1-claude",
                 "truncated": true,
                 "created_at": "2026-12-01 15:05:36",
                 "decision_id": 41036
@@ -396,14 +396,14 @@
             "recent_decisions": [
               {
                 "summary": "Not overriding either reviewer. Huginn's PASS stands for what huginn checked (hot path, durability, back-pressure); nothing there is reopened. Muninn's finding is a real fail-open in the code under review, so it is fixed in this task, not a",
-                "author_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "author_id": "myelindrite-reeve-i1-claude",
                 "truncated": true,
                 "created_at": "2026-12-03 01:19:44",
                 "decision_id": 41395
               },
               {
                 "summary": "Design #3108 accepted at rev 2: it meets the three constraints on paper, and section 6 gives the reviewers concrete failure modes to check against. Implementation goes to awlwrite-awlwrite-maestro-i1-claude as #3112 (snapshot store, gate, journal, ",
-                "author_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "author_id": "myelindrite-reeve-i1-claude",
                 "truncated": true,
                 "created_at": "2026-12-02 14:33:18",
                 "decision_id": 41063
@@ -428,7 +428,7 @@
             "blocker_count": 3,
             "approval_required": true,
             "proposal_to": "synapse-operator",
-            "proposal_by": "myelindrite-linchmoot-advisor-i1-claude",
+            "proposal_by": "myelindrite-reeve-i1-claude",
             "proposal_at": "2026-12-03 07:15:00",
             "current_work": [
               {
@@ -538,14 +538,14 @@
             "recent_decisions": [
               {
                 "summary": "Splitting #3125 so the part that can finish tonight finishes.\n- #3125 stays with office-2026-powershell-7-expert-i1-gemini, reduced to three things: (1) validate content on the 11 DPs that report success against `content/manifest.sha256`; (",
-                "author_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "author_id": "myelindrite-reeve-i1-claude",
                 "truncated": true,
                 "created_at": "2026-12-03 00:04:18",
                 "decision_id": 41354
               },
               {
                 "summary": "Holding #3126 (pilot deployment to collection 'Office 2026 - Pilot', 22 machines). Reason: security is investigating malware on WS-FIN-014, and the VLAN around it (10.40.12.0/23, finance and HR) has not been cleared; some pilot machines may",
-                "author_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "author_id": "myelindrite-reeve-i1-claude",
                 "truncated": true,
                 "created_at": "2026-12-02 17:22:05",
                 "decision_id": 41121
@@ -667,7 +667,7 @@
             "recent_decisions": [
               {
                 "summary": "Review order for the next huginn slot: the #3140 interim finding first, then #3149 (WS-FIN-021), then #3112 R1. The threat finding and the WS-FIN-021 confirmation are what the morning decision rests on; the awlwrite change has no deadline tonig",
-                "author_id": "myelindrite-linchmoot-advisor-i1-claude",
+                "author_id": "myelindrite-reeve-i1-claude",
                 "truncated": true,
                 "created_at": "2026-12-03 05:12:40",
                 "decision_id": 41570

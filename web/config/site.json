@@ -56,7 +56,7 @@
     { "door": "linchmoot", "id": "watch", "title": "Plexus", "href": "/linchmoot/" },
     { "door": "linchmoot", "id": "fleet", "title": "Fleet", "href": "/linchmoot/?open=fleet" },
     { "door": "linchmoot", "id": "tasks", "title": "Tasks", "href": "/linchmoot/?open=tasks" },
-    { "door": "linchmoot", "id": "advisor", "title": "Advisor", "href": "/linchmoot/?open=advisor" },
+    { "door": "linchmoot", "id": "reeve", "title": "Reeve", "href": "/linchmoot/?open=reeve" },
     { "door": "linchmoot", "id": "roadmap", "title": "Roadmap", "href": "/linchmoot/?open=roadmap" },
     { "door": "linchmoot", "id": "performance", "title": "Agent performance", "href": "/linchmoot/?open=performance" },
     { "door": "linchmoot", "id": "requests", "title": "Requests & research", "href": "/linchmoot/?open=requests" },

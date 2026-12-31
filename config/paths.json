@@ -336,7 +336,7 @@
       "dir": "web/pages/linchmoot/",
       "post_api": "web/pages/linchmoot/config/",
       "served": [
-        "advisor.json",
+        "reeve.json",
         "agents.json",
         "dispatch.json",
         "fleet.json",

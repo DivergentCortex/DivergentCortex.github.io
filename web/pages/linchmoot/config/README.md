@@ -9,7 +9,7 @@ The local showcase reads API-shaped JSON from this folder; the route captures ar
 | `tasks.json` | Task lists, detail, ledger, accountability, and reviews |
 | `thread.json` | Messages, topics, and transcripts |
 | `fleet.json` | Fleet health, status, and decisions |
-| `advisor.json` | Advisor conversation and attention |
+| `reeve.json` | Reeve conversation and attention |
 | `sessions.json` | Demo session records |
 | `research.json` | Demo research dossiers |
 | `settings.json` | Settings catalog and Control Center reads |
