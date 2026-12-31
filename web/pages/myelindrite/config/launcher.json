@@ -34,7 +34,7 @@
     {"name_agent": "session-engineer", "role": "continuity", "brief": "Verify handoffs and session restoration.", "authority_role": "platform", "category": "platform & operations"},
     {"name_agent": "sharepoint-engineer", "role": "collaboration", "brief": "Verify site permissions and document migrations.", "authority_role": "infrastructure", "category": "infrastructure"},
     {"name_agent": "supply-chain-security-engineer", "role": "software supply chain", "brief": "Verify package origins and the evidence attached to each release.", "authority_role": "security", "category": "security"},
-    {"name_agent": "linchmoot-advisor", "role": "advisor", "brief": "Resolve cross-project conflicts, unblock specialists and flag decisions for the operator.", "authority_role": "advisor", "category": "leadership & quality"},
+    {"name_agent": "reeve", "role": "reeve", "brief": "Resolve cross-project conflicts, unblock specialists and flag decisions for the operator.", "authority_role": "reeve", "category": "leadership & quality"},
     {"name_agent": "test-harness-engineer", "role": "verification", "brief": "Exercise approval, refusal and timeout cases in an isolated test harness.", "authority_role": "quality", "category": "leadership & quality"}
   ],
   "options": [
@@ -52,7 +52,7 @@
       "provider_vendor": "Anthropic",
       "effort_supported": true,
       "models": ["claude-opus-5-5", "claude-sonnet-5-5"],
-      "advisor_default_model": "claude-opus-5-5",
+      "reeve_default_model": "claude-opus-5-5",
       "agent_default_model": "claude-sonnet-5-5"
     },
     {
@@ -60,7 +60,7 @@
       "provider_vendor": "OpenAI",
       "effort_supported": true,
       "models": ["gpt-6.1-terra", "gpt-6.2-sol"],
-      "advisor_default_model": "gpt-6.2-sol",
+      "reeve_default_model": "gpt-6.2-sol",
       "agent_default_model": "gpt-6.1-terra"
     },
     {
@@ -68,7 +68,7 @@
       "provider_vendor": "Google",
       "effort_supported": false,
       "models": ["gemini"],
-      "advisor_default_model": "gemini",
+      "reeve_default_model": "gemini",
       "agent_default_model": "gemini"
     },
     {
@@ -76,7 +76,7 @@
       "provider_vendor": "xAI",
       "effort_supported": false,
       "models": ["grok"],
-      "advisor_default_model": "grok",
+      "reeve_default_model": "grok",
       "agent_default_model": "grok"
     }
   ],
@@ -98,7 +98,7 @@
     "instructions": [
       { "part_name": "Project brief", "text": "Read the selected project's handoff and confirm its scope before accepting work." },
       { "part_name": "Seat instructions", "text": "Take the next assigned task. Record what changed, the validation result and any remaining risk." },
-      { "part_name": "Fleet handoff", "text": "Keep the advisor informed of decisions, blockers and completed work." }
+      { "part_name": "Fleet handoff", "text": "Keep the reeve informed of decisions, blockers and completed work." }
     ],
     "warning_bytes": 40960
   }

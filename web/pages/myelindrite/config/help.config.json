@@ -11,7 +11,7 @@
         "label": "Live LinchMoot",
         "tone": "ok"
       },
-      "shows": "Online agents and advisor presence from the LinchMoot roster.",
+      "shows": "Online agents and reeve presence from the LinchMoot roster.",
       "read": "Live LinchMoot",
       "fields": [
         {

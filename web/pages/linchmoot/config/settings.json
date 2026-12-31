@@ -45,7 +45,7 @@
               {
                 "key": "notify.sweep.token_consumption_warning_enabled",
                 "label": "Token-consumption warnings",
-                "description": "Notify the advisor when unusually high token use needs attention.",
+                "description": "Notify the reeve when unusually high token use needs attention.",
                 "effective_value": "true",
                 "default_value": "true",
                 "provenance_label": "Demo setting",
@@ -59,7 +59,7 @@
               {
                 "key": "notify.sweep.context_notice_enabled",
                 "label": "Context notifications",
-                "description": "Notify the advisor when a seat is approaching its context limit.",
+                "description": "Notify the reeve when a seat is approaching its context limit.",
                 "effective_value": "true",
                 "default_value": "true",
                 "provenance_label": "Demo setting",
@@ -153,7 +153,7 @@
               {
                 "key": "token_burn.permit_operator_action_request",
                 "label": "Allow requests for operator intervention",
-                "description": "Allow the token usage policy to request operator help after advisor follow-up.",
+                "description": "Allow the token usage policy to request operator help after reeve follow-up.",
                 "effective_value": "true",
                 "default_value": "true",
                 "provenance_label": "Demo setting",

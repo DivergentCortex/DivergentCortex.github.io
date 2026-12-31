@@ -62,9 +62,9 @@
       "attribution_state": "demo"
     },
     {
-      "provider_session_id": "demo-myelindrite-linchmoot-advisor-i1-claude-12",
-      "agent_id": "myelindrite-linchmoot-advisor-i1-claude",
-      "name_agent": "linchmoot-advisor",
+      "provider_session_id": "demo-myelindrite-reeve-i1-claude-12",
+      "agent_id": "myelindrite-reeve-i1-claude",
+      "name_agent": "reeve",
       "provider": "claude",
       "project_path": "/srv/fleet/cortex-plugins/myelindrite",
       "started_at_local": "2026-12-01 09:04:31",

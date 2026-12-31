@@ -52,7 +52,7 @@ DATE = re.compile(r"\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]
 NUMBER = re.compile(r"-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?")
 VERSION = re.compile(r"v?\d+(?:\.\d+){1,3}(?:-\d+)?")
 LOCAL_PATH = re.compile(r"(?<!\w)(?:~|/home|/mnt|/tmp)[^\s']*")
-SEAT = re.compile(r"(?P<role>awlwrite-maestro|myelind-maestro|palimpsest-maestro|python-expert|linchmoot-advisor|doctor|mentor|mimir|huginn|muninn|saga|pulse-scribe)"
+SEAT = re.compile(r"(?P<role>awlwrite-maestro|myelind-maestro|palimpsest-maestro|python-expert|reeve|doctor|mentor|mimir|huginn|muninn|saga|pulse-scribe)"
                   r"(?:-review)?(?:-i(?P<instance>\d+))?-(?P<provider>claude|codex|deepseek|gemini|grok)$")
 
 # Conversation titles are private, so every archived session gets a made-up engineering title.
