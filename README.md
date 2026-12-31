@@ -4,6 +4,12 @@ Interactive static showcase for the Divergent Cortex multi-agent engineering pla
 
 Public site: https://divergentcortex.github.io/. The showcase uses demonstration or sanitized captured data. A panel may show no value when the capture did not include it.
 
+| [MyelinDrite](https://divergentcortex.github.io/myelindrite/) | [LinchMoot](https://divergentcortex.github.io/linchmoot/) |
+| --- | --- |
+| ![MyelinDrite demo](https://raw.githubusercontent.com/DivergentCortex/.github/main/profile/images/myelindrite.jpg) | ![LinchMoot demo](https://raw.githubusercontent.com/DivergentCortex/.github/main/profile/images/linchmoot.jpg) |
+| [**Palimpsest**](https://divergentcortex.github.io/palimpsest/) | [**Telemetry**](https://divergentcortex.github.io/telemetry/) |
+| ![Palimpsest demo](https://raw.githubusercontent.com/DivergentCortex/.github/main/profile/images/palimpsest.png) | ![Telemetry demo](https://raw.githubusercontent.com/DivergentCortex/.github/main/profile/images/telemetry.png) |
+
 ## Where it runs
 
 - Local demonstration: http://127.0.0.1:8000/
