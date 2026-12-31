@@ -244,17 +244,17 @@ Explain the project cards, project selection, Threads table, message types, send
 
 Demonstrate expanding messages, reading their contents and navigating between relevant project conversations.
 
-An advisor communicates with individual teams through their respective project threads. Consolidated fleet reports to the operator are distinct from instructions to those teams. Preserve this operational distinction in the scenario and narration.
+A reeve communicates with individual teams through their respective project threads. Consolidated fleet reports to the operator are distinct from instructions to those teams. Preserve this operational distinction in the scenario and narration.
 
 **Task lifecycle**
 
 Demonstrate specifications, task ownership, numbered revisions, work evidence, handoffs, review verdicts, rework and resolution.
 
-Show what actually changes when the advisor revises an assignment or when independent reviewers disagree.
+Show what actually changes when the reeve revises an assignment or when independent reviewers disagree.
 
-**Advisor and governance**
+**Reeve and governance**
 
-Explain the advisor's delegated responsibilities, operator authority, permitted interventions and limitations.
+Explain the reeve's delegated responsibilities, operator authority, permitted interventions and limitations.
 
 **Context management**
 
@@ -348,7 +348,7 @@ Further diagrams should cover:
 - Task admission and specification revisions.
 - Parallel independent Raven reviews.
 - Rework and verdict quorum.
-- Advisor and operator communication.
+- Reeve and operator communication.
 - Doctor and Mentor behavioral correction.
 - Agent handoffs and context management.
 
