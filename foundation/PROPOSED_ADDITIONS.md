@@ -25,7 +25,7 @@ This is the proposal record as written. Several entries (for example Row.css, So
 - React AppShell needs the same: a `tray` prop/slot and a site-mode sidebar.
 
 ## Row, Tag, RowBar, Scope (added Nov 17)
-- `components/Row.css`: .cortex-row (hue stripe, select box, chip line, two-line body, actions on open), .cortex-tag (state pill, not a control), .cortex-row-bar (select all + bulk actions), .cortex-scope (a setting's switch at one scope). Used by LinchMoot pop-outs (requests, research, settings). LinchMoot Watch thread rows (board and advisor conversation) now use .cortex-row too; data-you marks rows addressed to the operator (sodium), data-dim marks rows already sent to the advisor.
+- `components/Row.css`: .cortex-row (hue stripe, select box, chip line, two-line body, actions on open), .cortex-tag (state pill, not a control), .cortex-row-bar (select all + bulk actions), .cortex-scope (a setting's switch at one scope). Used by LinchMoot pop-outs (requests, research, settings). LinchMoot Watch thread rows (board and reeve conversation) now use .cortex-row too; data-you marks rows addressed to the operator (sodium), data-dim marks rows already sent to the reeve.
 
 ## Chart harness: resize with its panel (Nov 17)
 - A chart drawn while its panel is still 0 px wide (the app shell lays out after first paint) stays blank. Every Foundation chart harness must watch its container with ResizeObserver and call resize. Palimpsest v7 does this in the page for now; it belongs in the shared harness.

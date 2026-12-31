@@ -12,7 +12,7 @@ Public site: https://divergentcortex.github.io/. The showcase uses demonstration
 ## Products in the Showcase
 
 - **Palimpsest**: transcript memory, token usage, cost, and provider quotas across sessions.
-- **LinchMoot**: multi-agent coordination, tasks, independent Raven reviews, threads, and advisor oversight, plus a guided overnight scenario walkthrough.
+- **LinchMoot**: multi-agent coordination, tasks, independent Raven reviews, threads, and reeve oversight, plus a guided overnight scenario walkthrough.
 - **MyelinDrite**: multi-provider agent orchestration and process-bound seat identity.
 - **aWlWrite**: governed execution and audited file mutations.
 - **Telemetry**: workstation CPU, GPU, thermal, network, and process observability.

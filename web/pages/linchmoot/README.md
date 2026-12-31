@@ -1,10 +1,10 @@
 # LinchMoot page
 
-The LinchMoot application area: fleet coordination (agents, tasks, threads, advisor, roadmap) shown through Visage. Provider contract: the grouped HTTP API in `cortex-plugins/myelindrite/linchmoot/docs/API_GROUPED.md`.
+The LinchMoot application area: fleet coordination (agents, tasks, threads, reeve, roadmap) shown through Visage. Provider contract: the grouped HTTP API in `cortex-plugins/myelindrite/linchmoot/docs/API_GROUPED.md`.
 
 ## Built
 
-`LinchMootWorkspace.tsx` is registered by `registration.ts` and `area_registry.ts` at the area's one route, flagged `bare` and `immersive`; the page draws its own Foundation `SiteShell` (door bar, site sidebar and page tray). It composes project cards, a thread stream/lanes toggle, a respond dialog, and an overview modal that routes nine sub-pages, reached through the `?open=` query parameter rather than separate routes (`pages.ts`): Plexus (watch), Fleet, Tasks, Advisor, Roadmap, Agent performance, Requests & research, Settings, System.
+`LinchMootWorkspace.tsx` is registered by `registration.ts` and `area_registry.ts` at the area's one route, flagged `bare` and `immersive`; the page draws its own Foundation `SiteShell` (door bar, site sidebar and page tray). It composes project cards, a thread stream/lanes toggle, a respond dialog, and an overview modal that routes nine sub-pages, reached through the `?open=` query parameter rather than separate routes (`pages.ts`): Plexus (watch), Fleet, Tasks, Reeve, Roadmap, Agent performance, Requests & research, Settings, System.
 
 | Area | Component(s) | Reads |
 |---|---|---|
@@ -15,7 +15,7 @@ The LinchMoot application area: fleet coordination (agents, tasks, threads, advi
 | System | `boards/SystemBoard.tsx` | `data/liveApi.ts` |
 | Settings | `boards/SettingsBoard.tsx` | `data/liveApi.ts` |
 | Threads | `ThreadsPanel.tsx`, `RespondDialog.tsx`, and the rest of `threads/` | `data/messageViews.ts`, `data/threadTopics.ts` |
-| Popouts (Advisor, Requests, Roadmap) | `popouts/AdvisorView.tsx`, `RequestsView.tsx`, `RoadmapView.tsx` | `popouts/readers/*.ts` |
+| Popouts (Reeve, Requests, Roadmap) | `popouts/ReeveView.tsx`, `RequestsView.tsx`, `RoadmapView.tsx` | `popouts/readers/*.ts` |
 | Card help | `help/CardHelp.tsx`, `tasks/EfficiencyHelp.tsx` | `config/help.config.json` (schema: `docs/CARD_INFO.md`) |
 | Overview card | `LinchMootSummary.tsx` | Grouped fleet health and agent roster |
 

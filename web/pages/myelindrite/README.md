@@ -18,7 +18,7 @@ Every control maps to `Invoke-MyelinDrite` or its interactive menu (source: the 
 
 | Control | Foundation part | Module source |
 |---|---|---|
-| Launch mode: Fleet advisor (default) or Launch into a project | segmented RadioGroup | Fleet advisor is `-Project myelindrite -Agent myelindrite:linchmoot-advisor`; the advisor launches the rest of the fleet. Direct: the operator picks project and agent |
+| Launch mode: Fleet reeve (default) or Launch into a project | segmented RadioGroup | Fleet reeve is `-Project myelindrite -Agent myelindrite:reeve`; the reeve launches the rest of the fleet. Direct: the operator picks project and agent |
 | project | segmented RadioGroup | `-Project` (a registered slug in `config/projects.json`) |
 | agent | segmented RadioGroup | `-Agent`; "project roster" means no `-Agent`: the project's `agents` list, reconciled by `Start-AgentRoster` |
 | provider | segmented RadioGroup | `-ProviderName`: claude, gemini, codex, grok, hermes, deepseek |
@@ -38,13 +38,13 @@ Every control maps to `Invoke-MyelinDrite` or its interactive menu (source: the 
 
 Not shown, with reason: `-Workspace` (needs a typed path), `-Prompt`, `-AgentId`, `-LaunchActor`, `-LaunchMechanism`, `-LaunchOperationId` (scripted callers), `-Problem` and `-ProblemFile` (accepted but unused), `-Gemini` (same as provider gemini). Menu-only flows not shown: council (E), desktop apps (F), Doctor (D), Runtime CLI (R). Model, effort and execution mode are always native selects; choosing a provider sets that provider's model list and default, and effort defaults to medium and stays a dimmed select for providers it does not apply to.
 
-Fleet first, then launch: the default operating model is one fleet advisor, always launched into myelindrite, which sees across every project and launches the rest. The page opens with a brief "Fleet now" overview of agents online. With no fleet advisor the advisor card pulses in warning and reads "No fleet advisor" with the action that launches one; with one online the card shows it still, with its provider and start time, and the launch section opens in Launch a specialist. The specialist list excludes the advisor (`myelindrite:linchmoot-advisor` is removed from every project roster and the agent catalog before display); the advisor is launched only from the advisor card. The advisor card and the agent tiles come from the live seat list (`/api/linchmoot/agents/status`), never from page memory.
+Fleet first, then launch: the default operating model is one fleet reeve, always launched into myelindrite, which sees across every project and launches the rest. The page opens with a brief "Fleet now" overview of agents online. With no fleet reeve the reeve card pulses in warning and reads "No fleet reeve" with the action that launches one; with one online the card shows it still, with its provider and start time, and the launch section opens in Launch a specialist. The specialist list excludes the reeve (`myelindrite:reeve` is removed from every project roster and the agent catalog before display); the reeve is launched only from the reeve card. The reeve card and the agent tiles come from the live seat list (`/api/linchmoot/agents/status`), never from page memory.
 
 ## Models offered (recorded Nov 17, 2026)
 
-Launching the fleet advisor asks for the provider, then the model, with that provider's top model selected. Regular agents default to the everyday model. The live page reads these lists from each provider's CLI or the launcher's accepted-model list, not from this table.
+Launching the fleet reeve asks for the provider, then the model, with that provider's top model selected. Regular agents default to the everyday model. The live page reads these lists from each provider's CLI or the launcher's accepted-model list, not from this table.
 
-| Provider | Models offered | Advisor default | Agent default |
+| Provider | Models offered | Reeve default | Agent default |
 |---|---|---|---|
 | claude | claude-fable-5-2, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5 | claude-fable-5-2 | claude-sonnet-5-5 |
 | codex | gpt-6-astra, gpt-6.1-sol, gpt-6.1-terra, gpt-6-luna | gpt-6-astra | gpt-6.1-sol (Codex CLI default) |
@@ -75,11 +75,11 @@ Public scrub: project paths are shown as `~/projects/<slug>`; projects left out 
 
 ### Stand-in calculations and behaviour (do not port)
 
-The mock endpoint generates each project's append size from its slug, sums the four prompt parts into `prompt_total_bytes`, and sets `prompt_over_warning` by comparing the total to 40,960. These are stand-ins for the endpoint and its SQL views: the values are examples, not measurements, and the calculations are never copied into a page. Launches in the mockup are held in page memory until refresh (a launched advisor shows online, the pulse stops, the launch section switches to Launch a specialist); a refresh resets to the example data.
+The mock endpoint generates each project's append size from its slug, sums the four prompt parts into `prompt_total_bytes`, and sets `prompt_over_warning` by comparing the total to 40,960. These are stand-ins for the endpoint and its SQL views: the values are examples, not measurements, and the calculations are never copied into a page. Launches in the mockup are held in page memory until refresh (a launched reeve shows online, the pulse stops, the launch section switches to Launch a specialist); a refresh resets to the example data.
 
 ### Endpoint contract
 
-The mock endpoint's three calls show the response shape the page expects: `getLauncher()` (`fleet_advisor`, `agents_online_count`, `agents_online`, `projects`, `providers`, `sessions`, `log_file_today`), `getLaunchPlan(selection)` (`agent_choices`, `launch_agent_count`, `launch_ready`, `refusal_reason`, `prompt_parts`, `prompt_total_bytes`, `prompt_over_warning`, `launch_stages`) and the launch progress stream (`launch_state`, `stages`, `log_file`, `log_lines` with `log_time`, `log_severity`, `log_message`). They are built in the SQL views and the area endpoint.
+The mock endpoint's three calls show the response shape the page expects: `getLauncher()` (`fleet_reeve`, `agents_online_count`, `agents_online`, `projects`, `providers`, `sessions`, `log_file_today`), `getLaunchPlan(selection)` (`agent_choices`, `launch_agent_count`, `launch_ready`, `refusal_reason`, `prompt_parts`, `prompt_total_bytes`, `prompt_over_warning`, `launch_stages`) and the launch progress stream (`launch_state`, `stages`, `log_file`, `log_lines` with `log_time`, `log_severity`, `log_message`). They are built in the SQL views and the area endpoint.
 
 ## Foundation additions this page asks for
 

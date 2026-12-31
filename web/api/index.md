@@ -65,8 +65,8 @@ A project area named in `config/site.json` `areas` keeps its pages in `pages/<ar
 | GET | /api/linchmoot/tasks/{task_id} | endpoints/linchmoot/watch.py | read_task | LinchMoot GET /api/tasks/{task_id}, read for the task's title | ok, task |
 | POST | /api/linchmoot/thread/attachment | endpoints/linchmoot/watch.py | upload_thread_attachment | LinchMoot POST /api/thread/attachment. The request body is one PNG, JPEG, WEBP or GIF image of at most 8 MiB, with the project in the `X-Project-Path` header; the site sends it on as a form upload | name, mime, bytes, sha256 |
 | GET | /api/linchmoot/attachments/{name} | endpoints/linchmoot/watch.py | read_attachment | LinchMoot GET /api/attachments/{name}, one stored screenshot that a thread message refers to | the image |
-| POST | /api/linchmoot/thread/advisor_sent | endpoints/linchmoot/watch.py | mark_advisor_sent | LinchMoot POST /api/thread/advisor_sent, body `message_ids` | ok, items, skipped_ids |
-| POST | /api/linchmoot/thread/{message_id}/advisor_unsent | endpoints/linchmoot/watch.py | clear_advisor_sent | LinchMoot POST /api/thread/{message_id}/advisor_unsent | ok, message_id, unmarked |
+| POST | /api/linchmoot/thread/reeve_sent | endpoints/linchmoot/watch.py | mark_reeve_sent | LinchMoot POST /api/thread/reeve_sent, body `message_ids` | ok, items, skipped_ids |
+| POST | /api/linchmoot/thread/{message_id}/reeve_unsent | endpoints/linchmoot/watch.py | clear_reeve_sent | LinchMoot POST /api/thread/{message_id}/reeve_unsent | ok, message_id, unmarked |
 
 | GET | /api/linchmoot/operator/session | endpoints/linchmoot/watch.py | read_operator_session | LinchMoot GET /api/operator/session | ok, authenticated |
 | POST | /api/linchmoot/operator/session | endpoints/linchmoot/watch.py | open_operator_session | LinchMoot POST /api/operator/session, body `operator_token` | ok, csrf_token |
@@ -182,8 +182,8 @@ LinchMoot does not serve the per-agent `group_by`, thread topic filter or thread
 | POST | /api/linchmoot/session-input/send | send_session_input | LinchMoot POST /api/session-input/send | `target_agent_id`, `text`, `submit` | ok, delivery_id, result, target_session, target_availability, created_at |
 | POST | /api/linchmoot/agents/{agent_id}/relieve | relieve_seat | LinchMoot POST /api/agents/{agent_id}/relieve | `confirm`, `reason` (LinchMoot reads `confirm` only) | agent_id, relieved, status, steps, state |
 | POST | /api/linchmoot/deliberation/pause | pause_project | LinchMoot POST /api/deliberation/pause | `project_path`, `pause` | as served |
-| POST | /api/linchmoot/operator/assess-relieve-idle-agents | assess_relieve_idle_agents | LinchMoot POST /api/operator/assess-relieve-idle-agents | none | ok, threshold_seconds, flagged_agents_total, advisors_reached, reports_total, previews, projects_with_no_advisor, failed |
-| POST | /api/linchmoot/operator/relieve-idle-agents | relieve_idle_agents | LinchMoot POST /api/operator/relieve-idle-agents | `previews` | ok, reports_delivered, advisors_reached, reports_sent, failed |
+| POST | /api/linchmoot/operator/assess-relieve-idle-agents | assess_relieve_idle_agents | LinchMoot POST /api/operator/assess-relieve-idle-agents | none | ok, threshold_seconds, flagged_agents_total, reeves_reached, reports_total, previews, projects_with_no_reeve, failed |
+| POST | /api/linchmoot/operator/relieve-idle-agents | relieve_idle_agents | LinchMoot POST /api/operator/relieve-idle-agents | `previews` | ok, reports_delivered, reeves_reached, reports_sent, failed |
 
 A skill, a slash command, a whisper and an MCP reconnect each take one seat per call, so the Watch Board sends one call per ticked seat and shows LinchMoot's answer for each. A skill invocation takes no arguments.
 
