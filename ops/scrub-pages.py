@@ -17,7 +17,7 @@ for path in root.rglob("*"):
     if path.suffix not in {".css", ".js", ".json", ".html"}:
         continue
     source = path.read_text()
-    result = source.replace("myelindrite-linchmoot-advisor-i1-claude", "advisor").replace("linchmoot-advisor", "advisor")
+    result = source.replace("myelindrite-linchmoot-advisor-i1-claude", "reeve").replace("myelindrite-reeve-i1-claude", "reeve").replace("linchmoot-advisor", "reeve")
     if path.suffix == ".css":
         result = re.sub(
             r"--cortex-project-([a-z0-9-]+):[^;}]+;?",
