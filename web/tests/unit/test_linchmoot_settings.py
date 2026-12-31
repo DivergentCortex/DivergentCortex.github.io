@@ -261,14 +261,14 @@ def test_operator_status_restores_grouped_cookie_only_for_valid_sessions(real_se
         assert cookies == []
 
 
-def test_advisor_send_preserves_recipient_and_csrf_without_project(real_settings, app_settings):
+def test_reeve_send_preserves_recipient_and_csrf_without_project(real_settings, app_settings):
     client = signed_in(linchmoot_client(real_settings, app_settings))
-    payload = {"agent_id": "fixture-advisor", "body": "Fixture message"}
+    payload = {"agent_id": "fixture-reeve", "body": "Fixture message"}
     with patch("site_api_watch.urlopen", return_value=FakeResponse(b'{"ok":true,"message_id":7}')) as upstream:
-        response = client.post("/api/linchmoot/advisor/message", json=payload, headers={"X-CSRF-Token": "fixture-csrf"})
+        response = client.post("/api/linchmoot/reeve/message", json=payload, headers={"X-CSRF-Token": "fixture-csrf"})
     assert response.json()["message_id"] == 7
     request = upstream.call_args.args[0]
-    assert request.full_url == "http://linchmoot.legacy.divergentcortex/api/advisor/message"
+    assert request.full_url == "http://linchmoot.legacy.divergentcortex/api/reeve/message"
     assert json.loads(request.data) == payload
     assert sent_headers(request)["cookie"] == "operator_session=fixture-session"
     assert sent_headers(request)["x-csrf-token"] == "fixture-csrf"

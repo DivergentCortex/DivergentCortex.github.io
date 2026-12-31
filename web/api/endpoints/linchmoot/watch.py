@@ -233,14 +233,14 @@ def read_terminal_frames(request: Request) -> JSONResponse:
     return read(request, TERMINAL_FRAMES_PATH)
 
 
-@router.post("/thread/advisor_sent")
-def mark_advisor_sent(request: Request, marks: SentMarks) -> JSONResponse:
-    return call_linchmoot(request, "/api/thread/advisor_sent", "POST", {"message_ids": marks.message_ids})[0]
+@router.post("/thread/reeve_sent")
+def mark_reeve_sent(request: Request, marks: SentMarks) -> JSONResponse:
+    return call_linchmoot(request, "/api/thread/reeve_sent", "POST", {"message_ids": marks.message_ids})[0]
 
 
-@router.post("/thread/{message_id}/advisor_unsent")
-def clear_advisor_sent(request: Request, message_id: int) -> JSONResponse:
-    return call_linchmoot(request, f"/api/thread/{message_id}/advisor_unsent", "POST")[0]
+@router.post("/thread/{message_id}/reeve_unsent")
+def clear_reeve_sent(request: Request, message_id: int) -> JSONResponse:
+    return call_linchmoot(request, f"/api/thread/{message_id}/reeve_unsent", "POST")[0]
 
 
 @router.get("/operator/session")
@@ -312,9 +312,9 @@ def post_thread_message(request: Request, message: Annotated[dict[str, Any], Bod
     return operator_write(request, "/api/thread/message", message)
 
 
-@router.post("/advisor/message")
-def post_advisor_message(request: Request, message: Annotated[dict[str, Any], Body()]) -> JSONResponse:
-    return operator_write(request, "/api/advisor/message", message)
+@router.post("/reeve/message")
+def post_reeve_message(request: Request, message: Annotated[dict[str, Any], Body()]) -> JSONResponse:
+    return operator_write(request, "/api/reeve/message", message)
 
 
 @router.post("/thread/attachment")
