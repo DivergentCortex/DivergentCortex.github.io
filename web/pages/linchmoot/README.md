@@ -11,7 +11,7 @@ The LinchMoot application area: fleet coordination (agents, tasks, threads, reev
 | Fleet board | `boards/FleetBoard.tsx`, `FleetToolbar.tsx`, `FleetAgentDetail.tsx`, `FleetCommandDialog.tsx`, `CodexModelDialog.tsx`, `SeatRelief.tsx` | `data/rosterViews.ts`, `data/fleetDetail.ts`, `data/seatSignals.ts`, `data/seatModels.ts`, `data/commandOptions.ts` |
 | Watch project cards | `boards/PlexusProjectCard.tsx`, `boards/ProjectLanes.tsx` | `data/activeProjects.ts`, `data/messageViews.ts` |
 | Task board | `boards/TaskBoard.tsx`, `tasks/Task*.tsx` (detail, filters, ledger, specification, status history) | `tasks/readers/*.ts` |
-| Performance | `boards/PerformanceBoard.tsx`, `tasks/TaskEfficiencyView.tsx`, `tasks/EfficiencyHelp.tsx` | `tasks/readers/agentPerformanceReader.ts` |
+| Performance | `boards/PerformanceBoard.tsx`, `tasks/TaskEfficiencyView.tsx`, `tasks/EfficiencyHelp.tsx` | `data/liveApi.ts` (PerformanceBoard); `tasks/readers/agentPerformanceReader.ts` (TaskEfficiencyView) |
 | System | `boards/SystemBoard.tsx` | `data/liveApi.ts` |
 | Settings | `boards/SettingsBoard.tsx` | `data/liveApi.ts` |
 | Threads | `threads/ThreadsPanel.tsx`, `threads/RespondDialog.tsx`, and the rest of `threads/` | `data/messageViews.ts`, `data/threadTopics.ts` |
