@@ -3,7 +3,7 @@
 Visage owns the shared platform. This repository contains a downstream snapshot for the public showcase. Develop and verify shared changes in Visage before synchronizing them into this copy.
 
 
-[ARCHITECTURE.md](../docs/ARCHITECTURE.md) establishes Foundation and templates as the primary product; the central portal is a deployment of them. The base-site template contract is distinct from the deployed `web/` environment. Shared components supply complete canonical visual defaults without application CSS. `web/area_registry.ts` and `web/area_routers.py` compose the project areas within one frontend and one FastAPI application. Standalone scaffolding below remains supported.
+[ARCHITECTURE.md](../docs/ARCHITECTURE.md) defines how this repository relates to Visage. The base-site template contract is distinct from the deployed `web/` environment. Shared components supply complete canonical visual defaults without application CSS. `web/area_registry.ts` and `web/area_routers.py` compose the project areas within one frontend and one FastAPI application. Standalone scaffolding below remains supported.
 
 ## Ownership and built surface
 

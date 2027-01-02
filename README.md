@@ -33,6 +33,7 @@ The portal's Library doorway opens `/library/`: the engineering methodology arti
 
 - Node.js 22+ and npm (for `foundation/frontend`)
 - Python 3.11+ (for static serving and release verification scripts)
+- `jq` (the public build reads `config/paths.json` with it)
 
 ## Installation and Quickstart
 
