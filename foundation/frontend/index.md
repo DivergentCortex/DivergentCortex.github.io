@@ -190,7 +190,7 @@ Tailwind v4 is integrated into the existing Vite build; tokens.css remains the s
 
 DESIGN.md wins where Flight Deck differs: square resting panels instead of rounded gradient cards; Control Edge for interactive boundaries; Bloom active navigation; canonical sodium hover; no seat-specific palette. Health bands, when needed by a consuming application, arrive through its SQL/API contract.
 
-Browser logging uses canonical `@modules/tslogger/browser`. In current site source, `web/site.config.ts` calls `initBrowserLog({ endpoint: '/api/client-log' })`, and `web/api/endpoints/client_log.py` implements the receiving route. See the [API index](../../web/api/index.md) for validation and level gating. Source presence does not establish that the running frontend or API loaded these versions. No private browser logger or transport is substituted here.
+Browser logging uses canonical `@modules/tslogger/browser`. In current site source, `web/site.config.ts` calls `initBrowserLog({ endpoint: '/api/client-log' })` only in builds without `VITE_SHOWCASE` (the published showcase registers no sink), and `web/api/endpoints/client_log.py` implements the receiving route. See the [API index](../../web/api/index.md) for validation and level gating. Source presence does not establish that the running frontend or API loaded these versions. No private browser logger or transport is substituted here.
 
 Run the lint, typecheck and explicit-site build commands above. Verify Overview at 375, 768, 1024 and 1440 pixels. Fixture/browser verification does not establish a live domain integration.
 
