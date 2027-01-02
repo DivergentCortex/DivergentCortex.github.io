@@ -20,7 +20,8 @@ What the showcase data in `web/pages/myelindrite/config/` cannot fill and what t
 
 ## Controls and states with no reachable path
 
-- `All project agents`: `LaunchCard.tsx`, `ReadyPanel.tsx` and `useLauncher.ts` handle `sel.agent === 'roster'`, but no picker sets that value and `launchCount` is null for it, so the launch cannot be readied.
+- `All project agents`: `LaunchCard.tsx`, `ReadyPanel.tsx` and `useLauncher.ts` handle `sel.agent === 'roster'`, but no picker sets that value and `launchCount` is null for it, so the launch cannot be readied. For that value the Agent step and the Ready to launch Agent check would read `not reported` in place of a count.
+- Launch button labels past the preview pair: `panels/ReadyPanel.tsx` `launchLabel` also names `Launch the Reeve`, `Resume session`, `Launch agent`, `Launch N agents`, and `Launch` for a ready selection whose count is missing or below one. None renders: `ready` is true only in the showcase build, and a ready showcase selection reads `Preview launch` or `Preview resume`.
 - `Choose the reeve model`: `popouts/ChoiceDialog.tsx` names a `model` dialog step and its title, but no control sets the dialog step to `model`; the model is chosen in the Launch card select.
 - The `reeve` agent entry: `config/launcher.json` `agents` includes `{name_agent: "reeve", role: "reeve", ...}` among the 36 entries and the agent catalog shows it. Choosing it selects `reeve_default_model`, produces a run whose `launch_kind` is `reeve`, and the run dialog kicker reads `fleet reeve · myelindrite` for the chosen project.
 

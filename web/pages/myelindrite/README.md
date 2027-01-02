@@ -8,7 +8,7 @@ The launcher runs at `/myelindrite` through `registration.ts` and `MyelinDriteWo
 | --- | --- | --- |
 | Fleet now | The reeve status card, the online count, **Browse agents**, one `AgentCard` per online seat and one per browser preview seat. | `panels/FleetNow.tsx`; the LinchMoot roster, project registry and `web/pages/linchmoot/data/seatSignals.ts`. |
 | Launch a specialist | Numbered Project, Agent and Provider steps open the choice dialogs; the model, effort and execution mode selects and the option toggles follow the provider. | `panels/LaunchCard.tsx`, `popouts/ChoiceDialog.tsx`; `config/launcher.json`. |
-| Ready to launch | Project, Agent, Provider and Instructions checks and the launch control: `Preview launch`, `Preview resume` or `Complete setup` in the showcase. | `panels/ReadyPanel.tsx`. |
+| Ready to launch | Project, Agent, Provider and Instructions checks and the launch control: `Preview launch`, `Preview resume` or `Complete setup` in the showcase, `Launching...` while a run is in progress, and a disabled `Launch` outside the showcase build. | `panels/ReadyPanel.tsx`. |
 | Instructions | The shared bar of instruction parts, each part's byte size and its text under a disclosure. | `panels/InstructionsPanel.tsx`. |
 | Launch progress | The plan's pending stages before a launch, then the run's stages as they advance. | `panels/ProgressPanel.tsx`, `panels/StageList.tsx`. |
 | Launch log | The run's log on the page (`20rem`) and in the run dialog (`14rem`), read-only with the severity written out. | `panels/LaunchLog.tsx`, `popouts/RunDialog.tsx`. |
