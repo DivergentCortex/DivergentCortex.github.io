@@ -14,10 +14,12 @@ The LinchMoot application area: fleet coordination (agents, tasks, threads, reev
 | Performance | `boards/PerformanceBoard.tsx`, `tasks/TaskEfficiencyView.tsx`, `tasks/EfficiencyHelp.tsx` | `tasks/readers/agentPerformanceReader.ts` |
 | System | `boards/SystemBoard.tsx` | `data/liveApi.ts` |
 | Settings | `boards/SettingsBoard.tsx` | `data/liveApi.ts` |
-| Threads | `ThreadsPanel.tsx`, `RespondDialog.tsx`, and the rest of `threads/` | `data/messageViews.ts`, `data/threadTopics.ts` |
-| Popouts (Reeve, Requests, Roadmap) | `popouts/ReeveView.tsx`, `RequestsView.tsx`, `RoadmapView.tsx` | `popouts/readers/*.ts` |
+| Threads | `threads/ThreadsPanel.tsx`, `threads/RespondDialog.tsx`, and the rest of `threads/` | `data/messageViews.ts`, `data/threadTopics.ts` |
+| Popouts (Reeve, Requests, Roadmap) | `popouts/ReeveView.tsx`, `popouts/RequestsView.tsx`, `popouts/RoadmapView.tsx` | `data/liveApi.ts`; `popouts/readers/fleetDecisionsReader.ts` (Roadmap) |
 | Card help | `help/CardHelp.tsx`, `tasks/EfficiencyHelp.tsx` | `config/help.config.json` (schema: `docs/CARD_INFO.md`) |
 | Overview card | `LinchMootSummary.tsx` | Grouped fleet health and agent roster |
+
+The Watch Threads card (`threads/ThreadsPanel.tsx`) composes the shared `ThreadControls`, `ThreadHandoffBar` and `ThreadMessages` over `thread?view=messages`; [Design](../../../docs/DESIGN.md#linchmoot-board-controls-a13) records the enabled filters and orders, the supplied `copy_projection` counts and the remaining gaps. The Reeve view (`?open=reeve`, `popouts/ReeveView.tsx`) reads the `reeve` route's `conversation`, `agents`, `attention` and `attachment` views, which the showcase answers from `config/reeve.json`. Its `Message reeve` dialog posts the message body only to `/api/linchmoot/reeve/message`; the showcase transport holds that post in session state.
 
 ## Fleet commands, Control Center and messages
 
