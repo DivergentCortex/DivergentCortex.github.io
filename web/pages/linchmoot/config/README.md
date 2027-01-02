@@ -6,7 +6,7 @@ The local showcase reads API-shaped JSON from this folder; the route captures ar
 | --- | --- |
 | `projects.json` | Project registry, roadmap, and project settings |
 | `agents.json` | Fleet roster and agent reads |
-| `tasks.json` | Task lists, detail, ledger, accountability, and reviews |
+| `tasks.json` | Task reads: list, board (lane totals), lanes, attention, attention-bucket, filters, detail, ledger, accountability, status history, reviews, notes, revision, deferrals, kinds, operations, revision-changes, efficiency-summary and duplicate-summary (see below) |
 | `thread.json` | Message pages with `copy_projection`, read state, topics and transcripts |
 | `fleet.json` | Fleet health, status, and decisions |
 | `reeve.json` | Reeve seats, actions, conversation, unread state, attention and attachment responses |
@@ -24,5 +24,7 @@ The local showcase reads API-shaped JSON from this folder; the route captures ar
 | `legacy.strings.json` | Task labels read by `tasks/taskPresentation.ts` |
 | `showcase-models.json` | Codex model catalog that the showcase transport answers with; `ops/build-pages.sh` copies it into the build |
 | `client-log.json` | Client log settings; no page module imports it |
+
+`tasks.json` holds one `views` entry per read. An answer sits at the view's own `query` and `response`, in `captures[]` for other projects, or under a keyed map (`by_task_id` for the per-task reads, `by_status` and `by_agent_id` for the list). Every captured task row carries `project_name`, as do the agent performance rows in `agents.json`, and every captured ledger response carries `ledger_views` for B, R, W, H, V and X beside `ledger`. `not_captured` names `attachment` and `operation-resources`. No per-status filter counts and no served detail position are captured, so the Tasks surface shows neither. [Architecture](../../../../docs/ARCHITECTURE.md#pages-and-data) records how the showcase transport reads these views and filters and pages `tasks?view=list`.
 
 The scenario generators and their source batches are kept outside this checkout, in `~/projects/DivergentCortex-captures/`; edit there, regenerate, then replace the matching JSON here. Demo messages and edits stay in the current tab and clear on reload.
