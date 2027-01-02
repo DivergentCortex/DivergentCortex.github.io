@@ -1,93 +1,45 @@
 # MyelinDrite page
 
-The browser launcher runs at `/myelindrite` through `MyelinDriteWorkspace.tsx` and `registration.ts`. It reads the roster and projects from LinchMoot and session history from Palimpsest. Launch execution requires a reachable browser-facing launcher service. See the [live configuration](config/README.md).
+The launcher runs at `/myelindrite` through `registration.ts` and `MyelinDriteWorkspace.tsx`; `pages.ts` names its one immersive page, `launch`. The shared showcase build (`web/vite.showcase.config.mts`, `ops/build-pages.sh`) compiles the page from `index.html`, and the toolchain and dependencies live in `foundation/frontend/package.json`. With `import.meta.env.VITE_SHOWCASE` set, every launch and resume is a timed browser preview and no process starts.
 
-In the public showcase, [the walkthrough](config/walkthrough.json) drives the same selection controls as visitors. Launch and resume play timed examples locally.
+## Cards
 
-The agent catalog (`popouts/AgentCatalog.tsx`) searches name, category, authority role, role and brief, and filters by category. Each known category has its own accent and Lucide icon: the filter button carries the accent, and each agent tile carries the accent and the icon.
+| Card | What it shows | Source |
+| --- | --- | --- |
+| Fleet now | The reeve status card, the online count, **Browse agents**, one `AgentCard` per online seat and one per browser preview seat. | `panels/FleetNow.tsx`; the LinchMoot roster, project registry and `web/pages/linchmoot/data/seatSignals.ts`. |
+| Launch a specialist | Numbered Project, Agent and Provider steps open the choice dialogs; the model, effort and execution mode selects and the option toggles follow the provider. | `panels/LaunchCard.tsx`, `popouts/ChoiceDialog.tsx`; `config/launcher.json`. |
+| Ready to launch | Project, Agent, Provider and Instructions checks and the launch control: `Preview launch`, `Preview resume` or `Complete setup` in the showcase. | `panels/ReadyPanel.tsx`. |
+| Instructions | The shared bar of instruction parts, each part's byte size and its text under a disclosure. | `panels/InstructionsPanel.tsx`. |
+| Launch progress | The plan's pending stages before a launch, then the run's stages as they advance. | `panels/ProgressPanel.tsx`, `panels/StageList.tsx`. |
+| Launch log | The run's log on the page (`20rem`) and in the run dialog (`14rem`), read-only with the severity written out. | `panels/LaunchLog.tsx`, `popouts/RunDialog.tsx`. |
+| Session history | One row per session with agent, provider, project, start, end and **Resume**, which reloads the session into the launch settings. | `panels/SessionHistory.tsx`. |
 
-The run dialog stays open while a launch is in progress. After it settles, Close, Escape and the backdrop dismiss it.
+Each card carries `panels/CardHelpButton.tsx`: a source well with the card's status text and a `?` control that opens `popouts/HelpDialog.tsx` over `config/help.config.json` and Foundation `SourceDialog`.
 
-## Historical launcher specification
+The run dialog cannot be dismissed while a launch runs. After it settles, Close, Escape and the backdrop dismiss it, and a completed preview offers **Open LinchMoot Fleet** (`../linchmoot/?open=fleet&from=myelindrite`). In the showcase build the online count is a link to that Fleet view and preview seats travel in `sessionStorage` (`data/fleetPreview.ts`).
 
-The controls, defaults, model lists and examples below describe the November launcher design. Check the live provider values and source help for current choices.
+## Agent catalog and guided tour
 
-## Controls
+`popouts/AgentCatalog.tsx` lists every entry in `config/launcher.json` `agents` (36 entries, including `reeve`) and searches name, category, authority role, role and brief. Its category filter uses six category strings; a page-local `categoryIdentity` map gives each a colour token and a Lucide icon, carried on the filter button and on each agent tile. An unknown category gets neither.
 
-Every control maps to `Invoke-MyelinDrite` or its interactive menu (source: the MyelinDrite repository's TOOLS.md, `config/myelindrite.config.json` and `config/projects.json`).
-
-| Control | Foundation part | Module source |
-|---|---|---|
-| Launch mode: Fleet reeve (default) or Launch into a project | segmented RadioGroup | Fleet reeve is `-Project myelindrite -Agent myelindrite:reeve`; the reeve launches the rest of the fleet. Direct: the operator picks project and agent |
-| project | segmented RadioGroup | `-Project` (a registered slug in `config/projects.json`) |
-| agent | segmented RadioGroup | `-Agent`; "project roster" means no `-Agent`: the project's `agents` list, reconciled by `Start-AgentRoster` |
-| provider | segmented RadioGroup | `-ProviderName`: claude, gemini, codex, grok, hermes, deepseek |
-| model | native select | `-Model` |
-| effort | native select | `-Effort`: low, medium, high, xhigh, max. Claude only, not with Runtime |
-| execution mode | native select | `-ExecutionMode`: Auto, KittyWindow, GuakeTab, FallbackTerminal, WindowsTerminal, Inline, Detached, Headless |
-| Continue | Toggle | `-Continue` (menu T) |
-| Agent Teams mode | Toggle | `-Monitor` (menu M) |
-| Custom Runtime | Toggle | `-Runtime`, claude only |
-| Kitty remote control | Toggle | `-KittyRemoteControl` |
-| LinchMoot collab mode | Toggle | menu S, passed as `-Collab` to `Start-AgentSession`; no direct-call parameter |
-| Claude debug | Toggle | menu B, `--debug` |
-| WSL mode | Toggle, disabled | menu W, Windows hosts only |
-| Resume (session history row) | Button, quiet | `-Resume <id>`; wins over Continue |
-| Launch | Button, primary | Runs the launch; disabled when the module would refuse (Runtime or Effort with a non-claude provider) |
-| See the fleet in LinchMoot | Button, quiet (link) | Opens the LinchMoot Watch page |
-
-Not shown, with reason: `-Workspace` (needs a typed path), `-Prompt`, `-AgentId`, `-LaunchActor`, `-LaunchMechanism`, `-LaunchOperationId` (scripted callers), `-Problem` and `-ProblemFile` (accepted but unused), `-Gemini` (same as provider gemini). Menu-only flows not shown: council (E), desktop apps (F), Doctor (D), Runtime CLI (R). Model, effort and execution mode are always native selects; choosing a provider sets that provider's model list and default, and effort defaults to medium and stays a dimmed select for providers it does not apply to.
-
-Fleet first, then launch: the default operating model is one fleet reeve, always launched into myelindrite, which sees across every project and launches the rest. The page opens with a brief "Fleet now" overview of agents online. With no fleet reeve the reeve card pulses in warning and reads "No fleet reeve" with the action that launches one; with one online the card shows it still, with its provider and start time, and the launch section opens in Launch a specialist. The specialist list excludes the reeve (`myelindrite:reeve` is removed from every project roster and the agent catalog before display); the reeve is launched only from the reeve card. The reeve card and the agent tiles come from the live seat list (`/api/linchmoot/agents/status`), never from page memory.
-
-## Models offered (recorded Nov 17, 2026)
-
-Launching the fleet reeve asks for the provider, then the model, with that provider's top model selected. Regular agents default to the everyday model. The live page reads these lists from each provider's CLI or the launcher's accepted-model list, not from this table.
-
-| Provider | Models offered | Reeve default | Agent default |
-|---|---|---|---|
-| claude | claude-fable-5-2, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5 | claude-fable-5-2 | claude-sonnet-5-5 |
-| codex | gpt-6-astra, gpt-6.1-sol, gpt-6.1-terra, gpt-6-luna | gpt-6-astra | gpt-6.1-sol (Codex CLI default) |
-| gemini | gemini-4-argon, gemini-3.1-pro-preview, gemini-3.8-flash | gemini-4-argon | gemini-3.8-flash |
-| grok | grok-4.7 | grok-4.7 | grok-4.7 |
-| hermes | deepseek-flash | deepseek-flash | deepseek-flash |
-| deepseek | deepseek-v4-pro, deepseek-flash | deepseek-v4-pro | deepseek-flash |
-
-Sources, from the web on Nov 17, 2026: the Anthropic Fable page and platform docs (Claude Fable 5.2 on Nov 9, 2026; Opus, Sonnet and Haiku 5.5 in the comparison table); the Codex models page and Codex CLI 0.161.0 release notes; the Gemini model guides; xAI Grok 4.7 (Sep 21, 2026); DeepSeek V4 Pro (Apr 24, 2026) and the deepseek-flash endpoint. The API ID strings for Fable (`claude-fable-5-2`) and Grok (`grok-4.7`) follow the published naming pattern and are to be confirmed against the CLIs.
+`launcher/LauncherTour.tsx` plays `config/walkthrough.json` (19 steps) through LinchMoot's `WalkthroughCallout` and `useTourAutoplay`, with pause, playback speed, Back, Next or Done, and Exit. Every showcase entry opens the tour; **Guided tour** remounts the workspace with clean state. A click on any button, link or switch other than the current step's `act` target leaves the tour.
 
 ## Data
 
-| Value | Kind |
-|---|---|
-| Parameters, allowed values, menu keys | real (`Invoke-MyelinDrite.ps1`, `TOOLS.md`) |
-| Project slugs and their `agents` lists | real, a public subset of the 47 registered projects |
-| Core baseline 43,138 bytes | recorded as a real file size at handoff; the mock endpoint hard-codes it and does not read the current file |
-| Project append sizes | example: the stand-in generates them from the project slug, not from the append files |
-| Agent identity, work cadence, launch correlation sizes | example |
-| 40,960-byte warning | real |
-| Auto to KittyWindow (`LinuxTerminal: Kitty`) | real |
-| Session history rows, conversation ids, seat ids, times | example |
-| Which roster seats show as reused | example |
-| Launch log lines | message wording is real (`Public/Invoke-MyelinDrite.ps1` `Write-Log` calls); values, times and seat ids are example. Live: `logs/srv.launcher_YYYYMMDD.log` for the launch |
-| Model lists and defaults per provider | the table above, with some IDs still to confirm |
+Live reads come from the LinchMoot roster (`useRoster`), project registry (`useProjectRegistry`) and seat signals, and from Palimpsest session history at `/upstream/palimpsest/api/agent?view=sessions` (polled every 60 s). Outside the showcase build no launcher API exists in this repository: providers, models, efforts, execution modes, options and the launch plan are empty, the launch control is disabled, and the Agent and Provider dialogs, Instructions, Progress and Log show `MyelinDrite has no reachable launcher API.`. Resume is disabled outside the showcase build.
 
-Public scrub: project paths are shown as `~/projects/<slug>`; projects left out of the public list are personal, employer and third-party work; `WslUser` and home paths are not shown. The current project and agent files still need a privacy review before publication.
+| File | What it supplies |
+| --- | --- |
+| [`config/launcher.json`](config/launcher.json) | The 36-entry agent catalog, four providers, options, effort levels, execution modes, and the preview stages, instruction parts, warning threshold, stage timing, log name and terminal label. |
+| [`config/sessions.json`](config/sessions.json) | The session history rows shown in the showcase build. |
+| [`config/help.config.json`](config/help.config.json) | One help entry per card and the `not reported` dialog text. |
+| [`config/walkthrough.json`](config/walkthrough.json) | The guided tour steps. |
+| [`config/client-log.json`](config/client-log.json) | `endpoint` and `context` for the browser log; no page module reads the file (the beacon is initialized in `web/site.config.ts`). See the static-host client-log exception in `docs/DESIGN.md`. |
 
-### Stand-in calculations and behaviour (do not port)
+Panels the data cannot fill, keys the page does not show, browser-derived preview values and controls with no reachable path are listed in [`config/data/NOT_SHOWN.md`](config/data/NOT_SHOWN.md). The configuration guide is [config/README.md](config/README.md); structural ownership is in [docs/ARCHITECTURE.md](../../../docs/ARCHITECTURE.md) and the file map is in [docs/INDEX.md](../../../docs/INDEX.md).
 
-The mock endpoint generates each project's append size from its slug, sums the four prompt parts into `prompt_total_bytes`, and sets `prompt_over_warning` by comparing the total to 40,960. These are stand-ins for the endpoint and its SQL views: the values are examples, not measurements, and the calculations are never copied into a page. Launches in the mockup are held in page memory until refresh (a launched reeve shows online, the pulse stops, the launch section switches to Launch a specialist); a refresh resets to the example data.
+## Checks
 
-### Endpoint contract
+`tests/launcherCatalog.test.mjs` checks that agent names are unique and carry a brief, authority role and category; that the tour choices, provider defaults and session fixture resolve in the catalog, project registry and providers; and that the database specialists share the Aggregation category. Run it with:
 
-The mock endpoint's three calls show the response shape the page expects: `getLauncher()` (`fleet_reeve`, `agents_online_count`, `agents_online`, `projects`, `providers`, `sessions`, `log_file_today`), `getLaunchPlan(selection)` (`agent_choices`, `launch_agent_count`, `launch_ready`, `refusal_reason`, `prompt_parts`, `prompt_total_bytes`, `prompt_over_warning`, `launch_stages`) and the launch progress stream (`launch_state`, `stages`, `log_file`, `log_lines` with `log_time`, `log_severity`, `log_message`). They are built in the SQL views and the area endpoint.
-
-## Foundation additions this page asks for
-
-- `LogStream`: the Terminal card uses Feed items as log lines; a terminal needs a monospace, auto-scrolling log with a status-tag column (shared with the Palimpsest System area).
-- Meter tone: `Meter` has no warning tone; going over 40,960 bytes shows only in the text under the bar.
-
-Both are part of the approval batch in task #3533.
-
-## Configuration
-
-See [config/README.md](config/README.md).
+    node --test web/pages/myelindrite/tests/launcherCatalog.test.mjs
