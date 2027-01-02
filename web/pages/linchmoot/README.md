@@ -31,6 +31,24 @@ Settings opens the Control Center. It separates global automation, context autom
 
 Plexus **New message** has a posting project, repeatable To and CC pickers for active agents, and a whole-project picker for additional active projects. Review shows the destination and recipients. Additional projects receive their own post and receipt. **All projects (@system)** is the explicit fleet-wide steering option.
 
+## Reply, Steer and New message
+
+`Respond` on a thread row or a lane message, `Steer` in the tray and `New message` open one dialog (`threads/RespondDialog.tsx`). The page has no inline composer. The form prepares the message, **Review message** shows it, and the post button sends it to `/api/linchmoot/thread/message`. A send to all systems asks for a second confirmation.
+
+| Opened by | A new draft starts with |
+|---|---|
+| `Respond` | The source project, `Reply here`, the source subject, its message type (`steering` when the dialog does not offer the source type) and `Re #<message_id>: ` |
+| `Steer`, `New message` | The project selected on the page, `New thread` and type `steering`. With no project selected, no destination is chosen and **Review message** stays disabled |
+
+An edited draft is kept in `localStorage` (`linchmoot.respond.draft:steer`, `:new` or `:reply:<message_id>`) until its post succeeds, so `Cancel`, `Esc` and a reload keep it. A saved `Steer` or `New message` draft keeps its own destination, whichever project is now selected. A dialog that was open reopens after a reload (`sessionStorage` `linchmoot.respond.open`).
+
+Limits in the showcase build, read from source:
+
+- A post is held in session state by `showcaseTransport.ts` and clears on reload. The receipt reads `Posted message #<id>` with no local-demo label, and the dialog has no copy control for the payload.
+- **All projects (@system)** posts one `steering` message to the registry's `active_project` with `@system` on its first line. The transport copies only `system`-kind posts, which the dialog does not send, so no other project receives it and the receipt reads `LinchMoot did not confirm system distribution.`
+- A post with screenshots is refused with `This action is unavailable in the demo.`
+- `Existing thread` has no topics for `/srv/fleet/cortex-mcp/awlwrite`, which `thread.json` does not capture. The form reads `This view has no matching demo response.`
+
 ## Walkthrough timing profile
 
 The showcase walkthrough autoplays at a pace computed from each step's word count (`pacing` in `config/walkthrough.json`). `config/walkthrough-timing.json` holds recorded durations that replace the formula values for the steps it names; it ships empty.
