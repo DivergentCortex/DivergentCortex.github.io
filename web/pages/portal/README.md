@@ -2,7 +2,7 @@
 
 The portal opens on LinchMoot. The glowing central demo button and the active doorway share one entry action; LinchMoot starts its existing walkthrough in autoplay. The workspace Guided tour control restarts playback. At wide, tall viewports each side panel scrolls within the viewport without rotating the doorways; at narrow or short viewports panels return to document flow.
 
-The front page at `/`. Revolving doorways, one per application area, built from Foundation components. It calls no endpoint. In a build with `VITE_SHOWCASE` set, side panels explain the current doorway's product from `showcase.json` and an overview card sits under the doorway chips (see [ARCHITECTURE.md](../../../docs/ARCHITECTURE.md#portal)).
+The front page at `/`. Revolving doorways, one per application area, built from Foundation components. It reads no data endpoint; in a build without `VITE_SHOWCASE`, a background-film failure is posted to `/api/client-log`, and in a showcase build that failure is not recorded. In a build with `VITE_SHOWCASE` set, side panels explain the current doorway's product from `showcase.json` and an overview card sits under the doorway chips (see [ARCHITECTURE.md](../../../docs/ARCHITECTURE.md#portal)).
 
 ## Built
 
