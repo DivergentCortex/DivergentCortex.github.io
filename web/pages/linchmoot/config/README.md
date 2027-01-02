@@ -11,7 +11,7 @@ The local showcase reads API-shaped JSON from this folder; the route captures ar
 | `fleet.json` | Fleet health, status, and decisions |
 | `reeve.json` | Reeve seats, actions, conversation, unread state, attention and attachment responses |
 | `sessions.json` | Demo session records |
-| `research.json` | Demo research dossiers |
+| `research.json` | Research search and detail responses for the Requests & research view: the primary myelindrite search with no records, fleet-wide and per-project search captures (awlwrite, office-2026, threat-analysis) for the 5 story-sourced dossiers, and the 5 detail records under `by_research_id` |
 | `settings.json` | Settings catalog and Control Center reads |
 | `telemetry.json` | Illustrative Postgres, event bus and module readings |
 | `dispatch.json` | Project dispatch settings |
